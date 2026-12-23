@@ -1,3 +1,3 @@
-# Clover ray marcher
+# Clover poster
 
-Draws a lucky four-leaf clover in a small meadow, one ray at a time. Open `src/main.c` and run it.
+Draws a flat night scene with a lucky clover. Open `src/main.c` and run it.

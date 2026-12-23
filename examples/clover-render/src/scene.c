@@ -1,123 +1,70 @@
 #include "../include/scene.h"
 
-#define STEPS 110
-#define FAR 14.0f
-
-static float clampf(float x, float low, float high) {
-    return x < low ? low : x > high ? high : x;
-}
-
-/// Half a heart: a cone that grows from its tip into a ball.
-static float lobe(Vec p) {
-    const Vec axis = {0.9466f, 0.3227f, 0.0f};
-    const float length = 0.69f, growth = 0.40f;
-    p.z *= 1.45f;
-    float along = dot(p, axis);
-    Vec side = sub(p, scale(axis, along));
-    float across = sqrtf(dot(side, side));
-    // The nearest point of the cone lies further out than straight below.
-    float lean = growth / sqrtf(1.0f - growth * growth);
-    float t = clampf(along + across * lean, 0.0f, length);
-    Vec d = sub(p, scale(axis, t));
-    return (sqrtf(dot(d, d)) - growth * t - 0.012f) * 0.64f;
-}
-
-/// Hearts around a center. Only the one closest to the point is computed.
-static float leaves(Vec p, int count) {
-    const float part = 6.2831853f / count;
-    float turn = roundf(atan2f(p.y, p.x) / part) * part;
-    float c = cosf(turn), s = sinf(turn);
-    Vec q = {c * p.x + s * p.y, c * p.y - s * p.x, p.z};
-    // A soft absolute value rounds the fold between both halves.
-    q.y = sqrtf(q.y * q.y + 0.0022f);
-    if (count == 3) q.y *= 0.86f;
-    // Thin leaves, folded a little and bending down at their ends.
-    q.z = 2.6f * (q.z - 0.16f * q.y + 0.07f * q.x * q.x);
-    return lobe(q) * 0.36f;
-}
-
-/// The pale mark on a leaf, from 0 to 1.
-static float mark_at(Vec p, int count) {
-    const float part = 6.2831853f / count;
-    float angle = atan2f(p.y, p.x);
-    float turn = angle - roundf(angle / part) * part;
-    float r = sqrtf(p.x * p.x + p.y * p.y);
-    float along = r * cosf(turn), across = fabsf(r * sinf(turn));
-    float arch = fabsf(along - 0.60f + 0.55f * across) / 0.085f;
-    return expf(-arch * arch);
-}
-
-static float stem(Vec p) {
-    float t = clampf(-p.y / 1.6f, 0.0f, 1.0f);
-    float dx = p.x - 0.35f * t * t, dz = p.z + 0.10f + 0.25f * t;
-    float dy = p.y + 1.6f * t;
-    return (sqrtf(dx * dx + dy * dy + dz * dz) - 0.035f) * 0.8f;
-}
+#define PI 3.14159265f
 
 typedef struct {
-    float x, y, z, size, turn;
+    Vec center;
+    float size, turn;
     int leaves;
+    int light, dark; // The two halves of a leaf.
 } Clover;
 
-/// One lucky clover among ordinary ones.
+/// Distance to a heart that stands on its tip. Negative inside.
+static float heart(Vec p) {
+    p.x = fabsf(p.x);
+    if (p.x + p.y > 1.0f)
+        return length(sub(p, (Vec){0.25f, 0.75f})) - 0.3535534f;
+    float top = length(sub(p, (Vec){0.0f, 1.0f}));
+    float along = 0.5f * fmaxf(p.x + p.y, 0.0f);
+    float side = length(sub(p, (Vec){along, along}));
+    return copysignf(fminf(top, side), p.x - p.y);
+}
+
+/// Paints a clover over a color: a stem, and hearts around the center.
+static Color paint_clover(Color color, const Clover *clover, Vec p) {
+    Vec q = sub(p, clover->center);
+    q.x /= clover->size;
+    q.y /= clover->size;
+
+    float bend = 0.10f * q.y * q.y;
+    if (q.y < 0.0f && fabsf(q.x - bend) < 0.045f) color = rgb(clover->dark);
+
+    float part = 2 * PI / clover->leaves;
+    float angle = atan2f(q.x, q.y) - clover->turn;
+    Vec leaf = rotate(q, -(roundf(angle / part) * part + clover->turn));
+    leaf.y -= 0.07f;
+    if (clover->leaves == 3) leaf.x *= 0.86f;
+    if (heart(leaf) < 0.0f)
+        color = rgb(leaf.x < 0.0f ? clover->light : clover->dark);
+    return color;
+}
+
+/// How high a hill is at x.
+static float hill(float x, float base, float height, float start) {
+    return base + height * (sinf(1.7f * x + start) + 0.35f * sinf(3.9f * x + 2 * start));
+}
+
 static const Clover meadow[] = {
-    {0.0f, 0.02f, 0.0f, 1.0f, 0.62f, 4},
-    {-1.75f, 0.75f, -0.30f, 0.78f, 0.3f, 3},
-    {1.80f, 0.62f, -0.28f, 0.74f, 1.2f, 3},
-    {-1.62f, -0.92f, -0.32f, 0.66f, 1.9f, 3},
-    {1.62f, -0.98f, -0.34f, 0.70f, 0.1f, 3},
+    {{-1.22f, -0.52f}, 0.20f, 0.30f, 3, 0x0b7a5c, 0x096650},
+    {{1.20f, -0.46f}, 0.23f, -0.20f, 3, 0x0b7a5c, 0x096650},
+    {{-0.80f, -0.68f}, 0.15f, -0.35f, 3, 0x0b7a5c, 0x096650},
+    {{0.84f, -0.72f}, 0.14f, 0.25f, 3, 0x0b7a5c, 0x096650},
+    {{0.0f, 0.10f}, 0.52f, PI / 4 + 0.14f, 4, 0x0ae2a2, 0x08bd8a},
 };
 
-/// Where a point is, seen from a clover.
-static Vec inside(const Clover *clover, Vec p) {
-    float c = cosf(clover->turn), s = sinf(clover->turn);
-    p = scale(sub(p, vec(clover->x, clover->y, clover->z)), 1.0f / clover->size);
-    return vec(c * p.x + s * p.y, c * p.y - s * p.x, p.z);
-}
+Color scene_color(Vec p) {
+    Color color = mix(rgb(0x14504c), rgb(0x0e1a2a), fminf(1.0f, 0.55f + 0.5f * p.y));
 
-float scene_distance(Vec p, Hit *hit) {
-    float nearest = p.z + 0.62f;
-    hit->material = GROUND;
-    for (int i = 0; i < (int)(sizeof meadow / sizeof *meadow); i++) {
-        const Clover *clover = &meadow[i];
-        Vec q = inside(clover, p);
-        // Far clovers don't need their exact shape.
-        float around = sqrtf(dot(q, q)) - 1.75f;
-        if (around * clover->size > nearest) continue;
-        float leaf = leaves(q, clover->leaves) * clover->size;
-        float stalk = stem(q) * clover->size;
-        if (leaf < nearest) {
-            nearest = leaf;
-            hit->material = LEAF;
-            hit->mark = mark_at(q, clover->leaves);
-        }
-        if (stalk < nearest) { nearest = stalk; hit->material = STEM; }
-    }
-    return nearest;
-}
+    // The moon, with two rings of light around it.
+    float moon = length(sub(p, (Vec){0.0f, 0.12f}));
+    if (moon < 1.02f) color = mix(color, rgb(0xbdf5dd), 0.07f);
+    if (moon < 0.88f) color = mix(color, rgb(0xbdf5dd), 0.10f);
+    if (moon < 0.74f) color = rgb(0xe4faf0);
 
-static Vec normal_at(Vec p) {
-    const float e = 0.0015f;
-    Hit h;
-    return normalize(vec(
-        scene_distance(vec(p.x + e, p.y, p.z), &h) - scene_distance(vec(p.x - e, p.y, p.z), &h),
-        scene_distance(vec(p.x, p.y + e, p.z), &h) - scene_distance(vec(p.x, p.y - e, p.z), &h),
-        scene_distance(vec(p.x, p.y, p.z + e), &h) - scene_distance(vec(p.x, p.y, p.z - e), &h)));
-}
-
-Hit scene_trace(Vec origin, Vec direction) {
-    Hit hit = {.material = NOTHING};
-    float travelled = 0.0f;
-    for (int i = 0; i < STEPS && travelled < FAR; i++) {
-        Vec p = add(origin, scale(direction, travelled));
-        float distance = scene_distance(p, &hit);
-        if (distance < 0.0012f) {
-            hit.point = p;
-            hit.normal = normal_at(p);
-            return hit;
-        }
-        travelled += distance;
-    }
-    hit.material = NOTHING;
-    return hit;
+    if (p.y < hill(p.x, -0.38f, 0.10f, 0.6f)) color = rgb(0x14605a);
+    if (p.y < hill(p.x, -0.58f, 0.09f, 2.9f)) color = rgb(0x0f4a48);
+    for (int i = 0; i < 4; i++) color = paint_clover(color, &meadow[i], p);
+    color = paint_clover(color, &meadow[4], p);
+    if (p.y < hill(p.x, -0.84f, 0.05f, 4.4f)) color = rgb(0x0a2f33);
+    return color;
 }

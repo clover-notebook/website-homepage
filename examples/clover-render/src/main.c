@@ -10,9 +10,9 @@ static double seconds(void) {
     return now.tv_sec + now.tv_nsec / 1e9;
 }
 
-/// Draws a four-leaf clover with a small ray marcher.
+/// Draws a clover under the moon, pixel by pixel.
 int main(void) {
-    Image image = {.width = 660, .height = 440, .samples = 2};
+    Image image = {.width = 660, .height = 440, .samples = 4};
     unsigned char *pixels = malloc(image.width * image.height * 3);
     if (!pixels) return EXIT_FAILURE;
 
@@ -20,8 +20,8 @@ int main(void) {
     render(image, pixels);
     show_picture("Clover", pixels, image.width, image.height, 3);
 
-    int rays = image.width * image.height * image.samples * image.samples;
-    printf("%d x %d pixels, %d rays\n", image.width, image.height, rays);
+    int points = image.width * image.height * image.samples * image.samples;
+    printf("%d x %d pixels, %d points\n", image.width, image.height, points);
     printf("Rendered in %.1f seconds\n", seconds() - start);
     free(pixels);
     return EXIT_SUCCESS;
