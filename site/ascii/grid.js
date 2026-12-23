@@ -21,6 +21,9 @@ export function createGrid(columns, rows, aspect) {
     aspect,
     // The height in the unit scenes measure in: the width of one character.
     height: rows * aspect,
+    // The part that stays whole when the stage dissolves its edges. Scenes
+    // with text keep to it, so that no letter is missing.
+    whole: { left: 0, top: 0, columns, rows },
     light,
     glyph,
     tone,

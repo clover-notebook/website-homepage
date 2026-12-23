@@ -34,6 +34,19 @@ function edges({ columns, rows }, fade) {
   });
 }
 
+/** The cells that `settle` never dissolves. */
+function wholePart({ columns, rows }, edge) {
+  const kept = (column, row) => edge[row * columns + column] * 1.25 >= 1;
+  const middle = [Math.floor(columns * 0.6), Math.floor(rows / 2)];
+  let [left, right] = [middle[0], middle[0]];
+  let [top, bottom] = [middle[1], middle[1]];
+  while (left > 0 && kept(left - 1, middle[1])) left--;
+  while (right < columns - 1 && kept(right + 1, middle[1])) right++;
+  while (top > 0 && kept(middle[0], top - 1)) top--;
+  while (bottom < rows - 1 && kept(middle[0], bottom + 1)) bottom++;
+  return { left, top, columns: right - left + 1, rows: bottom - top + 1 };
+}
+
 /** Dissolves the scene toward its edges, and while it changes. */
 function settle({ light }, edge, shown) {
   for (let i = 0; i < light.length; i++) {
@@ -131,6 +144,7 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     if (grid?.columns === columns && Math.abs(grid.rows - rows) < 4) return;
     grid = createGrid(columns, rows, down / across);
     edge = edges(grid, fade);
+    grid.whole = wholePart(grid, edge);
     size = { width: across, height: down };
     prepare();
     open();

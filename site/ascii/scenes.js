@@ -1,7 +1,11 @@
+import { bird } from "./scenes/bird.js";
 import { butterfly } from "./scenes/butterfly.js";
 import { chip } from "./scenes/chip.js";
 import { clover3d } from "./scenes/clover3d.js";
+import { dandelion } from "./scenes/dandelion.js";
 import { falling } from "./scenes/falling.js";
+import { fern } from "./scenes/fern.js";
+import { flower } from "./scenes/flower.js";
 import { gears } from "./scenes/gears.js";
 import { globe } from "./scenes/globe.js";
 import { logo } from "./scenes/logo.js";
@@ -24,6 +28,10 @@ export const scenes = {
   logo,
   clover3d,
   butterfly,
+  flower,
+  dandelion,
+  fern,
+  bird,
   globe,
   chip,
   tunnel,

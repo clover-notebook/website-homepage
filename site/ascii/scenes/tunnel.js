@@ -3,18 +3,22 @@ import { leafLight } from "../leaf.js";
 import { band, clamp, smooth } from "../math.js";
 import { flat } from "../snippet.js";
 
+// It fills the whole picture, so it moves more calmly than the others.
+const pace = 0.35;
+
 // A flight through a tunnel whose walls are C code, toward a clover.
 export const tunnel = {
   name: "Source tunnel",
-  seconds: 11,
-  still: 3,
+  seconds: 14,
+  still: 8.5,
   create(grid, random) {
     const { columns, rows, aspect, height } = grid;
     const size = Math.min(columns, height * 1.2) * 0.5;
     const way = random() < 0.5 ? 1 : -1;
     const around = 150;
-    return (time) => {
-      const shown = smooth(0, 1.2, time);
+    return (seconds) => {
+      const shown = smooth(0, 1.2, seconds);
+      const time = seconds * pace;
       const cx = columns / 2 + Math.sin(time * 0.7) * columns * 0.06;
       const cy = height / 2 + Math.cos(time * 0.9) * height * 0.05;
       const pulse = 1 + 0.05 * Math.sin(time * 3);

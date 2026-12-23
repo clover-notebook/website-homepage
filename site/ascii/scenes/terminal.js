@@ -1,27 +1,53 @@
-import { plain } from "../grid.js";
+import { green, plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, unfold } from "../math.js";
 
 const code = (character) => character.charCodeAt(0);
-// When each line starts, how long it takes to type, and its color.
+// The program that is typed first. It really prints what the terminal shows.
+const program = `#include <stdio.h>
+
+int main(void) {
+    int leaves = 4;
+    for (int i = 1; i <= leaves; i++)
+        printf("Leaf %d, ", i);
+    puts("lucky!");
+    return 0;
+}`;
+const lines = program.split("\n");
+const typing = 4.4;
+// The commands follow. When each line starts, how long it takes, its color.
+const built = 5.2;
 const script = [
-  [0.4, 1.2, "$ clang leaf.c -o leaf", plain],
-  [1.9, 1.3, "[====================] 100%", 0],
-  [3.4, 0.6, "$ ./leaf", plain],
-  [4.2, 0.2, "Growing 4 leaves...", 0],
+  [5.4, 0.9, "$ clang leaf.c -o leaf", plain],
+  [6.8, 0.5, "$ ./leaf", plain],
+  [7.5, 0.4, "Leaf 1, Leaf 2, Leaf 3, Leaf 4, lucky!", 0],
 ];
+const grows = 7.9;
+/** Words of the language and texts are green, like in an editor. */
+const tones = lines.map((line) => {
+  const colors = Array(line.length).fill(plain);
+  for (const word of line.matchAll(
+    /"[^"]*"|#include|<\w+\.h>|\b(?:int|void|for|return|\d+)\b/g,
+  ))
+    colors.fill(green, word.index, word.index + word[0].length);
+  return colors;
+});
 
 // A terminal in which a program is written, built and run.
 export const terminal = {
   name: "Terminal",
-  seconds: 11,
-  still: 7,
+  seconds: 15,
+  still: 11,
   create(grid) {
-    const { columns, rows, aspect } = grid;
-    const wide = Math.min(columns - 4, Math.round(rows * aspect * 1.45));
-    const tall = Math.min(rows - 2, Math.round((wide * 0.72) / aspect));
-    const left = Math.floor((columns - wide) / 2);
-    const top = Math.floor((rows - tall) / 2);
+    const { aspect, whole } = grid;
+    const wide = Math.min(
+      whole.columns - 2,
+      Math.round(whole.rows * aspect * 1.4),
+      74,
+    );
+    const tall = Math.min(whole.rows - 2, Math.round((wide * 0.72) / aspect));
+    const left = whole.left + Math.floor((whole.columns - wide) / 2);
+    const top = whole.top + Math.floor((whole.rows - tall) / 2);
     return (time) => {
       const opened = unfold(time / 0.5);
       const middle = top + tall / 2;
@@ -54,33 +80,48 @@ export const terminal = {
             );
         }
       const write = (text, x, y, value, tone) => {
+        if (y >= tall - 1) return;
         for (let i = 0; i < text.length && x + i < wide - 1; i++)
           grid.put(
             left + x + i,
             top + y,
             text[i] === " " ? 0 : value,
             code(text[i]),
-            tone,
+            tone[i] ?? tone,
           );
       };
       if (time < 0.5) return;
       write("(x) (-) (+)   leaf.c", 2, 1, 0.6, plain);
       let last = [2, 4];
-      script.forEach(([start, takes, text, tone], line) => {
-        const typed = Math.floor(clamp((time - start) / takes) * text.length);
-        if (!typed) return;
-        write(text.slice(0, typed), 2, 4 + line, 0.8, tone);
-        last = [2 + typed, 4 + line];
-      });
+      if (time < built) {
+        // An editor with line numbers. Nothing behind the code distracts.
+        let left = Math.floor(clamp((time - 0.6) / typing) * program.length);
+        for (const [i, line] of lines.entries()) {
+          if (left < 0) break;
+          const shown = line.slice(0, left);
+          write(" ".repeat(wide - 3), 2, 4 + i, 0, plain);
+          write(String(i + 1), 2, 4 + i, 0.35, plain);
+          write(shown, 5, 4 + i, 0.9, tones[i]);
+          last = [5 + shown.length, 4 + i];
+          left -= line.length + 1;
+        }
+      } else
+        script.forEach(([start, takes, text, tone], line) => {
+          const typed = Math.floor(clamp((time - start) / takes) * text.length);
+          if (!typed) return;
+          write(" ".repeat(wide - 3), 2, 4 + line, 0, plain);
+          write(text.slice(0, typed), 2, 4 + line, 0.9, tone);
+          last = [2 + typed, 4 + line];
+        });
       // The program draws a clover in the rest of the window.
-      const from = 9;
+      const from = 8;
       const room = tall - from - 1;
       const radius =
-        Math.min((room * aspect) / 2, wide * 0.42) * unfold((time - 4.6) / 1);
-      if (time > 4.6 && radius > 1) {
+        Math.min((room * aspect) / 2, wide * 0.42) * unfold((time - grows) / 1);
+      if (time > grows && radius > 1) {
         const cx = wide / 2;
         const cy = (from + room / 2) * aspect;
-        const turn = Math.PI / 4 + (time - 4.6) * 0.5;
+        const turn = Math.PI / 4 + (time - grows) * 0.5;
         const [c, s] = [Math.cos(turn) / radius, Math.sin(turn) / radius];
         for (let y = from; y < tall - 1; y++)
           for (let x = 1; x < wide - 1; x++) {
