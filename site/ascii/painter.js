@@ -11,8 +11,6 @@ const font = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 // One cell of the glow covers this many characters.
 const glowColumns = 4;
 const glowRows = 2;
-// The brand colors on ink.
-const look = { bg: "#0e111a", fg: "#f1f4f8", accent: "#0ae2a2" };
 
 const rgb = (color) =>
   [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16));
@@ -21,7 +19,15 @@ const blend = (from, to, amount) =>
 const css = (color) => `rgb(${color.join(" ")})`;
 const sum = (color) => color.reduce((a, b) => a + b);
 
-export function createPainter(canvas, glow, { columns, rows }, size, scale) {
+/** `look` holds the colors `bg`, `fg` and `accent`, each as #rrggbb. */
+export function createPainter(
+  canvas,
+  glow,
+  { columns, rows },
+  size,
+  scale,
+  look,
+) {
   // Whole pixels keep the copies sharp.
   const width = Math.max(1, Math.round(size.width * scale));
   const height = Math.max(1, Math.round(size.height * scale));
@@ -82,6 +88,7 @@ export function createPainter(canvas, glow, { columns, rows }, size, scale) {
   for (let i = 0; i < haze.data.length; i += 4) haze.data.set(accent, i);
   const sums = new Float32Array(glow.width * glow.height);
   const strength = dark ? 105 : 45;
+  glow.style.mixBlendMode = dark ? "screen" : "multiply";
 
   const shown = new Int32Array(columns * rows);
   return (grid) => {

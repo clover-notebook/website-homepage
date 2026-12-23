@@ -1,6 +1,7 @@
 import { createGrid } from "./grid.js";
 import { clamp, noiseAt, randomFrom } from "./math.js";
 import { createPainter } from "./painter.js";
+import { theme } from "../theme.js";
 import { scenes } from "./scenes.js";
 
 // Plays scenes inside an element. Only the ones on screen move.
@@ -56,7 +57,7 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   glow.className = "glow";
   element.append(canvas, glow);
   const seed = (Math.random() * 2 ** 32) >>> 0;
-  let grid, paint, edge, draw;
+  let grid, paint, edge, draw, size, scale;
   let turn = 0;
   let time = 0;
   let visible = false;
@@ -65,6 +66,9 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   let due = 0;
 
   const scene = () => scenes[order[turn % order.length]];
+  function prepare() {
+    paint = createPainter(canvas, glow, grid, size, scale, theme.look);
+  }
   function open() {
     draw = scene().create(grid, randomFrom(seed + turn));
     onScene?.(scene());
@@ -116,7 +120,7 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   new ResizeObserver(([entry]) => {
     const { width, height } = entry.contentRect;
     if (width < 40 || height < 40) return;
-    const scale = Math.min(devicePixelRatio || 1, 2);
+    scale = Math.min(devicePixelRatio || 1, 2);
     const across = Math.round(cell(width) * scale) / scale;
     const down = Math.round(across * 1.9 * scale) / scale;
     const columns = Math.ceil(width / across);
@@ -125,13 +129,8 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     if (grid?.columns === columns && Math.abs(grid.rows - rows) < 4) return;
     grid = createGrid(columns, rows, down / across);
     edge = edges(grid, fade);
-    paint = createPainter(
-      canvas,
-      glow,
-      grid,
-      { width: across, height: down },
-      scale,
-    );
+    size = { width: across, height: down };
+    prepare();
     open();
     if (!request) refresh();
     else frame();
@@ -144,6 +143,11 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     { rootMargin: "80px" },
   ).observe(element);
   document.addEventListener("visibilitychange", refresh);
+  theme.onChange(() => {
+    if (!grid) return;
+    prepare();
+    frame();
+  });
   const stage = { next, refresh };
   motion.stages.add(stage);
   return stage;

@@ -6,9 +6,26 @@
     <title>Clover Notebook</title>
     <meta
       name="description"
-      content="Clover is a free, open source IDE for C that runs in your browser. Write C, compile it with Clang and see it run, with nothing to install."
+      content="Clover Notebook is a free, open source IDE for C that runs in your browser. Write C, compile it with Clang and see it run, with nothing to install."
     />
-    <meta name="theme-color" content="#0e111a" />
+    <meta
+      name="theme-color"
+      content="#fcfdfe"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0e111a"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script>
+      // Before the first paint, so that the page never flashes in the other
+      // theme. Without a choice of the visitor, it follows their system.
+      try {
+        const theme = localStorage.getItem("clover-homepage-theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Clover Notebook" />
     <meta
@@ -37,18 +54,54 @@
   <body>
     <a class="skip" href="#main">Skip to the content</a>
     <header class="bar">
-      <a class="brand" href="#top" aria-label="Clover, to the top">
-        <img src="icons/favicon.svg" alt="" width="26" height="26" />CLOVER
-      </a>
+      <a class="brand" href="#top" aria-label="Clover Notebook, to the top"
+        ><svg viewBox="0 0 800 1000" width="22" height="27" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M220 0H690L800 110V222H338L230 330V670L338 778H800V890L690 1000H220L0 780V220Z"
+          />
+          <g class="hearts" transform="translate(520 500)">
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(90)"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(180)"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(270)"
+            />
+          </g></svg
+        ><span>CLOVER <span>NOTEBOOK</span></span></a
+      >
       <nav aria-label="Page">
         <a href="#how">How it works</a>
-        <a href="#see">See it</a>
+        <a href="#features">Features</a>
         <a href="#libraries">Libraries</a>
-        <a href="#get">Get Clover</a>
-        <a href="#desktop">Desktop</a>
+        <a href="#get">Get it</a>
         <a href="#about">About</a>
       </nav>
-      <a class="button" href="https://ide.clover-notebook.net/">Open Clover</a>
+      <button type="button" id="theme">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <circle
+            cx="10"
+            cy="10"
+            r="8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+      <a class="button open" href="https://ide.clover-notebook.net/"
+        ><span>Open Clover Notebook</span></a
+      >
     </header>
 
     <main id="main">
@@ -57,14 +110,14 @@
         <div class="hero-text">
           <h1>Write C and run it in your browser</h1>
           <p>
-            Clover is a complete C development environment on a web page:
-            editor, Clang compiler, terminal, notebooks and more than 15
+            Clover Notebook is a complete C development environment on a web
+            page: editor, Clang compiler, terminal, notebooks and more than 15
             libraries. It’s free and open source, with nothing to install and no
             account.
           </p>
           <p class="actions">
-            <a class="button" href="https://ide.clover-notebook.net/"
-              >Open Clover</a
+            <a class="button open" href="https://ide.clover-notebook.net/"
+              ><span>Open Clover Notebook</span></a
             >
             <a class="button quiet" href="#get">Download</a>
             <a
@@ -85,15 +138,29 @@
         <h2>From source to screen, on your own computer</h2>
         <ol class="steps">
           <li>
-            <div class="stage" data-stage="terminal"></div>
+            <img
+              src="media/step-write.webp"
+              data-shot="step-write"
+              width="1120"
+              height="840"
+              loading="lazy"
+              alt="C code in the editor. A list under the cursor completes the name norm."
+            />
             <h3>You write C</h3>
             <p>
-              Open a file, a whole project or a notebook. Clover completes
-              names, shows signatures and jumps to definitions.
+              Open a file, a whole project or a notebook. Clover Notebook
+              completes names, shows signatures and jumps to definitions.
             </p>
           </li>
           <li>
-            <div class="stage" data-stage="chip"></div>
+            <img
+              src="media/step-compile.webp"
+              data-shot="step-compile"
+              width="1120"
+              height="840"
+              loading="lazy"
+              alt="A C file while Clover Notebook compiles it."
+            />
             <h3>Clang compiles it in the page</h3>
             <p>
               Clang 22 turns your code into WebAssembly inside the browser. The
@@ -101,7 +168,14 @@
             </p>
           </li>
           <li>
-            <div class="stage" data-stage="clover3d"></div>
+            <img
+              src="media/step-result.webp"
+              data-shot="step-result"
+              width="1120"
+              height="840"
+              loading="lazy"
+              alt="The program’s result beside the code: a picture of a shiny four-leaf clover."
+            />
             <h3>The program runs beside your code</h3>
             <p>
               It can print, ask for input, read your files, and show charts,
@@ -111,107 +185,275 @@
         </ol>
       </section>
 
-      <section class="band clips" id="see">
-        <h2>See Clover at work</h2>
-        <article>
-          <figure data-frame="run.webp" data-clip="run">
-            <img
-              src="media/run-still.webp"
-              width="1120"
-              height="700"
-              alt="A C project with several files. Pressing Run compiles it, and a shiny green clover appears beside the code."
-            />
-          </figure>
-          <div>
+      <section class="band" id="features">
+        <h2>What Clover Notebook can do</h2>
+        <div class="main-features">
+          <article>
+            <figure data-clip="run">
+              <img
+                src="media/run-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A C project with several files. Pressing Run compiles it, and a shiny green clover appears beside the code."
+              />
+            </figure>
             <h3>Run a project with many files</h3>
             <p>
-              Press Run on the file with <code>main</code>. Clover finds the
-              other <code>.c</code> files that the program needs and links them.
+              Press Run on the file with <code>main</code>. Clover Notebook
+              finds the other <code>.c</code> files that the program needs and
+              links them. Here, 230 lines of C draw a four-leaf clover, one ray
+              of light at a time.
             </p>
+          </article>
+          <article>
+            <figure data-clip="notebook">
+              <img
+                src="media/notebook-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A notebook with a cell of C. Changing a number and running it again redraws the chart below."
+              />
+            </figure>
+            <h3>Mix text, C and charts</h3>
             <p>
-              Here, 230 lines of C draw a four-leaf clover, one ray of light at
-              a time.
+              A notebook keeps notes, code and results in one document. Change a
+              number, run the cell and watch the curve move.
             </p>
-          </div>
-        </article>
-        <article>
-          <figure data-frame="notebook.webp" data-clip="notebook">
-            <img
-              src="media/notebook-still.webp"
-              width="1120"
-              height="700"
-              loading="lazy"
-              alt="A notebook with a cell of C. Changing a number and running it again redraws the chart below."
-            />
-          </figure>
-          <div>
-            <h3>Mix text, C and charts in a notebook</h3>
-            <p>
-              A <code>.ccnb</code> notebook keeps notes, code and results in one
-              document. Change a number, run the cell and watch the curve move.
-            </p>
-          </div>
-        </article>
-        <article>
-          <figure data-frame="visualize.webp" data-clip="visualize">
-            <img
-              src="media/visualize-still.webp"
-              width="1120"
-              height="700"
-              loading="lazy"
-              alt="The visualizer plays a recursive factorial. The current line, the call stack and the variables change at each step."
-            />
-          </figure>
-          <div>
+          </article>
+          <article>
+            <figure data-clip="visualize">
+              <img
+                src="media/visualize-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="The visualizer plays a recursive factorial. The current line, the call stack and the variables change at each step."
+              />
+            </figure>
             <h3>Follow a program step by step</h3>
             <p>
-              Clover records a run and plays it back: the current line, the call
-              stack and the value of each variable. You can go backwards too.
+              Play back a run, forwards or backwards, with its call stack and
+              the value of each variable.
             </p>
-            <p>
-              Code coverage, a profiler and a panel for variables are in the
-              same Run menu and side bar.
-            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slider" aria-labelledby="slider-title">
+        <div class="slider-head">
+          <h2 id="slider-title">And there’s more</h2>
+          <ul class="slide-names">
+            <li><button type="button" data-slide="0">GitHub</button></li>
+            <li><button type="button" data-slide="1">History</button></li>
+            <li><button type="button" data-slide="2">Errors</button></li>
+            <li><button type="button" data-slide="3">Coverage</button></li>
+            <li><button type="button" data-slide="4">Rename</button></li>
+            <li><button type="button" data-slide="5">Terminal</button></li>
+            <li><button type="button" data-slide="6">Libraries</button></li>
+            <li><button type="button" data-slide="7">Markdown</button></li>
+            <li><button type="button" data-slide="8">Files</button></li>
+            <li><button type="button" data-slide="9">Themes</button></li>
+          </ul>
+          <div class="slide-arrows">
+            <button type="button" id="previous" aria-label="Previous feature">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 4 7 12l8 8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+            <button type="button" id="next" aria-label="Next feature">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  d="m9 4 8 8-8 8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
           </div>
-        </article>
-        <article>
-          <figure data-frame="rename.webp" data-clip="rename">
-            <img
-              src="media/rename-still.webp"
-              width="1120"
-              height="700"
-              loading="lazy"
-              alt="A function is renamed. A window lists its six uses in three files before anything changes."
-            />
-          </figure>
-          <div>
-            <h3>Rename a function everywhere</h3>
+        </div>
+        <ul class="slides" tabindex="0" aria-label="Features">
+          <li>
+            <figure data-clip="github">
+              <img
+                src="media/github-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A GitHub repository opens. After an edit, a commit message is written and the file is committed to main."
+              />
+            </figure>
+            <h3>GitHub</h3>
             <p>
-              Press F2 on any name. Clover lists every place it will change, in
-              all connected files, before it changes anything.
+              Open a repository, edit it and commit without leaving the page.
+              You can also get changes and solve conflicts.
             </p>
-          </div>
-        </article>
-        <article>
-          <figure data-frame="themes.webp" data-clip="themes">
-            <img
-              src="media/themes-still.webp"
-              width="1120"
-              height="700"
-              loading="lazy"
-              alt="The same project in nine themes, one after the other."
-            />
-          </figure>
-          <div>
-            <h3>Pick one of nine themes</h3>
+          </li>
+          <li>
+            <figure data-clip="history">
+              <img
+                src="media/history-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A color in the code is changed. In the History panel, a click on an earlier line restores it."
+              />
+            </figure>
+            <h3>History</h3>
+            <p>
+              Every change of a file is listed. One click brings an earlier
+              version back, and the present one stays in the list.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="errors">
+              <img
+                src="media/errors-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="An error message appears beside a line with a misspelled name. The name is corrected and the program runs."
+              />
+            </figure>
+            <h3>Clear errors</h3>
+            <p>
+              Clang’s messages appear on the line they’re about, often with the
+              fix.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="coverage">
+              <img
+                src="media/coverage-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="After a run with coverage, lines that ran are green and lines that never ran are red."
+              />
+            </figure>
+            <h3>Code coverage</h3>
+            <p>
+              See which lines ran, how often, and which ones your tests missed.
+              A profiler is in the same Run menu.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="rename">
+              <img
+                src="media/rename-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A function is renamed. A window lists its six uses in three files before anything changes."
+              />
+            </figure>
+            <h3>Rename everywhere</h3>
+            <p>
+              Press F2 on a name. You see every place it will change, in all
+              connected files, before anything does.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="terminal">
+              <img
+                src="media/terminal-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A program asks for a name in the terminal. Then the terminal moves to the right and floats over the code."
+              />
+            </figure>
+            <h3>A terminal that moves</h3>
+            <p>
+              Answer your program’s questions, then dock the terminal, let it
+              float, or send it to a second screen.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="libraries">
+              <img
+                src="media/libraries-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A search for SQLite in the Libraries panel. A click adds its include to the file."
+              />
+            </figure>
+            <h3>Libraries in one click</h3>
+            <p>
+              Search the list and add an include. Each library has an example
+              and its documentation.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="markdown">
+              <img
+                src="media/markdown-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A Markdown file with a formula, a diagram and a table, then its text."
+              />
+            </figure>
+            <h3>Markdown as on GitHub</h3>
+            <p>
+              Preview formulas, diagrams and tables, and save the result as PDF.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="files">
+              <img
+                src="media/files-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A CSV table, a JSON tree, a picture and the bytes of a binary file, one after the other."
+              />
+            </figure>
+            <h3>Many kinds of files</h3>
+            <p>
+              CSV opens as a table and JSON as a tree. PDF and images open too,
+              and any other file shows its bytes.
+            </p>
+          </li>
+          <li>
+            <figure data-clip="themes">
+              <img
+                src="media/themes-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="The same project in nine themes, one after the other."
+              />
+            </figure>
+            <h3>Nine themes</h3>
             <p>
               Dark, Light, Gray, Monokai Soft, Nord, Dracula, One Dark and both
               Solarized. Then change any color you like.
             </p>
-          </div>
-        </article>
+          </li>
+        </ul>
         <p class="note">
-          The clips show the real app. Waiting times are shortened.
+          The clips show the real app, with waiting times shortened. Extensions
+          in JavaScript, every C standard from C90 to C17 and projects with a
+          thousand files work too.
         </p>
       </section>
 
@@ -221,8 +463,8 @@
           <h2>Your code stays with you</h2>
           <p>
             Programs are compiled and run in your browser, and your files are
-            saved there as you type. Once Clover has built a program, it also
-            works offline.
+            saved there as you type. Once Clover Notebook has built a program,
+            it also works offline.
           </p>
           <p>
             Your code only leaves your computer if you connect your own GitHub
@@ -232,70 +474,12 @@
         </div>
       </section>
 
-      <section class="band" id="features">
-        <h2>What else is inside</h2>
-        <dl class="features">
-          <div>
-            <dt>GitHub</dt>
-            <dd>
-              Open a repository, edit it, commit, get changes and solve
-              conflicts.
-            </dd>
-          </div>
-          <div>
-            <dt>History</dt>
-            <dd>
-              See what happened to each file and go back to an earlier version.
-            </dd>
-          </div>
-          <div>
-            <dt>Clear errors</dt>
-            <dd>Clang’s messages appear on the line they’re about.</dd>
-          </div>
-          <div>
-            <dt>Terminal</dt>
-            <dd>Dock it, let it float, or move it to a second screen.</dd>
-          </div>
-          <div>
-            <dt>Markdown</dt>
-            <dd>
-              Preview files as on GitHub, with formulas and diagrams, and save
-              them as PDF.
-            </dd>
-          </div>
-          <div>
-            <dt>Many file types</dt>
-            <dd>
-              View PDF, images, JSON and CSV, and any other file as bytes.
-            </dd>
-          </div>
-          <div>
-            <dt>Your C standard</dt>
-            <dd>
-              Choose C90, C99, C11 or C17, the optimization level and the
-              warnings.
-            </dd>
-          </div>
-          <div>
-            <dt>Big projects</dt>
-            <dd>
-              Clover only draws what’s on screen, so a thousand files stay
-              quick.
-            </dd>
-          </div>
-          <div>
-            <dt>Extensions</dt>
-            <dd>Write small tools in JavaScript that work on your code.</dd>
-          </div>
-        </dl>
-      </section>
-
       <section class="band split" id="libraries">
         <div>
           <h2>Libraries are already there</h2>
           <p>
-            Write the <code>#include</code> and it works. Clover downloads the
-            larger ones when a program first needs them.
+            Write the <code>#include</code> and it works. Clover Notebook
+            downloads the larger ones when a program first needs them.
           </p>
           <p>
             <a
@@ -379,52 +563,59 @@
       </section>
 
       <section class="band" id="get">
-        <h2>Get Clover</h2>
+        <h2>Get Clover Notebook</h2>
         <div class="ways">
-          <article data-frame="online">
-            <h3>Use it online</h3>
+          <article data-frame="desktop" id="desktop">
+            <div class="stage" data-stage="desktop"></div>
+            <h3>Desktop app <span class="tag">Upcoming</span></h3>
             <p>
-              The latest version, always. Works in current versions of Chrome,
-              Edge and Firefox.
+              An app of its own for your computer, written in Rust, for what a
+              browser can’t do. There’s no date yet.
             </p>
             <p>
-              <a class="button" href="https://ide.clover-notebook.net/"
-                >Open Clover</a
+              <a class="button quiet" href="https://github.com/clover-notebook"
+                >Follow it on GitHub</a
               >
             </p>
           </article>
-          <article data-frame="install">
-            <h3>Install it from the browser</h3>
+          <article data-frame="website">
+            <div class="stage" data-stage="website"></div>
+            <h3>Website <span class="tag now">Ready to use</span></h3>
             <p>
-              Open Clover, then use the install button in the address bar of
-              Chrome or Edge. It gets its own window and icon, and works offline
-              after the first build.
-            </p>
-          </article>
-          <article data-frame="release">
-            <h3>Download your own copy</h3>
-            <p>
-              Version 0.2 as a ZIP of 35 MB. Unpack it and serve the folder, for
-              example with <code>python3 -m http.server</code>. Opening
-              <code>index.html</code> directly doesn’t work.
+              The complete IDE in current versions of Chrome, Edge and Firefox.
+              It’s always up to date, with nothing to install.
             </p>
             <p>
-              <a
-                class="button quiet"
-                href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
-                >Download ZIP</a
-              >
-              <a href="https://github.com/clover-notebook/website-ide/releases"
-                >All releases</a
+              <a class="button open" href="https://ide.clover-notebook.net/"
+                ><span>Open Clover Notebook</span></a
               >
             </p>
           </article>
         </div>
+        <ul class="also">
+          <li>
+            <strong>Install the website as an app:</strong> open it in Chrome or
+            Edge and use the install button in the address bar. It gets its own
+            window and works offline after the first build.
+          </li>
+          <li>
+            <strong>Keep your own copy:</strong>
+            <a
+              href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
+              >download version 0.2</a
+            >
+            (ZIP, 35 MB), unpack it and serve the folder, for example with
+            <code>python3 -m http.server</code>. See
+            <a href="https://github.com/clover-notebook/website-ide/releases"
+              >all releases</a
+            >.
+          </li>
+        </ul>
         <h3 class="know">Good to know</h3>
         <ul class="know-list">
           <li>
-            Clover is for C. C++ comes after C is finished, and C23 is on hold
-            until its library is complete.
+            Clover Notebook is for C today, up to C17. C++ is planned next, once
+            C is finished.
           </li>
           <li>
             Threads, signals and direct access to hardware aren’t available in a
@@ -437,29 +628,11 @@
         </ul>
       </section>
 
-      <section class="over right" id="desktop">
-        <div class="stage" data-stage="gears"></div>
-        <div class="over-text">
-          <h2>A desktop app in Rust is coming</h2>
-          <p>
-            After the web version, Clover will become an app of its own for your
-            computer, written in Rust. It’s meant for what a browser can’t do.
-          </p>
-          <p>
-            There’s no date and nothing to download yet. Watch the
-            <a href="https://github.com/clover-notebook"
-              >Clover organization on GitHub</a
-            >
-            to see it grow.
-          </p>
-        </div>
-      </section>
-
       <section class="band split" id="about">
         <div>
-          <h2>Who makes Clover</h2>
+          <h2>Who makes Clover Notebook</h2>
           <p>
-            Clover is created by
+            Clover Notebook is created by
             <a href="https://github.com/S-L-A-K-E-R"
               >Simon Céleste VANDAMME (S-L-A-K-E-R)</a
             >.
@@ -510,8 +683,8 @@
     <footer>
       <div class="stage" data-stage="footer"></div>
       <div class="foot">
-        <a class="button" href="https://ide.clover-notebook.net/"
-          >Open Clover</a
+        <a class="button open" href="https://ide.clover-notebook.net/"
+          ><span>Open Clover Notebook</span></a
         >
         <a href="https://github.com/clover-notebook">GitHub</a>
         <a

@@ -18,12 +18,18 @@ test("every file and place the page refers to exists", () => {
       assert.match(html, new RegExp(`id="${link.slice(1)}"`));
     else assert.ok(existsSync(new URL(link, site)), link);
   }
-  for (const [, clip] of html.matchAll(/data-clip="(\w+)"/g))
-    for (const end of ["", "-still"])
-      assert.ok(
-        existsSync(new URL(`media/${clip}${end}.webp`, site)),
-        clip + end,
-      );
+  const themes = (name) => (name === "themes" ? [""] : ["", "-light"]);
+  const pictures = [...html.matchAll(/data-(clip|shot)="([\w-]+)"/g)].flatMap(
+    ([, kind, name]) =>
+      themes(name).flatMap((light) =>
+        (kind === "clip" ? ["", "-still"] : [""]).map(
+          (end) => `media/${name}${light}${end}.webp`,
+        ),
+      ),
+  );
+  assert.ok(pictures.length > 50);
+  for (const picture of pictures)
+    assert.ok(existsSync(new URL(picture, site)), picture);
 });
 
 test("every scene is listed", () => {
