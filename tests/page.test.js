@@ -7,30 +7,47 @@ import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { scenes } from "../site/ascii/scenes.js";
 
 const site = new URL("../site/", import.meta.url);
-const html = readFileSync(new URL("index.html", site), "utf8");
+const pages = readdirSync(site).filter((file) => file.endsWith(".html"));
+const read = (file) => readFileSync(new URL(file, site), "utf8");
+const html = read("index.html");
 const css = readFileSync(new URL("style.css", site), "utf8");
 
-test("every file and place the page refers to exists", () => {
-  const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
-  const fonts = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
-  for (const link of [...links, ...fonts]) {
-    if (link.startsWith("https://")) continue;
-    if (link.startsWith("#"))
-      assert.match(html, new RegExp(`id="${link.slice(1)}"`));
-    else assert.ok(existsSync(new URL(link, site)), link);
+test("every file and place the pages refer to exists", () => {
+  const files = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
+  let pictures = 0;
+  for (const page of pages) {
+    const text = read(page);
+    for (const [, link] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (link.startsWith("https://")) continue;
+      const [file, place] = link.split("#");
+      files.push(file || page);
+      if (place) assert.match(read(file || page), new RegExp(`id="${place}"`));
+    }
+    const shown = text.matchAll(/data-(clip|shot)="([\w-]+)"/g);
+    for (const [, kind, name] of shown)
+      for (const light of name === "themes" ? [""] : ["", "-light"])
+        for (const end of kind === "clip" ? ["", "-still"] : [""]) {
+          files.push(`media/${name}${light}${end}.webp`);
+          pictures++;
+        }
   }
-  const themes = (name) => (name === "themes" ? [""] : ["", "-light"]);
-  const pictures = [...html.matchAll(/data-(clip|shot)="([\w-]+)"/g)].flatMap(
-    ([, kind, name]) =>
-      themes(name).flatMap((light) =>
-        (kind === "clip" ? ["", "-still"] : [""]).map(
-          (end) => `media/${name}${light}${end}.webp`,
-        ),
-      ),
-  );
-  assert.ok(pictures.length > 50);
-  for (const picture of pictures)
-    assert.ok(existsSync(new URL(picture, site)), picture);
+  assert.ok(pictures > 50);
+  for (const file of files) assert.ok(existsSync(new URL(file, site)), file);
+});
+
+test("all pages have the same header and footer", () => {
+  const part = (page, tag) => {
+    const [text] = read(page).match(new RegExp(`<${tag}[^]*?</${tag}>`));
+    return text
+      .replace(/ aria-current="page"/g, "")
+      .replace(/index\.html/g, "")
+      .replace(/aria-label="Clover Notebook, [^"]+"/, "")
+      .replace(/href="(#top)?"/g, "home")
+      .replace(/\s+/g, "");
+  };
+  for (const page of pages)
+    for (const tag of ["header", "footer"])
+      assert.equal(part(page, tag), part("index.html", tag), page);
 });
 
 test("the examples on the page are the ones in the repository", () => {
@@ -53,14 +70,14 @@ test("the examples on the page are the ones in the repository", () => {
 });
 
 test("the length of a clip is read from its file", () => {
-  const read = (name) =>
+  const bytes = (name) =>
     new Uint8Array(readFileSync(new URL(`media/${name}.webp`, site))).buffer;
-  const themes = webpLength(read("themes"));
+  const themes = webpLength(bytes("themes"));
   assert.ok(themes > 5000 && themes < 20000, `${themes} ms`);
-  assert.equal(webpLength(read("themes-still")), 0);
-  const slow = webpAtSpeed(read("themes"), 0.5);
+  assert.equal(webpLength(bytes("themes-still")), 0);
+  const slow = webpAtSpeed(bytes("themes"), 0.5);
   assert.equal(webpLength(slow), themes * 2);
-  assert.equal(slow.byteLength, read("themes").byteLength);
+  assert.equal(slow.byteLength, bytes("themes").byteLength);
 });
 
 test("every scene is listed", () => {

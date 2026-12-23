@@ -85,12 +85,12 @@
           </g></svg
         ><span>CLOVER <span>NOTEBOOK</span></span></a
       >
-      <nav aria-label="Page">
+      <nav aria-label="Pages">
         <a href="#how">How it works</a>
-        <a href="#get">Get it</a>
         <a href="#features">Features</a>
         <a href="#libraries">Libraries</a>
-        <a href="#about">About</a>
+        <a href="get.html">Get it</a>
+        <a href="story.html">Story</a>
       </nav>
       <button type="button" id="theme">
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
@@ -112,7 +112,7 @@
 
     <main id="main">
       <section class="hero" id="top">
-        <div class="stage" data-stage="hero"></div>
+        <div class="stage" id="hero-stage"></div>
         <div class="hero-text">
           <h1>Write C and run it in your browser</h1>
           <p>
@@ -258,10 +258,11 @@
               loading="lazy"
               alt="A C file while Clover Notebook compiles it."
             />
-            <h3>Clang compiles it in the page</h3>
+            <h3>A whole C compiler in 29 MB</h3>
             <p>
-              Clang 22 turns your code into WebAssembly inside the browser. The
-              first build downloads about 29 MB, and later ones reuse it.
+              Press Run, and your code becomes a real WebAssembly program, right
+              in the page. The compiler downloads once, and is ready from then
+              on.
             </p>
           </li>
           <li>
@@ -286,7 +287,7 @@
       <section class="band" id="get">
         <h2>Get Clover Notebook</h2>
         <div class="ways">
-          <article data-frame="desktop" id="desktop">
+          <article data-frame="desktop">
             <div class="stage" data-stage="desktop"></div>
             <h3>Desktop app <span class="tag">Upcoming</span></h3>
             <p>
@@ -306,7 +307,7 @@
                     fill="currentColor"
                   /></svg
                 >Follow it on GitHub</a
-              >
+              ><a href="get.html#desktop">More about it</a>
             </p>
           </article>
           <article data-frame="website">
@@ -319,7 +320,7 @@
             <p>
               <a class="button open" href="https://ide.clover-notebook.net/"
                 ><span>Open Clover Notebook</span></a
-              >
+              ><a href="get.html#website">Versions and details</a>
             </p>
           </article>
         </div>
@@ -330,16 +331,9 @@
             window and works offline after the first build.
           </li>
           <li>
-            <strong>Keep your own copy:</strong>
-            <a
-              href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
-              >download version 0.2</a
-            >
-            (ZIP, 35 MB), unpack it and serve the folder, for example with
-            <code>python3 -m http.server</code>. See
-            <a href="https://github.com/clover-notebook/website-ide/releases"
-              >all releases</a
-            >.
+            <strong>Keep your own copy:</strong> download
+            <a href="get.html#website">version 0.2</a> as a ZIP of 35 MB and
+            serve it yourself. It never changes, even when the website does.
           </li>
         </ul>
       </section>
@@ -607,11 +601,34 @@
             </p>
           </li>
         </ul>
-        <p class="note">
-          The clips show the real app, with waiting times shortened. Extensions
-          in JavaScript, every C standard from C90 to C17 and projects with a
-          thousand files work too.
-        </p>
+      </section>
+
+      <section class="band" id="custom">
+        <h2>Your C, your way</h2>
+        <p>Just like in a desktop app, almost everything is yours to set.</p>
+        <div class="columns">
+          <div>
+            <h3>Any C from C90 to C17</h3>
+            <p>
+              Pick C90, C99, C11 or C17, with or without the GNU extensions.
+              Change it whenever you like.
+            </p>
+          </div>
+          <div>
+            <h3>Your build</h3>
+            <p>
+              Choose the optimization, the warnings, the program’s arguments and
+              how long it may run.
+            </p>
+          </div>
+          <div>
+            <h3>Your workspace</h3>
+            <p>
+              Move the terminal, change every color and the size of the text, or
+              add your own extension in JavaScript.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="over" id="private">
@@ -988,10 +1005,6 @@
         <h2>Good to know</h2>
         <ul class="know-list">
           <li>
-            Clover Notebook is for C today, up to C17. C++ is planned next, once
-            C is finished.
-          </li>
-          <li>
             Threads, signals and direct access to hardware aren’t available in a
             browser.
           </li>
@@ -1014,11 +1027,11 @@
           <p>
             Teaching C means switching between many programs every day. Clover
             Notebook began with the wish to have them all in one, online or on
-            the desktop.
+            the desktop, with notebooks for exercises.
           </p>
           <p>
             AI helps to make that possible: the software is developed with
-            Claude and ChatGPT.
+            Claude and ChatGPT. <a href="story.html">Read the story</a>
           </p>
           <p>
             It’s free and open source under the MIT license. Ideas, bug reports

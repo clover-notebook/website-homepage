@@ -1,0 +1,22 @@
+{
+  "format": "clover-c-notebook",
+  "version": 1,
+  "cells": [
+    {
+      "kind": "markdown",
+      "source": "# Exercise: count the leaves\n\nAn ordinary clover has **3** leaves and a lucky one has **4**. Complete the function `leaves`, then press **Run All**."
+    },
+    {
+      "kind": "declarations",
+      "source": "// How many leaves do these clovers have together?\nint leaves(int clovers, int lucky) {\n    return 0;\n}"
+    },
+    {
+      "kind": "markdown",
+      "source": "### Check your answer"
+    },
+    {
+      "kind": "code",
+      "source": "int tests[3][3] = {{1, 0, 3}, {10, 1, 31}, {5, 5, 20}};\nfor (int i = 0; i < 3; i++) {\n    int answer = leaves(tests[i][0], tests[i][1]);\n    printf(\"%2d clovers, %d lucky: %2d  %s\\n\", tests[i][0], tests[i][1],\n           answer, answer == tests[i][2] ? \"correct\" : \"not yet\");\n}"
+    }
+  ]
+}

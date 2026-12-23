@@ -11,20 +11,28 @@ cd site && python3 -m http.server   # then open http://localhost:8000
 node --test                         # from the root, with Node.js 24
 ```
 
-| Path                                | What it holds                                          |
-| ----------------------------------- | ------------------------------------------------------ |
-| `site/index.html`, `site/style.css` | The text and the look                                  |
-| `site/main.js`                      | Which scene plays where, the pictures and the buttons  |
-| `site/ascii/scenes/`                | The ASCII animations, one module each                  |
-| `site/ascii/stage.js`               | Plays scenes in an element, only while it is on screen |
-| `site/ascii/led.js`                 | The wave behind the words of a button                  |
-| `site/slider.js`                    | The endless row of features, which can be dragged      |
-| `site/clips.js`                     | Loads a clip and reads how long it lasts               |
-| `site/tabs.js`                      | The library examples                                   |
-| `site/theme.js`                     | Light and dark: the system's, or the visitor's choice  |
-| `site/media/`                       | The clips as animated WebP, each with a still picture  |
-| `examples/clover-render/`           | The C project in the clips                             |
-| `examples/libraries/`               | The library examples on the page                       |
+| Path                              | What it holds                                          |
+| --------------------------------- | ------------------------------------------------------ |
+| `site/index.html`, `site/main.js` | The home page                                          |
+| `site/get.html`                   | The Desktop and Website tabs, with their versions      |
+| `site/story.html`                 | Why Clover Notebook exists, with an exercise to try    |
+| `site/style.css`                  | The look of all pages                                  |
+| `site/page.js`                    | What all pages share: scenes, theme, speed and buttons |
+| `site/pictures.js`                | The clips and pictures, in the theme that is shown     |
+| `site/ascii/scenes/`              | The ASCII animations, one module each                  |
+| `site/ascii/stage.js`             | Plays scenes in an element, only while it is on screen |
+| `site/ascii/led.js`               | The wave behind the words of a button                  |
+| `site/slider.js`                  | The endless row of features, which can be dragged      |
+| `site/clips.js`                   | Loads a clip and reads how long it lasts               |
+| `site/tabs.js`                    | Tabs, for the editions and the library examples        |
+| `site/theme.js`                   | Light and dark: the system's, or the visitor's choice  |
+| `site/media/`                     | The clips as animated WebP, each with a still picture  |
+| `examples/clover-render/`         | The C project in the clips                             |
+| `examples/libraries/`             | The library examples on the page                       |
+
+**Add a version:** add an `<option>` to the version list in `site/get.html` and an element with the matching `data-version`. The desktop list has none yet.
+
+**Change the header or footer:** they are written in each page. A test keeps them equal.
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others and list it in `site/ascii/scenes.js`. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
 

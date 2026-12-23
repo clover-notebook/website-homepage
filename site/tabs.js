@@ -24,4 +24,11 @@ export function createTabs(list) {
       next.focus();
     };
   });
+  // A link such as get.html#desktop opens that tab.
+  const follow = () => {
+    const linked = tabs.find((tab) => location.hash === "#" + panel(tab).id);
+    if (linked) select(linked);
+  };
+  addEventListener("hashchange", follow);
+  follow();
 }
