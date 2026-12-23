@@ -1,5 +1,7 @@
 // The theme follows the system until the visitor picks one with the button.
-// The script in index.html applies a saved choice before the first paint.
+// The script in index.html sets it before the first paint. style.css only looks
+// at this attribute, so that text and pictures can't end up in two themes when
+// something around the page, such as a preview, sets a color scheme of its own.
 
 const key = "clover-homepage-theme";
 const system = matchMedia("(prefers-color-scheme: light)");
@@ -12,33 +14,35 @@ const looks = {
   light: { bg: "#fcfdfe", fg: "#0e111a", accent: "#00835d" },
 };
 
+const systemTheme = () => (system.matches ? "light" : "dark");
+let followsSystem = root.dataset.follows === "system";
+
 export const theme = {
   get name() {
-    return root.dataset.theme ?? (system.matches ? "light" : "dark");
+    return root.dataset.scheme;
   },
   get look() {
     return looks[theme.name];
   },
   toggle() {
     const next = theme.name === "light" ? "dark" : "light";
-    const followsSystem = next === (system.matches ? "light" : "dark");
-    if (followsSystem) delete root.dataset.theme;
-    else root.dataset.theme = next;
+    followsSystem = next === systemTheme();
     // Browsers that block storage throw here. The choice then lasts one visit.
     try {
       if (followsSystem) localStorage.removeItem(key);
       else localStorage.setItem(key, next);
     } catch {}
-    changed();
+    apply(next);
   },
   onChange(listener) {
     listeners.add(listener);
   },
 };
 
-function changed() {
+function apply(name) {
+  root.dataset.scheme = name;
   for (const listener of listeners) listener();
 }
 system.addEventListener("change", () => {
-  if (!root.dataset.theme) changed();
+  if (followsSystem) apply(systemTheme());
 });

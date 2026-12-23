@@ -11,6 +11,8 @@ const changing = 0.9;
 
 export const motion = {
   allowed: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  // 1 is the normal speed, and 0.5 takes twice as long.
+  speed: 1,
   stages: new Set(),
   set(allowed) {
     motion.allowed = allowed;
@@ -94,7 +96,7 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     request = requestAnimationFrame(step);
     if (now < due - 2) return;
     // After a pause, continue where it was.
-    time += Math.min(0.1, (now - last) / 1000);
+    time += Math.min(0.1, (now - last) / 1000) * motion.speed;
     last = now;
     if (time >= scene().seconds && order.length > 1) next();
     const start = performance.now();

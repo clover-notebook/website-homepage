@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-scheme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,10 +21,16 @@
     <script>
       // Before the first paint, so that the page never flashes in the other
       // theme. Without a choice of the visitor, it follows their system.
-      try {
-        const theme = localStorage.getItem("clover-homepage-theme");
-        if (theme) document.documentElement.dataset.theme = theme;
-      } catch {}
+      {
+        const { dataset } = document.documentElement;
+        let choice;
+        try {
+          choice = localStorage.getItem("clover-homepage-theme");
+        } catch {}
+        const light = matchMedia("(prefers-color-scheme: light)").matches;
+        dataset.scheme = choice ?? (light ? "light" : "dark");
+        dataset.follows = choice ? "visitor" : "system";
+      }
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Clover Notebook" />
@@ -81,9 +87,9 @@
       >
       <nav aria-label="Page">
         <a href="#how">How it works</a>
+        <a href="#get">Get it</a>
         <a href="#features">Features</a>
         <a href="#libraries">Libraries</a>
-        <a href="#get">Get it</a>
         <a href="#about">About</a>
       </nav>
       <button type="button" id="theme">
@@ -111,7 +117,7 @@
           <h1>Write C and run it in your browser</h1>
           <p>
             Clover Notebook is a complete C development environment on a web
-            page: editor, Clang compiler, terminal, notebooks and more than 15
+            page: editor, Clang compiler, terminal, notebooks and more than 20
             libraries. It’s free and open source, with nothing to install and no
             account.
           </p>
@@ -119,18 +125,107 @@
             <a class="button open" href="https://ide.clover-notebook.net/"
               ><span>Open Clover Notebook</span></a
             >
-            <a class="button quiet" href="#get">Download</a>
+            <a class="button quiet" href="#get"
+              ><svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3v12m-5-5 5 5 5-5M4 20.5h16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                /></svg
+              >Download</a
+            >
             <a
               class="button quiet"
               href="https://github.com/clover-notebook/website-ide"
+              ><svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+                  fill="currentColor"
+                /></svg
               >GitHub</a
             >
           </p>
         </div>
         <p class="caption">
           <span id="scene-name"></span>
-          <button type="button" id="next-scene">Next animation</button>
-          <button type="button" class="motion">Pause motion</button>
+          <span
+            class="speed"
+            role="radiogroup"
+            aria-label="Speed of the animations"
+          >
+            <label title="Slowest animations"
+              ><input
+                type="radio"
+                name="speed"
+                aria-label="Slowest animations"
+              /><span aria-hidden="true">1</span></label
+            >
+            <label title="Slower animations"
+              ><input
+                type="radio"
+                name="speed"
+                aria-label="Slower animations"
+              /><span aria-hidden="true">2</span></label
+            >
+            <label title="Normal speed"
+              ><input
+                type="radio"
+                name="speed"
+                aria-label="Normal speed"
+                checked
+              /><span aria-hidden="true">3</span></label
+            >
+          </span>
+          <button
+            type="button"
+            id="next-scene"
+            class="icon"
+            aria-label="Next animation"
+            title="Next animation"
+          >
+            <svg
+              class="next"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path d="M4 5v14l8-7zM12.5 5v14l8-7z" fill="currentColor" />
+            </svg>
+          </button>
+          <button type="button" class="icon motion">
+            <svg
+              class="pause"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"
+                fill="currentColor"
+              /></svg
+            ><svg
+              class="play"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path d="M8 4.5v15l12-7.5z" fill="currentColor" />
+            </svg>
+          </button>
         </p>
       </section>
 
@@ -139,6 +234,7 @@
         <ol class="steps">
           <li>
             <img
+              draggable="false"
               src="media/step-write.webp"
               data-shot="step-write"
               width="1120"
@@ -154,6 +250,7 @@
           </li>
           <li>
             <img
+              draggable="false"
               src="media/step-compile.webp"
               data-shot="step-compile"
               width="1120"
@@ -169,6 +266,7 @@
           </li>
           <li>
             <img
+              draggable="false"
               src="media/step-result.webp"
               data-shot="step-result"
               width="1120"
@@ -185,12 +283,125 @@
         </ol>
       </section>
 
+      <section class="band" id="get">
+        <h2>Get Clover Notebook</h2>
+        <div class="ways">
+          <article data-frame="desktop" id="desktop">
+            <div class="stage" data-stage="desktop"></div>
+            <h3>Desktop app <span class="tag">Upcoming</span></h3>
+            <p>
+              An app of its own for your computer, written in Rust, for what a
+              browser can’t do. There’s no date yet.
+            </p>
+            <p>
+              <a class="button quiet" href="https://github.com/clover-notebook"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="19"
+                  height="19"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+                    fill="currentColor"
+                  /></svg
+                >Follow it on GitHub</a
+              >
+            </p>
+          </article>
+          <article data-frame="website">
+            <div class="stage" data-stage="website"></div>
+            <h3>Website <span class="tag now">Ready to use</span></h3>
+            <p>
+              The complete IDE in current versions of Chrome, Edge and Firefox.
+              It’s always up to date, with nothing to install.
+            </p>
+            <p>
+              <a class="button open" href="https://ide.clover-notebook.net/"
+                ><span>Open Clover Notebook</span></a
+              >
+            </p>
+          </article>
+        </div>
+        <ul class="also">
+          <li>
+            <strong>Install the website as an app:</strong> open it in Chrome or
+            Edge and use the install button in the address bar. It gets its own
+            window and works offline after the first build.
+          </li>
+          <li>
+            <strong>Keep your own copy:</strong>
+            <a
+              href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
+              >download version 0.2</a
+            >
+            (ZIP, 35 MB), unpack it and serve the folder, for example with
+            <code>python3 -m http.server</code>. See
+            <a href="https://github.com/clover-notebook/website-ide/releases"
+              >all releases</a
+            >.
+          </li>
+        </ul>
+      </section>
+
       <section class="band" id="features">
         <h2>What Clover Notebook can do</h2>
         <div class="main-features">
+          <article class="notebooks">
+            <figure data-clip="notebook">
+              <img
+                draggable="false"
+                src="media/notebook-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="A notebook with text, a cell of C and a chart of six clovers. A number is changed, the cell runs again and the clovers get more leaves."
+              />
+            </figure>
+            <div>
+              <h3>Notebooks, for C</h3>
+              <p>
+                Write text, C and results in one document, and run it piece by
+                piece. Change a number, run that cell again, and the chart
+                follows.
+              </p>
+              <ul>
+                <li>
+                  <strong>Cells share their variables,</strong> so you build on
+                  what already ran.
+                </li>
+                <li>
+                  <strong>Charts, pictures and sound</strong> appear under the
+                  code that made them.
+                </li>
+                <li>
+                  <strong>One file</strong> keeps the text, code and charts,
+                  ready to share.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article>
+            <figure data-clip="visualize">
+              <img
+                draggable="false"
+                src="media/visualize-still.webp"
+                width="1120"
+                height="700"
+                loading="lazy"
+                alt="The visualizer plays a recursive factorial. The current line, the call stack and the variables change at each step."
+              />
+            </figure>
+            <h3>Follow a program step by step</h3>
+            <p>
+              Play back a run, forwards or backwards, with its call stack and
+              the value of each variable.
+            </p>
+          </article>
           <article>
             <figure data-clip="run">
               <img
+                draggable="false"
                 src="media/run-still.webp"
                 width="1120"
                 height="700"
@@ -204,38 +415,6 @@
               finds the other <code>.c</code> files that the program needs and
               links them. Here, 230 lines of C draw a four-leaf clover, one ray
               of light at a time.
-            </p>
-          </article>
-          <article>
-            <figure data-clip="notebook">
-              <img
-                src="media/notebook-still.webp"
-                width="1120"
-                height="700"
-                loading="lazy"
-                alt="A notebook with a cell of C. Changing a number and running it again redraws the chart below."
-              />
-            </figure>
-            <h3>Mix text, C and charts</h3>
-            <p>
-              A notebook keeps notes, code and results in one document. Change a
-              number, run the cell and watch the curve move.
-            </p>
-          </article>
-          <article>
-            <figure data-clip="visualize">
-              <img
-                src="media/visualize-still.webp"
-                width="1120"
-                height="700"
-                loading="lazy"
-                alt="The visualizer plays a recursive factorial. The current line, the call stack and the variables change at each step."
-              />
-            </figure>
-            <h3>Follow a program step by step</h3>
-            <p>
-              Play back a run, forwards or backwards, with its call stack and
-              the value of each variable.
             </p>
           </article>
         </div>
@@ -256,43 +435,12 @@
             <li><button type="button" data-slide="8">Files</button></li>
             <li><button type="button" data-slide="9">Themes</button></li>
           </ul>
-          <div class="slide-arrows">
-            <button type="button" id="previous" aria-label="Previous feature">
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                aria-hidden="true"
-              >
-                <path
-                  d="M15 4 7 12l8 8"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-              </svg>
-            </button>
-            <button type="button" id="next" aria-label="Next feature">
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                aria-hidden="true"
-              >
-                <path
-                  d="m9 4 8 8-8 8"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-              </svg>
-            </button>
-          </div>
         </div>
         <ul class="slides" tabindex="0" aria-label="Features">
           <li>
             <figure data-clip="github">
               <img
+                draggable="false"
                 src="media/github-still.webp"
                 width="1120"
                 height="700"
@@ -309,6 +457,7 @@
           <li>
             <figure data-clip="history">
               <img
+                draggable="false"
                 src="media/history-still.webp"
                 width="1120"
                 height="700"
@@ -325,6 +474,7 @@
           <li>
             <figure data-clip="errors">
               <img
+                draggable="false"
                 src="media/errors-still.webp"
                 width="1120"
                 height="700"
@@ -341,6 +491,7 @@
           <li>
             <figure data-clip="coverage">
               <img
+                draggable="false"
                 src="media/coverage-still.webp"
                 width="1120"
                 height="700"
@@ -357,6 +508,7 @@
           <li>
             <figure data-clip="rename">
               <img
+                draggable="false"
                 src="media/rename-still.webp"
                 width="1120"
                 height="700"
@@ -373,6 +525,7 @@
           <li>
             <figure data-clip="terminal">
               <img
+                draggable="false"
                 src="media/terminal-still.webp"
                 width="1120"
                 height="700"
@@ -389,6 +542,7 @@
           <li>
             <figure data-clip="libraries">
               <img
+                draggable="false"
                 src="media/libraries-still.webp"
                 width="1120"
                 height="700"
@@ -405,6 +559,7 @@
           <li>
             <figure data-clip="markdown">
               <img
+                draggable="false"
                 src="media/markdown-still.webp"
                 width="1120"
                 height="700"
@@ -420,6 +575,7 @@
           <li>
             <figure data-clip="files">
               <img
+                draggable="false"
                 src="media/files-still.webp"
                 width="1120"
                 height="700"
@@ -436,6 +592,7 @@
           <li>
             <figure data-clip="themes">
               <img
+                draggable="false"
                 src="media/themes-still.webp"
                 width="1120"
                 height="700"
@@ -474,144 +631,361 @@
         </div>
       </section>
 
-      <section class="band split" id="libraries">
-        <div>
-          <h2>Libraries are already there</h2>
-          <p>
-            Write the <code>#include</code> and it works. Clover Notebook
-            downloads the larger ones when a program first needs them.
-          </p>
-          <p>
-            <a
-              href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md"
-              >Read the library documentation</a
+      <section class="band" id="libraries">
+        <h2>More than 20 libraries, already there</h2>
+        <p>
+          SQLite, raylib, SDL, neural networks: write the
+          <code>#include</code> and press Run. There’s nothing to install or
+          link, and it all runs in the browser.
+        </p>
+        <div class="libraries">
+          <div
+            class="library-names"
+            role="tablist"
+            aria-label="Examples of libraries"
+            aria-orientation="vertical"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-sqlite"
+              aria-controls="library-sqlite"
+              aria-selected="true"
             >
-          </p>
+              <strong>SQLite</strong> A database
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-raylib"
+              aria-controls="library-raylib"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <strong>raylib</strong> 2D games and drawing
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-sdl"
+              aria-controls="library-sdl"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <strong>SDL3</strong> 2D graphics
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-kann"
+              aria-controls="library-kann"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <strong>KANN</strong> Neural networks
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-miniaudio"
+              aria-controls="library-miniaudio"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <strong>miniaudio</strong> Sound and effects
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-stb_image"
+              aria-controls="library-stb_image"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <strong>stb_image</strong> Pictures
+            </button>
+          </div>
+          <div class="library-examples" data-frame="example.c">
+            <div
+              role="tabpanel"
+              id="library-sqlite"
+              aria-labelledby="tab-sqlite"
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="s">"sqlite3.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    sqlite3 *db;
+    sqlite3_open(<i class="s">":memory:"</i>, &amp;db);
+    sqlite3_exec(db,
+        <i class="s">"CREATE TABLE plant(name TEXT, leaves INTEGER);"</i>
+        <i class="s">"INSERT INTO plant VALUES ('Oak', 200000), ('Clover', 4), ('Fern', 30);"</i>,
+        <i class="k">NULL</i>, <i class="k">NULL</i>, <i class="k">NULL</i>);
+
+    sqlite3_stmt *plants;
+    sqlite3_prepare_v2(db, <i class="s">"SELECT name, leaves FROM plant ORDER BY leaves"</i>,
+                       -<i class="n">1</i>, &amp;plants, <i class="k">NULL</i>);
+    <i class="k">while</i> (sqlite3_step(plants) == SQLITE_ROW)
+        printf(<i class="s">"%-8s %6d\n"</i>, sqlite3_column_text(plants, <i class="n">0</i>),
+               sqlite3_column_int(plants, <i class="n">1</i>));
+
+    sqlite3_finalize(plants);
+    sqlite3_close(db);
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-sqlite.webp"
+                data-shot="library-sqlite"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="The terminal lists three plants, from the fewest leaves to the most."
+              />
+            </div>
+            <div
+              role="tabpanel"
+              id="library-raylib"
+              aria-labelledby="tab-raylib"
+              hidden
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">"raylib.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const</i> <i class="k">float</i> degree = <i class="n">3.14159f</i> / <i class="n">180</i>;
+    InitWindow(<i class="n">640</i>, <i class="n">360</i>, <i class="s">"Clover"</i>);
+    SetTargetFPS(<i class="n">60</i>);
+    <i class="k">while</i> (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground((Color){<i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>});
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">360</i>; i++) {
+            <i class="k">float</i> turn = i * degree + GetTime() / <i class="n">4</i>;
+            <i class="k">float</i> r = <i class="n">150</i> * cosf(<i class="n">2</i> * i * degree);
+            DrawCircle(<i class="n">320</i> + r * cosf(turn), <i class="n">180</i> + r * sinf(turn), <i class="n">7</i>,
+                       (Color){<i class="n">10</i>, <i class="n">226</i> - i / <i class="n">3</i>, <i class="n">162</i>, <i class="n">255</i>});
+        }
+        EndDrawing();
+    }
+    CloseWindow();
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-raylib.webp"
+                data-shot="library-raylib"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="A four-leaf curve in green and blue, drawn with circles."
+              />
+            </div>
+            <div
+              role="tabpanel"
+              id="library-sdl"
+              aria-labelledby="tab-sdl"
+              hidden
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">&lt;SDL3/SDL.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    SDL_Window *window;
+    SDL_Renderer *renderer;
+    SDL_Init(SDL_INIT_VIDEO);
+    SDL_CreateWindowAndRenderer(<i class="s">"Stairs"</i>, <i class="n">640</i>, <i class="n">360</i>, <i class="n">0</i>, &amp;window, &amp;renderer);
+    <i class="k">for</i> (<i class="k">bool</i> open = <i class="k">true</i>; open;) {
+        SDL_Event event;
+        <i class="k">while</i> (SDL_PollEvent(&amp;event)) open = event.type != SDL_EVENT_QUIT;
+
+        SDL_SetRenderDrawColor(renderer, <i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>);
+        SDL_RenderClear(renderer);
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">20</i>; i++) {
+            <i class="k">float</i> high = <i class="n">170</i> + <i class="n">130</i> * sinf(i * <i class="n">0.4f</i> + SDL_GetTicks() / <i class="n">600.0f</i>);
+            SDL_FRect bar = {<i class="n">10</i> + i * <i class="n">31</i>, <i class="n">360</i> - high, <i class="n">27</i>, high};
+            SDL_SetRenderDrawColor(renderer, <i class="n">10</i>, <i class="n">110</i> + i * <i class="n">6</i>, <i class="n">162</i>, <i class="n">255</i>);
+            SDL_RenderFillRect(renderer, &amp;bar);
+        }
+        SDL_RenderPresent(renderer);
+    }
+    SDL_Quit();
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-sdl.webp"
+                data-shot="library-sdl"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="Twenty green bars whose heights form a wave."
+              />
+            </div>
+            <div
+              role="tabpanel"
+              id="library-kann"
+              aria-labelledby="tab-kann"
+              hidden
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;stdlib.h&gt;</i>
+<i class="p">#include</i> <i class="s">"kann.h"</i>
+<i class="p">#include</i> <i class="s">"plot.h"</i>
+
+<i class="c">// Learns the shape of a heart from 3000 points.</i>
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> *point[<i class="n">3000</i>], *inside[<i class="n">3000</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3000</i>; i++) {
+        point[i] = malloc(<i class="n">2</i> * <i class="k">sizeof</i>(<i class="k">float</i>));
+        inside[i] = malloc(<i class="k">sizeof</i>(<i class="k">float</i>));
+        <i class="k">float</i> x = point[i][<i class="n">0</i>] = <i class="n">4</i> * kann_drand() - <i class="n">2</i>;
+        <i class="k">float</i> y = point[i][<i class="n">1</i>] = <i class="n">2.8</i> * kann_drand() - <i class="n">1.4</i>;
+        <i class="k">float</i> a = <i class="n">1.2f</i> * y - sqrtf(fabsf(x)) + <i class="n">0.2f</i>;
+        inside[i][<i class="n">0</i>] = x * x + a * a &lt; <i class="n">1</i>;
+    }
+    kad_node_t *layer = kad_tanh(kann_layer_dense(kann_layer_input(<i class="n">2</i>), <i class="n">32</i>));
+    layer = kad_tanh(kann_layer_dense(layer, <i class="n">32</i>));
+    kann_t *net = kann_new(kann_layer_cost(layer, <i class="n">1</i>, KANN_C_CEB), <i class="n">0</i>);
+    kann_train_fnn1(net, <i class="n">0.005f</i>, <i class="n">32</i>, <i class="n">150</i>, <i class="n">150</i>, <i class="n">0.1f</i>, <i class="n">3000</i>, point, inside);
+
+    <i class="k">static</i> <i class="k">double</i> answer[<i class="n">28</i> * <i class="n">40</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">28</i> * <i class="n">40</i>; i++) {
+        <i class="k">float</i> at[] = {i % <i class="n">40</i> / <i class="n">10.0f</i> - <i class="n">2</i>, <i class="n">1.4f</i> - i / <i class="n">40</i> / <i class="n">10.0f</i>};
+        answer[i] = *kann_apply1(net, at);
+    }
+    plot_heatmap(<i class="s">"Is it a heart?"</i>, answer, <i class="n">28</i>, <i class="n">40</i>);
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-kann.webp"
+                data-shot="library-kann"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="A chart of the network’s answers. They form a heart."
+              />
+            </div>
+            <div
+              role="tabpanel"
+              id="library-miniaudio"
+              aria-labelledby="tab-miniaudio"
+              hidden
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">"miniaudio.h"</i>
+<i class="p">#include</i> <i class="s">"sound.h"</i>
+
+<i class="p">#define</i> RATE <i class="n">44100</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> notes[<i class="n">2</i> * RATE], room[<i class="n">2</i> * RATE];
+    ma_waveform wave;
+    ma_waveform_config tone = ma_waveform_config_init(
+        ma_format_f32, <i class="n">1</i>, RATE, ma_waveform_type_triangle, <i class="n">0.5</i>, <i class="n">220</i>);
+    ma_waveform_init(&amp;tone, &amp;wave);
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">4</i>; i++) {
+        ma_waveform_set_frequency(&amp;wave, <i class="n">220</i> + <i class="n">55</i> * i);
+        ma_waveform_read_pcm_frames(&amp;wave, notes + i * RATE / <i class="n">4</i>, RATE / <i class="n">8</i>, <i class="k">NULL</i>);
+    }
+
+    ma_delay echo;
+    ma_delay_config config = ma_delay_config_init(<i class="n">1</i>, RATE, RATE / <i class="n">5</i>, <i class="n">0.5f</i>);
+    ma_delay_init(&amp;config, <i class="k">NULL</i>, &amp;echo);
+    ma_delay_process_pcm_frames(&amp;echo, room, notes, <i class="n">2</i> * RATE);
+    play_sound(<i class="s">"Four notes with an echo"</i>, room, <i class="n">2</i> * RATE, <i class="n">1</i>, RATE);
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-miniaudio.webp"
+                data-shot="library-miniaudio"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="A player with the sound “Four notes with an echo”."
+              />
+            </div>
+            <div
+              role="tabpanel"
+              id="library-stb_image"
+              aria-labelledby="tab-stb_image"
+              hidden
+            >
+              <pre
+                tabindex="0"
+              ><code><i class="p">#include</i> <i class="s">"stb_image.h"</i>
+<i class="p">#include</i> <i class="s">"picture.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> width, height;
+    <i class="k">unsigned</i> <i class="k">char</i> *photo = stbi_load(<i class="s">"clover.png"</i>, &amp;width, &amp;height, <i class="k">NULL</i>, <i class="n">3</i>);
+    <i class="k">if</i> (!photo) <i class="k">return</i> <i class="n">1</i>;
+
+    <i class="c">// Turn the right half into a print with only four shades.</i>
+    <i class="k">for</i> (<i class="k">int</i> y = <i class="n">0</i>; y &lt; height; y++)
+        <i class="k">for</i> (<i class="k">int</i> x = width / <i class="n">2</i>; x &lt; width; x++) {
+            <i class="k">unsigned</i> <i class="k">char</i> *p = photo + (y * width + x) * <i class="n">3</i>;
+            <i class="k">int</i> light = (p[<i class="n">0</i>] + p[<i class="n">1</i>] + p[<i class="n">2</i>]) / <i class="n">3</i>;
+            p[<i class="n">0</i>] = p[<i class="n">1</i>] = p[<i class="n">2</i>] = light / <i class="n">32</i> * <i class="n">80</i> &gt; <i class="n">255</i> ? <i class="n">255</i> : light / <i class="n">32</i> * <i class="n">80</i>;
+        }
+    show_picture(<i class="s">"Clover"</i>, photo, width, height, <i class="n">3</i>);
+    stbi_image_free(photo);
+}</code></pre>
+              <img
+                draggable="false"
+                src="media/library-stb_image.webp"
+                data-shot="library-stb_image"
+                width="786"
+                height="524"
+                loading="lazy"
+                alt="A picture of a clover. Its right half is a print in four shades of gray."
+              />
+            </div>
+          </div>
         </div>
-        <div class="code" data-frame="libraries.h">
-          <table>
-            <tr>
-              <td>&lt;sqlite3.h&gt;</td>
-              <td>a database</td>
-            </tr>
-            <tr>
-              <td>&lt;raylib.h&gt;</td>
-              <td>2D graphics (part of it)</td>
-            </tr>
-            <tr>
-              <td>&lt;SDL3/SDL.h&gt;</td>
-              <td>2D graphics (part of it)</td>
-            </tr>
-            <tr>
-              <td>&lt;raymath.h&gt;</td>
-              <td>vectors and matrices</td>
-            </tr>
-            <tr>
-              <td>&lt;microui.h&gt;</td>
-              <td>windows and buttons</td>
-            </tr>
-            <tr>
-              <td>&lt;plot.h&gt;</td>
-              <td>charts</td>
-            </tr>
-            <tr>
-              <td>&lt;picture.h&gt;</td>
-              <td>show pixels</td>
-            </tr>
-            <tr>
-              <td>&lt;sound.h&gt;</td>
-              <td>play samples</td>
-            </tr>
-            <tr>
-              <td>&lt;miniaudio.h&gt;</td>
-              <td>read, mix and filter audio</td>
-            </tr>
-            <tr>
-              <td>&lt;tsf.h&gt;</td>
-              <td>instruments and MIDI</td>
-            </tr>
-            <tr>
-              <td>&lt;kiss_fft.h&gt;</td>
-              <td>Fourier transforms</td>
-            </tr>
-            <tr>
-              <td>&lt;kann.h&gt;</td>
-              <td>neural networks</td>
-            </tr>
-            <tr>
-              <td>&lt;stb_image.h&gt;</td>
-              <td>load, save, resize images</td>
-            </tr>
-            <tr>
-              <td>&lt;stb_ds.h&gt;</td>
-              <td>arrays and hash tables</td>
-            </tr>
-            <tr>
-              <td>&lt;cJSON.h&gt;</td>
-              <td>JSON</td>
-            </tr>
-            <tr>
-              <td>&lt;stats.h&gt;</td>
-              <td>mean and variance</td>
-            </tr>
-            <tr>
-              <td>&lt;unity.h&gt;</td>
-              <td>unit tests</td>
-            </tr>
-          </table>
-        </div>
+        <dl class="more-libraries">
+          <div>
+            <dt>Games and interfaces</dt>
+            <dd>
+              microui for windows and buttons, raymath for vectors and matrices
+            </dd>
+          </div>
+          <div>
+            <dt>Signals and music</dt>
+            <dd>
+              KISS FFT for frequencies, TinySoundFont for instruments and MIDI
+            </dd>
+          </div>
+          <div>
+            <dt>Data and tests</dt>
+            <dd>
+              cJSON, stb_ds for arrays and hash tables, Unity for unit tests
+            </dd>
+          </div>
+          <div>
+            <dt>Made for Clover Notebook</dt>
+            <dd>
+              Small headers that show charts, pictures and sounds, or compute
+              statistics
+            </dd>
+          </div>
+        </dl>
+        <p class="note">
+          raylib and SDL3 cover a part of their 2D functions in the browser.
+          <a
+            href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md"
+            >Read the documentation of every library</a
+          >
+        </p>
       </section>
 
-      <section class="band" id="get">
-        <h2>Get Clover Notebook</h2>
-        <div class="ways">
-          <article data-frame="desktop" id="desktop">
-            <div class="stage" data-stage="desktop"></div>
-            <h3>Desktop app <span class="tag">Upcoming</span></h3>
-            <p>
-              An app of its own for your computer, written in Rust, for what a
-              browser can’t do. There’s no date yet.
-            </p>
-            <p>
-              <a class="button quiet" href="https://github.com/clover-notebook"
-                >Follow it on GitHub</a
-              >
-            </p>
-          </article>
-          <article data-frame="website">
-            <div class="stage" data-stage="website"></div>
-            <h3>Website <span class="tag now">Ready to use</span></h3>
-            <p>
-              The complete IDE in current versions of Chrome, Edge and Firefox.
-              It’s always up to date, with nothing to install.
-            </p>
-            <p>
-              <a class="button open" href="https://ide.clover-notebook.net/"
-                ><span>Open Clover Notebook</span></a
-              >
-            </p>
-          </article>
-        </div>
-        <ul class="also">
-          <li>
-            <strong>Install the website as an app:</strong> open it in Chrome or
-            Edge and use the install button in the address bar. It gets its own
-            window and works offline after the first build.
-          </li>
-          <li>
-            <strong>Keep your own copy:</strong>
-            <a
-              href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
-              >download version 0.2</a
-            >
-            (ZIP, 35 MB), unpack it and serve the folder, for example with
-            <code>python3 -m http.server</code>. See
-            <a href="https://github.com/clover-notebook/website-ide/releases"
-              >all releases</a
-            >.
-          </li>
-        </ul>
-        <h3 class="know">Good to know</h3>
+      <section class="band" id="know">
+        <h2>Good to know</h2>
         <ul class="know-list">
           <li>
             Clover Notebook is for C today, up to C17. C++ is planned next, once
@@ -632,10 +1006,19 @@
         <div>
           <h2>Who makes Clover Notebook</h2>
           <p>
-            Clover Notebook is created by
+            Clover Notebook is a solo project so far, made by
             <a href="https://github.com/S-L-A-K-E-R"
               >Simon Céleste VANDAMME (S-L-A-K-E-R)</a
-            >.
+            >, who teaches C programming.
+          </p>
+          <p>
+            Teaching C means switching between many programs every day. Clover
+            Notebook began with the wish to have them all in one, online or on
+            the desktop.
+          </p>
+          <p>
+            AI helps to make that possible: the software is developed with
+            Claude and ChatGPT.
           </p>
           <p>
             It’s free and open source under the MIT license. Ideas, bug reports
@@ -686,12 +1069,44 @@
         <a class="button open" href="https://ide.clover-notebook.net/"
           ><span>Open Clover Notebook</span></a
         >
+        <span>© <span id="years">2026</span> Clover Notebook</span>
         <a href="https://github.com/clover-notebook">GitHub</a>
         <a
           href="https://github.com/clover-notebook/website-ide/blob/main/LICENSE"
           >MIT license</a
         >
-        <button type="button" class="motion">Pause motion</button>
+        <button type="button" class="icon motion">
+          <svg
+            class="pause"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"
+              fill="currentColor"
+            /></svg
+          ><svg
+            class="play"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
+            <path d="M8 4.5v15l12-7.5z" fill="currentColor" />
+          </svg>
+        </button>
+        <a class="button quiet" href="#top"
+          ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path
+              d="M12 21V4m-7 7 7-7 7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+            /></svg
+          >Back to top</a
+        >
       </div>
     </footer>
   </body>

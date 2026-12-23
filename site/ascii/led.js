@@ -7,7 +7,7 @@ import { motion } from "./stage.js";
 const cell = 5;
 const line = 7;
 const characters = ".:-=+*#";
-const speed = 210;
+const pace = 210;
 const tail = 90;
 const pause = 60;
 
@@ -41,7 +41,7 @@ export function addWave(button) {
   function draw(now) {
     const { clientWidth: width, clientHeight: height } = button;
     const length = width + tail + pause;
-    const run = ((now - start) / 1000) * speed;
+    const run = ((now - start) / 1000) * pace * motion.speed;
     // A wave that has begun runs to its end, so that it never just vanishes.
     if (!motion.allowed || (!on && run % length > width + tail)) {
       context.clearRect(0, 0, width, height);

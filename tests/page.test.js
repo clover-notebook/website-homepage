@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
+import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { scenes } from "../site/ascii/scenes.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -30,6 +31,36 @@ test("every file and place the page refers to exists", () => {
   assert.ok(pictures.length > 50);
   for (const picture of pictures)
     assert.ok(existsSync(new URL(picture, site)), picture);
+});
+
+test("the examples on the page are the ones in the repository", () => {
+  const panels = html.matchAll(/id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g);
+  const shown = [...panels].map(([, name, code]) => [
+    name,
+    code
+      .replace(/<\/?i[^>]*>/g, "")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">")
+      .replaceAll("&amp;", "&"),
+  ]);
+  const folder = new URL("../examples/libraries/", import.meta.url);
+  assert.equal(shown.length, readdirSync(folder).length);
+  for (const [name, code] of shown)
+    assert.equal(
+      code,
+      readFileSync(new URL(`${name}.c`, folder), "utf8").trimEnd(),
+    );
+});
+
+test("the length of a clip is read from its file", () => {
+  const read = (name) =>
+    new Uint8Array(readFileSync(new URL(`media/${name}.webp`, site))).buffer;
+  const themes = webpLength(read("themes"));
+  assert.ok(themes > 5000 && themes < 20000, `${themes} ms`);
+  assert.equal(webpLength(read("themes-still")), 0);
+  const slow = webpAtSpeed(read("themes"), 0.5);
+  assert.equal(webpLength(slow), themes * 2);
+  assert.equal(slow.byteLength, read("themes").byteLength);
 });
 
 test("every scene is listed", () => {

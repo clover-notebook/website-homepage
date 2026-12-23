@@ -1,7 +1,9 @@
 import { scenes } from "./ascii/scenes.js";
 import { addWave } from "./ascii/led.js";
 import { createStage, motion } from "./ascii/stage.js";
+import { loadClip, startClip } from "./clips.js";
 import { createSlider } from "./slider.js";
+import { createTabs } from "./tabs.js";
 import { theme } from "./theme.js";
 
 const shuffle = (list) => {
@@ -72,26 +74,88 @@ for (const element of document.querySelectorAll("[data-frame]")) {
   element.append(line());
 }
 
-// Pictures of the app come in both themes. The page starts with still ones,
-// and a clip loads when it is on screen. In the slider only one plays.
+// Pictures of the app come in both themes. The page starts with still ones, and
+// a clip loads when it is on screen.
 const shots = [...document.querySelectorAll("[data-shot]")];
 const clips = [...document.querySelectorAll("[data-clip]")];
 const near = new Set();
-let slide;
-function show(image, name, end = "") {
+const playing = new Map();
+const fileOf = (name, end = "") => {
   // The clip about themes shows all of them.
   const light = theme.name === "light" && name !== "themes" ? "-light" : "";
-  const file = `media/${name}${light}${end}.webp`;
+  return `media/${name}${light}${end}.webp`;
+};
+function show(image, file) {
+  if (image.src.startsWith("blob:")) URL.revokeObjectURL(image.src);
   if (image.getAttribute("src") !== file) image.src = file;
 }
+
+// In the slider only the clip in front plays. When it ends, the next one comes.
+const list = document.querySelector(".slides");
+const slides = [...list.children];
+const names = [...document.querySelectorAll("[data-slide]")];
+let slide = slides[0];
+let ending;
+function follow(clip, length) {
+  const index = slides.indexOf(slide);
+  names[index].style.setProperty("--length", `${length}ms`);
+  names[index].classList.add("playing");
+  const next = slides[(index + 1) % slides.length].querySelector("[data-clip]");
+  loadClip(fileOf(next.dataset.clip)).catch(() => {});
+  // While someone drags, it waits and asks again.
+  const end = () => {
+    if (!slider.advance()) ending = setTimeout(end, 500);
+  };
+  ending = setTimeout(end, length);
+}
+function unfollow() {
+  clearTimeout(ending);
+  for (const name of names) name.classList.remove("playing");
+}
+
+async function play(clip, file) {
+  const image = clip.querySelector("img");
+  // Whatever starts this clip again replaces this mark.
+  const turn = { file };
+  playing.set(clip, turn);
+  const inFront = slide.contains(clip);
+  if (inFront) unfollow();
+  let length = 8000;
+  let source = file;
+  try {
+    ({ source, length } = startClip(await loadClip(file), motion.speed));
+  } catch {
+    // Without the download there is still the picture itself to try.
+  }
+  if (playing.get(clip) !== turn) {
+    if (source !== file) URL.revokeObjectURL(source);
+    return;
+  }
+  show(image, source);
+  if (inFront) follow(clip, length);
+}
 function showPictures() {
-  for (const image of shots) show(image, image.dataset.shot);
+  for (const image of shots) show(image, fileOf(image.dataset.shot));
   for (const clip of clips) {
-    const waits = clip.closest(".slides") && !slide?.contains(clip);
-    const plays = motion.allowed && near.has(clip) && !waits;
-    show(clip.querySelector("img"), clip.dataset.clip, plays ? "" : "-still");
+    const { clip: name } = clip.dataset;
+    const waits = list.contains(clip) && !slide.contains(clip);
+    if (motion.allowed && near.has(clip) && !waits) {
+      if (playing.get(clip)?.file !== fileOf(name)) play(clip, fileOf(name));
+      continue;
+    }
+    if (playing.delete(clip) && slide.contains(clip)) unfollow();
+    show(clip.querySelector("img"), fileOf(name, "-still"));
   }
 }
+const slider = createSlider({
+  list,
+  names,
+  onChange(front) {
+    unfollow();
+    slide = front;
+    showPictures();
+  },
+});
 const watcher = new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting } of entries)
@@ -99,20 +163,12 @@ const watcher = new IntersectionObserver(
       else near.delete(target);
     showPictures();
   },
-  { rootMargin: "200px" },
+  // Clips in the slider take turns, so theirs starts once half of it shows.
+  { threshold: [0, 0.5] },
 );
 clips.forEach((clip) => watcher.observe(clip));
 
-createSlider({
-  list: document.querySelector(".slides"),
-  names: [...document.querySelectorAll("[data-slide]")],
-  previous: document.getElementById("previous"),
-  next: document.getElementById("next"),
-  onChange(current) {
-    slide = current;
-    showPictures();
-  },
-});
+createTabs(document.querySelector(".library-names"));
 
 document.querySelectorAll(".open").forEach(addWave);
 
@@ -131,11 +187,41 @@ showTheme();
 const buttons = document.querySelectorAll(".motion");
 function setMotion(allowed) {
   motion.set(allowed);
+  document.documentElement.classList.toggle("still", !allowed);
   showPictures();
-  for (const button of buttons)
-    button.textContent = allowed ? "Pause motion" : "Play motion";
+  for (const button of buttons) {
+    button.classList.toggle("paused", !allowed);
+    button.title = button.ariaLabel = allowed ? "Pause motion" : "Play motion";
+  }
 }
 buttons.forEach(
   (button) => (button.onclick = () => setMotion(!motion.allowed)),
 );
 setMotion(motion.allowed);
+
+// Three speeds. The last one is the normal one.
+const speeds = [0.4, 0.7, 1];
+const speedKey = "clover-homepage-speed";
+const speedButtons = [...document.querySelectorAll(".speed input")];
+function setSpeed(index) {
+  motion.speed = speeds[index];
+  speedButtons[index].checked = true;
+  // Clips carry their speed inside, so the ones that play start again.
+  playing.clear();
+  showPictures();
+}
+speedButtons.forEach((button, index) => {
+  button.onchange = () => {
+    setSpeed(index);
+    try {
+      localStorage.setItem(speedKey, index);
+    } catch {}
+  };
+});
+try {
+  const saved = Number(localStorage.getItem(speedKey) ?? 2);
+  if (saved !== 2 && speeds[saved]) setSpeed(saved);
+} catch {}
+
+const year = new Date().getFullYear();
+if (year > 2026) document.getElementById("years").textContent = `2026–${year}`;

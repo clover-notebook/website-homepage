@@ -18,14 +18,19 @@ node --test                         # from the root, with Node.js 24
 | `site/ascii/scenes/`                | The ASCII animations, one module each                  |
 | `site/ascii/stage.js`               | Plays scenes in an element, only while it is on screen |
 | `site/ascii/led.js`                 | The wave behind the words of a button                  |
-| `site/slider.js`                    | The row of features                                    |
+| `site/slider.js`                    | The endless row of features, which can be dragged      |
+| `site/clips.js`                     | Loads a clip and reads how long it lasts               |
+| `site/tabs.js`                      | The library examples                                   |
 | `site/theme.js`                     | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                       | The clips as animated WebP, each with a still picture  |
 | `examples/clover-render/`           | The C project in the clips                             |
+| `examples/libraries/`               | The library examples on the page                       |
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others and list it in `site/ascii/scenes.js`. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
 
-**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The pictures of the three steps (`step-…`) are 1120 × 840 and need no stills.
+**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The pictures of the three steps (`step-…`) are 1120 × 840 and need no stills. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+
+**Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 
 `grid.js`, `leaf.js`, `math.js` and the scenes `vines`, `clover3d`, `falling` and `meadow` come from the loading screen of website-ide.
 
