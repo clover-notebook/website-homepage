@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { createGrid } from "../site/ascii/grid.js";
+import { randomFrom } from "../site/ascii/math.js";
+import { scenes } from "../site/ascii/scenes.js";
+
+const site = new URL("../site/", import.meta.url);
+const html = readFileSync(new URL("index.html", site), "utf8");
+const css = readFileSync(new URL("style.css", site), "utf8");
+
+test("every file and place the page refers to exists", () => {
+  const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  const fonts = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
+  for (const link of [...links, ...fonts]) {
+    if (link.startsWith("https://")) continue;
+    if (link.startsWith("#"))
+      assert.match(html, new RegExp(`id="${link.slice(1)}"`));
+    else assert.ok(existsSync(new URL(link, site)), link);
+  }
+  for (const [, clip] of html.matchAll(/data-clip="(\w+)"/g))
+    for (const end of ["", "-still"])
+      assert.ok(
+        existsSync(new URL(`media/${clip}${end}.webp`, site)),
+        clip + end,
+      );
+});
+
+test("every scene is listed", () => {
+  const files = readdirSync(new URL("ascii/scenes/", site));
+  assert.deepEqual(
+    files.map((file) => file.replace(".js", "")).sort(),
+    Object.keys(scenes).sort(),
+  );
+});
+
+// Node has no canvas. A drawing without any filled cell takes its place, so
+// the letters and the logo are missing here, but their code still runs.
+globalThis.Path2D ??= class {};
+globalThis.document ??= {
+  createElement: () => ({
+    getContext: () =>
+      new Proxy(
+        {},
+        {
+          get: (_, name) =>
+            name === "getImageData"
+              ? (x, y, width, height) => ({
+                  data: new Uint8Array(width * height * 4),
+                })
+              : () => {},
+        },
+      ),
+  }),
+};
+
+for (const [id, scene] of Object.entries(scenes))
+  for (const [columns, rows] of [
+    [230, 70],
+    [70, 40],
+    [40, 12],
+  ])
+    test(`${id} draws valid light on ${columns} × ${rows}`, () => {
+      const grid = createGrid(columns, rows, 1.9);
+      const draw = scene.create(grid, randomFrom(3));
+      let brightest = 0;
+      for (let time = 0; time <= scene.seconds; time += 0.09) {
+        grid.clear();
+        draw(time);
+        for (const value of grid.light) {
+          assert.ok(value >= 0 && value <= 1.001, `${value} at ${time}`);
+          if (value > brightest) brightest = value;
+        }
+      }
+      if (!["logo", "title"].includes(id)) assert.ok(brightest > 0.4);
+      // The still picture is drawn without what came before it.
+      grid.clear();
+      scene.create(grid, randomFrom(4))(scene.still);
+    });
