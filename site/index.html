@@ -651,9 +651,14 @@
       <section class="band" id="libraries">
         <h2>More than 20 libraries, already there</h2>
         <p>
-          SQLite, raylib, SDL, neural networks: write the
-          <code>#include</code> and press Run. There’s nothing to install or
-          link, and it all runs in the browser.
+          SQLite, raylib<a
+            class="star"
+            href="#subset"
+            aria-label="Note about raylib"
+            >*</a
+          >, SDL<a class="star" href="#subset" aria-label="Note about SDL3">*</a
+          >, neural networks: write the <code>#include</code> and press Run.
+          There’s nothing to install or link, and it all runs in the browser.
         </p>
         <div class="libraries">
           <div
@@ -674,22 +679,34 @@
             <button
               type="button"
               role="tab"
+              aria-describedby="subset"
               id="tab-raylib"
               aria-controls="library-raylib"
               aria-selected="false"
               tabindex="-1"
             >
-              <strong>raylib</strong> 2D games and drawing
+              <strong
+                >raylib<span class="star" title="A part of its 2D functions"
+                  >*</span
+                ></strong
+              >
+              2D games and drawing
             </button>
             <button
               type="button"
               role="tab"
+              aria-describedby="subset"
               id="tab-sdl"
               aria-controls="library-sdl"
               aria-selected="false"
               tabindex="-1"
             >
-              <strong>SDL3</strong> 2D graphics
+              <strong
+                >SDL3<span class="star" title="A part of its 2D functions"
+                  >*</span
+                ></strong
+              >
+              2D graphics
             </button>
             <button
               type="button"
@@ -992,8 +1009,9 @@
             </dd>
           </div>
         </dl>
-        <p class="note">
-          raylib and SDL3 cover a part of their 2D functions in the browser.
+        <p class="note" id="subset">
+          <span class="star">*</span> raylib and SDL3 are subsets: they cover a
+          part of their 2D functions in the browser.
           <a
             href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md"
             >Read the documentation of every library</a

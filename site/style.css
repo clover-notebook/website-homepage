@@ -590,6 +590,19 @@ figure img {
 .library-names [aria-selected="true"] {
   border-color: var(--accent);
 }
+.star {
+  padding-inline: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+#subset {
+  /* A star leads here, and the examples above stay in view. */
+  scroll-margin-top: 60vh;
+}
+#subset:target {
+  color: var(--text);
+}
 .library-examples [role="tabpanel"] {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
