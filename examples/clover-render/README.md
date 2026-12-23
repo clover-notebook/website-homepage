@@ -1,3 +1,3 @@
 # Clover ray marcher
 
-Draws a four-leaf clover, one ray at a time. Open `src/main.c` and run it.
+Draws a lucky four-leaf clover in a small meadow, one ray at a time. Open `src/main.c` and run it.
