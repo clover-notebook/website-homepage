@@ -724,6 +724,10 @@ pre .n {
   font: 700 1.05em var(--mono);
 }
 
+.signature {
+  font: 700 1em var(--mono);
+}
+
 .note {
   margin-top: 28px;
   color: var(--muted);
