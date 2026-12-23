@@ -308,7 +308,8 @@ button:hover {
 }
 .speed {
   display: flex;
-  margin-right: 6px;
+  /* The skip symbol is as far from the 3 as from the pause symbol. */
+  margin-right: 13px;
 }
 .speed label {
   position: relative;
