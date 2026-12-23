@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-scheme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The story of Clover Notebook</title>
+    <meta
+      name="description"
+      content="Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises."
+    />
+    <meta
+      name="theme-color"
+      content="#fcfdfe"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0e111a"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script>
+      // Before the first paint, so that the page never flashes in the other
+      // theme. Without a choice of the visitor, it follows their system.
+      {
+        const { dataset } = document.documentElement;
+        let choice;
+        try {
+          choice = localStorage.getItem("clover-homepage-theme");
+        } catch {}
+        const light = matchMedia("(prefers-color-scheme: light)").matches;
+        dataset.scheme = choice ?? (light ? "light" : "dark");
+        dataset.follows = choice ? "visitor" : "system";
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The story of Clover Notebook" />
+    <meta
+      property="og:description"
+      content="Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises."
+    />
+    <meta property="og:url" content="https://clover-notebook.net/story.html" />
+    <meta
+      property="og:image"
+      content="https://clover-notebook.net/media/social.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icons/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="bar">
+      <a class="brand" href="index.html" aria-label="Clover Notebook, home page"
+        ><svg viewBox="0 0 800 1000" width="22" height="27" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M220 0H690L800 110V222H338L230 330V670L338 778H800V890L690 1000H220L0 780V220Z"
+          />
+          <g class="hearts" transform="translate(520 500)">
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(90)"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(180)"
+            />
+            <path
+              d="M0 -31L-104 -135C-147 -178 -116 -241 -63 -241C-36 -241 -16 -225 0 -205C16 -225 36 -241 63 -241C116 -241 147 -178 104 -135Z"
+              transform="rotate(270)"
+            />
+          </g></svg
+        ><span>CLOVER <span>NOTEBOOK</span></span></a
+      >
+      <nav aria-label="Pages">
+        <a href="index.html#how">Introduction</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#libraries">Libraries</a>
+        <a href="story.html" aria-current="page">Why?</a>
+      </nav>
+      <button type="button" id="theme">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <circle
+            cx="10"
+            cy="10"
+            r="8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+      <a class="button open" href="get.html#website"
+        ><span>Start coding</span></a
+      >
+    </header>
+    <main id="main">
+      <section class="hero story-hero" id="top">
+        <div class="stage" data-stage="story"></div>
+        <div class="hero-text">
+          <h1>Why I made Clover Notebook</h1>
+          <p>
+            I teach C programming, and I use a lot of software for it every day.
+            One day I thought: it would be great to have everything in one
+            place, on any computer.
+          </p>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="notebooks">
+          <figure data-clip="exercise">
+            <img
+              draggable="false"
+              src="media/exercise-still.webp"
+              width="1120"
+              height="700"
+              loading="lazy"
+              alt="A notebook with an exercise. A function is completed, and after Run All the three checks below say correct."
+            />
+          </figure>
+          <div>
+            <h2>Why there’s a notebook</h2>
+            <p>
+              A notebook can hold the question, the code to complete and the
+              check, all in one file. That’s why I made it: you can write
+              exercises for others, or learn by yourself.
+            </p>
+            <p>
+              This one is ready to try:
+              <a href="exercise.ccnb" download>download the exercise</a> and
+              open it in Clover Notebook.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band columns">
+        <div>
+          <h2>Still worth learning</h2>
+          <p>
+            We don’t really need to write big projects by hand nowadays. I still
+            find it really interesting to learn programming, and a small
+            notebook is a good place to begin.
+          </p>
+        </div>
+        <div>
+          <h2>One developer, with AI</h2>
+          <p>
+            It’s just me so far. Claude and ChatGPT are the tools that let one
+            person make a whole IDE, and I use the result for my own C
+            challenges.
+          </p>
+        </div>
+        <div>
+          <h2>What comes next</h2>
+          <p>
+            A desktop app, written in Rust, will join the website. It’s for what
+            a browser can’t do.
+          </p>
+          <p><a href="get.html#desktop">About the desktop app</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="stage" data-stage="footer"></div>
+      <div class="foot">
+        <span>© <span id="years">2026</span> Clover Notebook</span>
+        <a href="https://github.com/clover-notebook">GitHub</a>
+        <a
+          href="https://github.com/clover-notebook/website-ide/blob/main/LICENSE"
+          >MIT license</a
+        >
+        <button type="button" class="icon motion">
+          <svg
+            class="pause"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"
+              fill="currentColor"
+            /></svg
+          ><svg
+            class="play"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
+            <path d="M8 4.5v15l12-7.5z" fill="currentColor" />
+          </svg>
+        </button>
+        <a class="button quiet" href="#top"
+          ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path
+              d="M12 21V4m-7 7 7-7 7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+            /></svg
+          >Back to top</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

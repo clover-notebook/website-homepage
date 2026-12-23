@@ -1,0 +1,39 @@
+/** Shows one panel at a time. Arrow keys move between the tabs. */
+export function createTabs(list) {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panel = (tab) =>
+    document.getElementById(tab.getAttribute("aria-controls"));
+  function select(chosen) {
+    for (const tab of tabs) {
+      const on = tab === chosen;
+      tab.ariaSelected = String(on);
+      tab.tabIndex = on ? 0 : -1;
+      panel(tab).hidden = !on;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = (event) => {
+      const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[
+        event.key
+      ];
+      if (!by) return;
+      event.preventDefault();
+      const next = tabs[(i + by + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    };
+  });
+  // A link such as get.html#desktop opens that tab.
+  const follow = () => {
+    const linked = tabs.find((tab) => location.hash === "#" + panel(tab).id);
+    if (linked) select(linked);
+  };
+  addEventListener("hashchange", follow);
+  // The address stays the same when it already named that tab.
+  addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (link?.href === location.href) follow();
+  });
+  follow();
+}
