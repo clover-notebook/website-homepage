@@ -10,7 +10,7 @@ static double seconds(void) {
     return now.tv_sec + now.tv_nsec / 1e9;
 }
 
-/// Draws a clover under the moon, pixel by pixel.
+/// Draws the one lucky clover in a field.
 int main(void) {
     Image image = {.width = 660, .height = 440, .samples = 4};
     unsigned char *pixels = malloc(image.width * image.height * 3);

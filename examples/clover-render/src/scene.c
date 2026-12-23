@@ -2,12 +2,8 @@
 
 #define PI 3.14159265f
 
-typedef struct {
-    Vec center;
-    float size, turn;
-    int leaves;
-    int light, dark; // The two halves of a leaf.
-} Clover;
+static const int greens[] = {0x1c5a49, 0x226b55, 0x1a5044, 0x2a7a5f};
+static const int ground = 0x10362f, mint = 0x0ae2a2;
 
 /// Distance to a heart that stands on its tip. Negative inside.
 static float heart(Vec p) {
@@ -20,51 +16,34 @@ static float heart(Vec p) {
     return copysignf(fminf(top, side), p.x - p.y);
 }
 
-/// Paints a clover over a color: a stem, and hearts around the center.
-static Color paint_clover(Color color, const Clover *clover, Vec p) {
-    Vec q = sub(p, clover->center);
-    q.x /= clover->size;
-    q.y /= clover->size;
-
-    float bend = 0.10f * q.y * q.y;
-    if (q.y < 0.0f && fabsf(q.x - bend) < 0.045f) color = rgb(clover->dark);
-
-    float part = 2 * PI / clover->leaves;
-    float angle = atan2f(q.x, q.y) - clover->turn;
-    Vec leaf = rotate(q, -(roundf(angle / part) * part + clover->turn));
+/// Hearts around a center. Only the one closest to the point is computed.
+static float clover(Vec p, int leaves, float turn) {
+    float part = 2 * PI / leaves;
+    float angle = atan2f(p.x, p.y) - turn;
+    Vec leaf = rotate(p, -(roundf(angle / part) * part + turn));
     leaf.y -= 0.07f;
-    if (clover->leaves == 3) leaf.x *= 0.86f;
-    if (heart(leaf) < 0.0f)
-        color = rgb(leaf.x < 0.0f ? clover->light : clover->dark);
-    return color;
+    if (leaves == 3) leaf.x *= 0.86f;
+    return heart(leaf);
 }
 
-/// How high a hill is at x.
-static float hill(float x, float base, float height, float start) {
-    return base + height * (sinf(1.7f * x + start) + 0.35f * sinf(3.9f * x + 2 * start));
+/// A number from 0 to 1 that looks random, but is always the same.
+static float chance(float column, float row) {
+    float wave = sinf(column * 127.1f + row * 311.7f) * 43758.547f;
+    return wave - floorf(wave);
 }
-
-static const Clover meadow[] = {
-    {{-1.22f, -0.52f}, 0.20f, 0.30f, 3, 0x0b7a5c, 0x096650},
-    {{1.20f, -0.46f}, 0.23f, -0.20f, 3, 0x0b7a5c, 0x096650},
-    {{-0.80f, -0.68f}, 0.15f, -0.35f, 3, 0x0b7a5c, 0x096650},
-    {{0.84f, -0.72f}, 0.14f, 0.25f, 3, 0x0b7a5c, 0x096650},
-    {{0.0f, 0.10f}, 0.52f, PI / 4 + 0.14f, 4, 0x0ae2a2, 0x08bd8a},
-};
 
 Color scene_color(Vec p) {
-    Color color = mix(rgb(0x14504c), rgb(0x0e1a2a), fminf(1.0f, 0.55f + 0.5f * p.y));
+    const float spacing = 0.40f, size = 0.40f;
+    Vec cell = {p.x / spacing, p.y / spacing};
+    float row = roundf(cell.y);
+    if (fmodf(row, 2.0f) != 0.0f) cell.x += 0.5f;
+    float column = roundf(cell.x);
+    Vec q = {(cell.x - column) / size, (cell.y - row) / size};
 
-    // The moon, with two rings of light around it.
-    float moon = length(sub(p, (Vec){0.0f, 0.12f}));
-    if (moon < 1.02f) color = mix(color, rgb(0xbdf5dd), 0.07f);
-    if (moon < 0.88f) color = mix(color, rgb(0xbdf5dd), 0.10f);
-    if (moon < 0.74f) color = rgb(0xe4faf0);
-
-    if (p.y < hill(p.x, -0.38f, 0.10f, 0.6f)) color = rgb(0x14605a);
-    if (p.y < hill(p.x, -0.58f, 0.09f, 2.9f)) color = rgb(0x0f4a48);
-    for (int i = 0; i < 4; i++) color = paint_clover(color, &meadow[i], p);
-    color = paint_clover(color, &meadow[4], p);
-    if (p.y < hill(p.x, -0.84f, 0.05f, 4.4f)) color = rgb(0x0a2f33);
-    return color;
+    // Everyone has three leaves, except one.
+    if (column == 1.0f && row == 0.0f)
+        return rgb(clover(q, 4, PI / 4 + 0.15f) < 0.0f ? mint : ground);
+    float luck = chance(column + 7, row + 3);
+    if (clover(q, 3, luck * 2 * PI) > 0.0f) return rgb(ground);
+    return rgb(greens[(int)(luck * 3.99f)]);
 }

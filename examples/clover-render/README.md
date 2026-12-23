@@ -1,3 +1,3 @@
-# Clover poster
+# Lucky clover
 
-Draws a flat night scene with a lucky clover. Open `src/main.c` and run it.
+Draws a field of clovers, one of which has four leaves. Open `src/main.c` and run it.

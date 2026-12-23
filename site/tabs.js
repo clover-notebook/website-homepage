@@ -30,5 +30,10 @@ export function createTabs(list) {
     if (linked) select(linked);
   };
   addEventListener("hashchange", follow);
+  // The address stays the same when it already named that tab.
+  addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]");
+    if (link?.href === location.href) follow();
+  });
   follow();
 }
