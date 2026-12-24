@@ -1,4 +1,5 @@
 import { addWave } from "./ascii/led.js";
+import { createSponsor } from "./ascii/sponsor.js";
 import { createStage, motion } from "./ascii/stage.js";
 import { restartClips, showPictures } from "./pictures.js";
 import { createTabs } from "./tabs.js";
@@ -41,6 +42,25 @@ const stages = {
 };
 for (const element of document.querySelectorAll("[data-stage]"))
   createStage(element, stages[element.dataset.stage]);
+
+// The sponsor's place shows the name that a visitor types. It stays here.
+const sponsorName = document.getElementById("sponsor-name");
+if (sponsorName) {
+  const text = () => sponsorName.value.trim() || sponsorName.placeholder;
+  const sponsor = createSponsor(text());
+  const stage = createStage(document.getElementById("sponsor-stage"), {
+    order: [sponsor.scene],
+    cell: (width) => between(3, width / 170, 5),
+  });
+  sponsorName.oninput = () => {
+    sponsor.setText(text());
+    stage.refresh();
+  };
+  document.fonts.load('700 100px "JetBrains Mono"').then(() => {
+    sponsor.redraw();
+    stage.refresh();
+  });
+}
 
 /** The large animation at the top of the home page. */
 export const createHero = (element, options) =>

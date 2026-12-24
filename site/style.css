@@ -738,6 +738,74 @@ pre .n {
   font: 700 1.05em var(--mono);
 }
 
+.sponsor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+}
+.sponsor .stage {
+  height: clamp(220px, 22vw, 340px);
+}
+.sponsor-try {
+  display: grid;
+  gap: 6px;
+  max-width: 22em;
+}
+.sponsor-try label {
+  color: var(--text);
+  font: 700 0.9em var(--mono);
+}
+.sponsor-try input {
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  background: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font: 16px var(--mono);
+}
+.sponsor-try ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.sponsor .note {
+  margin-top: 14px;
+}
+
+.contact {
+  min-height: 62svh;
+}
+.contact pre,
+.contact [data-frame] p {
+  margin: 0;
+  padding: 12px 14px;
+}
+.contact pre {
+  overflow-x: auto;
+  color: var(--soft);
+  line-height: 1.7;
+}
+.contact .button {
+  text-decoration: none;
+}
+.contact .button:hover {
+  color: var(--on-accent);
+}
+.contact-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+.contact-answer[hidden] {
+  display: none;
+}
+.contact-answer a {
+  font: 700 1.05em var(--mono);
+  overflow-wrap: anywhere;
+}
+
 .signature {
   font: 700 1em var(--mono);
 }
@@ -911,7 +979,8 @@ footer .stage {
   .edition-main,
   .columns,
   .library-examples [role="tabpanel"],
-  .split {
+  .split,
+  .sponsor {
     grid-template-columns: minmax(0, 1fr);
   }
   .slider {
@@ -952,6 +1021,9 @@ footer .stage {
   }
 }
 @media (max-width: 520px) {
+  .contact pre code {
+    font-size: 12px;
+  }
   .bar {
     gap: 12px;
   }

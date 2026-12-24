@@ -62,7 +62,7 @@ function settle({ light }, edge, shown) {
 }
 
 /**
- * `order` lists the ids to play, in a loop. `cell` is the width of a character
+ * `order` lists the scenes to play in a loop, each as its id or itself. `cell` is the width of a character
  * in CSS pixels for a width of the element. `onScene` gets each scene it shows.
  */
 export function createStage(element, { order, cell, fade = "", onScene }) {
@@ -80,7 +80,10 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   let last = 0;
   let due = 0;
 
-  const scene = () => scenes[order[turn % order.length]];
+  const scene = () => {
+    const next = order[turn % order.length];
+    return scenes[next] ?? next;
+  };
   function prepare() {
     paint = createPainter(canvas, glow, grid, size, scale, theme.look);
   }
