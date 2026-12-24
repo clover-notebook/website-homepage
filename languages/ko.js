@@ -76,9 +76,6 @@ export default {
     websiteText:
       "Chrome, Edge, Firefox 최신 버전에서 쓰는 완전한 IDE입니다. 항상 최신 상태이며 설치할 것이 없습니다.",
     versions: "버전 및 자세한 정보",
-    install:
-      "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
-    copy: `<strong>나만의 사본 보관하기:</strong> <a href="get.html#website">버전 0.2</a>를 35MB ZIP 파일로 내려받아 직접 호스팅하세요. 웹사이트가 바뀌어도 이 버전은 바뀌지 않습니다.`,
   },
 
   features: {
@@ -259,7 +256,8 @@ export default {
     expect: "알아 둘 점",
     run: "<strong>첫 실행:</strong> 컴파일러를 한 번 내려받습니다(약 29MB). 그 뒤에는 오프라인에서도 빌드할 수 있습니다.",
     install:
-      "<strong>앱으로 쓰기:</strong> Chrome이나 Edge에서 주소 표시줄의 설치 버튼을 누르면 별도의 창이 생깁니다.",
+      "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
+    copy: `<strong>나만의 사본 보관하기:</strong> <a href="{{releaseZip}}">버전 0.2</a>를 35MB ZIP 파일로 내려받아 직접 호스팅하세요. 웹사이트가 바뀌어도 이 버전은 바뀌지 않습니다.`,
     files:
       "<strong>내 파일</strong>은 브라우저 안에 남습니다. 다른 곳에도 사본을 두려면 ZIP으로 내보내거나 GitHub를 연결하세요.",
     limits:

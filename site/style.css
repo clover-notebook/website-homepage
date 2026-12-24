@@ -809,20 +809,6 @@ pre .n {
   color: var(--accent);
   border-color: currentColor;
 }
-.also {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 24px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.also li {
-  padding: 0 14px;
-}
-.also strong {
-  color: var(--text);
-}
 .ways h3 {
   display: flex;
   flex-wrap: wrap;
@@ -1042,7 +1028,6 @@ footer .stage {
   .steps,
   .ways,
   .know-list,
-  .also,
   .main-features,
   .notebooks,
   .libraries,
