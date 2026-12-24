@@ -50,6 +50,12 @@ test("all pages have the same header and footer", () => {
       assert.equal(part(page, tag), part("index.html", tag), page);
 });
 
+test("the home page shows the newest version", () => {
+  const newest = read("get.html").match(/<option value="v[^>]*>([\d.]+)/)[1];
+  const shown = html.match(/class="release"[\s\S]*?v([\d.]+)</)[1];
+  assert.equal(shown, newest);
+});
+
 test("the examples on the page are the ones in the repository", () => {
   const panels = html.matchAll(/id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g);
   const shown = [...panels].map(([, name, code]) => [

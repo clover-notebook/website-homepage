@@ -30,7 +30,7 @@ node --test                         # from the root, with Node.js 24
 | `examples/clover-render/`         | The C project in the clips                             |
 | `examples/libraries/`             | The library examples on the page                       |
 
-**Add a version:** add an `<option>` to the version list in `site/get.html` and an element with the matching `data-version`. The desktop list has none yet.
+**Add a version:** add an `<option>` to the version list in `site/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `site/index.html`; a test compares the two. The desktop list has none yet.
 
 **Change the header or footer:** they are written in each page. A test keeps them equal.
 
