@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "重新定义 C/C++",
+    title: '<span class="word">重新定义</span> C/C++',
     text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
     download: "下载",
     speed: "动画速度",
@@ -275,6 +275,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["化繁为简", "全面升级", "重新构想", "自由畅写"],
     useDark: "使用深色主题",
     useLight: "使用浅色主题",
     pause: "暂停动画",

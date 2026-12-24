@@ -4,8 +4,9 @@ import { createHero, shuffle } from "./page.js";
 import { fileOf, setFront, takeTurns } from "./pictures.js";
 import { createSlider } from "./slider.js";
 import { texts } from "./texts.js";
+import { rotateWords } from "./words.js";
 
-// The home page: its first animation and the row of features.
+// The home page: its first animation, its title and the row of features.
 
 /** All scenes in a random order. It never starts like the last visit. */
 function heroOrder() {
@@ -25,6 +26,8 @@ const hero = createHero(document.getElementById("hero-stage"), {
   onScene: (id) => (name.textContent = texts.scenes[id]),
 });
 document.getElementById("next-scene").onclick = () => hero.next();
+
+rotateWords(document.querySelector("h1 .word"), texts.words);
 
 // In the slider only the clip in front plays. When it ends, the next one comes.
 const list = document.querySelector(".slides");

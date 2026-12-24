@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, reinventado",
+    title: 'C/C++, <span class="word">reinventado</span>',
     text: "O Clover Notebook é um ambiente de desenvolvimento C/C++ completo em uma página web: editor, compilador Clang, terminal, notebooks e mais de 20 bibliotecas. É gratuito e de código aberto, sem instalação e sem conta.",
     download: "Baixar",
     speed: "Velocidade das animações",
@@ -293,6 +293,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["simplificado", "aprimorado", "reimaginado", "sem limites"],
     useDark: "Usar o tema escuro",
     useLight: "Usar o tema claro",
     pause: "Pausar as animações",
