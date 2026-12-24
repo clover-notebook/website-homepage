@@ -76,9 +76,6 @@ export default {
     websiteText:
       "完整的 IDE，支持当前版本的 Chrome、Edge 和 Firefox。始终保持最新，无需安装。",
     versions: "版本与详情",
-    install:
-      "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
-    copy: `<strong>保留自己的副本：</strong>下载 <a href="get.html#website">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
   },
 
   features: {
@@ -262,7 +259,8 @@ export default {
     expect: "使用须知",
     run: "<strong>首次运行：</strong>编译器只下载一次，约 29 MB。之后离线也能构建。",
     install:
-      "<strong>作为应用：</strong>在 Chrome 或 Edge 中，点击地址栏的安装按钮，它就有了自己的窗口。",
+      "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
+    copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
     files:
       "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
     limits: "<strong>浏览器的限制：</strong>不支持线程、信号和直接访问硬件。",

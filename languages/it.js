@@ -79,9 +79,6 @@ export default {
     websiteText:
       "L’IDE completo nelle versioni attuali di Chrome, Edge e Firefox. È sempre aggiornato, senza nulla da installare.",
     versions: "Versioni e dettagli",
-    install:
-      "<strong>Installa il sito come app:</strong> aprilo in Chrome o Edge e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra tutta sua e funzionerà offline dopo la prima compilazione.",
-    copy: `<strong>Tieni la tua copia:</strong> scarica la <a href="get.html#website">versione 0.2</a> in uno ZIP da 35 MB e ospitala tu. Non cambia mai, nemmeno quando cambia il sito.`,
   },
 
   features: {
@@ -281,7 +278,8 @@ export default {
     expect: "Che cosa aspettarsi",
     run: "<strong>Prima esecuzione:</strong> il compilatore si scarica una volta, circa 29 MB. Dopo, si può compilare anche offline.",
     install:
-      "<strong>Come app:</strong> in Chrome o Edge, il pulsante di installazione nella barra degli indirizzi gli dà una finestra tutta sua.",
+      "<strong>Installa il sito come app:</strong> aprilo in Chrome o Edge e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra tutta sua e funzionerà offline dopo la prima compilazione.",
+    copy: `<strong>Tieni la tua copia:</strong> scarica la <a href="{{releaseZip}}">versione 0.2</a> in uno ZIP da 35 MB e ospitala tu. Non cambia mai, nemmeno quando cambia il sito.`,
     files:
       "<strong>I tuoi file</strong> restano nel browser. Esporta uno ZIP o collega GitHub per tenerne una copia altrove.",
     limits:

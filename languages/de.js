@@ -79,9 +79,6 @@ export default {
     websiteText:
       "Die komplette IDE in aktuellen Versionen von Chrome, Edge und Firefox. Immer auf dem neuesten Stand, ohne Installation.",
     versions: "Versionen und Details",
-    install:
-      "<strong>Website als App installieren:</strong> Öffne sie in Chrome oder Edge und nutze die Installationsschaltfläche in der Adressleiste. Sie bekommt ein eigenes Fenster und funktioniert nach dem ersten Kompilieren auch offline.",
-    copy: `<strong>Eigene Kopie behalten:</strong> Lade <a href="get.html#website">Version 0.2</a> als ZIP mit 35 MB herunter und hoste sie selbst. Sie ändert sich nie, auch wenn die Website es tut.`,
   },
 
   features: {
@@ -281,7 +278,8 @@ export default {
     expect: "Was dich erwartet",
     run: "<strong>Erster Lauf:</strong> Der Compiler wird einmal heruntergeladen, etwa 29 MB. Danach klappt das Kompilieren auch offline.",
     install:
-      "<strong>Als App:</strong> In Chrome oder Edge gibt ihm die Installationsschaltfläche in der Adressleiste ein eigenes Fenster.",
+      "<strong>Website als App installieren:</strong> Öffne sie in Chrome oder Edge und nutze die Installationsschaltfläche in der Adressleiste. Sie bekommt ein eigenes Fenster und funktioniert nach dem ersten Kompilieren auch offline.",
+    copy: `<strong>Eigene Kopie behalten:</strong> Lade <a href="{{releaseZip}}">Version 0.2</a> als ZIP mit 35 MB herunter und hoste sie selbst. Sie ändert sich nie, auch wenn die Website es tut.`,
     files:
       "<strong>Deine Dateien</strong> bleiben in deinem Browser. Exportier ein ZIP oder verbinde GitHub, um anderswo eine Kopie zu behalten.",
     limits:

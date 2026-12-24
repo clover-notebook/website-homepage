@@ -37,7 +37,7 @@ node --test
 | `examples/clover-render/`               | The C project in the clips                             |
 | `examples/libraries/`                   | The library examples on the page                       |
 
-**Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. The desktop list has none yet.
+**Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
 
 **Change a text:** pages hold names such as `{{hero.title}}`, and `languages/en.js` holds the English text. Change it in the other languages too. The tests find a missing text, link or tag, but not a translation that has become outdated.
 

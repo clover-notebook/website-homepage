@@ -79,9 +79,6 @@ export default {
     websiteText:
       "El IDE completo en las versiones actuales de Chrome, Edge y Firefox. Siempre está al día, sin instalar nada.",
     versions: "Versiones y detalles",
-    install:
-      "<strong>Instala el sitio como aplicación:</strong> ábrelo en Chrome o Edge y usa el botón de instalación de la barra de direcciones. Tendrá su propia ventana y funcionará sin conexión tras la primera compilación.",
-    copy: `<strong>Guarda tu propia copia:</strong> descarga la <a href="get.html#website">versión 0.2</a> en un ZIP de 35 MB y sírvela tú mismo. Nunca cambia, aunque el sitio sí lo haga.`,
   },
 
   features: {
@@ -282,7 +279,8 @@ export default {
     expect: "Qué esperar",
     run: "<strong>Primera ejecución:</strong> el compilador se descarga una vez, unos 29 MB. Después, también se puede compilar sin conexión.",
     install:
-      "<strong>Como aplicación:</strong> en Chrome o Edge, el botón de instalación de la barra de direcciones le da su propia ventana.",
+      "<strong>Instala el sitio como aplicación:</strong> ábrelo en Chrome o Edge y usa el botón de instalación de la barra de direcciones. Tendrá su propia ventana y funcionará sin conexión tras la primera compilación.",
+    copy: `<strong>Guarda tu propia copia:</strong> descarga la <a href="{{releaseZip}}">versión 0.2</a> en un ZIP de 35 MB y sírvela tú mismo. Nunca cambia, aunque el sitio sí lo haga.`,
     files:
       "<strong>Tus archivos</strong> se quedan en tu navegador. Exporta un ZIP o conecta GitHub para guardar una copia en otro lugar.",
     limits:

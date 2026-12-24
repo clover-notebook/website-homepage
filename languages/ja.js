@@ -79,9 +79,6 @@ export default {
     websiteText:
       "Chrome、Edge、Firefox の現行バージョンで使える完全な IDE です。いつも最新で、インストールは不要です。",
     versions: "バージョンと詳細",
-    install:
-      "<strong>Web サイトをアプリとしてインストール：</strong>Chrome または Edge で開き、アドレスバーのインストールボタンを使います。専用のウィンドウで開き、最初のビルドの後はオフラインでも動きます。",
-    copy: `<strong>自分用のコピーを保存：</strong><a href="get.html#website">バージョン 0.2</a> を 35 MB の ZIP でダウンロードし、自分で公開できます。Web サイトが変わっても、その内容は変わりません。`,
   },
 
   features: {
@@ -273,7 +270,8 @@ export default {
     expect: "知っておきたいこと",
     run: "<strong>最初の実行：</strong>コンパイラを一度だけダウンロードします（約 29 MB）。その後はオフラインでもビルドできます。",
     install:
-      "<strong>アプリとして：</strong>Chrome や Edge では、アドレスバーのインストールボタンで専用のウィンドウになります。",
+      "<strong>Web サイトをアプリとしてインストール：</strong>Chrome または Edge で開き、アドレスバーのインストールボタンを使います。専用のウィンドウで開き、最初のビルドの後はオフラインでも動きます。",
+    copy: `<strong>自分用のコピーを保存：</strong><a href="{{releaseZip}}">バージョン 0.2</a> を 35 MB の ZIP でダウンロードし、自分で公開できます。Web サイトが変わっても、その内容は変わりません。`,
     files:
       "<strong>あなたのファイル</strong>はブラウザの中に残ります。別の場所にもコピーを残すには、ZIP で書き出すか GitHub を接続してください。",
     limits:
