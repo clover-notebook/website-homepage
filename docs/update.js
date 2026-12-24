@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -50,4 +51,12 @@ writeFileSync(
   JSON.stringify(commits, null, 2) + "\n",
 );
 rmSync(download, { recursive: true, force: true });
+
+// The IDE runs these programs without asking whether to trust them. Older ones
+// stay in the list, so that links people have shared keep working.
+const list = new URL("examples.json", import.meta.url);
+const { programHashes } = await import("./render.js");
+const known = existsSync(list) ? JSON.parse(readFileSync(list)).sha256 : [];
+const sha256 = [...new Set([...known, ...programHashes()])].sort();
+writeFileSync(list, JSON.stringify({ version: 1, sha256 }, null, 2) + "\n");
 console.log(commits);

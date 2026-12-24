@@ -6,7 +6,7 @@ import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import { documentationPictures, renderPages } from "../build.js";
-import { documents, tryLink } from "../docs/render.js";
+import { documents, hashOf, tryLink } from "../docs/render.js";
 import { languages } from "../languages/index.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -223,6 +223,33 @@ test("every program in the documentation opens in the IDE as it is shown", () =>
       assert.equal(opened, unescape(code) + "\n", file);
     }
   }
+});
+
+test("the IDE can recognize every program of the documentation", () => {
+  // One value that the IDE's tests can be compared with: printf 'a.c\\0x' | sha256sum
+  assert.equal(
+    hashOf("a.c", "x"),
+    "25ae5cdc295fbd530bb15d87fb08ba926b2b88cb5fa544cfbf178a7e60d19c94",
+  );
+  const { version, sha256 } = JSON.parse(
+    readFileSync(new URL("../docs/examples.json", import.meta.url)),
+  );
+  assert.equal(version, 1);
+  let programs = 0;
+  for (const page of Object.values(pages))
+    for (const [, link] of page.matchAll(
+      /class="button try" href="([^"]*)"/g,
+    )) {
+      const parts = new URLSearchParams(new URL(unescape(link)).hash.slice(1));
+      const code = Buffer.from(parts.get("code"), "base64url").toString();
+      const hash = hashOf(parts.get("name"), code);
+      assert.ok(
+        sha256.includes(hash),
+        `${parts.get("name")}: run docs/update.js`,
+      );
+      programs++;
+    }
+  assert.ok(programs > 100);
 });
 
 test("a program can have any characters", () => {

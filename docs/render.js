@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, posix } from "node:path";
 import { Marked } from "marked";
@@ -100,9 +101,11 @@ export const tryLink = (language, name, code) =>
 
 /**
  * Renders Markdown for one page. `folder` leads to the documentation, `texts`
- * are those of the website, and `language` is its language.
+ * are those of the website, and `language` is its language. `onProgram` gets
+ * the name and the code of each program.
  */
-function createRenderer(source, { language, texts, imageFolder }) {
+function createRenderer(source, options) {
+  const { language, texts, imageFolder, onProgram } = options;
   // The names of the examples, after the function they belong to.
   let section = source.name;
   const used = new Set();
@@ -154,6 +157,7 @@ function createRenderer(source, { language, texts, imageFolder }) {
       if (!colored || !isProgram(text))
         return `<div class="listing">${pre}</div>\n`;
       const name = fileName(kind === "c" ? "c" : "cpp");
+      onProgram?.(name, text);
       const link = escape(tryLink(language, name, text));
       return `<div class="listing program"><div class="listing-bar"><span dir="ltr">${name}</span><a class="button try" href="${link}" target="clover-ide" title="${texts.tryTitle}">${texts.try}</a></div>${pre}</div>\n`;
     },
@@ -218,6 +222,25 @@ export function libraryPage(name, options) {
     content: render.blocks(document.tokens),
     source: sourceLink(document),
   };
+}
+
+/**
+ * What the IDE compares a linked program with, to know that it is one of ours:
+ * the name and the code exactly as in the link.
+ */
+export const hashOf = (name, code) =>
+  createHash("sha256").update(`${name}\0${code}`).digest("hex");
+
+/** The hashes of all programs that have a Try it button. */
+export function programHashes() {
+  const hashes = [];
+  for (const document of documents)
+    createRenderer(document, {
+      texts: {},
+      imageFolder: "",
+      onProgram: (name, code) => hashes.push(hashOf(name, `${code}\n`)),
+    }).blocks(document.tokens);
+  return hashes;
 }
 
 /** The introduction of a library as plain text, for search engines. */

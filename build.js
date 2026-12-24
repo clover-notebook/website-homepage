@@ -181,6 +181,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   cpSync(new URL("site/", folder), dist, { recursive: true });
   for (const [path, file] of Object.entries(documentationPictures))
     cpSync(file, new URL(path, dist));
+  // The IDE reads it to recognize the programs of the documentation.
+  cpSync(new URL("docs/examples.json", folder), new URL("examples.json", dist));
   const files = renderPages();
   for (const [path, html] of Object.entries(files)) {
     const file = fileURLToPath(new URL(path, dist));
