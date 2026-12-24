@@ -15,6 +15,9 @@ export default {
     story: "قصة Clover Notebook",
     storyDescription:
       "لماذا يصنع مدرّس للغة C برنامج Clover Notebook: كل الأدوات في مكان واحد، ودفاتر للتمارين.",
+    docs: "توثيق المكتبات · Clover Notebook",
+    docsDescription:
+      "كل دالة في مكتبات C المصنوعة من أجل Clover Notebook، مشروحة بأمثلة كاملة يمكنك تشغيلها في المتصفح.",
   },
 
   bar: {
@@ -25,6 +28,7 @@ export default {
     introduction: "مقدمة",
     features: "المزايا",
     libraries: "المكتبات",
+    docs: "التوثيق",
     why: "لماذا؟",
     language: "اللغة",
     start: "ابدأ البرمجة",
@@ -201,7 +205,29 @@ export default {
     own: "مصنوعة من أجل Clover Notebook",
     ownText:
       "ملفات ترويسة صغيرة تعرض المخططات والصور والأصوات أو تحسب الإحصاءات",
-    note: `<span class="star">*</span> تتوفر raylib وSDL3 جزئيًا: يعمل في المتصفح جزء من دوالهما ثنائية الأبعاد. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">اقرأ توثيق كل المكتبات</a>`,
+    note: `<span class="star">*</span> تتوفر raylib وSDL3 جزئيًا: يعمل في المتصفح جزء من دوالهما ثنائية الأبعاد. <a href="docs/">اقرأ توثيق كل المكتبات</a>`,
+  },
+
+  docs: {
+    title: "توثيق المكتبات",
+    text: "كل دالة مشروحة ببرامج كاملة. اضغط <strong>جرّب</strong> لفتح أحدها في بيئة التطوير على الإنترنت، ثم شغّله وعدّله.",
+    search: "ابحث عن دالة",
+    none: "لا توجد دالة بهذا الاسم.",
+    own: "مصنوعة من أجل Clover Notebook",
+    ownText:
+      "مكتبات C صغيرة مفتوحة المصدر، مضمّنة في بيئة التطوير، وتعمل بالطريقة نفسها في أي برنامج آخر بلغة C أو C++.",
+    browser: "raylib وSDL3 في المتصفح",
+    browserText:
+      "تحتوي بيئة التطوير على نسختين صغيرتين خاصتين بها من هاتين المكتبتين. هذه هي الدوال المتاحة اليوم.",
+    others: "مكتبات أخرى في بيئة التطوير",
+    othersText: "يوثّقها مؤلفوها. يفتح كل رابط الصفحات الرسمية.",
+    standard: "لغة C القياسية",
+    list: "المكتبات",
+    english: "المرجع مكتوب بالإنجليزية.",
+    source: "عدّل هذه الصفحة على GitHub",
+    try: "جرّب",
+    tryTitle: "افتح هذا البرنامج في Clover Notebook",
+    read: "اقرأ التوثيق",
   },
 
   about: {
@@ -283,6 +309,8 @@ export default {
     useLight: "استخدم السمة الفاتحة",
     pause: "أوقف الحركة",
     play: "شغّل الحركة",
+    copy: "نسخ",
+    copied: "تم النسخ",
     scenes: {
       logo: "الشعار",
       clover3d: "برسيم ثلاثي الأبعاد",

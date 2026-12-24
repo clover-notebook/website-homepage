@@ -5,7 +5,8 @@ import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
-import { renderPages } from "../build.js";
+import { documentationPictures, renderPages } from "../build.js";
+import { documents, hashOf, tryLink } from "../docs/render.js";
 import { languages } from "../languages/index.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -23,6 +24,7 @@ test("every file and place the pages refer to exists", () => {
       const { href, hash } = new URL(link, here);
       if (!href.startsWith(website)) continue;
       const file = href.slice(website.length).replace(/#.*/, "");
+      if (documentationPictures[file]) continue;
       const linked = pages[file.replace(/(^|\/)$/, "$1index.html")];
       if (!linked) files.push(file);
       else if (hash) assert.match(linked, new RegExp(`id="${hash.slice(1)}"`));
@@ -144,6 +146,11 @@ test("the first visit opens in the language of the browser", () => {
   assert.equal(open(["ja"], { blocked: true }), "ja/");
   const get = openEnglish("get.html", { languages: ["it"], hash: "#desktop" });
   assert.equal(get, "it/get.html#desktop");
+  const plot = openEnglish("docs/plot.html", {
+    languages: ["fr"],
+    hash: "#plot",
+  });
+  assert.equal(plot, "../fr/docs/plot.html#plot");
 });
 
 test("a chosen language wins over the one of the browser", () => {
@@ -179,6 +186,94 @@ test("the examples on the page are the ones in the repository", () => {
       code,
       readFileSync(new URL(`${name}.c`, folder), "utf8").trimEnd(),
     );
+});
+
+const unescape = (html) =>
+  html
+    .replace(/<[^>]*>/g, "")
+    .replaceAll("&#123;", "{")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+
+test("every program in the documentation opens in the IDE as it is shown", () => {
+  for (const { name, tokens } of documents) {
+    const page = pages[`docs/${name}.html`];
+    const shown = [
+      ...page.matchAll(
+        /class="button try" href="([^"]*)"[^]*?<code>([^]*?)<\/code>/g,
+      ),
+    ];
+    const written = tokens.filter(
+      (token) => token.type === "code" && /\bmain\(/.test(token.text),
+    );
+    assert.ok(written.length && shown.length >= written.length, name);
+    const names = new Set();
+    for (const [, link, code] of shown) {
+      const { origin, search, hash } = new URL(unescape(link));
+      assert.equal(origin, "https://ide.clover-notebook.net");
+      assert.equal(search, "?lang=en");
+      const [, file, source] = /^#name=(\w+\.c(?:pp)?)&code=([\w-]+)$/.exec(
+        hash,
+      );
+      assert.ok(!names.has(file), file);
+      names.add(file);
+      const opened = Buffer.from(source, "base64url").toString();
+      assert.equal(opened, unescape(code) + "\n", file);
+    }
+  }
+});
+
+test("the IDE can recognize every program of the documentation", () => {
+  // One value that the IDE's tests can be compared with: printf 'a.c\\0x' | sha256sum
+  assert.equal(
+    hashOf("a.c", "x"),
+    "25ae5cdc295fbd530bb15d87fb08ba926b2b88cb5fa544cfbf178a7e60d19c94",
+  );
+  const { version, sha256 } = JSON.parse(
+    readFileSync(new URL("../docs/examples.json", import.meta.url)),
+  );
+  assert.equal(version, 1);
+  let programs = 0;
+  for (const page of Object.values(pages))
+    for (const [, link] of page.matchAll(
+      /class="button try" href="([^"]*)"/g,
+    )) {
+      const parts = new URLSearchParams(new URL(unescape(link)).hash.slice(1));
+      const code = Buffer.from(parts.get("code"), "base64url").toString();
+      const hash = hashOf(parts.get("name"), code);
+      assert.ok(
+        sha256.includes(hash),
+        `${parts.get("name")}: run docs/update.js`,
+      );
+      programs++;
+    }
+  assert.ok(programs > 100);
+});
+
+test("a program can have any characters", () => {
+  const code = 'int a[1][1] = {{0}}; // é "<&>" 四';
+  const link = new URL(tryLink("ja", "a.c", code));
+  const source = new URLSearchParams(link.hash.slice(1)).get("code");
+  assert.equal(Buffer.from(source, "base64url").toString(), code + "\n");
+});
+
+test("the documentation lists every function in every language", () => {
+  for (const language of Object.keys(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    const overview = pages[`${folder}docs/index.html`];
+    assert.doesNotMatch(overview, /\{\{|undefined/);
+    for (const { name, functions } of documents) {
+      assert.ok(functions.length, name);
+      const page = pages[`${folder}docs/${name}.html`];
+      assert.doesNotMatch(page, /\{\{|undefined/);
+      for (const { id } of functions) {
+        assert.ok(overview.includes(`href="${name}.html#${id}"`), id);
+        assert.equal(page.split(`id="${id}"`).length, 2, `${name} ${id}`);
+      }
+    }
+  }
 });
 
 test("the length of a clip is read from its file", () => {

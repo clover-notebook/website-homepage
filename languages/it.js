@@ -14,6 +14,9 @@ export default {
     story: "La storia di Clover Notebook",
     storyDescription:
       "Perché un insegnante di C crea Clover Notebook: tutti gli strumenti in un solo posto, e notebook per gli esercizi.",
+    docs: "Documentazione delle librerie · Clover Notebook",
+    docsDescription:
+      "Ogni funzione delle librerie C create per Clover Notebook, spiegata con esempi completi da eseguire nel browser.",
   },
 
   bar: {
@@ -24,6 +27,7 @@ export default {
     introduction: "Introduzione",
     features: "Funzioni",
     libraries: "Librerie",
+    docs: "Documentazione",
     why: "Perché?",
     language: "Lingua",
     start: "Programma",
@@ -212,7 +216,30 @@ export default {
     own: "Create per Clover Notebook",
     ownText:
       "Piccoli header che mostrano grafici, immagini e suoni, o calcolano statistiche",
-    note: `<span class="star">*</span> raylib e SDL3 sono sottoinsiemi: coprono una parte delle loro funzioni 2D nel browser. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Leggi la documentazione di ogni libreria</a>`,
+    note: `<span class="star">*</span> raylib e SDL3 sono sottoinsiemi: coprono una parte delle loro funzioni 2D nel browser. <a href="docs/">Leggi la documentazione di ogni libreria</a>`,
+  },
+
+  docs: {
+    title: "Documentazione delle librerie",
+    text: "Ogni funzione, spiegata con programmi completi. Premi <strong>Prova</strong> per aprirne uno nell’IDE online, poi eseguilo e modificalo.",
+    search: "Cerca una funzione",
+    none: "Nessuna funzione ha questo nome.",
+    own: "Create per Clover Notebook",
+    ownText:
+      "Piccole librerie C open source. Sono incluse nell’IDE e funzionano allo stesso modo in qualsiasi altro programma C o C++.",
+    browser: "raylib e SDL3 nel browser",
+    browserText:
+      "L’IDE ha le proprie versioni ridotte di queste due librerie. Queste sono le funzioni disponibili oggi.",
+    others: "Altre librerie nell’IDE",
+    othersText:
+      "Le documentano i loro autori. Ogni link apre le pagine ufficiali.",
+    standard: "C standard",
+    list: "Librerie",
+    english: "Il riferimento è scritto in inglese.",
+    source: "Modifica questa pagina su GitHub",
+    try: "Prova",
+    tryTitle: "Apri questo programma in Clover Notebook",
+    read: "Leggi la documentazione",
   },
 
   about: {
@@ -295,6 +322,8 @@ export default {
     useLight: "Usa il tema chiaro",
     pause: "Metti in pausa le animazioni",
     play: "Avvia le animazioni",
+    copy: "Copia",
+    copied: "Copiato",
     scenes: {
       logo: "Il logo",
       clover3d: "Quadrifoglio 3D",

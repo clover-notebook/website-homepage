@@ -7,6 +7,13 @@ import {
 } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { libraries } from "./docs/pages.js";
+import {
+  libraryPage,
+  overviewPage,
+  pictures,
+  summaryOf,
+} from "./docs/render.js";
 import { languages } from "./languages/index.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
@@ -38,11 +45,24 @@ const pages = {
     texts: { title: "story", description: "storyDescription" },
     script: "page.js",
   },
+  "docs/index.html": {
+    file: "docs.html",
+    texts: { title: "docs", description: "docsDescription" },
+    script: "docs.js",
+    documentation: overviewPage,
+  },
 };
+for (const { name } of libraries)
+  pages[`docs/${name}.html`] = {
+    file: "docs-library.html",
+    script: "docs.js",
+    documentation: (options) => libraryPage(name, options),
+    description: summaryOf(name),
+  };
 
 const folderOf = (language) => (language === "en" ? "" : `${language}/`);
 const addressOf = (language, page) =>
-  folderOf(language) + (page === "index.html" ? "" : page);
+  folderOf(language) + page.replace(/(^|\/)index\.html$/, "$1");
 
 /** Fills {{name}} and {{group.name}}. A text can contain such names too. */
 function fill(template, texts) {
@@ -87,43 +107,64 @@ function alternates(page) {
 }
 
 /** Sends a visitor of an English page on to their language. See the file. */
-function redirect(page) {
+function redirect(page, root) {
   const others = Object.keys(languages).filter((name) => name !== "en");
-  const target = page === "index.html" ? "" : page;
   return `<script>\n${fill(read("redirect.js"), {
     others: JSON.stringify(others),
-    page: JSON.stringify(target),
+    root: JSON.stringify(root),
+    page: JSON.stringify(addressOf("en", page)),
   })}\n</script>`;
 }
 
 function render(language, page) {
   const texts = languages[language];
-  const { texts: names, script } = pages[page];
-  const root = language === "en" ? "" : "../";
+  const { file = page, texts: names, script, documentation } = pages[page];
+  // `base` leads to the pages in the same language, `root` to the shared files.
+  const base = documentation ? "../" : "";
+  const root = language === "en" ? base : `../${base}`;
   const home = page === "index.html";
+  const doc = documentation?.({
+    language,
+    texts: texts.docs,
+    imageFolder: `${root}docs/`,
+  });
+  const title = names
+    ? texts.meta[names.title]
+    : `${doc.header} · Clover Notebook`;
+  const description = names
+    ? texts.meta[names.description]
+    : pages[page].description;
   const filled = fill(read("layout.html"), {
     ...texts,
     root,
-    main: read(page),
+    base,
+    doc,
+    main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),
-    redirect: language === "en" ? redirect(page) : "",
+    redirect: language === "en" ? redirect(page, root) : "",
     alternates: alternates(page),
     languageLinks: languageLinks(language, page, root),
-    title: texts.meta[names.title],
-    description: texts.meta[names.description],
-    summary: texts.meta[names.short ?? names.description],
+    title,
+    description,
+    summary: names?.short ? texts.meta[names.short] : description,
     address: website + addressOf(language, page),
     code: language,
     ide: `https://ide.clover-notebook.net/?lang=${language}`,
     releaseZip,
-    home: home ? "" : "index.html",
-    brandLink: home ? "#top" : "index.html",
+    home: home ? "" : `${base}index.html`,
+    brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
+    docsCurrent: documentation ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
   return keepTogether(filled);
 }
+
+/** The pictures of the documentation, by their path in dist/. */
+export const documentationPictures = Object.fromEntries(
+  Object.entries(pictures).map(([path, file]) => [`docs/${path}`, file]),
+);
 
 /** Every page of the website, by its path in dist/. */
 export function renderPages() {
@@ -138,6 +179,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL("dist/", folder);
   rmSync(dist, { recursive: true, force: true });
   cpSync(new URL("site/", folder), dist, { recursive: true });
+  for (const [path, file] of Object.entries(documentationPictures))
+    cpSync(file, new URL(path, dist));
+  // The IDE reads it to recognize the programs of the documentation.
+  cpSync(new URL("docs/examples.json", folder), new URL("examples.json", dist));
   const files = renderPages();
   for (const [path, html] of Object.entries(files)) {
     const file = fileURLToPath(new URL(path, dist));

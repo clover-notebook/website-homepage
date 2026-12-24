@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook 이야기",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    docs: "라이브러리 문서 · Clover Notebook",
+    docsDescription:
+      "Clover Notebook을 위해 만든 C 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
   },
 
   bar: {
@@ -24,6 +27,7 @@ export default {
     introduction: "소개",
     features: "기능",
     libraries: "라이브러리",
+    docs: "문서",
     why: "왜?",
     language: "언어",
     start: "코딩 시작",
@@ -204,7 +208,30 @@ export default {
       "cJSON, 배열과 해시 테이블을 위한 stb_ds, 단위 테스트를 위한 Unity",
     own: "Clover Notebook을 위해 제작",
     ownText: "차트, 그림, 소리를 보여 주거나 통계를 계산하는 작은 헤더",
-    note: `<span class="star">*</span> raylib과 SDL3는 일부만 지원합니다. 브라우저에서 2D 함수의 일부를 쓸 수 있습니다. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">모든 라이브러리의 문서 읽기</a>`,
+    note: `<span class="star">*</span> raylib과 SDL3는 일부만 지원합니다. 브라우저에서 2D 함수의 일부를 쓸 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
+  },
+
+  docs: {
+    title: "라이브러리 문서",
+    text: "모든 함수를 완전한 프로그램으로 설명합니다. <strong>해 보기</strong>를 누르면 온라인 IDE에서 열립니다. 실행하고 마음껏 바꿔 보세요.",
+    search: "함수 찾기",
+    none: "이 이름의 함수가 없습니다.",
+    own: "Clover Notebook을 위해 제작",
+    ownText:
+      "작은 오픈 소스 C 라이브러리입니다. IDE에 이미 들어 있으며, 다른 C나 C++ 프로그램에서도 똑같이 작동합니다.",
+    browser: "브라우저에서 쓰는 raylib과 SDL3",
+    browserText:
+      "IDE에는 두 라이브러리의 작은 자체 버전이 들어 있습니다. 지금 쓸 수 있는 함수는 다음과 같습니다.",
+    others: "IDE의 다른 라이브러리",
+    othersText:
+      "각 라이브러리의 문서는 만든 사람이 제공합니다. 링크를 누르면 공식 페이지가 열립니다.",
+    standard: "표준 C",
+    list: "라이브러리",
+    english: "레퍼런스는 영어로 작성되어 있습니다.",
+    source: "GitHub에서 이 페이지 편집",
+    try: "해 보기",
+    tryTitle: "이 프로그램을 Clover Notebook에서 열기",
+    read: "문서 읽기",
   },
 
   about: {
@@ -287,6 +314,8 @@ export default {
     useLight: "밝은 테마 사용",
     pause: "애니메이션 멈추기",
     play: "애니메이션 재생",
+    copy: "복사",
+    copied: "복사됨",
     scenes: {
       logo: "로고",
       clover3d: "3D 클로버",

@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook の物語",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+    docs: "ライブラリのドキュメント · Clover Notebook",
+    docsDescription:
+      "Clover Notebook のために作られた C ライブラリのすべての関数を、ブラウザで実行できる完全なプログラム例で説明します。",
   },
 
   bar: {
@@ -24,6 +27,7 @@ export default {
     introduction: "はじめに",
     features: "機能",
     libraries: "ライブラリ",
+    docs: "ドキュメント",
     why: "なぜ？",
     language: "言語",
     start: "コードを書く",
@@ -203,7 +207,30 @@ export default {
     dataText: "cJSON、配列とハッシュテーブルの stb_ds、単体テストの Unity",
     own: "Clover Notebook のために作成",
     ownText: "グラフ、画像、音を表示したり、統計を計算したりする小さなヘッダー",
-    note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">すべてのライブラリのドキュメントを読む</a>`,
+    note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="docs/">すべてのライブラリのドキュメントを読む</a>`,
+  },
+
+  docs: {
+    title: "ライブラリのドキュメント",
+    text: "すべての関数を、完全なプログラムで説明します。<strong>試す</strong>を押すとオンライン IDE で開くので、実行して自由に変えてみてください。",
+    search: "関数を探す",
+    none: "この名前の関数はありません。",
+    own: "Clover Notebook のために作成",
+    ownText:
+      "小さなオープンソースの C ライブラリです。IDE に最初から入っていて、ほかの C や C++ のプログラムでも同じように動きます。",
+    browser: "ブラウザで使う raylib と SDL3",
+    browserText:
+      "IDE には、この 2 つのライブラリの小さな独自版が入っています。現在使える関数は次のとおりです。",
+    others: "IDE に入っているほかのライブラリ",
+    othersText:
+      "それぞれの作者がドキュメントを書いています。リンクは公式ページを開きます。",
+    standard: "標準 C",
+    list: "ライブラリ",
+    english: "リファレンスは英語で書かれています。",
+    source: "このページを GitHub で編集",
+    try: "試す",
+    tryTitle: "このプログラムを Clover Notebook で開く",
+    read: "ドキュメントを読む",
   },
 
   about: {
@@ -286,6 +313,8 @@ export default {
     useLight: "ライトテーマを使う",
     pause: "アニメーションを止める",
     play: "アニメーションを再生",
+    copy: "コピー",
+    copied: "コピーしました",
     scenes: {
       logo: "ロゴ",
       clover3d: "3D クローバー",

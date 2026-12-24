@@ -17,6 +17,9 @@ export default {
     story: "The story of Clover Notebook",
     storyDescription:
       "Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises.",
+    docs: "Library documentation · Clover Notebook",
+    docsDescription:
+      "Every function of the C libraries made for Clover Notebook, explained with complete examples that you can run in your browser.",
   },
 
   bar: {
@@ -27,6 +30,7 @@ export default {
     introduction: "Introduction",
     features: "Features",
     libraries: "Libraries",
+    docs: "Docs",
     why: "Why?",
     language: "Language",
     start: "Start coding",
@@ -213,7 +217,30 @@ export default {
     own: "Made for Clover Notebook",
     ownText:
       "Small headers that show charts, pictures and sounds, or compute statistics",
-    note: `<span class="star">*</span> raylib and SDL3 are subsets: they cover a part of their 2D functions in the browser. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Read the documentation of every library</a>`,
+    note: `<span class="star">*</span> raylib and SDL3 are subsets: they cover a part of their 2D functions in the browser. <a href="docs/">Read the documentation of every library</a>`,
+  },
+
+  docs: {
+    title: "Library documentation",
+    text: "Every function, explained with complete programs. Press <strong>Try it</strong> to open one in the online IDE, then run it and change it.",
+    search: "Find a function",
+    none: "No function has this name.",
+    own: "Made for Clover Notebook",
+    ownText:
+      "Small, open source C libraries. They’re built into the IDE and work the same in any other C or C++ program.",
+    browser: "raylib and SDL3 in the browser",
+    browserText:
+      "The IDE has its own small versions of these two libraries. These functions work today.",
+    others: "Other libraries in the IDE",
+    othersText:
+      "Their authors document them. Each link opens the official pages.",
+    standard: "Standard C",
+    list: "Libraries",
+    english: "The reference is written in English.",
+    source: "Edit this page on GitHub",
+    try: "Try it",
+    tryTitle: "Open this program in Clover Notebook",
+    read: "Read the documentation",
   },
 
   about: {
@@ -297,6 +324,8 @@ export default {
     useLight: "Use the light theme",
     pause: "Pause motion",
     play: "Play motion",
+    copy: "Copy",
+    copied: "Copied",
     // The names of the ASCII animations, by the names of their files.
     scenes: {
       logo: "The logo",

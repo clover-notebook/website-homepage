@@ -15,6 +15,6 @@
     .find((name) => name === "en" || others.includes(name));
   if (!inside && wanted && wanted !== "en")
     location.replace(
-      wanted + "/" + {{page}} + location.search + location.hash,
+      {{root}} + wanted + "/" + {{page}} + location.search + location.hash,
     );
 }
