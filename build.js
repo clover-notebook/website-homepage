@@ -38,6 +38,10 @@ const pages = {
     texts: { title: "story", description: "storyDescription" },
     script: "page.js",
   },
+  "contact.html": {
+    texts: { title: "contact", description: "contactDescription" },
+    script: "contact.js",
+  },
 };
 
 const folderOf = (language) => (language === "en" ? "" : `${language}/`);

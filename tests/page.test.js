@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
+import { contactAddress } from "../site/contactAddress.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { scenes } from "../site/ascii/scenes.js";
 import { renderPages } from "../build.js";
@@ -54,7 +55,10 @@ const tagsIn = (page) =>
     .match(/<[^>]+>/g)
     .map((tag) =>
       tag
-        .replace(/ (alt|title|aria-label|data-frame)="[^"]*"/g, " $1")
+        .replace(
+          / (alt|title|aria-label|data-frame|placeholder)="[^"]*"/g,
+          " $1",
+        )
         .replace(/="\.\.\//g, '="')
         .replace(/\?lang=\w+/, "")
         .replace(/\s+/g, " "),
@@ -84,7 +88,12 @@ for (const [language, texts] of Object.entries(languages)) {
   });
   test(`${language} has the pages of the English website`, () => {
     const folder = language === "en" ? "" : `${language}/`;
-    for (const page of ["index.html", "get.html", "story.html"]) {
+    for (const page of [
+      "index.html",
+      "get.html",
+      "story.html",
+      "contact.html",
+    ]) {
       const text = pages[folder + page];
       assert.deepEqual(tagsIn(text), tagsIn(pages[page]), page);
       assert.doesNotMatch(text, /\{\{|undefined/);
@@ -247,3 +256,44 @@ for (const [id, scene] of Object.entries(scenes))
       grid.clear();
       scene.create(grid, randomFrom(4))(scene.still);
     });
+
+test("the sponsor's place draws any name, also while it changes", async () => {
+  globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
+  globalThis.document.documentElement ??= { dataset: { scheme: "dark" } };
+  const { createSponsor } = await import("../site/ascii/sponsor.js");
+  const sponsor = createSponsor("Your name");
+  for (const [columns, rows] of [
+    [110, 30],
+    [40, 12],
+  ]) {
+    const grid = createGrid(columns, rows, 1.9);
+    const draw = sponsor.scene.create(grid, randomFrom(3));
+    for (let time = 0; time < 12; time += 0.09) {
+      if (time > 6) sponsor.setText("A much longer name, on several lines ♣");
+      grid.clear();
+      draw(time);
+      for (const value of grid.light)
+        assert.ok(value >= 0 && value <= 1, `${value} at ${time}`);
+    }
+    assert.ok(grid.light.some((value) => value > 0.4));
+  }
+});
+
+test("the contact address is never written where spam bots can read it", () => {
+  const [, code] = pages["contact.html"].match(
+    /id="contact-code">([^]*?)<\/code>/,
+  );
+  const address = contactAddress(code.replace(/<[^>]+>/g, ""));
+  assert.match(address, /^[a-z]+@[a-z-]+\.[a-z]+$/);
+  const root = new URL("../", import.meta.url);
+  const [name] = address.split("@");
+  for (const file of readdirSync(root, { recursive: true })) {
+    if (/^(\.git|dist)\/|node_modules/.test(file)) continue;
+    if (!/\.(html|js|css|md|c|h|json|yml|ccnb)$/.test(file)) continue;
+    const text = readFileSync(new URL(file, root), "utf8").toLowerCase();
+    assert.ok(!text.includes(address), file);
+    assert.ok(!text.includes(`mailto:${name}`), file);
+  }
+  for (const [page, text] of Object.entries(pages))
+    assert.ok(!text.includes(address), page);
+});

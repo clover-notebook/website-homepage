@@ -754,6 +754,37 @@
     <p class="note" id="subset">{{libraries.note}}</p>
   </section>
 
+  <section class="band" id="sponsor">
+    <div class="sponsor">
+      <div>
+        <div data-frame="{{sponsor.frame}}">
+          <div class="stage" id="sponsor-stage"></div>
+        </div>
+        <p class="sponsor-custom">{{sponsor.custom}}</p>
+      </div>
+      <div>
+        <h2>{{sponsor.title}}</h2>
+        <p>{{sponsor.text}}</p>
+        <p class="sponsor-first">{{sponsor.first}}</p>
+        <p class="sponsor-try">
+          <label for="sponsor-name">{{sponsor.try}}</label>
+          <input
+            id="sponsor-name"
+            type="text"
+            maxlength="28"
+            placeholder="{{sponsor.name}}"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </p>
+        <!-- Once GitHub Sponsors is set up, add its button here. -->
+        <p class="actions">
+          <a class="button quiet" href="contact.html">{{sponsor.button}}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="band split" id="about">
     <div>
       <h2 lang="la">Post scriptum</h2>

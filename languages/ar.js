@@ -15,6 +15,9 @@ export default {
     story: "قصة Clover Notebook",
     storyDescription:
       "لماذا يصنع مدرّس للغة C برنامج Clover Notebook: كل الأدوات في مكان واحد، ودفاتر للتمارين.",
+    contact: "التواصل مع Clover Notebook",
+    contactDescription:
+      "ارعَ Clover Notebook أو اطرح سؤالًا أو ألقِ التحية فقط.",
   },
 
   bar: {
@@ -207,6 +210,18 @@ export default {
     note: `<span class="star">*</span> تتوفر raylib وSDL3 جزئيًا: يعمل في المتصفح جزء من دوالهما ثنائية الأبعاد. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">اقرأ توثيق كل المكتبات</a>`,
   },
 
+  sponsor: {
+    frame: "الراعي رقم 1",
+    custom:
+      "يمكن تصميم مكانك خصيصًا لعلامتك: رسوم ASCII تُظهر من أنت وما الذي تفعله.",
+    title: "قد ينمو اسمك هنا",
+    text: "Clover Notebook مجاني للجميع. يساعد الرعاة في دفع تكاليف الموقع وكل ما يجعله ينمو، ويحصلون على مكان هنا.",
+    first: `لم يرعَ أحد المشروع بعد، حان وقتك <em class="shine">لتتألق</em>.`,
+    try: "شاهد اسمك فيه",
+    name: "اسمك",
+    button: "كن أول راعٍ",
+  },
+
   about: {
     hello: "أهلًا، أنا Simon، وأدرّس البرمجة بلغة C.",
     reason:
@@ -279,6 +294,15 @@ export default {
     desktop: "عن تطبيق سطح المكتب",
   },
 
+  contact: {
+    title: "ألقِ التحية",
+    text: "هل تودّ رعاية Clover Notebook أو لديك سؤال؟ راسلني بالإنجليزية أو الفرنسية.",
+    program: "شغّل هذا الكود لتحصل على بريدي الإلكتروني.",
+    issues: `إن وجدت خللًا أو كانت لديك فكرة، <a href="https://github.com/clover-notebook/website-ide/issues">فافتح تذكرة على GitHub</a> ليجدها الآخرون أيضًا.`,
+    run: "تشغيل",
+    copy: "نسخ",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["ببساطة أكبر", "بشكل أفضل", "بحرية أكبر", "بلا حدود"],
@@ -286,6 +310,8 @@ export default {
     useLight: "استخدم السمة الفاتحة",
     pause: "أوقف الحركة",
     play: "شغّل الحركة",
+    copied: "تم النسخ",
+    selected: "تم التحديد، انسخه الآن",
     scenes: {
       logo: "الشعار",
       clover3d: "برسيم ثلاثي الأبعاد",

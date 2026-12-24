@@ -14,6 +14,9 @@ export default {
     story: "La historia de Clover Notebook",
     storyDescription:
       "Por qué un profesor de C crea Clover Notebook: todas las herramientas en un solo lugar, y notebooks para los ejercicios.",
+    contact: "Contactar con Clover Notebook",
+    contactDescription:
+      "Patrocina Clover Notebook, haz una pregunta o simplemente saluda.",
   },
 
   bar: {
@@ -217,6 +220,18 @@ export default {
     note: `<span class="star">*</span> raylib y SDL3 son subconjuntos: cubren una parte de sus funciones 2D en el navegador. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Lee la documentación de cada biblioteca</a>`,
   },
 
+  sponsor: {
+    frame: "patrocinador n.º 1",
+    custom:
+      "Tu espacio puede hacerse a medida de tu marca: arte ASCII que muestra quién eres y qué haces.",
+    title: "Tu nombre podría crecer aquí",
+    text: "Clover Notebook es gratis para todos. Los patrocinadores ayudan a pagar el sitio web y todo lo que lo hace crecer, y consiguen un lugar aquí mismo.",
+    first: `Nadie ha patrocinado el proyecto todavía: es tu momento de <em class="shine">brillar</em>.`,
+    try: "Mira cómo queda tu nombre",
+    name: "Tu nombre",
+    button: "Ser el primer patrocinador",
+  },
+
   about: {
     hello: "Hola, soy Simon y enseño programación en C.",
     reason:
@@ -290,6 +305,15 @@ export default {
     desktop: "Sobre la aplicación de escritorio",
   },
 
+  contact: {
+    title: "Saluda",
+    text: "¿Te gustaría patrocinar Clover Notebook o tienes una pregunta? Escríbeme, en inglés o en francés.",
+    program: "Ejecuta este código para obtener mi correo electrónico.",
+    issues: `Si tienes un error o una idea, <a href="https://github.com/clover-notebook/website-ide/issues">abre una incidencia en GitHub</a>, donde otros también podrán encontrarla.`,
+    run: "Ejecutar",
+    copy: "Copiar",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["simplificado", "mejorado", "reimaginado", "sin límites"],
@@ -297,6 +321,8 @@ export default {
     useLight: "Usar el tema claro",
     pause: "Pausar las animaciones",
     play: "Reanudar las animaciones",
+    copied: "Copiado",
+    selected: "Seleccionado, ahora cópialo",
     scenes: {
       logo: "El logo",
       clover3d: "Trébol en 3D",

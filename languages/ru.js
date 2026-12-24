@@ -15,6 +15,9 @@ export default {
     story: "История Clover Notebook",
     storyDescription:
       "Почему преподаватель C создаёт Clover Notebook: все инструменты в одном месте и блокноты для упражнений.",
+    contact: "Связаться с Clover Notebook",
+    contactDescription:
+      "Поддержите Clover Notebook как спонсор, задайте вопрос или просто поздоровайтесь.",
   },
 
   bar: {
@@ -215,6 +218,18 @@ export default {
     note: `<span class="star">*</span> raylib и SDL3 представлены частично: в браузере доступна часть их 2D-функций. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Документация всех библиотек</a>`,
   },
 
+  sponsor: {
+    frame: "спонсор № 1",
+    custom:
+      "Ваше место можно оформить под ваш бренд: ASCII-графика покажет, кто вы и чем занимаетесь.",
+    title: "Здесь могло бы расти ваше имя",
+    text: "Clover Notebook бесплатен для всех. Спонсоры помогают оплачивать сайт и всё, что даёт ему расти, и получают место прямо здесь.",
+    first: `У проекта пока нет ни одного спонсора. Ваше время <em class="shine">блистать</em>!`,
+    try: "Посмотрите, как выглядит ваше имя",
+    name: "Ваше имя",
+    button: "Стать первым спонсором",
+  },
+
   about: {
     hello: "Привет, я Simon, и я преподаю программирование на C.",
     reason:
@@ -288,6 +303,15 @@ export default {
     desktop: "О приложении для компьютера",
   },
 
+  contact: {
+    title: "Напишите мне",
+    text: "Хотите стать спонсором Clover Notebook или у вас есть вопрос? Пишите мне на английском или французском.",
+    program: "Запустите этот код, чтобы узнать мой адрес электронной почты.",
+    issues: `Если вы нашли ошибку или у вас есть идея, <a href="https://github.com/clover-notebook/website-ide/issues">создайте issue на GitHub</a>: там её увидят и другие.`,
+    run: "Запустить",
+    copy: "Копировать",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["проще", "удобнее", "свободнее", "по-своему"],
@@ -295,6 +319,8 @@ export default {
     useLight: "Включить светлую тему",
     pause: "Остановить анимации",
     play: "Включить анимации",
+    copied: "Скопировано",
+    selected: "Выделено, теперь скопируйте",
     scenes: {
       logo: "Логотип",
       clover3d: "Клевер в 3D",

@@ -14,6 +14,8 @@ export default {
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+    contact: "联系 Clover Notebook",
+    contactDescription: "赞助 Clover Notebook、提个问题，或者只是打个招呼。",
   },
 
   bar: {
@@ -198,6 +200,17 @@ export default {
     note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">阅读每个库的文档</a>`,
   },
 
+  sponsor: {
+    frame: "赞助者 #1",
+    custom: "你的展示位可以为你的品牌定制：用 ASCII 艺术展现你是谁、在做什么。",
+    title: "你的名字可以在这里生长",
+    text: "Clover Notebook 对所有人免费。赞助者帮助支付网站以及让它不断成长的各项费用，并在这里获得一席之地。",
+    first: `还没有人赞助过这个项目，现在是你<em class="shine">闪耀</em>的时刻。`,
+    try: "看看你的名字的效果",
+    name: "你的名字",
+    button: "成为第一位赞助者",
+  },
+
   about: {
     hello: "嘿，我是 Simon，教 C 语言编程。",
     reason:
@@ -269,6 +282,15 @@ export default {
     desktop: "关于桌面应用",
   },
 
+  contact: {
+    title: "打个招呼",
+    text: "想赞助 Clover Notebook，或者有问题？欢迎用英语或法语写信给我。",
+    program: "运行这段代码，即可获得我的电子邮箱地址。",
+    issues: `如果发现错误或有想法，请<a href="https://github.com/clover-notebook/website-ide/issues">在 GitHub 上提交 issue</a>，这样其他人也能看到。`,
+    run: "运行",
+    copy: "复制",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["化繁为简", "全面升级", "重新构想", "自由畅写"],
@@ -276,6 +298,8 @@ export default {
     useLight: "使用浅色主题",
     pause: "暂停动画",
     play: "播放动画",
+    copied: "已复制",
+    selected: "已选中，请复制",
     scenes: {
       logo: "标志",
       clover3d: "3D 四叶草",

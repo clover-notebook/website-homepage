@@ -16,6 +16,9 @@ export default {
     story: "L’histoire de Clover Notebook",
     storyDescription:
       "Pourquoi Clover Notebook existe : tous les outils au même endroit, et des notebooks pour les exercices.",
+    contact: "Contacter Clover Notebook",
+    contactDescription:
+      "Sponsorisez Clover Notebook, posez une question ou dites simplement bonjour.",
   },
 
   bar: {
@@ -219,6 +222,18 @@ export default {
     note: `<span class="star">*</span> raylib et SDL3 sont des sous-ensembles : une partie de leurs fonctions 2D est disponible dans le navigateur. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Lire la documentation de chaque bibliothèque</a>`,
   },
 
+  sponsor: {
+    frame: "sponsor n° 1",
+    custom:
+      "Votre espace peut être créé pour votre marque : de l’art ASCII qui montre qui vous êtes et ce que vous faites.",
+    title: "Votre nom pourrait pousser ici",
+    text: "Clover Notebook est gratuit pour tout le monde. Les sponsors aident à payer le site et tout ce qui le fait grandir, et obtiennent une place ici même.",
+    first: `Personne n’a encore sponsorisé le projet, c’est à vous de <em class="shine">briller</em>.`,
+    try: "Voyez ce que donne votre nom",
+    name: "Votre nom",
+    button: "Devenir le premier sponsor",
+  },
+
   about: {
     hello: "Salut, moi c’est Simon, et j’enseigne la programmation en C.",
     reason:
@@ -292,6 +307,15 @@ export default {
     desktop: "À propos de l’application de bureau",
   },
 
+  contact: {
+    title: "Dites bonjour",
+    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-moi, en français ou en anglais.",
+    program: "Exécutez ce code pour obtenir mon adresse e-mail.",
+    issues: `Pour un bug ou une idée, <a href="https://github.com/clover-notebook/website-ide/issues">ouvrez une issue sur GitHub</a>, où d’autres pourront aussi la trouver.`,
+    run: "Exécuter",
+    copy: "Copier",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["simplifié", "amélioré", "réimaginé", "libéré"],
@@ -299,6 +323,8 @@ export default {
     useLight: "Utiliser le thème clair",
     pause: "Arrêter les animations",
     play: "Lancer les animations",
+    copied: "Copié",
+    selected: "Sélectionné, il reste à copier",
     scenes: {
       logo: "Le logo",
       clover3d: "Trèfle en 3D",

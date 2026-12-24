@@ -12,29 +12,31 @@ python3 -m http.server --directory dist    # then open http://localhost:8000
 node --test
 ```
 
-| Path                               | What it holds                                          |
-| ---------------------------------- | ------------------------------------------------------ |
-| `pages/index.html`, `site/main.js` | The home page                                          |
-| `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                 | Why Clover Notebook exists, with an exercise to try    |
-| `pages/layout.html`                | The header, footer and head of all pages               |
-| `pages/redirect.js`                | Opens the visitor’s language on the first visit        |
-| `languages/`                       | Every text of the website, one file for each language  |
-| `site/language.js`                 | The language menu                                      |
-| `site/style.css`                   | The look of all pages                                  |
-| `site/page.js`                     | What all pages share: scenes, theme, speed and buttons |
-| `site/pictures.js`                 | The clips and pictures, in the theme that is shown     |
-| `site/ascii/scenes/`               | The ASCII animations, one module each                  |
-| `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
-| `site/ascii/led.js`                | The wave behind the words of a button                  |
-| `site/words.js`                    | The last word of the title, which changes              |
-| `site/slider.js`                   | The endless row of features, which can be dragged      |
-| `site/clips.js`                    | Loads a clip and reads how long it lasts               |
-| `site/tabs.js`                     | Tabs, for the editions and the library examples        |
-| `site/theme.js`                    | Light and dark: the system's, or the visitor's choice  |
-| `site/media/`                      | The clips as animated WebP, each with a still picture  |
-| `examples/clover-render/`          | The C project in the clips                             |
-| `examples/libraries/`              | The library examples on the page                       |
+| Path                                    | What it holds                                          |
+| --------------------------------------- | ------------------------------------------------------ |
+| `pages/index.html`, `site/main.js`      | The home page                                          |
+| `pages/get.html`                        | The Desktop and Website tabs, with their versions      |
+| `pages/story.html`                      | Why Clover Notebook exists, with an exercise to try    |
+| `pages/contact.html`, `site/contact.js` | How to get in touch, without an address for spam bots  |
+| `pages/layout.html`                     | The header, footer and head of all pages               |
+| `pages/redirect.js`                     | Opens the visitor’s language on the first visit        |
+| `languages/`                            | Every text of the website, one file for each language  |
+| `site/language.js`                      | The language menu                                      |
+| `site/style.css`                        | The look of all pages                                  |
+| `site/page.js`                          | What all pages share: scenes, theme, speed and buttons |
+| `site/pictures.js`                      | The clips and pictures, in the theme that is shown     |
+| `site/ascii/scenes/`                    | The ASCII animations, one module each                  |
+| `site/ascii/stage.js`                   | Plays scenes in an element, only while it is on screen |
+| `site/ascii/sponsor.js`                 | The sponsor's place, which shows any name              |
+| `site/ascii/led.js`                     | The wave behind the words of a button                  |
+| `site/words.js`                         | The last word of the title, which changes              |
+| `site/slider.js`                        | The endless row of features, which can be dragged      |
+| `site/clips.js`                         | Loads a clip and reads how long it lasts               |
+| `site/tabs.js`                          | Tabs, for the editions and the library examples        |
+| `site/theme.js`                         | Light and dark: the system's, or the visitor's choice  |
+| `site/media/`                           | The clips as animated WebP, each with a still picture  |
+| `examples/clover-render/`               | The C project in the clips                             |
+| `examples/libraries/`                   | The library examples on the page                       |
 
 **Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
 
@@ -47,6 +49,10 @@ node --test
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
+
+**Set up sponsoring:** there is no sponsor yet, so the section with the id `sponsor` in `pages/index.html` invites the first one. Its button leads to `pages/contact.html`. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id.
+
+**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/contact.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 

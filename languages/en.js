@@ -17,6 +17,9 @@ export default {
     story: "The story of Clover Notebook",
     storyDescription:
       "Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises.",
+    contact: "Contact Clover Notebook",
+    contactDescription:
+      "Sponsor Clover Notebook, ask a question or just say hello.",
   },
 
   bar: {
@@ -216,6 +219,18 @@ export default {
     note: `<span class="star">*</span> raylib and SDL3 are subsets: they cover a part of their 2D functions in the browser. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Read the documentation of every library</a>`,
   },
 
+  sponsor: {
+    frame: "sponsor #1",
+    custom:
+      "Your place can be made for your brand: ASCII art that shows who you are and what you do.",
+    title: "Your name could grow here",
+    text: "Clover Notebook is free for everyone. Sponsors help pay for the website and everything that keeps it growing, and get a place right here.",
+    first: `No one has sponsored the project yet, it’s your time to <em class="shine">shine</em>.`,
+    try: "See your name in it",
+    name: "Your name",
+    button: "Become the first sponsor",
+  },
+
   about: {
     hello: "Hey, I’m Simon, and I teach C programming.",
     reason:
@@ -289,6 +304,15 @@ export default {
     desktop: "About the desktop app",
   },
 
+  contact: {
+    title: "Say hello",
+    text: "Would you like to sponsor Clover Notebook, or do you have a question? Write to me, in English or in French.",
+    program: "Run this code to get my email address.",
+    issues: `For a bug or an idea, <a href="https://github.com/clover-notebook/website-ide/issues">open an issue on GitHub</a>, where others can find it too.`,
+    run: "Run",
+    copy: "Copy",
+  },
+
   // What the scripts show.
   script: {
     // They take turns with the last word of `hero.title`.
@@ -297,6 +321,8 @@ export default {
     useLight: "Use the light theme",
     pause: "Pause motion",
     play: "Play motion",
+    copied: "Copied",
+    selected: "Selected, now copy it",
     // The names of the ASCII animations, by the names of their files.
     scenes: {
       logo: "The logo",

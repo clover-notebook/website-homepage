@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook の物語",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+    contact: "Clover Notebook へのお問い合わせ",
+    contactDescription:
+      "Clover Notebook のスポンサーになる、質問する、あるいは気軽にあいさつを。",
   },
 
   bar: {
@@ -206,6 +209,18 @@ export default {
     note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">すべてのライブラリのドキュメントを読む</a>`,
   },
 
+  sponsor: {
+    frame: "スポンサー #1",
+    custom:
+      "スペースはあなたのブランドに合わせて作れます。あなたらしさや活動を伝える ASCII アートです。",
+    title: "ここにあなたの名前が育つかも",
+    text: "Clover Notebook は誰でも無料で使えます。スポンサーは、サイトの運営と成長に必要な費用を支え、ここに名前を載せることができます。",
+    first: `まだ誰もこのプロジェクトのスポンサーになっていません。<em class="shine">輝く</em>のはあなたです。`,
+    try: "あなたの名前で試す",
+    name: "あなたの名前",
+    button: "最初のスポンサーになる",
+  },
+
   about: {
     hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
     reason:
@@ -279,6 +294,15 @@ export default {
     desktop: "デスクトップアプリについて",
   },
 
+  contact: {
+    title: "お気軽にどうぞ",
+    text: "Clover Notebook のスポンサーになりたい方、質問のある方は、英語かフランス語でご連絡ください。",
+    program: "このコードを実行すると、私のメールアドレスが表示されます。",
+    issues: `不具合やアイデアは、ほかの人も見られるように <a href="https://github.com/clover-notebook/website-ide/issues">GitHub の Issue</a> でお知らせください。`,
+    run: "実行",
+    copy: "コピー",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["シンプルに。", "もっと快適に。", "再構築。", "もっと自由に。"],
@@ -286,6 +310,8 @@ export default {
     useLight: "ライトテーマを使う",
     pause: "アニメーションを止める",
     play: "アニメーションを再生",
+    copied: "コピーしました",
+    selected: "選択しました。コピーしてください",
     scenes: {
       logo: "ロゴ",
       clover3d: "3D クローバー",
