@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
-import { scenes } from "../site/ascii/scenes.js";
+import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import { renderPages } from "../build.js";
 import { languages } from "../languages/index.js";
 
@@ -202,6 +202,14 @@ test("every scene is listed and has a name", () => {
     Object.keys(languages.en.script.scenes).sort(),
     Object.keys(scenes).sort(),
   );
+});
+
+test("each scene plays in one of the two large spaces of the home page", () => {
+  assert.deepEqual(
+    [...topScenes, ...lowerScenes].sort(),
+    Object.keys(scenes).sort(),
+  );
+  assert.ok(Math.abs(topScenes.length - lowerScenes.length) <= 5);
 });
 
 // Node has no canvas. A drawing without any filled cell takes its place, so

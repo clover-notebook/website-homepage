@@ -47,7 +47,7 @@ node --test
 
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
 
-**Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
+**Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play in the space further down instead, add it to `lowerScenes` in the same file. No animation plays in both. Scenes only say how bright each character is, so they need no canvas code.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 

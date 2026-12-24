@@ -36,6 +36,7 @@ import { waves } from "./scenes/waves.js";
 // for people who avoid motion, and create(grid, random), which prepares a
 // random version and returns a function that draws one moment.
 // To add one, write a module like these, list it here and name it in languages/.
+// The top of the home page then plays it, unless it is in `lowerScenes` too.
 export const scenes = {
   logo,
   clover3d,
@@ -71,3 +72,27 @@ export const scenes = {
   network,
   search,
 };
+
+// The home page has two large animations, and none plays in both. These are for
+// the lower one. What the footer below it plays stays out of this list.
+export const lowerScenes = [
+  "night",
+  "butterfly",
+  "tree",
+  "falling",
+  "flower",
+  "bird",
+  "chip",
+  "koi",
+  "ladybug",
+  "bonsai",
+  "balloon",
+  "coffee",
+  "donut",
+  "network",
+  "search",
+];
+
+export const topScenes = Object.keys(scenes).filter(
+  (id) => !lowerScenes.includes(id),
+);
