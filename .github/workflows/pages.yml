@@ -22,11 +22,12 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+      - run: node build.js
       - name: Package the page
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: dist
 
   publish:
     needs: test

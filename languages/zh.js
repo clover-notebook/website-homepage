@@ -1,0 +1,308 @@
+export default {
+  locale: "zh-CN",
+  name: "中文",
+  direction: "ltr",
+
+  meta: {
+    home: "Clover Notebook",
+    homeDescription:
+      "Clover Notebook 是一款免费、开源的 C 语言 IDE，直接在浏览器中运行。编写 C 代码，用 Clang 编译并查看运行结果，无需安装任何东西。",
+    homeShort: "一款在浏览器中运行的免费开源 C 语言 IDE。",
+    get: "获取 Clover Notebook",
+    getDescription:
+      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
+    story: "Clover Notebook 的故事",
+    storyDescription:
+      "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+  },
+
+  bar: {
+    skip: "跳到正文",
+    toTop: "Clover Notebook，回到页面顶部",
+    toHome: "Clover Notebook，首页",
+    pages: "页面",
+    introduction: "简介",
+    features: "功能",
+    libraries: "库",
+    why: "为什么？",
+    language: "语言",
+    start: "开始编程",
+  },
+
+  foot: {
+    license: "MIT 许可证",
+    top: "回到顶部",
+  },
+
+  hero: {
+    title: "编写 C/C++，在浏览器中直接运行",
+    text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
+    download: "下载",
+    speed: "动画速度",
+    slowest: "最慢的动画",
+    slower: "较慢的动画",
+    normal: "正常速度",
+    next: "下一个动画",
+  },
+
+  how: {
+    title: "从源代码到屏幕，全在你自己的电脑上",
+    write: "你来写 C",
+    writeText:
+      "打开一个文件、整个项目或一个笔记本。Clover Notebook 会补全名称、显示函数签名，并能跳转到定义。",
+    writeImage: "编辑器中的 C 代码。光标下方的列表正在补全名称 norm。",
+    compile: "完整的 C 编译器，只有 29 MB",
+    compileText:
+      "点击“运行”，你的代码就会在页面中变成真正的 WebAssembly 程序。编译器只需下载一次，之后随时可用。",
+    compileImage: "Clover Notebook 正在编译一个 C 文件。",
+    result: "程序就在代码旁边运行",
+    resultText:
+      "它可以输出文字、请求输入、读取你的文件，显示图表、图片和 2D 图形，还能播放声音。",
+    resultImage: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
+  },
+
+  get: {
+    title: "获取 Clover Notebook",
+    frameDesktop: "桌面",
+    frameWebsite: "网站",
+    desktop: `桌面应用 <span class="tag">即将推出</span>`,
+    desktopText:
+      "为你的电脑打造的独立应用，用 Rust 编写，用来完成浏览器做不到的事。目前还没有发布日期。",
+    follow: "在 GitHub 上关注",
+    more: "了解更多",
+    website: `网站 <span class="tag now">现已可用</span>`,
+    websiteText:
+      "完整的 IDE，支持当前版本的 Chrome、Edge 和 Firefox。始终保持最新，无需安装。",
+    versions: "版本与详情",
+    install:
+      "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
+    copy: `<strong>保留自己的副本：</strong>下载 <a href="get.html#website">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
+  },
+
+  features: {
+    title: "Clover Notebook 能做什么",
+    notebook: "为 C 准备的笔记本",
+    notebookText:
+      "把文字、C 代码和结果写在同一个文档里，一段一段地运行。改一个数字，再运行那个单元格，图表就会随之变化。",
+    notebookCells:
+      "<strong>单元格共享变量，</strong>因此你可以在已运行的内容上继续。",
+    notebookCharts:
+      "<strong>图表、图片和声音</strong>会出现在生成它们的代码下方。",
+    notebookFile:
+      "<strong>一个文件</strong>保存文字、代码和图表，随时可以分享。",
+    notebookImage:
+      "一个笔记本，包含文字、一个 C 单元格和一张画着六株三叶草的图表。修改一个数字后，单元格再次运行，叶子变多了。",
+    steps: "一步一步跟踪程序",
+    stepsText: "向前或向后回放一次运行，查看调用栈和每个变量的值。",
+    stepsImage:
+      "可视化工具正在回放一个递归阶乘。当前行、调用栈和变量随每一步变化。",
+    project: "运行包含许多文件的项目",
+    projectText:
+      "在包含 <code>main</code> 的文件上点击“运行”。Clover Notebook 会找到程序需要的其他 <code>.c</code> 文件并完成链接。这里，150 行 C 代码画出了草地里唯一的幸运四叶草。",
+    projectImage:
+      "一个包含多个文件的 C 项目。点击“运行”后完成编译，代码旁边出现三叶草图案。",
+  },
+
+  more: {
+    title: "还有更多",
+    list: "功能",
+    historyName: "历史记录",
+    errorsName: "错误",
+    coverageName: "覆盖率",
+    renameName: "重命名",
+    terminalName: "终端",
+    librariesName: "库",
+    filesName: "文件",
+    themesName: "主题",
+    githubText:
+      "打开仓库、编辑并提交，全程不用离开页面。你还可以获取更改并解决冲突。",
+    githubImage:
+      "打开一个 GitHub 仓库。编辑之后写下提交信息，文件被提交到 main。",
+    history: "历史记录",
+    historyText:
+      "文件的每次更改都会列出。点击一下即可恢复早先的版本，而当前版本仍留在列表中。",
+    historyImage:
+      "代码中的一个颜色被修改。在“历史记录”面板中点击较早的一行，颜色就恢复了。",
+    errors: "清晰的错误信息",
+    errorsText: "Clang 的提示会显示在对应的代码行上，往往还附带修复方法。",
+    errorsImage:
+      "一行代码中的名称拼写错误，旁边出现了错误信息。改正名称后，程序开始运行。",
+    coverage: "代码覆盖率",
+    coverageText:
+      "看看哪些行运行过、运行了多少次，以及测试漏掉了哪些行。同一个“运行”菜单里还有性能分析器。",
+    coverageImage: "以覆盖率模式运行后，运行过的行为绿色，从未运行的行为红色。",
+    rename: "处处重命名",
+    renameText:
+      "在名称上按 F2。在真正更改之前，你会看到所有相关文件中每一处将要更改的地方。",
+    renameImage:
+      "正在重命名一个函数。更改之前，一个窗口列出了它在三个文件中的六处使用。",
+    terminal: "可以移动的终端",
+    terminalText:
+      "回答程序提出的问题，然后把终端停靠在一边、让它浮动，或者移到第二块屏幕上。",
+    terminalImage: "程序在终端中询问名字。随后终端移到右侧，并浮在代码上方。",
+    libraries: "一键添加库",
+    librariesText: "搜索列表并添加 include。每个库都有示例和文档。",
+    librariesImage:
+      "在“库”面板中搜索 SQLite。点击一下，就把它的 include 加入文件。",
+    markdown: "与 GitHub 一样的 Markdown",
+    markdownText: "预览公式、图表和表格，并把结果保存为 PDF。",
+    markdownImage:
+      "一个包含公式、图表和表格的 Markdown 文件，随后是它的源文本。",
+    files: "多种文件类型",
+    filesText:
+      "CSV 以表格打开，JSON 以树形打开。PDF 和图片也能打开，其他任何文件都会显示其字节内容。",
+    filesImage: "依次显示 CSV 表格、JSON 树、图片和二进制文件的字节。",
+    themes: "九种主题",
+    themesText:
+      "它们只是预设。每种颜色都可以更改，让 Clover Notebook 完全变成你想要的样子。",
+    themesImage: "同一个项目依次以九种主题显示。",
+  },
+
+  custom: {
+    title: "你的 C，由你做主",
+    text: "就像桌面应用一样，几乎一切都可以由你设置。",
+    standard: "从 C90 到 C17，任你选择",
+    standardText:
+      "选择 C90、C99、C11 或 C17，可带或不带 GNU 扩展，随时都能切换。",
+    build: "你的构建",
+    buildText: "选择优化级别、警告、程序参数，以及程序最长可以运行多久。",
+    workspace: "你的工作区",
+    workspaceText:
+      "移动终端，更改每种颜色和文字大小，或用 JavaScript 添加你自己的扩展。",
+  },
+
+  private: {
+    title: "你的代码留在你手中",
+    text: "程序在你的浏览器中编译和运行，文件也会在你输入时保存在那里。Clover Notebook 构建过一次程序后，就能离线使用。",
+    github:
+      "只有当你连接自己的 GitHub 账号，通过私有仓库同步工作区或向自己的项目提交代码时，代码才会离开你的电脑。",
+  },
+
+  libraries: {
+    title: "20 多个库，已经就绪",
+    text: `SQLite、raylib<a class="star" href="#subset" aria-label="关于 raylib 的说明">*</a>、SDL<a class="star" href="#subset" aria-label="关于 SDL3 的说明">*</a>、神经网络：写下 <code>#include</code>，点击“运行”即可。无需安装或链接，一切都在浏览器中运行。`,
+    examples: "库的示例",
+    part: "其 2D 函数的一部分",
+    sqlite: "数据库",
+    sqliteImage: "终端列出三种植物，按叶子数量从少到多排列。",
+    raylib: "2D 游戏与绘图",
+    raylibImage: "一条由圆点绘成的蓝绿色四叶曲线。",
+    sdl: "2D 图形",
+    sdlImage: "二十根绿色的柱子，高度构成一道波浪。",
+    kann: "神经网络",
+    kannImage: "神经网络答案的图表，构成一颗心。",
+    miniaudio: "声音与音效",
+    miniaudioImage: "一个播放器，声音名为“Four notes with an echo”。",
+    stb: "图片",
+    stbImage: "三叶草图案，右半部分是只有四种灰度的版画效果。",
+    games: "游戏与界面",
+    gamesText: "microui 用于窗口和按钮，raymath 用于向量和矩阵",
+    signals: "信号与音乐",
+    signalsText: "KISS FFT 用于频率分析，TinySoundFont 用于乐器和 MIDI",
+    data: "数据与测试",
+    dataText: "cJSON，stb_ds 用于数组和哈希表，Unity 用于单元测试",
+    own: "专为 Clover Notebook 编写",
+    ownText: "小巧的头文件，用来显示图表、图片和声音，或计算统计数据",
+    note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">阅读每个库的文档</a>`,
+  },
+
+  about: {
+    hello: "嘿，我是 Simon，教 C 语言编程。",
+    reason:
+      "每天教 C 语言，要找到一套适合所有人、在任何电脑上都能用的环境，不管电脑性能强不强，还真有点头疼。这就是我做 Clover Notebook 的原因。",
+    ai: "先说明一下：整个项目是我借助 AI 工具（也就是 Claude 和 ChatGPT）完成的。对一个独立开发者来说，这么大的项目真的很疯狂。不过希望这不会让你打消使用它的念头。",
+    use: "它很适合学习，也适合做你自己的项目、参加挑战，什么都行。它不只是用来学习的：你可以像使用任何 IDE 一样使用它。我自己的 C 项目也是这么做的。",
+    free: "它完全免费、开源，采用 MIT 许可证，所以你想怎么用都可以。如果你想帮忙，非常欢迎！",
+    more: "更多关于我为什么做它",
+    ide: "在线 IDE",
+    libraries: "C 语言库及其文档",
+    page: "本页面及其 ASCII 动画",
+    issues: "Issues",
+    issuesText: "报告错误或提出想法",
+    credits: `它使用了 Clang 和 LLVM、WASI libc、CodeMirror、React、Lucide 等项目。它们的许可证见<a href="https://ide.clover-notebook.net/third-party/notices.txt">第三方声明</a>。`,
+  },
+
+  editions: {
+    list: "版本类型",
+    desktop: "<strong>桌面</strong> 即将推出",
+    website: "<strong>网站</strong> 现已可用",
+    version: "版本",
+    app: "独立的应用",
+    appText:
+      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如线程和直接访问你的电脑。",
+    none: "暂无",
+    noDate: "目前还没有发布日期。有了第一个版本之后，你就可以在这里选择。",
+    until: "在那之前",
+    untilText:
+      "你可以把网站安装为应用。在 Chrome 或 Edge 中打开 Clover Notebook，点击地址栏中的安装按钮。它会有自己的窗口和图标。",
+    online: "完整的 IDE，就在你的浏览器中",
+    latest: "最新版，在线",
+    first: "0.2.0，2026 年 12 月 23 日",
+    onlineText:
+      "始终是最新版本，无需安装，也无需账号。支持当前版本的 Chrome、Edge 和 Firefox。",
+    firstText:
+      "第一个发布版本，35 MB 的 ZIP 文件。它永远不变，所以你随时可以回来使用。解压后，在它的文件夹中启动一个小型 Web 服务器：",
+    firstOpen:
+      "然后打开 <code>http://localhost:8000</code>。使用 GitHub 登录仅在官方网站上可用。",
+    download: "下载 0.2.0",
+    inside: "这个版本的内容",
+    expect: "使用须知",
+    run: "<strong>首次运行：</strong>编译器只下载一次，约 29 MB。之后离线也能构建。",
+    install:
+      "<strong>作为应用：</strong>在 Chrome 或 Edge 中，点击地址栏的安装按钮，它就有了自己的窗口。",
+    files:
+      "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
+    limits: "<strong>浏览器的限制：</strong>不支持线程、信号和直接访问硬件。",
+  },
+
+  story: {
+    title: "我为什么做 Clover Notebook",
+    text: "我教 C 语言编程，每天都要为此使用很多软件。有一天我想：要是能把所有东西放在一处，在任何电脑上都能用，那该多好。",
+    notebook: "为什么有笔记本",
+    notebookText:
+      "一个笔记本可以把题目、待补全的代码和检查都放在同一个文件里。这就是我做它的原因：你可以为别人编写练习，也可以自学。",
+    exercise: `这一个可以直接试用：<a href="{{root}}exercise.ccnb" download>下载练习</a>，然后在 Clover Notebook 中打开。`,
+    exerciseImage:
+      "一个带练习的笔记本。补全一个函数，点击“全部运行”后，下面的三项检查都显示正确。",
+    learning: "学习仍然值得",
+    learningText:
+      "如今，我们其实不太需要手写大型项目了。但我仍然觉得学习编程非常有意思，而一个小小的笔记本就是很好的起点。",
+    developer: "一名开发者，加上 AI",
+    developerText:
+      "到目前为止只有我一个人。Claude 和 ChatGPT 是让一个人也能做出完整 IDE 的工具，而我用它来完成自己的 C 语言挑战。",
+    next: "接下来",
+    nextText:
+      "一个用 Rust 编写的桌面应用将与网站并存。它用来完成浏览器做不到的事。",
+    desktop: "关于桌面应用",
+  },
+
+  script: {
+    useDark: "使用深色主题",
+    useLight: "使用浅色主题",
+    pause: "暂停动画",
+    play: "播放动画",
+    scenes: {
+      logo: "标志",
+      clover3d: "3D 四叶草",
+      butterfly: "蝴蝶",
+      flower: "花",
+      dandelion: "蒲公英",
+      fern: "蕨类",
+      bird: "纸鸟",
+      globe: "Hello, world",
+      chip: "处理器",
+      tunnel: "代码隧道",
+      tree: "递归",
+      rain: "代码雨",
+      title: "Clover Notebook",
+      night: "萤火虫",
+      gears: "齿轮",
+      terminal: "终端",
+      sorting: "快速排序",
+      waves: "波浪",
+      vines: "植物",
+      falling: "飘落的三叶草",
+      meadow: "山丘",
+    },
+  },
+};

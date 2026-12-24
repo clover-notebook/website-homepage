@@ -95,7 +95,6 @@ const strokeFor = (angle) =>
   strokes[((Math.round(angle / (Math.PI / 4)) % 4) + 4) % 4];
 
 export const vines = {
-  name: "Plants",
   seconds: 12,
   still: 7,
   create(grid, random) {

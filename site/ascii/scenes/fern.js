@@ -5,7 +5,6 @@ const pairs = 12;
 
 // A young fern unrolls, and its leaves open from the bottom up.
 export const fern = {
-  name: "Fern",
   seconds: 12,
   still: 8,
   create(grid, random) {

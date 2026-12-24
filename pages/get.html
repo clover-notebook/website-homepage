@@ -1,0 +1,118 @@
+<main id="main">
+  <section class="band" id="top">
+    <h1>{{get.title}}</h1>
+    <div class="editions" role="tablist" aria-label="{{editions.list}}">
+      <button
+        type="button"
+        role="tab"
+        id="tab-desktop"
+        aria-controls="desktop"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        {{editions.desktop}}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-website"
+        aria-controls="website"
+        aria-selected="true"
+      >
+        {{editions.website}}
+      </button>
+    </div>
+
+    <div
+      role="tabpanel"
+      class="edition"
+      id="desktop"
+      aria-labelledby="tab-desktop"
+      hidden
+    >
+      <div class="edition-main">
+        <div>
+          <h2>{{editions.app}}</h2>
+          <p>{{editions.appText}}</p>
+          <label class="version"
+            >{{editions.version}}
+            <select disabled>
+              <option>{{editions.none}}</option>
+            </select></label
+          >
+          <p>{{editions.noDate}}</p>
+          <p>
+            <a class="button quiet" href="https://github.com/clover-notebook"
+              ><svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+                  fill="currentColor"
+                /></svg
+              >{{get.follow}}</a
+            >
+          </p>
+        </div>
+        <div class="stage" data-stage="desktop"></div>
+      </div>
+      <h2>{{editions.until}}</h2>
+      <p>{{editions.untilText}}</p>
+    </div>
+
+    <div
+      role="tabpanel"
+      class="edition"
+      id="website"
+      aria-labelledby="tab-website"
+    >
+      <div class="edition-main">
+        <div>
+          <h2>{{editions.online}}</h2>
+          <label class="version"
+            >{{editions.version}}
+            <select id="version">
+              <option value="online">{{editions.latest}}</option>
+              <option value="v0-2-0">{{editions.first}}</option>
+            </select></label
+          >
+          <div data-version="online">
+            <p>{{editions.onlineText}}</p>
+            <p>
+              <a class="button open" href="{{ide}}"
+                ><span>{{bar.start}}</span></a
+              >
+            </p>
+          </div>
+          <div data-version="v0-2-0" hidden>
+            <p>{{editions.firstText}}</p>
+            <pre><code>python3 -m http.server</code></pre>
+            <p>{{editions.firstOpen}}</p>
+            <p>
+              <a
+                class="button"
+                href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
+                >{{editions.download}}</a
+              >
+              <a
+                href="https://github.com/clover-notebook/website-ide/releases/tag/v0.2.0"
+                >{{editions.inside}}</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="stage" data-stage="website"></div>
+      </div>
+      <h2>{{editions.expect}}</h2>
+      <ul class="know-list">
+        <li>{{editions.run}}</li>
+        <li>{{editions.install}}</li>
+        <li>{{editions.files}}</li>
+        <li>{{editions.limits}}</li>
+      </ul>
+    </div>
+  </section>
+</main>

@@ -1,3 +1,5 @@
+import { arrows } from "./direction.js";
+
 /** Shows one panel at a time. Arrow keys move between the tabs. */
 export function createTabs(list) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
@@ -14,7 +16,8 @@ export function createTabs(list) {
   tabs.forEach((tab, i) => {
     tab.onclick = () => select(tab);
     tab.onkeydown = (event) => {
-      const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[
+      const { ArrowLeft, ArrowRight } = arrows;
+      const by = { ArrowUp: -1, ArrowDown: 1, ArrowLeft, ArrowRight }[
         event.key
       ];
       if (!by) return;

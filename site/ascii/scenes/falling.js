@@ -4,7 +4,6 @@ import { band, clamp, smooth } from "../math.js";
 // Clovers drift down and tumble at different distances. Each one flashes when
 // its face catches the light.
 export const falling = {
-  name: "Falling clovers",
   seconds: 10,
   still: 3,
   create(grid, random) {

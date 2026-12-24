@@ -8,7 +8,6 @@ const positions = [0, 102, 220, 322, 412, 510, 628, 746];
 // The name in large letters. It condenses out of falling characters, and then
 // ripples like cloth while light runs over it.
 export const title = {
-  name: "Clover Notebook",
   seconds: 10,
   still: 4,
   create(grid) {
