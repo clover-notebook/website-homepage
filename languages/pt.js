@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "Escreva C/C++ e execute no seu navegador",
+    title: "C/C++, reinventado",
     text: "O Clover Notebook é um ambiente de desenvolvimento C/C++ completo em uma página web: editor, compilador Clang, terminal, notebooks e mais de 20 bibliotecas. É gratuito e de código aberto, sem instalação e sem conta.",
     download: "Baixar",
     speed: "Velocidade das animações",
