@@ -331,6 +331,10 @@ button:hover {
   text-decoration: none;
   white-space: nowrap;
 }
+/* The fonts of this page may lack the letters of other languages. */
+.languages :is([lang|="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) {
+  font-family: system-ui, sans-serif;
+}
 .languages a:hover {
   background: var(--quiet);
 }

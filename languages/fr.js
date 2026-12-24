@@ -1,3 +1,4 @@
+// The spaces before : ? ! and » are ones that never break.
 export default {
   locale: "fr",
   name: "Français",
@@ -14,7 +15,7 @@ export default {
       "Utilisez Clover Notebook en ligne, installez-le depuis votre navigateur ou téléchargez une version. Une application de bureau est à venir.",
     story: "L’histoire de Clover Notebook",
     storyDescription:
-      "Pourquoi un professeur de C crée Clover Notebook : tous les outils au même endroit, et des notebooks pour les exercices.",
+      "Pourquoi un professeur de C crée Clover Notebook : tous les outils au même endroit, et des notebooks pour les exercices.",
   },
 
   bar: {
@@ -25,7 +26,7 @@ export default {
     introduction: "Introduction",
     features: "Fonctionnalités",
     libraries: "Bibliothèques",
-    why: "Pourquoi ?",
+    why: "Pourquoi ?",
     language: "Langue",
     start: "Coder",
   },
@@ -36,8 +37,8 @@ export default {
   },
 
   hero: {
-    title: "Écrivez du C/C++ et lancez-le dans votre navigateur",
-    text: "Clover Notebook est un environnement de développement C/C++ complet dans une page web : éditeur, compilateur Clang, terminal, notebooks et plus de 20 bibliothèques. Il est gratuit et open source, sans installation ni compte.",
+    title: "Écrivez et lancez du C/C++ dans votre navigateur",
+    text: "Clover Notebook est un environnement de développement C/C++ complet dans une page web : éditeur, compilateur Clang, terminal, notebooks et plus de 20 bibliothèques. Il est gratuit et open source, sans installation ni compte.",
     download: "Télécharger",
     speed: "Vitesse des animations",
     slowest: "Animations très lentes",
@@ -61,7 +62,7 @@ export default {
     resultText:
       "Il peut afficher du texte, demander une saisie, lire vos fichiers, montrer des graphiques, des images et des dessins 2D, ou jouer du son.",
     resultImage:
-      "Le résultat du programme à côté du code : un motif de trèfles à trois feuilles, avec un trèfle à quatre feuilles lumineux.",
+      "Le résultat du programme à côté du code : un motif de trèfles à trois feuilles, avec un trèfle à quatre feuilles lumineux.",
   },
 
   get: {
@@ -78,8 +79,8 @@ export default {
       "L’IDE complet dans les versions actuelles de Chrome, Edge et Firefox. Il est toujours à jour, sans rien installer.",
     versions: "Versions et détails",
     install:
-      "<strong>Installer le site comme application :</strong> ouvrez-le dans Chrome ou Edge et utilisez le bouton d’installation de la barre d’adresse. Il a alors sa propre fenêtre et fonctionne hors ligne après la première compilation.",
-    copy: `<strong>Garder votre propre copie :</strong> téléchargez la <a href="get.html#website">version 0.2</a>, un ZIP de 35 Mo, et hébergez-la vous-même. Elle ne change jamais, même quand le site évolue.`,
+      "<strong>Installer le site comme application :</strong> ouvrez-le dans Chrome ou Edge et utilisez le bouton d’installation de la barre d’adresse. Il a alors sa propre fenêtre et fonctionne hors ligne après la première compilation.",
+    copy: `<strong>Garder votre propre copie :</strong> téléchargez la <a href="get.html#website">version 0.2</a>, un ZIP de 35 Mo, et hébergez-la vous-même. Elle ne change jamais, même quand le site évolue.`,
   },
 
   features: {
@@ -88,7 +89,7 @@ export default {
     notebookText:
       "Réunissez du texte, du C et des résultats dans un seul document, et exécutez-le morceau par morceau. Changez un nombre, relancez la cellule, et le graphique suit.",
     notebookCells:
-      "<strong>Les cellules partagent leurs variables :</strong> vous continuez à partir de ce qui a déjà tourné.",
+      "<strong>Les cellules partagent leurs variables :</strong> vous continuez à partir de ce qui a déjà tourné.",
     notebookCharts:
       "<strong>Graphiques, images et sons</strong> apparaissent sous le code qui les a créés.",
     notebookFile:
@@ -164,7 +165,7 @@ export default {
       "Un tableau CSV, un arbre JSON, une image et les octets d’un fichier binaire, l’un après l’autre.",
     themes: "Neuf thèmes",
     themesText:
-      "Ce ne sont que des points de départ. Chaque couleur se change : donnez à Clover Notebook exactement l’apparence que vous voulez.",
+      "Ce ne sont que des points de départ. Chaque couleur se change : donnez à Clover Notebook exactement l’apparence que vous voulez.",
     themesImage: "Le même projet dans neuf thèmes, l’un après l’autre.",
   },
 
@@ -191,7 +192,7 @@ export default {
 
   libraries: {
     title: "Plus de 20 bibliothèques, déjà là",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Note sur raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Note sur SDL3">*</a>, réseaux de neurones : écrivez le <code>#include</code> et appuyez sur Exécuter. Il n’y a rien à installer ni à lier, et tout tourne dans le navigateur.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Note sur raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Note sur SDL3">*</a>, réseaux de neurones : écrivez le <code>#include</code> et appuyez sur Exécuter. Il n’y a rien à installer ni à lier, et tout tourne dans le navigateur.`,
     examples: "Exemples de bibliothèques",
     part: "Une partie de ses fonctions 2D",
     sqlite: "Une base de données",
@@ -205,7 +206,7 @@ export default {
     kann: "Réseaux de neurones",
     kannImage: "Un graphique des réponses du réseau. Elles forment un cœur.",
     miniaudio: "Sons et effets",
-    miniaudioImage: "Un lecteur avec le son « Four notes with an echo ».",
+    miniaudioImage: "Un lecteur avec le son « Four notes with an echo ».",
     stb: "Images",
     stbImage:
       "Un motif de trèfles. Sa moitié droite est une estampe en quatre nuances de gris.",
@@ -221,16 +222,16 @@ export default {
     own: "Créées pour Clover Notebook",
     ownText:
       "De petits en-têtes qui montrent des graphiques, des images et des sons, ou calculent des statistiques",
-    note: `<span class="star">*</span> raylib et SDL3 sont des sous-ensembles : une partie de leurs fonctions 2D est disponible dans le navigateur. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Lire la documentation de chaque bibliothèque</a>`,
+    note: `<span class="star">*</span> raylib et SDL3 sont des sous-ensembles : une partie de leurs fonctions 2D est disponible dans le navigateur. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Lire la documentation de chaque bibliothèque</a>`,
   },
 
   about: {
     hello: "Salut, moi c’est Simon, et j’enseigne la programmation en C.",
     reason:
       "Quand on enseigne le C tous les jours, c’est un peu la galère de trouver une configuration qui marche pour tout le monde, sur tous les ordinateurs, puissants ou non. C’est ce qui m’a poussé à créer Clover Notebook.",
-    ai: "Je préfère prévenir : j’ai utilisé des outils d’IA (Claude et ChatGPT) pour construire tout ce projet. Un projet de cette taille, c’est vraiment de la folie pour un développeur seul. Mais j’espère que ça ne vous empêchera pas de l’utiliser.",
-    use: "Il peut être vraiment utile pour apprendre, pour vos propres projets, pour des défis, pour tout. Il ne sert pas qu’à apprendre : vous pouvez l’utiliser comme n’importe quel IDE. C’est ce que je fais aussi, pour mes propres projets en C.",
-    free: "Il est entièrement gratuit et open source, sous licence MIT, alors faites-en ce que vous voulez. Et si vous voulez aider, vous êtes les bienvenus !",
+    ai: "Je préfère prévenir : j’ai utilisé des outils d’IA (Claude et ChatGPT) pour construire tout ce projet. Un projet de cette taille, c’est vraiment de la folie pour un développeur seul. Mais j’espère que ça ne vous empêchera pas de l’utiliser.",
+    use: "Il peut être vraiment utile pour apprendre, pour vos propres projets, pour des défis, pour tout. Il ne sert pas qu’à apprendre : vous pouvez l’utiliser comme n’importe quel IDE. C’est ce que je fais aussi, pour mes propres projets en C.",
+    free: "Il est entièrement gratuit et open source, sous licence MIT, alors faites-en ce que vous voulez. Et si vous voulez aider, vous êtes les bienvenus !",
     more: "Pourquoi je l’ai créé, plus en détail",
     ide: "L’IDE en ligne",
     libraries: "Les bibliothèques C et leur documentation",
@@ -260,28 +261,28 @@ export default {
     onlineText:
       "Toujours la version la plus récente, sans installation ni compte. Elle fonctionne dans les versions actuelles de Chrome, Edge et Firefox.",
     firstText:
-      "La première version publiée, un ZIP de 35 Mo. Elle ne change jamais, vous pouvez donc y revenir. Décompressez-la, puis lancez un petit serveur web dans son dossier :",
+      "La première version publiée, un ZIP de 35 Mo. Elle ne change jamais, vous pouvez donc y revenir. Décompressez-la, puis lancez un petit serveur web dans son dossier :",
     firstOpen:
       "Ouvrez ensuite <code>http://localhost:8000</code>. La connexion avec GitHub ne fonctionne que sur le site officiel.",
     download: "Télécharger 0.2.0",
     inside: "Contenu de cette version",
     expect: "À quoi s’attendre",
-    run: "<strong>Première exécution :</strong> le compilateur se télécharge une fois, environ 29 Mo. Ensuite, la compilation marche aussi hors ligne.",
+    run: "<strong>Première exécution :</strong> le compilateur se télécharge une fois, environ 29 Mo. Ensuite, la compilation marche aussi hors ligne.",
     install:
-      "<strong>En application :</strong> dans Chrome ou Edge, le bouton d’installation de la barre d’adresse lui donne sa propre fenêtre.",
+      "<strong>En application :</strong> dans Chrome ou Edge, le bouton d’installation de la barre d’adresse lui donne sa propre fenêtre.",
     files:
       "<strong>Vos fichiers</strong> restent dans votre navigateur. Exportez un ZIP ou connectez GitHub pour en garder une copie ailleurs.",
     limits:
-      "<strong>Limites du navigateur :</strong> les threads, les signaux et l’accès direct au matériel ne sont pas disponibles.",
+      "<strong>Limites du navigateur :</strong> les threads, les signaux et l’accès direct au matériel ne sont pas disponibles.",
   },
 
   story: {
     title: "Pourquoi j’ai créé Clover Notebook",
-    text: "J’enseigne la programmation en C, et j’utilise beaucoup de logiciels pour ça tous les jours. Un jour, je me suis dit : ce serait génial de tout avoir au même endroit, sur n’importe quel ordinateur.",
+    text: "J’enseigne la programmation en C, et j’utilise beaucoup de logiciels pour ça tous les jours. Un jour, je me suis dit : ce serait génial de tout avoir au même endroit, sur n’importe quel ordinateur.",
     notebook: "Pourquoi il y a un notebook",
     notebookText:
-      "Un notebook peut contenir la question, le code à compléter et la vérification, le tout dans un seul fichier. C’est pour ça que je l’ai créé : vous pouvez écrire des exercices pour les autres, ou apprendre par vous-même.",
-    exercise: `Celui-ci est prêt à essayer : <a href="{{root}}exercise.ccnb" download>téléchargez l’exercice</a> et ouvrez-le dans Clover Notebook.`,
+      "Un notebook peut contenir la question, le code à compléter et la vérification, le tout dans un seul fichier. C’est pour ça que je l’ai créé : vous pouvez écrire des exercices pour les autres, ou apprendre par vous-même.",
+    exercise: `Celui-ci est prêt à essayer : <a href="{{root}}exercise.ccnb" download>téléchargez l’exercice</a> et ouvrez-le dans Clover Notebook.`,
     exerciseImage:
       "Un notebook avec un exercice. Une fonction est complétée, et après Tout exécuter, les trois vérifications en dessous indiquent que c’est correct.",
     learning: "Apprendre en vaut toujours la peine",
