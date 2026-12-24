@@ -4,9 +4,10 @@ The page at [clover-notebook.net](https://clover-notebook.net/) that presents Cl
 
 ## Work on it
 
-It is plain HTML, CSS and JavaScript, with no packages. `build.js` puts the texts of each language into the pages and writes everything into `dist/`.
+It is plain HTML, CSS and JavaScript. `build.js` puts the texts of each language into the pages and writes everything into `dist/`. The only package, `marked`, reads the Markdown of the documentation during the build.
 
 ```sh
+npm ci
 node build.js                              # with Node.js 24
 python3 -m http.server --directory dist    # then open http://localhost:8000
 node --test
@@ -17,6 +18,11 @@ node --test
 | `pages/index.html`, `site/main.js` | The home page                                          |
 | `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
 | `pages/story.html`                 | Why Clover Notebook exists, with an exercise to try    |
+| `pages/docs.html`                  | The list of all libraries and functions                |
+| `pages/docs-library.html`          | The documentation of one library                       |
+| `docs/`                            | Makes those pages from the Markdown of the libraries   |
+| `docs/copy/`                       | That Markdown, copied. Never edit it here.             |
+| `site/docs.js`                     | The search and the copy buttons of the documentation   |
 | `pages/layout.html`                | The header, footer and head of all pages               |
 | `pages/redirect.js`                | Opens the visitor’s language on the first visit        |
 | `languages/`                       | Every text of the website, one file for each language  |
@@ -46,6 +52,10 @@ node --test
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
+
+**Update the documentation:** it is written in the repositories of the libraries, [clover-libraries](https://github.com/clover-notebook/clover-libraries) and [web-ide-libraries](https://github.com/clover-notebook/web-ide-libraries). Change it there, then run `node docs/update.js`, which copies the newest version and records its commit. To try a branch first, run `node docs/update.js clover-libraries=name-of-the-branch`. A new library also needs a line in `docs/pages.js`. The reference is in English in every language.
+
+**What the documentation looks like in Markdown:** a title such as `# plot.h: Charts`, then a paragraph that says what the library does. Tables whose first column links to a function (``[`plot`](#plot)``) or shows its declaration fill the list of functions. Every C program with a `main` gets a **Try it** button, so an example must be complete. The button opens `https://ide.clover-notebook.net/#name=…&code=…`, with the program in base64url. A picture for each theme goes in `<picture>`, as on GitHub, and must be WebP.
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play in the space further down instead, add it to `lowerScenes` in the same file. No animation plays in both. Scenes only say how bright each character is, so they need no canvas code.
 

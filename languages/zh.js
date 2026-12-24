@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+    docs: "库文档 · Clover Notebook",
+    docsDescription:
+      "为 Clover Notebook 编写的 C 库的每个函数，配有可在浏览器中运行的完整示例。",
   },
 
   bar: {
@@ -24,6 +27,7 @@ export default {
     introduction: "简介",
     features: "功能",
     libraries: "库",
+    docs: "文档",
     why: "为什么？",
     language: "语言",
     start: "开始编程",
@@ -195,7 +199,28 @@ export default {
     dataText: "cJSON，stb_ds 用于数组和哈希表，Unity 用于单元测试",
     own: "专为 Clover Notebook 编写",
     ownText: "小巧的头文件，用来显示图表、图片和声音，或计算统计数据",
-    note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">阅读每个库的文档</a>`,
+    note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
+  },
+
+  docs: {
+    title: "库文档",
+    text: "每个函数都用完整的程序来讲解。点击<strong>试一试</strong>，即可在在线 IDE 中打开程序，然后运行并修改它。",
+    search: "查找函数",
+    none: "没有这个名称的函数。",
+    own: "专为 Clover Notebook 编写",
+    ownText:
+      "小巧的开源 C 库。它们已内置在 IDE 中，在其他任何 C 或 C++ 程序里也同样可用。",
+    browser: "浏览器中的 raylib 和 SDL3",
+    browserText: "IDE 自带这两个库的精简版本。以下是目前可用的函数。",
+    others: "IDE 中的其他库",
+    othersText: "它们由各自的作者提供文档。每个链接都会打开官方页面。",
+    standard: "标准 C",
+    list: "库",
+    english: "参考内容以英文撰写。",
+    source: "在 GitHub 上编辑此页",
+    try: "试一试",
+    tryTitle: "在 Clover Notebook 中打开此程序",
+    read: "阅读文档",
   },
 
   about: {
@@ -276,6 +301,8 @@ export default {
     useLight: "使用浅色主题",
     pause: "暂停动画",
     play: "播放动画",
+    copy: "复制",
+    copied: "已复制",
     scenes: {
       logo: "标志",
       clover3d: "3D 四叶草",

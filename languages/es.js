@@ -14,6 +14,9 @@ export default {
     story: "La historia de Clover Notebook",
     storyDescription:
       "Por qué un profesor de C crea Clover Notebook: todas las herramientas en un solo lugar, y notebooks para los ejercicios.",
+    docs: "Documentación de las bibliotecas · Clover Notebook",
+    docsDescription:
+      "Cada función de las bibliotecas de C hechas para Clover Notebook, explicada con ejemplos completos que puedes ejecutar en el navegador.",
   },
 
   bar: {
@@ -24,6 +27,7 @@ export default {
     introduction: "Introducción",
     features: "Funciones",
     libraries: "Bibliotecas",
+    docs: "Documentación",
     why: "¿Por qué?",
     language: "Idioma",
     start: "Programar",
@@ -214,7 +218,30 @@ export default {
     own: "Hechas para Clover Notebook",
     ownText:
       "Pequeñas cabeceras que muestran gráficos, imágenes y sonidos, o calculan estadísticas",
-    note: `<span class="star">*</span> raylib y SDL3 son subconjuntos: cubren una parte de sus funciones 2D en el navegador. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Lee la documentación de cada biblioteca</a>`,
+    note: `<span class="star">*</span> raylib y SDL3 son subconjuntos: cubren una parte de sus funciones 2D en el navegador. <a href="docs/">Lee la documentación de cada biblioteca</a>`,
+  },
+
+  docs: {
+    title: "Documentación de las bibliotecas",
+    text: "Cada función, explicada con programas completos. Pulsa <strong>Probar</strong> para abrir uno en el IDE en línea; luego ejecútalo y cámbialo.",
+    search: "Buscar una función",
+    none: "Ninguna función tiene ese nombre.",
+    own: "Hechas para Clover Notebook",
+    ownText:
+      "Pequeñas bibliotecas de C de código abierto. Vienen incluidas en el IDE y funcionan igual en cualquier otro programa de C o C++.",
+    browser: "raylib y SDL3 en el navegador",
+    browserText:
+      "El IDE tiene sus propias versiones pequeñas de estas dos bibliotecas. Estas son las funciones disponibles hoy.",
+    others: "Otras bibliotecas del IDE",
+    othersText:
+      "Las documentan sus autores. Cada enlace abre las páginas oficiales.",
+    standard: "C estándar",
+    list: "Bibliotecas",
+    english: "La referencia está escrita en inglés.",
+    source: "Editar esta página en GitHub",
+    try: "Probar",
+    tryTitle: "Abrir este programa en Clover Notebook",
+    read: "Leer la documentación",
   },
 
   about: {
@@ -297,6 +324,8 @@ export default {
     useLight: "Usar el tema claro",
     pause: "Pausar las animaciones",
     play: "Reanudar las animaciones",
+    copy: "Copiar",
+    copied: "Copiado",
     scenes: {
       logo: "El logo",
       clover3d: "Trébol en 3D",

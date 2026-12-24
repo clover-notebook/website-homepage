@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {{redirect}}
     <title>{{title}}</title>
-    <meta
-      name="description"
-      content="{{description}}"
-    />
+    <meta name="description" content="{{description}}" />
     <meta
       name="theme-color"
       content="#fcfdfe"
@@ -36,10 +33,7 @@
     {{alternates}}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{{title}}" />
-    <meta
-      property="og:description"
-      content="{{summary}}"
-    />
+    <meta property="og:description" content="{{summary}}" />
     <meta property="og:url" content="{{address}}" />
     <meta
       property="og:image"
@@ -57,7 +51,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="{{root}}style.css" />
-    <script type="application/json" id="texts">{{scriptTexts}}</script>
+    <script type="application/json" id="texts">
+      {{scriptTexts}}
+    </script>
     <script type="module" src="{{root}}{{scriptFile}}"></script>
   </head>
   <body>
@@ -92,10 +88,14 @@
         <a href="{{home}}#how">{{bar.introduction}}</a>
         <a href="{{home}}#features">{{bar.features}}</a>
         <a href="{{home}}#libraries">{{bar.libraries}}</a>
-        <a href="story.html"{{storyCurrent}}>{{bar.why}}</a>
+        <a href="{{base}}docs/" {{docsCurrent}}>{{bar.docs}}</a>
+        <a href="{{base}}story.html" {{storyCurrent}}>{{bar.why}}</a>
       </nav>
       <details class="languages">
-        <summary aria-label="{{bar.language}}: {{name}}" title="{{bar.language}}">
+        <summary
+          aria-label="{{bar.language}}: {{name}}"
+          title="{{bar.language}}"
+        >
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
             <path
               d="M2 10h16M10 2a8 8 0 0 1 0 16 8 8 0 0 1 0-16c-5 4.5-5 11.5 0 16 5-4.5 5-11.5 0-16"
@@ -124,7 +124,7 @@
           <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
         </svg>
       </button>
-      <a class="button open" href="get.html#website"
+      <a class="button open" href="{{base}}get.html#website"
         ><span>{{bar.start}}</span></a
       >
     </header>
@@ -135,6 +135,7 @@
       <div class="stage" data-stage="footer"></div>
       <div class="foot">
         <span>© <span id="years">2026</span> Clover Notebook</span>
+        <a href="{{base}}docs/">{{bar.docs}}</a>
         <a href="https://github.com/clover-notebook">GitHub</a>
         <a
           href="https://github.com/clover-notebook/website-ide/blob/main/LICENSE"

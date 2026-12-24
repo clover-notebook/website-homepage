@@ -36,6 +36,11 @@ const stages = {
     cell: large,
     fade: beside,
   },
+  docs: {
+    order: shuffle(["search", "notebook", "sorting"]),
+    cell: large,
+    fade: beside,
+  },
   desktop: { order: ["gears"], cell: small },
   website: { order: ["globe"], cell: small },
   footer: {
