@@ -48,7 +48,7 @@ node --test
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
 
-**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The pictures of the three steps (`step-…`) are 1120 × 840 and need no stills. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
 **Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 

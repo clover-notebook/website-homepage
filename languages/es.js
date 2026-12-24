@@ -46,20 +46,17 @@ export default {
   },
 
   how: {
-    title: "Del código a la pantalla, en tu propio ordenador",
-    write: "Tú escribes C",
-    writeText:
-      "Abre un archivo, un proyecto entero o un notebook. Clover Notebook completa nombres, muestra firmas y salta a las definiciones.",
-    writeImage:
-      "Código C en el editor. Una lista bajo el cursor completa el nombre norm.",
-    compile: "Todo un compilador de C en 29 MB",
-    compileText:
-      "Pulsa Ejecutar y tu código se convierte en un verdadero programa WebAssembly, en la misma página. El compilador se descarga una sola vez, y desde entonces está listo.",
-    compileImage: "Un archivo C mientras Clover Notebook lo compila.",
-    result: "El programa se ejecuta junto a tu código",
-    resultText:
-      "Puede escribir texto, pedir datos, leer tus archivos, mostrar gráficos, imágenes y dibujos 2D, o reproducir sonido.",
-    resultImage:
+    title: "Todo está listo",
+    install: "Nada que instalar",
+    installText:
+      "Todo un compilador de C en 29 MB y más de 20 bibliotecas, ya configurados.",
+    offline: "Con y sin conexión",
+    offlineText:
+      "Después de tu primera compilación, sigue funcionando sin internet.",
+    where: "Hoy en la web, pronto en el escritorio",
+    whereText:
+      "Úsalo ya en tu navegador. La aplicación de escritorio está en camino.",
+    image:
       "El resultado del programa junto al código: un patrón de tréboles de tres hojas con un brillante trébol de cuatro hojas.",
   },
 
