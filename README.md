@@ -25,7 +25,7 @@ node --test
 | `site/page.js`                     | What all pages share: scenes, theme, speed and buttons |
 | `site/pictures.js`                 | The clips and pictures, in the theme that is shown     |
 | `site/ascii/scenes/`               | The ASCII animations, one module each                  |
-| `site/ascii/forms.js`               | Round shapes for scenes, lit and turned in space       |
+| `site/ascii/forms.js`              | Round shapes for scenes, lit and turned in space       |
 | `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
 | `site/ascii/led.js`                | The wave behind the words of a button                  |
 | `site/words.js`                    | The last word of the title, which changes              |
