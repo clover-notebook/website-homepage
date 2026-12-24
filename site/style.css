@@ -412,24 +412,143 @@ button:hover {
 /* All words of the title lie on each other, so the longest one gives the place
    its size and nothing moves when they change. */
 .word {
+  position: relative;
   display: inline-grid;
 }
 .word > * {
   grid-area: 1 / 1;
+  justify-self: start;
+}
+/* Not visibility, which would hide the first word from screen readers too. */
+.word > :not(.shown, .caret, .completions) {
+  opacity: 0;
+}
+.word > .shown {
+  position: relative;
+  isolation: isolate;
+}
+/* The selection, which grows over the word. */
+.word > .shown::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -0.03em;
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  scale: 0 1;
+  transform-origin: left;
+}
+:root:dir(rtl) .word > .shown::before {
+  transform-origin: right;
+}
+.word > .selected::before {
+  scale: 1;
+  transition: scale 0.4s ease-out;
+}
+.caret {
+  width: 0.05em;
+  height: 1em;
+  align-self: center;
+  margin-inline-start: 0.03em;
+  background: var(--accent);
+  animation: caret 1.2s step-end infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* It opens beside the word and upwards, away from the text that people read. */
+.completions {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(100% + 0.35em);
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--soft);
+  background: var(--page);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  font: clamp(15px, 0.78vw, 20px) / 1.87 var(--mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 6px;
   transition:
-    opacity 0.5s,
-    translate 0.5s;
+    opacity 0.18s,
+    translate 0.18s,
+    visibility 0.18s;
 }
-.word > .next {
-  opacity: 0;
-  translate: 0 0.4em;
+.completions.open {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
 }
-.word > .gone {
-  opacity: 0;
-  translate: 0 -0.4em;
+.completions > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 8px 10px;
+  border-radius: 5px;
 }
-:root.still .word > * {
-  transition: none;
+.completions > ::before {
+  content: "C";
+  flex: none;
+  width: 1.5em;
+  border-radius: 4px;
+  color: var(--accent);
+  background: var(--quiet);
+  font: 700 0.8em / 1.5 var(--mono);
+  text-align: center;
+}
+.completions > ::after {
+  content: "Tab";
+  margin-inline-start: auto;
+  padding: 0 5px;
+  border: 1px solid var(--frame);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 0.74em / 1.45 var(--mono);
+  visibility: hidden;
+}
+.completions > .chosen {
+  color: var(--text);
+  background: var(--quiet);
+}
+.completions > .chosen::before {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.completions > .chosen::after {
+  visibility: visible;
+}
+/* These titles have no room beside the word. */
+:root:is(:lang(zh), :lang(ar)) .completions {
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 0;
+}
+@media (max-width: 899px) {
+  /* The list then takes its height from the whole text, so it is above both
+     lines of a title. Without an inline inset it starts where the word does. */
+  :root:not(:lang(zh), :lang(ar)) .word {
+    position: static;
+  }
+  :root:not(:lang(zh), :lang(ar)) .completions {
+    inset-block-end: calc(100% + 8px);
+    inset-inline-start: auto;
+  }
+}
+:root.still .caret {
+  animation: none;
+}
+:root.still .completions {
+  display: none;
+}
+:root.still .word > .shown::before {
+  content: none;
 }
 .hero-text p {
   margin-top: 1.3em;
