@@ -28,7 +28,7 @@ node --test
 | `site/ascii/forms.js`              | Round shapes for scenes, lit and turned in space       |
 | `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
 | `site/ascii/led.js`                | The wave behind the words of a button                  |
-| `site/words.js`                    | The last word of the title, which changes              |
+| `site/words.js`                    | The last word of the title, edited like code           |
 | `site/slider.js`                   | The endless row of features, which can be dragged      |
 | `site/clips.js`                    | Loads a clip and reads how long it lasts               |
 | `site/tabs.js`                     | Tabs, for the editions and the library examples        |
@@ -41,7 +41,7 @@ node --test
 
 **Change a text:** pages hold names such as `{{hero.title}}`, and `languages/en.js` holds the English text. Change it in the other languages too. The tests find a missing text, link or tag, but not a translation that has become outdated.
 
-**Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks.
+**Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks. `site/words.js` shows the change like code completion in the IDE, and its first lines hold the times.
 
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
