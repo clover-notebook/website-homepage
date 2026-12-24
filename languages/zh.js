@@ -37,7 +37,7 @@ export default {
   },
 
   hero: {
-    title: "编写 C/C++，在浏览器中直接运行",
+    title: "重新定义 C/C++",
     text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
     download: "下载",
     speed: "动画速度",

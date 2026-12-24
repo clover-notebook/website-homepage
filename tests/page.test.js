@@ -65,6 +65,19 @@ const tagsIn = (page) =>
     )
     .sort();
 
+test("C/C++ is never split across two lines", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const texts = page
+      .slice(page.indexOf("<body"))
+      .replace(/ class="together"/g, "");
+    assert.equal(
+      texts.split("C/C++").length,
+      texts.split("<span>C/C++</span>").length,
+      path,
+    );
+  }
+});
+
 for (const [language, texts] of Object.entries(languages)) {
   test(`${language} has every text`, () => {
     assert.deepEqual(namesIn(texts), namesIn(languages.en));

@@ -402,6 +402,9 @@ button:hover {
   inset-block: 0;
   inset-inline: 38% 0;
 }
+.together {
+  white-space: nowrap;
+}
 .hero-text {
   position: relative;
   max-width: min(42%, 860px);

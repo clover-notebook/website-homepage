@@ -57,6 +57,20 @@ function fill(template, texts) {
   });
 }
 
+/** Keeps C/C++ in the texts on one line. Firefox would split it before the ++. */
+function keepTogether(page) {
+  const body = page.indexOf("<body");
+  return (
+    page.slice(0, body) +
+    page
+      .slice(body)
+      .replace(
+        /(<[^>]*>)|C\/C\+\+/g,
+        (found, tag) => tag ?? `<span class="together">${found}</span>`,
+      )
+  );
+}
+
 function languageLinks(current, page, root) {
   return Object.entries(languages)
     .map(([language, { locale, name, direction }]) => {
@@ -91,7 +105,7 @@ function render(language, page) {
   const { texts: names, script } = pages[page];
   const root = language === "en" ? "" : "../";
   const home = page === "index.html";
-  return fill(read("layout.html"), {
+  const filled = fill(read("layout.html"), {
     ...texts,
     root,
     main: read(page),
@@ -112,6 +126,7 @@ function render(language, page) {
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
+  return keepTogether(filled);
 }
 
 /** Every page of the website, by its path in dist/. */
