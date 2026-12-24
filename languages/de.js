@@ -172,7 +172,7 @@ export default {
       "Bestimm die Optimierung, die Warnungen, die Argumente des Programms und wie lange es laufen darf.",
     workspace: "Dein Arbeitsbereich",
     workspaceText:
-      "Verschieb das Terminal, ändere jede Farbe und die Textgröße, oder füg eine eigene Erweiterung in JavaScript hinzu.",
+      "Verschieb das Terminal und ändere jede Farbe und die Textgröße.",
   },
 
   private: {

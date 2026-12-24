@@ -173,7 +173,7 @@ export default {
       "Choose the optimization, the warnings, the program’s arguments and how long it may run.",
     workspace: "Your workspace",
     workspaceText:
-      "Move the terminal, change every color and the size of the text, or add your own extension in JavaScript.",
+      "Move the terminal, and change every color and the size of the text.",
   },
 
   private: {

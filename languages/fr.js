@@ -174,7 +174,7 @@ export default {
       "Choisissez l’optimisation, les avertissements, les arguments du programme et sa durée d’exécution maximale.",
     workspace: "Votre espace de travail",
     workspaceText:
-      "Déplacez le terminal, changez chaque couleur et la taille du texte, ou ajoutez votre propre extension en JavaScript.",
+      "Déplacez le terminal, changez chaque couleur et la taille du texte.",
   },
 
   private: {
