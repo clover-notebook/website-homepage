@@ -109,8 +109,9 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   function step(now) {
     request = requestAnimationFrame(step);
     if (now < due - 2) return;
-    // After a pause, continue where it was.
-    time += Math.min(0.1, (now - last) / 1000) * motion.speed;
+    // After a pause, continue where it was. The first frame can carry a time
+    // from just before the stage was ready.
+    time += clamp((now - last) / 1000, 0, 0.1) * motion.speed;
     last = now;
     if (time >= scene().seconds && order.length > 1) next();
     const start = performance.now();
