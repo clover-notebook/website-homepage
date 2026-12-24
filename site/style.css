@@ -820,7 +820,17 @@ pre .n {
   color: var(--text);
 }
 .ways h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6em;
   margin: 14px 14px 0;
+}
+.release {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0;
 }
 .ways p {
   margin-inline: 14px;

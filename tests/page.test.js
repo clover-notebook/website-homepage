@@ -138,6 +138,12 @@ test("a chosen language wins over the one of the browser", () => {
   assert.equal(open({ languages: ["fr"], blocked: true, from }), undefined);
 });
 
+test("the home page shows the newest version", () => {
+  const newest = pages["get.html"].match(/<option value="v[^>]*>([\d.]+)/)[1];
+  const shown = html.match(/class="release"[\s\S]*?v([\d.]+)</)[1];
+  assert.equal(shown, newest);
+});
+
 test("the examples on the page are the ones in the repository", () => {
   const panels = html.matchAll(/id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g);
   const shown = [...panels].map(([, name, code]) => [
