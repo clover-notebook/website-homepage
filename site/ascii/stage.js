@@ -27,7 +27,7 @@ function edges({ columns, rows }, fade) {
     const y = (Math.floor(i / columns) + 0.5) / rows;
     let shown = 1;
     if (fade.includes("left")) shown = Math.min(shown, x / 0.3);
-    if (fade.includes("right")) shown = Math.min(shown, (1 - x) / 0.12);
+    if (fade.includes("right")) shown = Math.min(shown, (1 - x) / 0.3);
     if (fade.includes("top")) shown = Math.min(shown, y / 0.16);
     if (fade.includes("bottom")) shown = Math.min(shown, (1 - y) / 0.22);
     return clamp(shown);
@@ -62,8 +62,9 @@ function settle({ light }, edge, shown) {
 }
 
 /**
- * `order` lists the scenes to play in a loop, each as its id or itself. `cell` is the width of a character
- * in CSS pixels for a width of the element. `onScene` gets each scene it shows.
+ * `order` lists the scenes to play in a loop, each as its id or itself. `cell`
+ * is the width of a character in CSS pixels for a width of the element.
+ * `onScene` gets the id of each scene it shows.
  */
 export function createStage(element, { order, cell, fade = "", onScene }) {
   const canvas = document.createElement("canvas");
@@ -80,16 +81,14 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   let last = 0;
   let due = 0;
 
-  const scene = () => {
-    const next = order[turn % order.length];
-    return scenes[next] ?? next;
-  };
+  const id = () => order[turn % order.length];
+  const scene = () => scenes[id()] ?? id();
   function prepare() {
     paint = createPainter(canvas, glow, grid, size, scale, theme.look);
   }
   function open() {
     draw = scene().create(grid, randomFrom(seed + turn));
-    onScene?.(scene());
+    onScene?.(id());
   }
   function frame() {
     if (!grid) return;

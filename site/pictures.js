@@ -11,11 +11,11 @@ const playing = new Map();
 export const fileOf = (name, end = "") => {
   // The clip about themes shows all of them.
   const light = theme.name === "light" && name !== "themes" ? "-light" : "";
-  return `media/${name}${light}${end}.webp`;
+  return new URL(`media/${name}${light}${end}.webp`, import.meta.url).href;
 };
 function show(image, file) {
   if (image.src.startsWith("blob:")) URL.revokeObjectURL(image.src);
-  if (image.getAttribute("src") !== file) image.src = file;
+  if (image.src !== file) image.src = file;
 }
 
 // Clips in a row take turns. `front` is the only one of them that plays.

@@ -1,0 +1,32 @@
+<main id="main">
+  <section class="band split contact" id="top">
+    <div>
+      <h1>{{contact.title}}</h1>
+      <p>{{contact.text}}</p>
+      <p>{{contact.program}}</p>
+      <p class="note">{{contact.issues}}</p>
+    </div>
+    <div data-frame="contact.c">
+      <pre
+        tabindex="0"
+      ><code id="contact-code"><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const char</i> *who = <i class="s">"contact"</i>;
+    <i class="k">const char</i> *where = <i class="s">"clover-notebook.net"</i>;
+    printf(<i class="s">"%s%c%s\n"</i>, who, <i class="n">64</i>, where);
+}</code></pre>
+      <p class="actions">
+        <button type="button" class="button" id="contact-run">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M6 3.5v17L20 12z" fill="currentColor" /></svg
+          >{{contact.run}}
+        </button>
+      </p>
+      <p class="contact-answer" id="contact-answer" hidden>
+        <a id="contact-address" dir="ltr"></a>
+        <button type="button" id="contact-copy">{{contact.copy}}</button>
+      </p>
+    </div>
+  </section>
+</main>

@@ -5,7 +5,6 @@ import { flat } from "../snippet.js";
 
 // C code rains down. Where it hits the clover, the clover lights up.
 export const rain = {
-  name: "Code rain",
   seconds: 11,
   still: 5,
   create(grid, random) {

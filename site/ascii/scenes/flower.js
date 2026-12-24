@@ -17,7 +17,6 @@ function petalDepth(along, across, wide) {
 
 // A flower opens on its stem and sways in the wind.
 export const flower = {
-  name: "Flower",
   seconds: 11,
   still: 6,
   create(grid, random) {

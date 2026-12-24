@@ -1,4 +1,5 @@
 import { motion } from "./ascii/stage.js";
+import { arrows } from "./direction.js";
 
 const smooth = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 // Pixels a pointer may move before a press becomes a drag.
@@ -16,6 +17,7 @@ export function createSlider({ list, names, onChange }) {
   // How far the row has moved, in slides. It keeps growing past the last one.
   let position = 0;
   let current = 0;
+  // From one slide to the next, in pixels. Negative when they go to the left.
   let step = 0;
   let animation = 0;
 
@@ -67,7 +69,7 @@ export function createSlider({ list, names, onChange }) {
 
   names.forEach((name, i) => (name.onclick = () => show(i)));
   list.addEventListener("keydown", (event) => {
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const by = arrows[event.key];
     if (!by) return;
     event.preventDefault();
     show(current + by);
@@ -105,7 +107,8 @@ export function createSlider({ list, names, onChange }) {
     if (!moved) return;
     list.classList.remove("dragged");
     // A quick throw or a fifth of a slide is enough to reach the next one.
-    const thrown = event.timeStamp - last.time < 80 ? -speed * 0.4 : 0;
+    const thrown =
+      event.timeStamp - last.time < 80 ? -speed * Math.sign(step) * 0.4 : 0;
     const way = position - from + thrown;
     const start = Math.round(from);
     let target = Math.round(position);

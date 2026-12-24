@@ -8,7 +8,6 @@ const pace = 0.35;
 
 // A flight through a tunnel whose walls are C code, toward a clover.
 export const tunnel = {
-  name: "Source tunnel",
   seconds: 14,
   still: 8.5,
   create(grid, random) {

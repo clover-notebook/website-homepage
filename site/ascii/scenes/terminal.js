@@ -35,7 +35,6 @@ const tones = lines.map((line) => {
 
 // A terminal in which a program is written, built and run.
 export const terminal = {
-  name: "Terminal",
   seconds: 15,
   still: 11,
   create(grid) {

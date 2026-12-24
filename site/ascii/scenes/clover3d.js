@@ -60,7 +60,6 @@ function surface(spacing) {
 }
 
 export const clover3d = {
-  name: "3D clover",
   seconds: 11,
   still: 2.2,
   create(grid, random) {

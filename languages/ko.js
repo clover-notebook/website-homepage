@@ -1,0 +1,345 @@
+export default {
+  locale: "ko",
+  name: "한국어",
+  direction: "ltr",
+
+  meta: {
+    home: "Clover Notebook",
+    homeDescription:
+      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C IDE입니다. C를 작성하고 Clang으로 컴파일해 바로 실행해 보세요. 설치할 것이 없습니다.",
+    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C IDE.",
+    get: "Clover Notebook 받기",
+    getDescription:
+      "Clover Notebook을 온라인으로 사용하거나, 브라우저에서 설치하거나, 원하는 버전을 내려받으세요. 데스크톱 앱도 나올 예정입니다.",
+    story: "Clover Notebook 이야기",
+    storyDescription:
+      "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    contact: "Clover Notebook 문의",
+    contactDescription:
+      "Clover Notebook을 후원하거나, 질문하거나, 가볍게 인사해 보세요.",
+  },
+
+  bar: {
+    skip: "본문으로 건너뛰기",
+    toTop: "Clover Notebook, 페이지 맨 위로",
+    toHome: "Clover Notebook, 홈페이지",
+    pages: "페이지",
+    introduction: "소개",
+    features: "기능",
+    libraries: "라이브러리",
+    why: "왜?",
+    language: "언어",
+    start: "코딩 시작",
+  },
+
+  foot: {
+    license: "MIT 라이선스",
+    top: "맨 위로",
+  },
+
+  hero: {
+    title: "C/C++를 작성하고 브라우저에서 실행하세요",
+    text: "Clover Notebook은 웹 페이지에서 쓰는 완전한 C/C++ 개발 환경입니다. 편집기, Clang 컴파일러, 터미널, 노트북, 20개가 넘는 라이브러리를 갖추었습니다. 무료 오픈 소스이며, 설치도 계정도 필요 없습니다.",
+    download: "다운로드",
+    speed: "애니메이션 속도",
+    slowest: "가장 느린 애니메이션",
+    slower: "느린 애니메이션",
+    normal: "보통 속도",
+    next: "다음 애니메이션",
+  },
+
+  how: {
+    title: "소스에서 화면까지, 내 컴퓨터에서",
+    write: "C를 작성합니다",
+    writeText:
+      "파일, 프로젝트 전체 또는 노트북을 여세요. Clover Notebook이 이름을 완성하고, 시그니처를 보여 주고, 정의로 이동합니다.",
+    writeImage:
+      "편집기의 C 코드. 커서 아래 목록이 이름 norm을 완성하고 있습니다.",
+    compile: "29MB에 담긴 완전한 C 컴파일러",
+    compileText:
+      "실행을 누르면 코드가 페이지 안에서 진짜 WebAssembly 프로그램이 됩니다. 컴파일러는 한 번만 내려받으면 그다음부터 언제든 준비되어 있습니다.",
+    compileImage: "Clover Notebook이 컴파일하고 있는 C 파일.",
+    result: "프로그램은 코드 옆에서 실행됩니다",
+    resultText:
+      "글자를 출력하고, 입력을 받고, 파일을 읽고, 차트와 그림, 2D 그래픽을 보여 주거나 소리를 재생할 수 있습니다.",
+    resultImage:
+      "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
+  },
+
+  get: {
+    title: "Clover Notebook 받기",
+    frameDesktop: "데스크톱",
+    frameWebsite: "웹사이트",
+    desktop: `데스크톱 앱 <span class="tag">출시 예정</span>`,
+    desktopText:
+      "브라우저가 할 수 없는 일을 위해 Rust로 만드는 컴퓨터용 독립 앱입니다. 아직 정해진 날짜는 없습니다.",
+    follow: "GitHub에서 지켜보기",
+    more: "자세히 보기",
+    website: `웹사이트 <span class="tag now">사용 가능</span>`,
+    websiteText:
+      "Chrome, Edge, Firefox 최신 버전에서 쓰는 완전한 IDE입니다. 항상 최신 상태이며 설치할 것이 없습니다.",
+    versions: "버전 및 자세한 정보",
+    install:
+      "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
+    copy: `<strong>나만의 사본 보관하기:</strong> <a href="get.html#website">버전 0.2</a>를 35MB ZIP 파일로 내려받아 직접 호스팅하세요. 웹사이트가 바뀌어도 이 버전은 바뀌지 않습니다.`,
+  },
+
+  features: {
+    title: "Clover Notebook으로 할 수 있는 일",
+    notebook: "C를 위한 노트북",
+    notebookText:
+      "글, C 코드, 결과를 한 문서에 담고 조금씩 실행하세요. 숫자를 바꾸고 그 셀을 다시 실행하면 차트도 따라 바뀝니다.",
+    notebookCells:
+      "<strong>셀은 변수를 공유하므로</strong> 이미 실행한 내용에 이어서 작업할 수 있습니다.",
+    notebookCharts:
+      "<strong>차트, 그림, 소리</strong>는 그것을 만든 코드 아래에 나타납니다.",
+    notebookFile:
+      "<strong>파일 하나</strong>에 글, 코드, 차트가 모두 담겨 바로 공유할 수 있습니다.",
+    notebookImage:
+      "글, C 셀, 클로버 여섯 개의 차트가 있는 노트북. 숫자를 바꾸고 셀을 다시 실행하자 클로버 잎이 늘어납니다.",
+    steps: "프로그램을 한 단계씩 따라가기",
+    stepsText:
+      "실행 과정을 앞뒤로 재생하면서 호출 스택과 모든 변수의 값을 확인하세요.",
+    stepsImage:
+      "시각화 도구가 재귀 팩토리얼을 재생합니다. 단계마다 현재 줄, 호출 스택, 변수가 바뀝니다.",
+    project: "파일이 많은 프로젝트 실행하기",
+    projectText:
+      "<code>main</code>이 있는 파일에서 실행을 누르세요. Clover Notebook이 프로그램에 필요한 다른 <code>.c</code> 파일을 찾아 링크합니다. 여기서는 C 코드 150줄이 들판에 단 하나뿐인 행운의 클로버를 그립니다.",
+    projectImage:
+      "파일이 여러 개인 C 프로젝트. 실행을 누르면 컴파일되고, 코드 옆에 클로버 무늬가 나타납니다.",
+  },
+
+  more: {
+    title: "아직 더 있습니다",
+    list: "기능",
+    historyName: "기록",
+    errorsName: "오류",
+    coverageName: "커버리지",
+    renameName: "이름 바꾸기",
+    terminalName: "터미널",
+    librariesName: "라이브러리",
+    filesName: "파일",
+    themesName: "테마",
+    githubText:
+      "페이지를 떠나지 않고 저장소를 열고, 편집하고, 커밋하세요. 변경 사항을 가져오고 충돌을 해결할 수도 있습니다.",
+    githubImage:
+      "GitHub 저장소가 열립니다. 편집한 뒤 커밋 메시지를 쓰고 파일을 main에 커밋합니다.",
+    history: "기록",
+    historyText:
+      "파일의 모든 변경이 목록에 남습니다. 클릭 한 번으로 이전 버전을 되살릴 수 있고, 현재 버전도 목록에 그대로 남습니다.",
+    historyImage:
+      "코드의 색을 바꿉니다. 기록 패널에서 이전 줄을 클릭하자 원래대로 돌아옵니다.",
+    errors: "명확한 오류",
+    errorsText:
+      "Clang의 메시지가 해당하는 줄에 나타나며, 해결 방법도 함께 나올 때가 많습니다.",
+    errorsImage:
+      "이름을 잘못 쓴 줄 옆에 오류 메시지가 나타납니다. 이름을 고치자 프로그램이 실행됩니다.",
+    coverage: "코드 커버리지",
+    coverageText:
+      "어떤 줄이 몇 번 실행되었고 어떤 줄을 테스트가 놓쳤는지 확인하세요. 프로파일러도 같은 실행 메뉴에 있습니다.",
+    coverageImage:
+      "커버리지와 함께 실행한 뒤, 실행된 줄은 초록색, 한 번도 실행되지 않은 줄은 빨간색입니다.",
+    rename: "모든 곳에서 이름 바꾸기",
+    renameText:
+      "이름 위에서 F2를 누르세요. 바뀌기 전에, 연결된 모든 파일에서 바뀔 곳을 전부 볼 수 있습니다.",
+    renameImage:
+      "함수 이름을 바꿉니다. 바뀌기 전에 창이 파일 세 개에서 쓰인 여섯 곳을 보여 줍니다.",
+    terminal: "움직이는 터미널",
+    terminalText:
+      "프로그램의 질문에 답한 다음, 터미널을 고정하거나, 띄우거나, 두 번째 화면으로 보내세요.",
+    terminalImage:
+      "프로그램이 터미널에서 이름을 묻습니다. 그다음 터미널이 오른쪽으로 옮겨 가 코드 위에 뜹니다.",
+    libraries: "클릭 한 번으로 라이브러리 추가",
+    librariesText:
+      "목록을 검색해 include를 추가하세요. 라이브러리마다 예제와 문서가 있습니다.",
+    librariesImage:
+      "라이브러리 패널에서 SQLite를 검색합니다. 클릭하면 파일에 include가 추가됩니다.",
+    markdown: "GitHub와 똑같은 Markdown",
+    markdownText: "수식, 다이어그램, 표를 미리 보고 결과를 PDF로 저장하세요.",
+    markdownImage: "수식, 다이어그램, 표가 있는 Markdown 파일과 그 원문.",
+    files: "다양한 파일 형식",
+    filesText:
+      "CSV는 표로, JSON은 트리로 열립니다. PDF와 이미지도 열리고, 그 밖의 파일은 바이트를 보여 줍니다.",
+    filesImage:
+      "CSV 표, JSON 트리, 그림, 이진 파일의 바이트가 차례로 나옵니다.",
+    themes: "아홉 가지 테마",
+    themesText:
+      "테마는 시작점일 뿐입니다. 모든 색을 바꿀 수 있으니 Clover Notebook을 원하는 모습 그대로 꾸며 보세요.",
+    themesImage: "같은 프로젝트를 아홉 가지 테마로 차례로 보여 줍니다.",
+  },
+
+  custom: {
+    title: "나만의 방식으로 쓰는 C",
+    text: "데스크톱 앱처럼 거의 모든 것을 직접 설정할 수 있습니다.",
+    standard: "C90부터 C17까지 모두",
+    standardText:
+      "C90, C99, C11, C17 중에서 고르고 GNU 확장도 켜거나 끌 수 있습니다. 언제든 바꾸세요.",
+    build: "내 빌드",
+    buildText: "최적화, 경고, 프로그램 인수, 최대 실행 시간을 선택하세요.",
+    workspace: "내 작업 공간",
+    workspaceText:
+      "터미널을 옮기고, 모든 색과 글자 크기를 바꾸고, JavaScript로 만든 나만의 확장을 추가하세요.",
+  },
+
+  private: {
+    title: "코드는 내 곁에 남습니다",
+    text: "프로그램은 브라우저에서 컴파일되고 실행되며, 파일도 입력하는 동안 그곳에 저장됩니다. 프로그램을 한 번 빌드하고 나면 Clover Notebook은 오프라인에서도 작동합니다.",
+    github:
+      "코드가 컴퓨터를 떠나는 것은 본인의 GitHub 계정을 연결해 비공개 저장소로 작업 공간을 동기화하거나 자신의 프로젝트에 커밋할 때뿐입니다.",
+  },
+
+  libraries: {
+    title: "20개가 넘는 라이브러리가 이미 준비되어 있습니다",
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="raylib 관련 참고">*</a>, SDL<a class="star" href="#subset" aria-label="SDL3 관련 참고">*</a>, 신경망까지. <code>#include</code>를 쓰고 실행을 누르세요. 설치하거나 링크할 것이 없고, 모두 브라우저에서 실행됩니다.`,
+    examples: "라이브러리 예제",
+    part: "2D 함수의 일부",
+    sqlite: "데이터베이스",
+    sqliteImage:
+      "터미널에 식물 세 가지가 잎이 적은 것부터 많은 것 순으로 나옵니다.",
+    raylib: "2D 게임과 그리기",
+    raylibImage: "원으로 그린 초록색과 파란색의 네 잎 곡선.",
+    sdl: "2D 그래픽",
+    sdlImage: "높이가 물결을 이루는 초록색 막대 스무 개.",
+    kann: "신경망",
+    kannImage: "신경망의 답을 나타낸 차트. 하트 모양을 이룹니다.",
+    miniaudio: "소리와 효과",
+    miniaudioImage: "‘Four notes with an echo’ 소리가 담긴 플레이어.",
+    stb: "그림",
+    stbImage: "클로버 무늬. 오른쪽 절반은 네 단계의 회색으로 된 판화입니다.",
+    games: "게임과 인터페이스",
+    gamesText: "창과 버튼을 위한 microui, 벡터와 행렬을 위한 raymath",
+    signals: "신호와 음악",
+    signalsText: "주파수를 위한 KISS FFT, 악기와 MIDI를 위한 TinySoundFont",
+    data: "데이터와 테스트",
+    dataText:
+      "cJSON, 배열과 해시 테이블을 위한 stb_ds, 단위 테스트를 위한 Unity",
+    own: "Clover Notebook을 위해 제작",
+    ownText: "차트, 그림, 소리를 보여 주거나 통계를 계산하는 작은 헤더",
+    note: `<span class="star">*</span> raylib과 SDL3는 일부만 지원합니다. 브라우저에서 2D 함수의 일부를 쓸 수 있습니다. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">모든 라이브러리의 문서 읽기</a>`,
+  },
+
+  sponsor: {
+    frame: "후원자 #1",
+    custom:
+      "이 자리는 브랜드에 맞게 꾸밀 수 있습니다. 당신이 누구이고 무엇을 하는지 보여 주는 ASCII 아트로요.",
+    title: "여기에 당신의 이름이 자랄 수 있어요",
+    text: "Clover Notebook은 누구에게나 무료입니다. 후원자는 웹사이트와 그 성장에 드는 비용을 돕고, 바로 이곳에 자리를 얻습니다.",
+    first: `아직 이 프로젝트를 후원한 사람이 없습니다. 이제 당신이 <em class="shine">빛날</em> 차례예요.`,
+    try: "내 이름으로 보기",
+    name: "당신의 이름",
+    button: "첫 번째 후원자 되기",
+  },
+
+  about: {
+    hello: "안녕하세요, C 프로그래밍을 가르치는 Simon입니다.",
+    reason:
+      "매일 C를 가르치다 보면, 성능이 좋든 나쁘든 어떤 컴퓨터에서나 모두에게 맞는 환경을 찾기가 꽤 힘듭니다. 그래서 Clover Notebook을 만들게 됐어요.",
+    ai: "미리 말씀드리면, 이 프로젝트 전체를 AI 도구(Claude와 ChatGPT)를 써서 만들었습니다. 이렇게 큰 프로젝트는 혼자 개발하는 사람에게 정말 엄청난 일이거든요. 그래도 그 때문에 사용을 망설이지는 않으셨으면 좋겠습니다.",
+    use: "공부에도, 개인 프로젝트에도, 챌린지에도, 무엇에든 정말 유용할 수 있어요. 공부용만은 아닙니다. 여느 IDE처럼 쓰면 됩니다. 저도 제 C 프로젝트에 그렇게 쓰고 있어요.",
+    free: "완전히 무료이고 MIT 라이선스의 오픈 소스이니 마음껏 활용하세요. 도와주고 싶으시다면 대환영입니다!",
+    more: "만든 이유 더 보기",
+    ide: "온라인 IDE",
+    libraries: "C 라이브러리와 문서",
+    page: "이 페이지와 ASCII 애니메이션",
+    issues: "Issues",
+    issuesText: "버그를 알리거나 아이디어 제안하기",
+    credits: `Clang과 LLVM, WASI libc, CodeMirror, React, Lucide 등을 바탕으로 만들었습니다. 각 라이선스는 <a href="https://ide.clover-notebook.net/third-party/notices.txt">타사 고지</a>에 있습니다.`,
+  },
+
+  editions: {
+    list: "에디션",
+    desktop: "<strong>데스크톱</strong> 출시 예정",
+    website: "<strong>웹사이트</strong> 사용 가능",
+    version: "버전",
+    app: "독립된 앱",
+    appText:
+      "데스크톱용 Clover Notebook은 Rust로 만드는 별도의 앱이 될 예정입니다. 스레드나 컴퓨터에 대한 직접 접근처럼 브라우저가 할 수 없는 일을 위한 앱입니다.",
+    none: "아직 없음",
+    noDate:
+      "아직 정해진 날짜는 없습니다. 첫 버전이 나오면 여기에서 선택할 수 있습니다.",
+    until: "그때까지는",
+    untilText:
+      "웹사이트를 앱으로 설치할 수 있습니다. Chrome이나 Edge에서 Clover Notebook을 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창과 아이콘이 생깁니다.",
+    online: "브라우저에서 쓰는 완전한 IDE",
+    latest: "최신, 온라인",
+    first: "0.2.0, 2026년 12월 23일",
+    onlineText:
+      "항상 최신 버전이며, 설치도 계정도 필요 없습니다. Chrome, Edge, Firefox 최신 버전에서 작동합니다.",
+    firstText:
+      "35MB ZIP 파일로 된 첫 번째 릴리스입니다. 절대 바뀌지 않으므로 언제든 다시 쓸 수 있습니다. 압축을 풀고 그 폴더에서 작은 웹 서버를 시작하세요.",
+    firstOpen:
+      "그런 다음 <code>http://localhost:8000</code>을 여세요. GitHub 로그인은 공식 웹사이트에서만 됩니다.",
+    download: "0.2.0 다운로드",
+    inside: "이 버전의 내용",
+    expect: "알아 둘 점",
+    run: "<strong>첫 실행:</strong> 컴파일러를 한 번 내려받습니다(약 29MB). 그 뒤에는 오프라인에서도 빌드할 수 있습니다.",
+    install:
+      "<strong>앱으로 쓰기:</strong> Chrome이나 Edge에서 주소 표시줄의 설치 버튼을 누르면 별도의 창이 생깁니다.",
+    files:
+      "<strong>내 파일</strong>은 브라우저 안에 남습니다. 다른 곳에도 사본을 두려면 ZIP으로 내보내거나 GitHub를 연결하세요.",
+    limits:
+      "<strong>브라우저의 한계:</strong> 스레드, 시그널, 하드웨어 직접 접근은 사용할 수 없습니다.",
+  },
+
+  story: {
+    title: "Clover Notebook을 만든 이유",
+    text: "저는 C 프로그래밍을 가르치고, 그 때문에 매일 많은 소프트웨어를 씁니다. 어느 날 이런 생각이 들었어요. 어떤 컴퓨터에서든 모든 것이 한곳에 있으면 정말 좋겠다고요.",
+    notebook: "노트북이 있는 이유",
+    notebookText:
+      "노트북 하나에 문제, 완성할 코드, 확인 과정을 모두 담을 수 있습니다. 그래서 만들었어요. 다른 사람을 위해 연습 문제를 쓸 수도 있고, 혼자 공부할 수도 있습니다.",
+    exercise: `이 노트북은 바로 해 볼 수 있습니다. <a href="{{root}}exercise.ccnb" download>연습 문제를 내려받아</a> Clover Notebook에서 여세요.`,
+    exerciseImage:
+      "연습 문제가 있는 노트북. 함수를 완성하고 모두 실행을 누르자 아래의 세 가지 확인이 모두 정답으로 나옵니다.",
+    learning: "여전히 배울 가치가 있습니다",
+    learningText:
+      "요즘은 큰 프로젝트를 손으로 직접 쓸 일이 별로 없습니다. 그래도 저는 프로그래밍을 배우는 일이 여전히 무척 재미있다고 생각하고, 작은 노트북은 시작하기 좋은 곳입니다.",
+    developer: "개발자 한 명, 그리고 AI",
+    developerText:
+      "지금까지는 저 혼자입니다. Claude와 ChatGPT는 한 사람이 IDE 전체를 만들 수 있게 해 주는 도구이고, 저는 그 결과물을 제 C 챌린지에 씁니다.",
+    next: "다음 계획",
+    nextText:
+      "Rust로 만든 데스크톱 앱이 웹사이트와 함께할 예정입니다. 브라우저가 할 수 없는 일을 위한 앱입니다.",
+    desktop: "데스크톱 앱 알아보기",
+  },
+
+  contact: {
+    title: "인사를 건네세요",
+    text: "Clover Notebook을 후원하고 싶거나 질문이 있으신가요? 영어나 프랑스어로 편지를 보내 주세요.",
+    program: "이 코드를 실행하면 제 이메일 주소가 나옵니다.",
+    issues: `버그나 아이디어는 다른 사람도 볼 수 있도록 <a href="https://github.com/clover-notebook/website-ide/issues">GitHub에 이슈</a>로 남겨 주세요.`,
+    run: "실행",
+    copy: "복사",
+  },
+
+  script: {
+    useDark: "어두운 테마 사용",
+    useLight: "밝은 테마 사용",
+    pause: "애니메이션 멈추기",
+    play: "애니메이션 재생",
+    copied: "복사됨",
+    selected: "선택했습니다. 이제 복사하세요",
+    scenes: {
+      logo: "로고",
+      clover3d: "3D 클로버",
+      butterfly: "나비",
+      flower: "꽃",
+      dandelion: "민들레",
+      fern: "고사리",
+      bird: "종이 새",
+      globe: "Hello, world",
+      chip: "프로세서",
+      tunnel: "코드 터널",
+      tree: "재귀",
+      rain: "코드 비",
+      title: "Clover Notebook",
+      night: "반딧불이",
+      gears: "톱니바퀴",
+      terminal: "터미널",
+      sorting: "퀵 정렬",
+      waves: "물결",
+      vines: "식물",
+      falling: "떨어지는 클로버",
+      meadow: "언덕",
+    },
+  },
+};

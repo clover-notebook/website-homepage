@@ -20,10 +20,10 @@ import { tunnel } from "./scenes/tunnel.js";
 import { vines } from "./scenes/vines.js";
 import { waves } from "./scenes/waves.js";
 
-// A scene has a name, how many seconds it stays, the moment that represents it
+// A scene has how many seconds it stays, the moment that represents it
 // for people who avoid motion, and create(grid, random), which prepares a
 // random version and returns a function that draws one moment.
-// To add one, write a module like these and list it here.
+// To add one, write a module like these, list it here and name it in languages/.
 export const scenes = {
   logo,
   clover3d,

@@ -1,0 +1,854 @@
+<main id="main">
+  <section class="hero" id="top">
+    <div class="stage" id="hero-stage"></div>
+    <div class="hero-text">
+      <h1>{{hero.title}}</h1>
+      <p>{{hero.text}}</p>
+      <p class="actions">
+        <a class="button open" href="get.html#website"
+          ><span>{{bar.start}}</span></a
+        >
+        <a class="button quiet" href="#get"
+          ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path
+              d="M12 3v12m-5-5 5 5 5-5M4 20.5h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+            /></svg
+          >{{hero.download}}</a
+        >
+        <a
+          class="button quiet"
+          href="https://github.com/clover-notebook/website-ide"
+          ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path
+              d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+              fill="currentColor"
+            /></svg
+          >GitHub</a
+        >
+      </p>
+    </div>
+    <p class="caption">
+      <span id="scene-name"></span>
+      <span class="speed" role="radiogroup" aria-label="{{hero.speed}}">
+        <label title="{{hero.slowest}}"
+          ><input
+            type="radio"
+            name="speed"
+            aria-label="{{hero.slowest}}"
+          /><span aria-hidden="true">1</span></label
+        >
+        <label title="{{hero.slower}}"
+          ><input type="radio" name="speed" aria-label="{{hero.slower}}" /><span
+            aria-hidden="true"
+            >2</span
+          ></label
+        >
+        <label title="{{hero.normal}}"
+          ><input
+            type="radio"
+            name="speed"
+            aria-label="{{hero.normal}}"
+            checked
+          /><span aria-hidden="true">3</span></label
+        >
+      </span>
+      <button
+        type="button"
+        id="next-scene"
+        class="icon"
+        aria-label="{{hero.next}}"
+        title="{{hero.next}}"
+      >
+        <svg
+          class="next"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+        >
+          <path d="M4 5v14l8-7zM12.5 5v14l8-7z" fill="currentColor" />
+        </svg>
+      </button>
+      <button type="button" class="icon motion">
+        <svg
+          class="pause"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"
+            fill="currentColor"
+          /></svg
+        ><svg
+          class="play"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+        >
+          <path d="M8 4.5v15l12-7.5z" fill="currentColor" />
+        </svg>
+      </button>
+    </p>
+  </section>
+
+  <section class="band" id="how">
+    <h2>{{how.title}}</h2>
+    <ol class="steps">
+      <li>
+        <img
+          draggable="false"
+          src="{{root}}media/step-write.webp"
+          data-shot="step-write"
+          width="1120"
+          height="840"
+          loading="lazy"
+          alt="{{how.writeImage}}"
+        />
+        <h3>{{how.write}}</h3>
+        <p>{{how.writeText}}</p>
+      </li>
+      <li>
+        <img
+          draggable="false"
+          src="{{root}}media/step-compile.webp"
+          data-shot="step-compile"
+          width="1120"
+          height="840"
+          loading="lazy"
+          alt="{{how.compileImage}}"
+        />
+        <h3>{{how.compile}}</h3>
+        <p>{{how.compileText}}</p>
+      </li>
+      <li>
+        <img
+          draggable="false"
+          src="{{root}}media/step-result.webp"
+          data-shot="step-result"
+          width="1120"
+          height="840"
+          loading="lazy"
+          alt="{{how.resultImage}}"
+        />
+        <h3>{{how.result}}</h3>
+        <p>{{how.resultText}}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" id="get">
+    <h2>{{get.title}}</h2>
+    <div class="ways">
+      <article data-frame="{{get.frameDesktop}}">
+        <div class="stage" data-stage="desktop"></div>
+        <h3>{{get.desktop}}</h3>
+        <p>{{get.desktopText}}</p>
+        <p>
+          <a class="button quiet" href="https://github.com/clover-notebook"
+            ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path
+                d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+                fill="currentColor"
+              /></svg
+            >{{get.follow}}</a
+          ><a href="get.html#desktop">{{get.more}}</a>
+        </p>
+      </article>
+      <article data-frame="{{get.frameWebsite}}">
+        <div class="stage" data-stage="website"></div>
+        <h3>
+          {{get.website}}
+          <span class="release">v0.2.0</span>
+        </h3>
+        <p>{{get.websiteText}}</p>
+        <p>
+          <a class="button open" href="{{ide}}"><span>{{bar.start}}</span></a
+          ><a href="get.html#website">{{get.versions}}</a>
+        </p>
+      </article>
+    </div>
+    <ul class="also">
+      <li>{{get.install}}</li>
+      <li>{{get.copy}}</li>
+    </ul>
+  </section>
+
+  <section class="band" id="features">
+    <h2>{{features.title}}</h2>
+    <div class="main-features">
+      <article class="notebooks">
+        <figure data-clip="notebook">
+          <img
+            draggable="false"
+            src="{{root}}media/notebook-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{features.notebookImage}}"
+          />
+        </figure>
+        <div>
+          <h3>{{features.notebook}}</h3>
+          <p>{{features.notebookText}}</p>
+          <ul>
+            <li>{{features.notebookCells}}</li>
+            <li>{{features.notebookCharts}}</li>
+            <li>{{features.notebookFile}}</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <figure data-clip="visualize">
+          <img
+            draggable="false"
+            src="{{root}}media/visualize-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{features.stepsImage}}"
+          />
+        </figure>
+        <h3>{{features.steps}}</h3>
+        <p>{{features.stepsText}}</p>
+      </article>
+      <article>
+        <figure data-clip="run">
+          <img
+            draggable="false"
+            src="{{root}}media/run-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{features.projectImage}}"
+          />
+        </figure>
+        <h3>{{features.project}}</h3>
+        <p>{{features.projectText}}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="slider" aria-labelledby="slider-title">
+    <div class="slider-head">
+      <h2 id="slider-title">{{more.title}}</h2>
+      <ul class="slide-names">
+        <li><button type="button" data-slide="0">GitHub</button></li>
+        <li>
+          <button type="button" data-slide="1">{{more.historyName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="2">{{more.errorsName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="3">{{more.coverageName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="4">{{more.renameName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="5">{{more.terminalName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="6">{{more.librariesName}}</button>
+        </li>
+        <li><button type="button" data-slide="7">Markdown</button></li>
+        <li>
+          <button type="button" data-slide="8">{{more.filesName}}</button>
+        </li>
+        <li>
+          <button type="button" data-slide="9">{{more.themesName}}</button>
+        </li>
+      </ul>
+    </div>
+    <ul class="slides" tabindex="0" aria-label="{{more.list}}">
+      <li>
+        <figure data-clip="github">
+          <img
+            draggable="false"
+            src="{{root}}media/github-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.githubImage}}"
+          />
+        </figure>
+        <h3>GitHub</h3>
+        <p>{{more.githubText}}</p>
+      </li>
+      <li>
+        <figure data-clip="history">
+          <img
+            draggable="false"
+            src="{{root}}media/history-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.historyImage}}"
+          />
+        </figure>
+        <h3>{{more.history}}</h3>
+        <p>{{more.historyText}}</p>
+      </li>
+      <li>
+        <figure data-clip="errors">
+          <img
+            draggable="false"
+            src="{{root}}media/errors-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.errorsImage}}"
+          />
+        </figure>
+        <h3>{{more.errors}}</h3>
+        <p>{{more.errorsText}}</p>
+      </li>
+      <li>
+        <figure data-clip="coverage">
+          <img
+            draggable="false"
+            src="{{root}}media/coverage-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.coverageImage}}"
+          />
+        </figure>
+        <h3>{{more.coverage}}</h3>
+        <p>{{more.coverageText}}</p>
+      </li>
+      <li>
+        <figure data-clip="rename">
+          <img
+            draggable="false"
+            src="{{root}}media/rename-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.renameImage}}"
+          />
+        </figure>
+        <h3>{{more.rename}}</h3>
+        <p>{{more.renameText}}</p>
+      </li>
+      <li>
+        <figure data-clip="terminal">
+          <img
+            draggable="false"
+            src="{{root}}media/terminal-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.terminalImage}}"
+          />
+        </figure>
+        <h3>{{more.terminal}}</h3>
+        <p>{{more.terminalText}}</p>
+      </li>
+      <li>
+        <figure data-clip="libraries">
+          <img
+            draggable="false"
+            src="{{root}}media/libraries-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.librariesImage}}"
+          />
+        </figure>
+        <h3>{{more.libraries}}</h3>
+        <p>{{more.librariesText}}</p>
+      </li>
+      <li>
+        <figure data-clip="markdown">
+          <img
+            draggable="false"
+            src="{{root}}media/markdown-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.markdownImage}}"
+          />
+        </figure>
+        <h3>{{more.markdown}}</h3>
+        <p>{{more.markdownText}}</p>
+      </li>
+      <li>
+        <figure data-clip="files">
+          <img
+            draggable="false"
+            src="{{root}}media/files-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.filesImage}}"
+          />
+        </figure>
+        <h3>{{more.files}}</h3>
+        <p>{{more.filesText}}</p>
+      </li>
+      <li>
+        <figure data-clip="themes">
+          <img
+            draggable="false"
+            src="{{root}}media/themes-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{more.themesImage}}"
+          />
+        </figure>
+        <h3>{{more.themes}}</h3>
+        <p>{{more.themesText}}</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band" id="custom">
+    <h2>{{custom.title}}</h2>
+    <p>{{custom.text}}</p>
+    <div class="columns">
+      <div>
+        <h3>{{custom.standard}}</h3>
+        <p>{{custom.standardText}}</p>
+      </div>
+      <div>
+        <h3>{{custom.build}}</h3>
+        <p>{{custom.buildText}}</p>
+      </div>
+      <div>
+        <h3>{{custom.workspace}}</h3>
+        <p>{{custom.workspaceText}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="over" id="private">
+    <div class="stage" data-stage="nature"></div>
+    <div class="over-text">
+      <h2>{{private.title}}</h2>
+      <p>{{private.text}}</p>
+      <p>{{private.github}}</p>
+    </div>
+  </section>
+
+  <section class="band" id="libraries">
+    <h2>{{libraries.title}}</h2>
+    <p>{{libraries.text}}</p>
+    <div class="libraries">
+      <div
+        class="library-names"
+        role="tablist"
+        aria-label="{{libraries.examples}}"
+        aria-orientation="vertical"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-sqlite"
+          aria-controls="library-sqlite"
+          aria-selected="true"
+        >
+          <strong>SQLite</strong> {{libraries.sqlite}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-describedby="subset"
+          id="tab-raylib"
+          aria-controls="library-raylib"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong
+            >raylib<span class="star" title="{{libraries.part}}"
+              >*</span
+            ></strong
+          >
+          {{libraries.raylib}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-describedby="subset"
+          id="tab-sdl"
+          aria-controls="library-sdl"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong
+            >SDL3<span class="star" title="{{libraries.part}}">*</span></strong
+          >
+          {{libraries.sdl}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-kann"
+          aria-controls="library-kann"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>KANN</strong> {{libraries.kann}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-miniaudio"
+          aria-controls="library-miniaudio"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>miniaudio</strong> {{libraries.miniaudio}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-stb_image"
+          aria-controls="library-stb_image"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>stb_image</strong> {{libraries.stb}}
+        </button>
+      </div>
+      <div class="library-examples" data-frame="example.c">
+        <div role="tabpanel" id="library-sqlite" aria-labelledby="tab-sqlite">
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="s">"sqlite3.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    sqlite3 *db;
+    sqlite3_open(<i class="s">":memory:"</i>, &amp;db);
+    sqlite3_exec(db,
+        <i class="s">"CREATE TABLE plant(name TEXT, leaves INTEGER);"</i>
+        <i class="s">"INSERT INTO plant VALUES ('Oak', 200000), ('Clover', 4), ('Fern', 30);"</i>,
+        <i class="k">NULL</i>, <i class="k">NULL</i>, <i class="k">NULL</i>);
+
+    sqlite3_stmt *plants;
+    sqlite3_prepare_v2(db, <i class="s">"SELECT name, leaves FROM plant ORDER BY leaves"</i>,
+                       -<i class="n">1</i>, &amp;plants, <i class="k">NULL</i>);
+    <i class="k">while</i> (sqlite3_step(plants) == SQLITE_ROW)
+        printf(<i class="s">"%-8s %6d\n"</i>, sqlite3_column_text(plants, <i class="n">0</i>),
+               sqlite3_column_int(plants, <i class="n">1</i>));
+
+    sqlite3_finalize(plants);
+    sqlite3_close(db);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-sqlite.webp"
+            data-shot="library-sqlite"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.sqliteImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-raylib"
+          aria-labelledby="tab-raylib"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">"raylib.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const</i> <i class="k">float</i> degree = <i class="n">3.14159f</i> / <i class="n">180</i>;
+    InitWindow(<i class="n">640</i>, <i class="n">360</i>, <i class="s">"Clover"</i>);
+    SetTargetFPS(<i class="n">60</i>);
+    <i class="k">while</i> (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground((Color){<i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>});
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">360</i>; i++) {
+            <i class="k">float</i> turn = i * degree + GetTime() / <i class="n">4</i>;
+            <i class="k">float</i> r = <i class="n">150</i> * cosf(<i class="n">2</i> * i * degree);
+            DrawCircle(<i class="n">320</i> + r * cosf(turn), <i class="n">180</i> + r * sinf(turn), <i class="n">7</i>,
+                       (Color){<i class="n">10</i>, <i class="n">226</i> - i / <i class="n">3</i>, <i class="n">162</i>, <i class="n">255</i>});
+        }
+        EndDrawing();
+    }
+    CloseWindow();
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-raylib.webp"
+            data-shot="library-raylib"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.raylibImage}}"
+          />
+        </div>
+        <div role="tabpanel" id="library-sdl" aria-labelledby="tab-sdl" hidden>
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;SDL3/SDL.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    SDL_Window *window;
+    SDL_Renderer *renderer;
+    SDL_Init(SDL_INIT_VIDEO);
+    SDL_CreateWindowAndRenderer(<i class="s">"Stairs"</i>, <i class="n">640</i>, <i class="n">360</i>, <i class="n">0</i>, &amp;window, &amp;renderer);
+    <i class="k">for</i> (<i class="k">bool</i> open = <i class="k">true</i>; open;) {
+        SDL_Event event;
+        <i class="k">while</i> (SDL_PollEvent(&amp;event)) open = event.type != SDL_EVENT_QUIT;
+
+        SDL_SetRenderDrawColor(renderer, <i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>);
+        SDL_RenderClear(renderer);
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">20</i>; i++) {
+            <i class="k">float</i> high = <i class="n">170</i> + <i class="n">130</i> * sinf(i * <i class="n">0.4f</i> + SDL_GetTicks() / <i class="n">600.0f</i>);
+            SDL_FRect bar = {<i class="n">10</i> + i * <i class="n">31</i>, <i class="n">360</i> - high, <i class="n">27</i>, high};
+            SDL_SetRenderDrawColor(renderer, <i class="n">10</i>, <i class="n">110</i> + i * <i class="n">6</i>, <i class="n">162</i>, <i class="n">255</i>);
+            SDL_RenderFillRect(renderer, &amp;bar);
+        }
+        SDL_RenderPresent(renderer);
+    }
+    SDL_Quit();
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-sdl.webp"
+            data-shot="library-sdl"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.sdlImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-kann"
+          aria-labelledby="tab-kann"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;stdlib.h&gt;</i>
+<i class="p">#include</i> <i class="s">"kann.h"</i>
+<i class="p">#include</i> <i class="s">"plot.h"</i>
+
+<i class="c">// Learns the shape of a heart from 3000 points.</i>
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> *point[<i class="n">3000</i>], *inside[<i class="n">3000</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3000</i>; i++) {
+        point[i] = malloc(<i class="n">2</i> * <i class="k">sizeof</i>(<i class="k">float</i>));
+        inside[i] = malloc(<i class="k">sizeof</i>(<i class="k">float</i>));
+        <i class="k">float</i> x = point[i][<i class="n">0</i>] = <i class="n">4</i> * kann_drand() - <i class="n">2</i>;
+        <i class="k">float</i> y = point[i][<i class="n">1</i>] = <i class="n">2.8</i> * kann_drand() - <i class="n">1.4</i>;
+        <i class="k">float</i> a = <i class="n">1.2f</i> * y - sqrtf(fabsf(x)) + <i class="n">0.2f</i>;
+        inside[i][<i class="n">0</i>] = x * x + a * a &lt; <i class="n">1</i>;
+    }
+    kad_node_t *layer = kad_tanh(kann_layer_dense(kann_layer_input(<i class="n">2</i>), <i class="n">32</i>));
+    layer = kad_tanh(kann_layer_dense(layer, <i class="n">32</i>));
+    kann_t *net = kann_new(kann_layer_cost(layer, <i class="n">1</i>, KANN_C_CEB), <i class="n">0</i>);
+    kann_train_fnn1(net, <i class="n">0.005f</i>, <i class="n">32</i>, <i class="n">150</i>, <i class="n">150</i>, <i class="n">0.1f</i>, <i class="n">3000</i>, point, inside);
+
+    <i class="k">static</i> <i class="k">double</i> answer[<i class="n">28</i> * <i class="n">40</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">28</i> * <i class="n">40</i>; i++) {
+        <i class="k">float</i> at[] = {i % <i class="n">40</i> / <i class="n">10.0f</i> - <i class="n">2</i>, <i class="n">1.4f</i> - i / <i class="n">40</i> / <i class="n">10.0f</i>};
+        answer[i] = *kann_apply1(net, at);
+    }
+    plot_heatmap(<i class="s">"Is it a heart?"</i>, answer, <i class="n">28</i>, <i class="n">40</i>);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-kann.webp"
+            data-shot="library-kann"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.kannImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-miniaudio"
+          aria-labelledby="tab-miniaudio"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">"miniaudio.h"</i>
+<i class="p">#include</i> <i class="s">"sound.h"</i>
+
+<i class="p">#define</i> RATE <i class="n">44100</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> notes[<i class="n">2</i> * RATE], room[<i class="n">2</i> * RATE];
+    ma_waveform wave;
+    ma_waveform_config tone = ma_waveform_config_init(
+        ma_format_f32, <i class="n">1</i>, RATE, ma_waveform_type_triangle, <i class="n">0.5</i>, <i class="n">220</i>);
+    ma_waveform_init(&amp;tone, &amp;wave);
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">4</i>; i++) {
+        ma_waveform_set_frequency(&amp;wave, <i class="n">220</i> + <i class="n">55</i> * i);
+        ma_waveform_read_pcm_frames(&amp;wave, notes + i * RATE / <i class="n">4</i>, RATE / <i class="n">8</i>, <i class="k">NULL</i>);
+    }
+
+    ma_delay echo;
+    ma_delay_config config = ma_delay_config_init(<i class="n">1</i>, RATE, RATE / <i class="n">5</i>, <i class="n">0.5f</i>);
+    ma_delay_init(&amp;config, <i class="k">NULL</i>, &amp;echo);
+    ma_delay_process_pcm_frames(&amp;echo, room, notes, <i class="n">2</i> * RATE);
+    play_sound(<i class="s">"Four notes with an echo"</i>, room, <i class="n">2</i> * RATE, <i class="n">1</i>, RATE);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-miniaudio.webp"
+            data-shot="library-miniaudio"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.miniaudioImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-stb_image"
+          aria-labelledby="tab-stb_image"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">"stb_image.h"</i>
+<i class="p">#include</i> <i class="s">"picture.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> width, height;
+    <i class="k">unsigned</i> <i class="k">char</i> *photo = stbi_load(<i class="s">"clover.png"</i>, &amp;width, &amp;height, <i class="k">NULL</i>, <i class="n">3</i>);
+    <i class="k">if</i> (!photo) <i class="k">return</i> <i class="n">1</i>;
+
+    <i class="c">// Turn the right half into a print with only four shades.</i>
+    <i class="k">for</i> (<i class="k">int</i> y = <i class="n">0</i>; y &lt; height; y++)
+        <i class="k">for</i> (<i class="k">int</i> x = width / <i class="n">2</i>; x &lt; width; x++) {
+            <i class="k">unsigned</i> <i class="k">char</i> *p = photo + (y * width + x) * <i class="n">3</i>;
+            <i class="k">int</i> light = (p[<i class="n">0</i>] + p[<i class="n">1</i>] + p[<i class="n">2</i>]) / <i class="n">3</i>;
+            p[<i class="n">0</i>] = p[<i class="n">1</i>] = p[<i class="n">2</i>] = light / <i class="n">32</i> * <i class="n">80</i> &gt; <i class="n">255</i> ? <i class="n">255</i> : light / <i class="n">32</i> * <i class="n">80</i>;
+        }
+    show_picture(<i class="s">"Clover"</i>, photo, width, height, <i class="n">3</i>);
+    stbi_image_free(photo);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-stb_image.webp"
+            data-shot="library-stb_image"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.stbImage}}"
+          />
+        </div>
+      </div>
+    </div>
+    <dl class="more-libraries">
+      <div>
+        <dt>{{libraries.games}}</dt>
+        <dd>{{libraries.gamesText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.signals}}</dt>
+        <dd>{{libraries.signalsText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.data}}</dt>
+        <dd>{{libraries.dataText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.own}}</dt>
+        <dd>{{libraries.ownText}}</dd>
+      </div>
+    </dl>
+    <p class="note" id="subset">{{libraries.note}}</p>
+  </section>
+
+  <section class="band" id="sponsor">
+    <div class="sponsor">
+      <div>
+        <div data-frame="{{sponsor.frame}}">
+          <div class="stage" id="sponsor-stage"></div>
+        </div>
+        <p class="sponsor-custom">{{sponsor.custom}}</p>
+      </div>
+      <div>
+        <h2>{{sponsor.title}}</h2>
+        <p>{{sponsor.text}}</p>
+        <p class="sponsor-first">{{sponsor.first}}</p>
+        <p class="sponsor-try">
+          <label for="sponsor-name">{{sponsor.try}}</label>
+          <input
+            id="sponsor-name"
+            type="text"
+            maxlength="28"
+            placeholder="{{sponsor.name}}"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </p>
+        <!-- Once GitHub Sponsors is set up, add its button here. -->
+        <p class="actions">
+          <a class="button quiet" href="contact.html">{{sponsor.button}}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band split" id="about">
+    <div>
+      <h2 lang="la">Post scriptum</h2>
+      <p>{{about.hello}}</p>
+      <p>{{about.reason}}</p>
+      <p>{{about.ai}}</p>
+      <p>{{about.use}}</p>
+      <p>{{about.free}}</p>
+      <p class="signature">
+        <a href="https://github.com/S-L-A-K-E-R"
+          >Simon Céleste VANDAMME (S-L-A-K-E-R)</a
+        >
+      </p>
+      <p><a href="story.html">{{about.more}}</a></p>
+    </div>
+    <div>
+      <div class="code" data-frame="github.com/clover-notebook">
+        <ul class="repos">
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide"
+              >website-ide</a
+            >
+            {{about.ide}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/web-ide-libraries"
+              >web-ide-libraries</a
+            >
+            {{about.libraries}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-homepage"
+              >website-homepage</a
+            >
+            {{about.page}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide/issues"
+              >{{about.issues}}</a
+            >
+            {{about.issuesText}}
+          </li>
+        </ul>
+      </div>
+      <p class="note">{{about.credits}}</p>
+    </div>
+  </section>
+</main>

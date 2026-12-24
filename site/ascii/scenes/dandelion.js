@@ -16,7 +16,6 @@ const hairs = [
 
 // The wind takes the seeds of a dandelion, one after another.
 export const dandelion = {
-  name: "Dandelion",
   seconds: 13,
   still: 6.5,
   create(grid, random) {

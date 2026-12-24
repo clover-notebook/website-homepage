@@ -1,0 +1,352 @@
+export default {
+  locale: "it",
+  name: "Italiano",
+  direction: "ltr",
+
+  meta: {
+    home: "Clover Notebook",
+    homeDescription:
+      "Clover Notebook è un IDE gratuito e open source per il C che funziona nel browser. Scrivi in C, compila con Clang e guarda il programma in azione, senza installare nulla.",
+    homeShort: "Un IDE gratuito e open source per il C, nel tuo browser.",
+    get: "Ottieni Clover Notebook",
+    getDescription:
+      "Usa Clover Notebook online, installalo dal browser o scarica una versione. È in arrivo un’app desktop.",
+    story: "La storia di Clover Notebook",
+    storyDescription:
+      "Perché un insegnante di C crea Clover Notebook: tutti gli strumenti in un solo posto, e notebook per gli esercizi.",
+    contact: "Contattare Clover Notebook",
+    contactDescription:
+      "Sponsorizza Clover Notebook, fai una domanda o semplicemente saluta.",
+  },
+
+  bar: {
+    skip: "Vai al contenuto",
+    toTop: "Clover Notebook, inizio della pagina",
+    toHome: "Clover Notebook, pagina iniziale",
+    pages: "Pagine",
+    introduction: "Introduzione",
+    features: "Funzioni",
+    libraries: "Librerie",
+    why: "Perché?",
+    language: "Lingua",
+    start: "Programma",
+  },
+
+  foot: {
+    license: "Licenza MIT",
+    top: "Torna su",
+  },
+
+  hero: {
+    title: "Scrivi in C/C++ ed esegui tutto nel browser",
+    text: "Clover Notebook è un ambiente di sviluppo C/C++ completo in una pagina web: editor, compilatore Clang, terminale, notebook e più di 20 librerie. È gratuito e open source, senza installazione e senza account.",
+    download: "Scarica",
+    speed: "Velocità delle animazioni",
+    slowest: "Animazioni molto lente",
+    slower: "Animazioni lente",
+    normal: "Velocità normale",
+    next: "Animazione successiva",
+  },
+
+  how: {
+    title: "Dal codice allo schermo, sul tuo computer",
+    write: "Tu scrivi in C",
+    writeText:
+      "Apri un file, un intero progetto o un notebook. Clover Notebook completa i nomi, mostra le firme e ti porta alle definizioni.",
+    writeImage:
+      "Codice C nell’editor. Un elenco sotto il cursore completa il nome norm.",
+    compile: "Un intero compilatore C in 29 MB",
+    compileText:
+      "Premi Esegui e il tuo codice diventa un vero programma WebAssembly, direttamente nella pagina. Il compilatore si scarica una volta sola, poi è sempre pronto.",
+    compileImage: "Un file C mentre Clover Notebook lo compila.",
+    result: "Il programma gira accanto al codice",
+    resultText:
+      "Può stampare testo, chiedere dati, leggere i tuoi file, mostrare grafici, immagini e grafica 2D, o riprodurre suoni.",
+    resultImage:
+      "Il risultato del programma accanto al codice: un motivo di trifogli con un luminoso quadrifoglio.",
+  },
+
+  get: {
+    title: "Ottieni Clover Notebook",
+    frameDesktop: "desktop",
+    frameWebsite: "sito web",
+    desktop: `App desktop <span class="tag">In arrivo</span>`,
+    desktopText:
+      "Un’app vera e propria per il tuo computer, scritta in Rust, per ciò che un browser non può fare. Non c’è ancora una data.",
+    follow: "Seguila su GitHub",
+    more: "Scopri di più",
+    website: `Sito web <span class="tag now">Disponibile</span>`,
+    websiteText:
+      "L’IDE completo nelle versioni attuali di Chrome, Edge e Firefox. È sempre aggiornato, senza nulla da installare.",
+    versions: "Versioni e dettagli",
+    install:
+      "<strong>Installa il sito come app:</strong> aprilo in Chrome o Edge e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra tutta sua e funzionerà offline dopo la prima compilazione.",
+    copy: `<strong>Tieni la tua copia:</strong> scarica la <a href="get.html#website">versione 0.2</a> in uno ZIP da 35 MB e ospitala tu. Non cambia mai, nemmeno quando cambia il sito.`,
+  },
+
+  features: {
+    title: "Che cosa sa fare Clover Notebook",
+    notebook: "Notebook, per il C",
+    notebookText:
+      "Riunisci testo, C e risultati in un solo documento, ed eseguilo un pezzo alla volta. Cambia un numero, riesegui la cella e il grafico si aggiorna.",
+    notebookCells:
+      "<strong>Le celle condividono le variabili,</strong> così prosegui da ciò che è già stato eseguito.",
+    notebookCharts:
+      "<strong>Grafici, immagini e suoni</strong> compaiono sotto il codice che li ha creati.",
+    notebookFile:
+      "<strong>Un solo file</strong> conserva testo, codice e grafici, pronto da condividere.",
+    notebookImage:
+      "Un notebook con del testo, una cella di C e un grafico di sei trifogli. Un numero cambia, la cella viene rieseguita e i trifogli hanno più foglie.",
+    steps: "Segui un programma passo passo",
+    stepsText:
+      "Rivedi un’esecuzione, avanti o indietro, con lo stack delle chiamate e il valore di ogni variabile.",
+    stepsImage:
+      "Il visualizzatore mostra un fattoriale ricorsivo. La riga corrente, lo stack delle chiamate e le variabili cambiano a ogni passo.",
+    project: "Esegui un progetto con molti file",
+    projectText:
+      "Premi Esegui sul file che contiene <code>main</code>. Clover Notebook trova gli altri file <code>.c</code> che servono al programma e li collega. Qui, 150 righe di C disegnano l’unico quadrifoglio di un campo.",
+    projectImage:
+      "Un progetto C con diversi file. Con Esegui viene compilato, e accanto al codice appare un motivo di trifogli.",
+  },
+
+  more: {
+    title: "E non è tutto",
+    list: "Funzioni",
+    historyName: "Cronologia",
+    errorsName: "Errori",
+    coverageName: "Copertura",
+    renameName: "Rinomina",
+    terminalName: "Terminale",
+    librariesName: "Librerie",
+    filesName: "File",
+    themesName: "Temi",
+    githubText:
+      "Apri un repository, modificalo e fai un commit senza lasciare la pagina. Puoi anche ricevere le modifiche e risolvere i conflitti.",
+    githubImage:
+      "Si apre un repository GitHub. Dopo una modifica, si scrive un messaggio di commit e il file viene salvato su main.",
+    history: "Cronologia",
+    historyText:
+      "Ogni modifica di un file è elencata. Un clic riporta una versione precedente, e quella attuale resta nell’elenco.",
+    historyImage:
+      "Un colore cambia nel codice. Nel pannello Cronologia, un clic su una riga precedente lo ripristina.",
+    errors: "Errori chiari",
+    errorsText:
+      "I messaggi di Clang compaiono sulla riga a cui si riferiscono, spesso con la correzione.",
+    errorsImage:
+      "Un messaggio di errore compare accanto a una riga con un nome scritto male. Il nome viene corretto e il programma parte.",
+    coverage: "Copertura del codice",
+    coverageText:
+      "Guarda quali righe sono state eseguite, quante volte, e quali sono sfuggite ai tuoi test. Nello stesso menu Esegui c’è anche un profiler.",
+    coverageImage:
+      "Dopo un’esecuzione con copertura, le righe eseguite sono verdi e quelle mai eseguite sono rosse.",
+    rename: "Rinomina ovunque",
+    renameText:
+      "Premi F2 su un nome. Vedi ogni punto che cambierà, in tutti i file collegati, prima che cambi qualcosa.",
+    renameImage:
+      "Una funzione viene rinominata. Una finestra elenca i suoi sei usi in tre file prima di ogni modifica.",
+    terminal: "Un terminale che si sposta",
+    terminalText:
+      "Rispondi alle domande del programma, poi aggancia il terminale, lascialo fluttuare o mandalo su un secondo schermo.",
+    terminalImage:
+      "Un programma chiede un nome nel terminale. Poi il terminale si sposta a destra e fluttua sopra il codice.",
+    libraries: "Librerie con un clic",
+    librariesText:
+      "Cerca nell’elenco e aggiungi un include. Ogni libreria ha un esempio e la sua documentazione.",
+    librariesImage:
+      "Una ricerca di SQLite nel pannello Librerie. Un clic aggiunge il suo include al file.",
+    markdown: "Markdown come su GitHub",
+    markdownText:
+      "Guarda in anteprima formule, diagrammi e tabelle, e salva il risultato in PDF.",
+    markdownImage:
+      "Un file Markdown con una formula, un diagramma e una tabella, poi il suo testo.",
+    files: "Tanti tipi di file",
+    filesText:
+      "Un CSV si apre come tabella e un JSON come albero. Si aprono anche PDF e immagini, e ogni altro file mostra i suoi byte.",
+    filesImage:
+      "Una tabella CSV, un albero JSON, un’immagine e i byte di un file binario, uno dopo l’altro.",
+    themes: "Nove temi",
+    themesText:
+      "Sono solo punti di partenza. Puoi cambiare ogni colore, quindi dai a Clover Notebook esattamente l’aspetto che vuoi.",
+    themesImage: "Lo stesso progetto in nove temi, uno dopo l’altro.",
+  },
+
+  custom: {
+    title: "Il tuo C, a modo tuo",
+    text: "Proprio come in un’app desktop, puoi regolare quasi tutto.",
+    standard: "Qualsiasi C, da C90 a C17",
+    standardText:
+      "Scegli C90, C99, C11 o C17, con o senza le estensioni GNU. Cambialo quando vuoi.",
+    build: "La tua compilazione",
+    buildText:
+      "Scegli l’ottimizzazione, gli avvisi, gli argomenti del programma e per quanto tempo può girare.",
+    workspace: "Il tuo spazio di lavoro",
+    workspaceText:
+      "Sposta il terminale, cambia ogni colore e la dimensione del testo, o aggiungi una tua estensione in JavaScript.",
+  },
+
+  private: {
+    title: "Il tuo codice resta con te",
+    text: "I programmi vengono compilati ed eseguiti nel tuo browser, e i tuoi file sono salvati lì mentre scrivi. Dopo aver compilato un programma, Clover Notebook funziona anche offline.",
+    github:
+      "Il tuo codice lascia il computer solo se colleghi il tuo account GitHub, per sincronizzare gli spazi di lavoro in un repository privato o per fare commit nei tuoi progetti.",
+  },
+
+  libraries: {
+    title: "Più di 20 librerie, già incluse",
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota su raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Nota su SDL3">*</a>, reti neurali: scrivi l’<code>#include</code> e premi Esegui. Non c’è nulla da installare o collegare, e tutto gira nel browser.`,
+    examples: "Esempi di librerie",
+    part: "Una parte delle sue funzioni 2D",
+    sqlite: "Un database",
+    sqliteImage:
+      "Il terminale elenca tre piante, da quella con meno foglie a quella con più foglie.",
+    raylib: "Giochi e disegno 2D",
+    raylibImage:
+      "Una curva a quattro foglie in verde e blu, disegnata con dei cerchi.",
+    sdl: "Grafica 2D",
+    sdlImage: "Venti barre verdi le cui altezze formano un’onda.",
+    kann: "Reti neurali",
+    kannImage: "Un grafico delle risposte della rete. Formano un cuore.",
+    miniaudio: "Suoni ed effetti",
+    miniaudioImage: "Un lettore con il suono «Four notes with an echo».",
+    stb: "Immagini",
+    stbImage:
+      "Un motivo di trifogli. La metà destra è una stampa in quattro toni di grigio.",
+    games: "Giochi e interfacce",
+    gamesText: "microui per finestre e pulsanti, raymath per vettori e matrici",
+    signals: "Segnali e musica",
+    signalsText:
+      "KISS FFT per le frequenze, TinySoundFont per strumenti e MIDI",
+    data: "Dati e test",
+    dataText:
+      "cJSON, stb_ds per array e tabelle hash, Unity per i test unitari",
+    own: "Create per Clover Notebook",
+    ownText:
+      "Piccoli header che mostrano grafici, immagini e suoni, o calcolano statistiche",
+    note: `<span class="star">*</span> raylib e SDL3 sono sottoinsiemi: coprono una parte delle loro funzioni 2D nel browser. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Leggi la documentazione di ogni libreria</a>`,
+  },
+
+  sponsor: {
+    frame: "sponsor n. 1",
+    custom:
+      "Il tuo spazio può essere creato su misura per il tuo marchio: arte ASCII che mostra chi sei e che cosa fai.",
+    title: "Il tuo nome potrebbe crescere qui",
+    text: "Clover Notebook è gratuito per tutti. Gli sponsor aiutano a pagare il sito e tutto ciò che lo fa crescere, e ottengono un posto proprio qui.",
+    first: `Nessuno ha ancora sponsorizzato il progetto: è il tuo momento di <em class="shine">brillare</em>.`,
+    try: "Guarda come sta il tuo nome",
+    name: "Il tuo nome",
+    button: "Diventa il primo sponsor",
+  },
+
+  about: {
+    hello: "Ciao, sono Simon e insegno programmazione in C.",
+    reason:
+      "Quando insegni il C ogni giorno, è un po’ una fatica trovare una configurazione che vada bene per tutti, su ogni computer, potente o no. È questo che mi ha spinto a creare Clover Notebook.",
+    ai: "Lo dico subito: ho usato strumenti di IA (Claude e ChatGPT) per costruire tutto questo progetto. Un progetto di queste dimensioni è davvero una follia per uno sviluppatore da solo. Ma spero che questo non ti impedisca di usarlo.",
+    use: "Può essere davvero utile per imparare, per i tuoi progetti, per le sfide, per tutto. Non serve solo a imparare: puoi usarlo come qualsiasi IDE. Lo faccio anch’io, per i miei progetti in C.",
+    free: "È completamente gratuito e open source, con licenza MIT, quindi fanne quello che vuoi. E se vuoi dare una mano, sei più che benvenuto!",
+    more: "Perché l’ho creato, più in dettaglio",
+    ide: "L’IDE online",
+    libraries: "Le librerie C e la loro documentazione",
+    page: "Questa pagina e le sue animazioni ASCII",
+    issues: "Segnalazioni",
+    issuesText: "Segnala un bug o proponi un’idea",
+    credits: `È costruito con Clang e LLVM, WASI libc, CodeMirror, React e Lucide, tra gli altri. Le loro licenze sono nelle <a href="https://ide.clover-notebook.net/third-party/notices.txt">note sui software di terze parti</a>.`,
+  },
+
+  editions: {
+    list: "Edizioni",
+    desktop: "<strong>Desktop</strong> In arrivo",
+    website: "<strong>Sito web</strong> Disponibile",
+    version: "Versione",
+    app: "Un’app vera e propria",
+    appText:
+      "Clover Notebook per desktop sarà un’app separata, scritta in Rust. Servirà per ciò che un browser non può fare, come i thread e l’accesso diretto al computer.",
+    none: "Ancora nessuna",
+    noDate:
+      "Non c’è ancora una data. Quando ci sarà una prima versione, la sceglierai qui.",
+    until: "Fino ad allora",
+    untilText:
+      "Puoi installare il sito come app. In Chrome o Edge, apri Clover Notebook e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra e un’icona tutte sue.",
+    online: "L’IDE completo, nel tuo browser",
+    latest: "Più recente, online",
+    first: "0.2.0, 23 dicembre 2026",
+    onlineText:
+      "Sempre la versione più nuova, senza installazione e senza account. Funziona nelle versioni attuali di Chrome, Edge e Firefox.",
+    firstText:
+      "La prima versione pubblicata, in uno ZIP da 35 MB. Non cambia mai, quindi puoi sempre tornarci. Estraila, poi avvia un piccolo server web nella sua cartella:",
+    firstOpen:
+      "Poi apri <code>http://localhost:8000</code>. L’accesso con GitHub funziona solo sul sito ufficiale.",
+    download: "Scarica 0.2.0",
+    inside: "Che cosa c’è in questa versione",
+    expect: "Che cosa aspettarsi",
+    run: "<strong>Prima esecuzione:</strong> il compilatore si scarica una volta, circa 29 MB. Dopo, si può compilare anche offline.",
+    install:
+      "<strong>Come app:</strong> in Chrome o Edge, il pulsante di installazione nella barra degli indirizzi gli dà una finestra tutta sua.",
+    files:
+      "<strong>I tuoi file</strong> restano nel browser. Esporta uno ZIP o collega GitHub per tenerne una copia altrove.",
+    limits:
+      "<strong>Limiti del browser:</strong> thread, segnali e accesso diretto all’hardware non sono disponibili.",
+  },
+
+  story: {
+    title: "Perché ho creato Clover Notebook",
+    text: "Insegno programmazione in C, e ogni giorno uso molti programmi per farlo. Un giorno ho pensato: sarebbe fantastico avere tutto in un solo posto, su qualsiasi computer.",
+    notebook: "Perché c’è un notebook",
+    notebookText:
+      "Un notebook può contenere la domanda, il codice da completare e la verifica, tutto in un solo file. L’ho creato per questo: puoi scrivere esercizi per altri, o imparare da solo.",
+    exercise: `Questo è pronto da provare: <a href="{{root}}exercise.ccnb" download>scarica l’esercizio</a> e aprilo in Clover Notebook.`,
+    exerciseImage:
+      "Un notebook con un esercizio. Una funzione viene completata e, dopo Esegui tutto, le tre verifiche qui sotto dicono che è corretta.",
+    learning: "Vale ancora la pena imparare",
+    learningText:
+      "Oggi non c’è più davvero bisogno di scrivere a mano grandi progetti. Io trovo ancora molto interessante imparare a programmare, e un piccolo notebook è un buon posto per iniziare.",
+    developer: "Uno sviluppatore, con l’IA",
+    developerText:
+      "Per ora ci sono solo io. Claude e ChatGPT sono gli strumenti che permettono a una sola persona di creare un intero IDE, e uso il risultato per le mie sfide in C.",
+    next: "Che cosa verrà dopo",
+    nextText:
+      "Un’app desktop, scritta in Rust, si unirà al sito web. Servirà per ciò che un browser non può fare.",
+    desktop: "Informazioni sull’app desktop",
+  },
+
+  contact: {
+    title: "Fatti sentire",
+    text: "Vuoi sponsorizzare Clover Notebook o hai una domanda? Scrivimi, in inglese o in francese.",
+    program: "Esegui questo codice per ottenere il mio indirizzo e-mail.",
+    issues: `Per un bug o un’idea, <a href="https://github.com/clover-notebook/website-ide/issues">apri una segnalazione su GitHub</a>, dove potranno trovarla anche altri.`,
+    run: "Esegui",
+    copy: "Copia",
+  },
+
+  script: {
+    useDark: "Usa il tema scuro",
+    useLight: "Usa il tema chiaro",
+    pause: "Metti in pausa le animazioni",
+    play: "Avvia le animazioni",
+    copied: "Copiato",
+    selected: "Selezionato, ora copialo",
+    scenes: {
+      logo: "Il logo",
+      clover3d: "Quadrifoglio 3D",
+      butterfly: "Farfalla",
+      flower: "Fiore",
+      dandelion: "Soffione",
+      fern: "Felce",
+      bird: "Uccello di carta",
+      globe: "Hello, world",
+      chip: "Processore",
+      tunnel: "Tunnel di codice",
+      tree: "Ricorsione",
+      rain: "Pioggia di codice",
+      title: "Clover Notebook",
+      night: "Lucciole",
+      gears: "Ingranaggi",
+      terminal: "Terminale",
+      sorting: "Quicksort",
+      waves: "Onde",
+      vines: "Piante",
+      falling: "Pioggia di trifogli",
+      meadow: "Colline",
+    },
+  },
+};

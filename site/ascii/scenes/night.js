@@ -4,7 +4,6 @@ import { band, clamp, noiseAt, smooth } from "../math.js";
 
 // A pond at night: a moon, its reflection, clover on the shore and fireflies.
 export const night = {
-  name: "Fireflies",
   seconds: 12,
   still: 5,
   create(grid, random) {

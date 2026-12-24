@@ -3,7 +3,6 @@ import { band, clamp, smooth } from "../math.js";
 
 // The lines of the Clover wallpaper, as a surface that flows.
 export const waves = {
-  name: "Waves",
   seconds: 10,
   still: 3,
   create(grid, random) {
