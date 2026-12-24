@@ -41,7 +41,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, reinvented",
+    title: 'C/C++, <span class="word">reinvented</span>',
     text: "Clover Notebook is a complete C/C++ development environment on a web page: editor, Clang compiler, terminal, notebooks and more than 20 libraries. It’s free and open source, with nothing to install and no account.",
     download: "Download",
     speed: "Speed of the animations",
@@ -52,20 +52,15 @@ export default {
   },
 
   how: {
-    title: "From source to screen, on your own computer",
-    write: "You write C",
-    writeText:
-      "Open a file, a whole project or a notebook. Clover Notebook completes names, shows signatures and jumps to definitions.",
-    writeImage:
-      "C code in the editor. A list under the cursor completes the name norm.",
-    compile: "A whole C compiler in 29 MB",
-    compileText:
-      "Press Run, and your code becomes a real WebAssembly program, right in the page. The compiler downloads once, and is ready from then on.",
-    compileImage: "A C file while Clover Notebook compiles it.",
-    result: "The program runs beside your code",
-    resultText:
-      "It can print, ask for input, read your files, and show charts, pictures and 2D graphics, or play sound.",
-    resultImage:
+    title: "Everything is ready",
+    install: "Nothing to install",
+    installText:
+      "A whole C compiler in 29 MB and more than 20 libraries, already set up.",
+    offline: "Online and offline",
+    offlineText: "After your first build, it keeps working without internet.",
+    where: "Website today, desktop next",
+    whereText: "Use it in your browser now. A desktop app is on its way.",
+    image:
       "The program’s result beside the code: a pattern of three-leaf clovers with one bright four-leaf clover.",
   },
 
@@ -320,6 +315,8 @@ export default {
 
   // What the scripts show.
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["simplified", "improved", "reimagined", "unlocked"],
     useDark: "Use the dark theme",
     useLight: "Use the light theme",
     pause: "Pause motion",

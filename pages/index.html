@@ -97,49 +97,34 @@
     </p>
   </section>
 
-  <section class="band" id="how">
-    <h2>{{how.title}}</h2>
-    <ol class="steps">
-      <li>
-        <img
-          draggable="false"
-          src="{{root}}media/step-write.webp"
-          data-shot="step-write"
-          width="1120"
-          height="840"
-          loading="lazy"
-          alt="{{how.writeImage}}"
-        />
-        <h3>{{how.write}}</h3>
-        <p>{{how.writeText}}</p>
-      </li>
-      <li>
-        <img
-          draggable="false"
-          src="{{root}}media/step-compile.webp"
-          data-shot="step-compile"
-          width="1120"
-          height="840"
-          loading="lazy"
-          alt="{{how.compileImage}}"
-        />
-        <h3>{{how.compile}}</h3>
-        <p>{{how.compileText}}</p>
-      </li>
-      <li>
-        <img
-          draggable="false"
-          src="{{root}}media/step-result.webp"
-          data-shot="step-result"
-          width="1120"
-          height="840"
-          loading="lazy"
-          alt="{{how.resultImage}}"
-        />
-        <h3>{{how.result}}</h3>
-        <p>{{how.resultText}}</p>
-      </li>
-    </ol>
+  <section class="band split" id="how">
+    <div>
+      <h2>{{how.title}}</h2>
+      <ul class="points">
+        <li>
+          <h3>{{how.install}}</h3>
+          <p>{{how.installText}}</p>
+        </li>
+        <li>
+          <h3>{{how.offline}}</h3>
+          <p>{{how.offlineText}}</p>
+        </li>
+        <li>
+          <h3>{{how.where}}</h3>
+          <p>{{how.whereText}}</p>
+        </li>
+      </ul>
+    </div>
+    <img
+      class="window"
+      draggable="false"
+      src="{{root}}media/window.webp"
+      data-shot="window"
+      width="1680"
+      height="1050"
+      loading="lazy"
+      alt="{{how.image}}"
+    />
   </section>
 
   <section class="band" id="get">

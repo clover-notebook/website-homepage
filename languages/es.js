@@ -38,7 +38,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, reinventado",
+    title: 'C/C++, <span class="word">reinventado</span>',
     text: "Clover Notebook es un entorno de desarrollo C/C++ completo en una página web: editor, compilador Clang, terminal, notebooks y más de 20 bibliotecas. Es gratuito y de código abierto, sin instalación ni cuenta.",
     download: "Descargar",
     speed: "Velocidad de las animaciones",
@@ -49,20 +49,17 @@ export default {
   },
 
   how: {
-    title: "Del código a la pantalla, en tu propio ordenador",
-    write: "Tú escribes C",
-    writeText:
-      "Abre un archivo, un proyecto entero o un notebook. Clover Notebook completa nombres, muestra firmas y salta a las definiciones.",
-    writeImage:
-      "Código C en el editor. Una lista bajo el cursor completa el nombre norm.",
-    compile: "Todo un compilador de C en 29 MB",
-    compileText:
-      "Pulsa Ejecutar y tu código se convierte en un verdadero programa WebAssembly, en la misma página. El compilador se descarga una sola vez, y desde entonces está listo.",
-    compileImage: "Un archivo C mientras Clover Notebook lo compila.",
-    result: "El programa se ejecuta junto a tu código",
-    resultText:
-      "Puede escribir texto, pedir datos, leer tus archivos, mostrar gráficos, imágenes y dibujos 2D, o reproducir sonido.",
-    resultImage:
+    title: "Todo está listo",
+    install: "Nada que instalar",
+    installText:
+      "Todo un compilador de C en 29 MB y más de 20 bibliotecas, ya configurados.",
+    offline: "Con y sin conexión",
+    offlineText:
+      "Después de tu primera compilación, sigue funcionando sin internet.",
+    where: "Hoy en la web, pronto en el escritorio",
+    whereText:
+      "Úsalo ya en tu navegador. La aplicación de escritorio está en camino.",
+    image:
       "El resultado del programa junto al código: un patrón de tréboles de tres hojas con un brillante trébol de cuatro hojas.",
   },
 
@@ -318,6 +315,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["simplificado", "mejorado", "reimaginado", "sin límites"],
     useDark: "Usar el tema oscuro",
     useLight: "Usar el tema claro",
     pause: "Pausar las animaciones",

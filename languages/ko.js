@@ -38,7 +38,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, 새롭게 태어나다",
+    title: 'C/C++, <span class="word">새롭게 태어나다</span>',
     text: "Clover Notebook은 웹 페이지에서 쓰는 완전한 C/C++ 개발 환경입니다. 편집기, Clang 컴파일러, 터미널, 노트북, 20개가 넘는 라이브러리를 갖추었습니다. 무료 오픈 소스이며, 설치도 계정도 필요 없습니다.",
     download: "다운로드",
     speed: "애니메이션 속도",
@@ -49,20 +49,16 @@ export default {
   },
 
   how: {
-    title: "소스에서 화면까지, 내 컴퓨터에서",
-    write: "C를 작성합니다",
-    writeText:
-      "파일, 프로젝트 전체 또는 노트북을 여세요. Clover Notebook이 이름을 완성하고, 시그니처를 보여 주고, 정의로 이동합니다.",
-    writeImage:
-      "편집기의 C 코드. 커서 아래 목록이 이름 norm을 완성하고 있습니다.",
-    compile: "29MB에 담긴 완전한 C 컴파일러",
-    compileText:
-      "실행을 누르면 코드가 페이지 안에서 진짜 WebAssembly 프로그램이 됩니다. 컴파일러는 한 번만 내려받으면 그다음부터 언제든 준비되어 있습니다.",
-    compileImage: "Clover Notebook이 컴파일하고 있는 C 파일.",
-    result: "프로그램은 코드 옆에서 실행됩니다",
-    resultText:
-      "글자를 출력하고, 입력을 받고, 파일을 읽고, 차트와 그림, 2D 그래픽을 보여 주거나 소리를 재생할 수 있습니다.",
-    resultImage:
+    title: "모든 준비가 끝났습니다",
+    install: "설치가 필요 없습니다",
+    installText:
+      "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
+    offline: "온라인에서도 오프라인에서도",
+    offlineText: "한 번 빌드하고 나면 인터넷 없이도 계속 작동합니다.",
+    where: "지금은 웹, 다음은 데스크톱",
+    whereText:
+      "지금 바로 브라우저에서 사용하세요. 데스크톱 앱도 출시될 예정입니다.",
+    image:
       "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
   },
 
@@ -310,6 +306,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["더 간단하게", "더 편리하게", "완전히 새롭게", "더 자유롭게"],
     useDark: "어두운 테마 사용",
     useLight: "밝은 테마 사용",
     pause: "애니메이션 멈추기",

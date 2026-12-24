@@ -38,7 +38,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, reinventato",
+    title: 'C/C++, <span class="word">reinventato</span>',
     text: "Clover Notebook è un ambiente di sviluppo C/C++ completo in una pagina web: editor, compilatore Clang, terminale, notebook e più di 20 librerie. È gratuito e open source, senza installazione e senza account.",
     download: "Scarica",
     speed: "Velocità delle animazioni",
@@ -49,20 +49,16 @@ export default {
   },
 
   how: {
-    title: "Dal codice allo schermo, sul tuo computer",
-    write: "Tu scrivi in C",
-    writeText:
-      "Apri un file, un intero progetto o un notebook. Clover Notebook completa i nomi, mostra le firme e ti porta alle definizioni.",
-    writeImage:
-      "Codice C nell’editor. Un elenco sotto il cursore completa il nome norm.",
-    compile: "Un intero compilatore C in 29 MB",
-    compileText:
-      "Premi Esegui e il tuo codice diventa un vero programma WebAssembly, direttamente nella pagina. Il compilatore si scarica una volta sola, poi è sempre pronto.",
-    compileImage: "Un file C mentre Clover Notebook lo compila.",
-    result: "Il programma gira accanto al codice",
-    resultText:
-      "Può stampare testo, chiedere dati, leggere i tuoi file, mostrare grafici, immagini e grafica 2D, o riprodurre suoni.",
-    resultImage:
+    title: "È già tutto pronto",
+    install: "Niente da installare",
+    installText:
+      "Un intero compilatore C in 29 MB e più di 20 librerie, già configurati.",
+    offline: "Online e offline",
+    offlineText:
+      "Dopo la prima compilazione, continua a funzionare senza internet.",
+    where: "Oggi sul web, presto su desktop",
+    whereText: "Usalo subito nel tuo browser. L’app desktop è in arrivo.",
+    image:
       "Il risultato del programma accanto al codice: un motivo di trifogli con un luminoso quadrifoglio.",
   },
 
@@ -317,6 +313,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["semplificato", "migliorato", "ripensato", "senza limiti"],
     useDark: "Usa il tema scuro",
     useLight: "Usa il tema chiaro",
     pause: "Metti in pausa le animazioni",
