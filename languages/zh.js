@@ -159,8 +159,7 @@ export default {
     build: "你的构建",
     buildText: "选择优化级别、警告、程序参数，以及程序最长可以运行多久。",
     workspace: "你的工作区",
-    workspaceText:
-      "移动终端，更改每种颜色和文字大小，或用 JavaScript 添加你自己的扩展。",
+    workspaceText: "移动终端，更改每种颜色和文字大小。",
   },
 
   private: {
