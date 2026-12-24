@@ -11,8 +11,10 @@ export const network = {
   seconds: every * 3 + 0.8,
   still: 3.4,
   create(grid) {
-    const { columns, height } = grid;
-    const size = Math.min(columns * 0.4, height * 0.5);
+    const { height, whole } = grid;
+    // Its text stays in the part whose edges don't dissolve.
+    const middle = whole.left + whole.columns / 2;
+    const size = Math.min(whole.columns * 0.4, height * 0.5);
     const set = createSet(grid);
     const ball = createForm(0.45 / size)
       .ellipsoid([0, 0, 0], [0.07, 0.07, 0.07], { shade: 0.9 })
@@ -42,7 +44,7 @@ export const network = {
           smooth(every, every - 0.5, own)
         );
       };
-      const cx = columns / 2 - size * 0.02;
+      const cx = middle - size * 0.02;
       const cy = height * 0.5;
       set.look({
         x: cx,

@@ -31,13 +31,13 @@ function wing(spacing, long, wide) {
     .done();
 }
 
-// A dragonfly hovers, darts to another place and hovers again.
+// A dragonfly flies around, stops in the air and darts on.
 export const dragonfly = {
   seconds: 11,
   still: 2,
   create(grid, random) {
     const { columns, height } = grid;
-    const size = Math.min(columns * 0.33, height * 0.43);
+    const size = Math.min(columns * 0.27, height * 0.35);
     const spacing = 0.5 / size;
     const set = createSet(grid);
     const front = wing(spacing, 1.12, 0.3);
@@ -73,18 +73,15 @@ export const dragonfly = {
       turn: random() * 6,
       hearts: random() < 0.3 ? 4 : 3,
     }));
-    const places = [
-      [0, 0],
-      [0.13, -0.09],
-      [-0.12, 0.05],
-      [0.04, 0.08],
-    ];
+    const loop = 11;
+    const start = random() * Math.PI * 2;
+    const reach = Math.min(columns * 0.5 - size * 0.95, size * 1.25);
     return (time) => {
       for (const { x, y, radius, turn, hearts } of leaves)
         drawLeaf(grid, {
           x:
             columns / 2 +
-            (x * 2 - 1) * size * 1.3 +
+            (x * 2 - 1) * size * 1.7 +
             Math.sin(time * 0.6 + turn) * 3,
           y: height / 2 + (((y + time * 0.05) % 1.1) * 2 - 1.1) * size,
           radius: radius * smooth(0, 1, time),
@@ -92,41 +89,58 @@ export const dragonfly = {
           hearts,
           light: 0.42,
         });
-      const part = Math.max(0, time) / 2.6;
-      const leg = Math.floor(part);
-      const move = smooth(0.78, 1, part - leg);
-      const [from, to] = [places[leg % 4], places[(leg + 1) % 4]];
-      const at = (i) => from[i] + (to[i] - from[i]) * move;
-      const lean = (to[0] - from[0]) * Math.sin(Math.PI * move);
+      // One round of a figure eight, with three short stops on the way.
+      const along = start + (time / loop) * Math.PI * 2;
+      const at = along - 0.27 * Math.sin(along * 3);
+      const x = Math.sin(at) * reach;
+      const y = Math.sin(at * 2) * height * 0.2;
+      // The head points where it flies, and it leans into the bends.
+      const heading = Math.atan2(
+        Math.cos(at) * reach,
+        -Math.cos(at * 2) * height * 0.4,
+      );
+      const bend = Math.sin(at);
+      const near = 1 + 0.24 * Math.sin(at * 2 + 0.8);
       set.look({
-        x: columns / 2 + at(0) * size * 2 + Math.sin(time * 2.1) * size * 0.02,
-        y: height * 0.44 + at(1) * size + Math.sin(time * 1.7) * size * 0.03,
-        size: size * unfold(time / 0.9),
-        pitch: -0.45 + 0.1 * Math.sin(time * 0.7),
-        yaw: 0.35 * Math.sin(time * 0.5),
-        roll: 0.5 + lean * 1.6,
+        x: columns / 2 + x,
+        y: height * 0.48 + y + Math.sin(time * 2.6) * size * 0.03,
+        size: size * near * unfold(time / 0.9),
+        // The side it is seen from changes all the time.
+        pitch: -0.15 + 0.75 * Math.sin(time * 0.85 + 0.6),
+        yaw: 0.7 * Math.sin(time * 0.62),
         time,
       });
-      set.draw(body);
+      const own = join(pose({ roll: heading }), pose({ yaw: 0.55 * bend }));
+      set.draw(body, own);
       set.draw(
         tail,
-        pose({
-          y: 0,
-          roll: 0.09 * Math.sin(time * 1.3),
-          pitch: 0.12 * Math.sin(time * 1.9),
-        }),
+        join(
+          own,
+          pose({
+            roll: 0.24 * bend + 0.07 * Math.sin(time * 2.3),
+            pitch: 0.2 * Math.sin(time * 1.9),
+          }),
+        ),
       );
+      // The front and the rear wings beat in turn, as in real dragonflies.
       for (const side of [1, -1])
         for (const [points, y, sweep, phase] of [
           [front, -0.26, -0.2, 0],
-          [rear, -0.1, 0.14, 1.9],
+          [rear, -0.1, 0.16, 2.2],
         ]) {
-          const beat = 0.36 * Math.sin(time * 15 + phase);
+          const beat = 0.72 * Math.sin(time * 13 + phase);
+          const twist = 0.13 * Math.cos(time * 13 + phase);
           set.draw(
             points,
             join(
-              pose({ sx: side }),
-              pose({ x: 0.08, y, z: 0.05, yaw: beat - 0.1, roll: sweep }),
+              join(own, pose({ sx: side })),
+              pose({
+                x: 0.08,
+                y,
+                z: 0.05,
+                yaw: -0.12 - beat,
+                roll: sweep + twist,
+              }),
             ),
             { shine: 0.4 },
           );

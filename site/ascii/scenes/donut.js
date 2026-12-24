@@ -1,6 +1,6 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, drawLeaf } from "../forms.js";
-import { band, noiseAt, smooth, unfold } from "../math.js";
+import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
 
 const orbit = "for(;;){ spin(donut); }  ";
 
@@ -104,9 +104,11 @@ export const donut = {
         grid.put(
           column,
           row,
-          0.3 +
-            0.22 * (z + 1) +
-            0.4 * band(((i / count + time * 0.2) % 1) - 0.5, 0.04),
+          clamp(
+            0.3 +
+              0.22 * (z + 1) +
+              0.4 * band(((i / count + time * 0.2) % 1) - 0.5, 0.04),
+          ),
           letter,
           z > 0 ? plain : green,
         );

@@ -50,8 +50,10 @@ export const notebook = {
   seconds: spread * 3,
   still: 3.9,
   create(grid) {
-    const { columns, height, aspect } = grid;
-    const size = Math.min(columns * 0.38, height * 0.54);
+    const { height, aspect, whole } = grid;
+    // Its text stays in the part whose edges don't dissolve.
+    const middle = whole.left + whole.columns / 2;
+    const size = Math.min(whole.columns * 0.4, height * 0.54);
     const spacing = 0.5 / size;
     const set = createSet(grid);
     const [wide, deep] = [1, 0.72];
@@ -98,7 +100,7 @@ export const notebook = {
       const page = pages[turn % 3];
       const pitch = 0.95 + 0.04 * Math.sin(time * 0.5);
       set.look({
-        x: columns / 2,
+        x: middle,
         y: height * 0.52,
         size: size * unfold(time / 0.9),
         pitch,

@@ -12,7 +12,6 @@ const stride = 8;
 export function createForm(spacing) {
   const values = [];
   const cache = [0, 0, 0];
-  let latest = 0;
   const read = (value, u, v) =>
     typeof value === "function" ? value(u, v) : value;
   const form = {
@@ -44,7 +43,7 @@ export function createForm(spacing) {
           across,
           longest((u) => at(u, v / 8), 20),
         );
-      const start = (latest = values.length);
+      const start = values.length;
       let volume = 0;
       const e = 1e-3;
       for (let i = 0; i < across; i++) {
@@ -134,31 +133,6 @@ export function createForm(spacing) {
           p[2] + sz * c + wz * s,
         ];
       }, options);
-    },
-    box([x, y, z], [w, h, d], options) {
-      for (const side of [-1, 1]) {
-        form.surface(
-          (u, v) => [x + (u * 2 - 1) * w, y + side * h, z + (v * 2 - 1) * d],
-          { ...options, open: true },
-        );
-        form.surface(
-          (u, v) => [x + (u * 2 - 1) * w, y + (v * 2 - 1) * h, z + side * d],
-          { ...options, open: true },
-        );
-        form.surface(
-          (u, v) => [x + side * w, y + (u * 2 - 1) * h, z + (v * 2 - 1) * d],
-          { ...options, open: true },
-        );
-      }
-      return form;
-    },
-    /** Moves the surface that was added last to the side and back. */
-    move(x, z) {
-      for (let i = latest; i < values.length; i += stride) {
-        values[i] += x;
-        values[i + 2] += z;
-      }
-      return form;
     },
     done: () => new Float32Array(values),
   };
@@ -275,8 +249,8 @@ export function createSet(grid) {
       });
       return column + text.length;
     },
-    /** `glow` adds light, and `glass` only shows edges and reflections. */
-    draw(points, own, { glow = 0, dim = 1, shine = 0.4, glass = false } = {}) {
+    /** `glow` adds light. */
+    draw(points, own, { glow = 0, dim = 1, shine = 0.4 } = {}) {
       const m = own ? join(camera, own) : camera;
       const [lx, ly, lz] = light;
       const half = Math.hypot(lx, ly, lz + 1);
@@ -302,18 +276,6 @@ export function createSet(grid) {
         nz /= length;
         const gleam = Math.max(0, (nx * lx + ny * ly + nz * (lz + 1)) / half);
         const sweep = shine * band(x + y - flash, 0.1);
-        if (glass) {
-          const edge = 0.75 * (1 - nz) ** 2.2 + 0.7 * gleam ** 40 + sweep * 0.5;
-          if (edge > 0.14)
-            grid.put(
-              column,
-              row,
-              clamp(Math.max(edge, grid.light[cell])),
-              0,
-              points[i + 6],
-            );
-          continue;
-        }
         depths[cell] = z;
         const lit = Math.max(0, nx * lx + ny * ly + nz * lz);
         grid.put(

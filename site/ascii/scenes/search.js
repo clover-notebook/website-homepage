@@ -33,13 +33,17 @@ export const search = {
   seconds: 1.2 + inserted.length * plants + wanted.length * seeks,
   still: 8.7,
   create(grid) {
-    const { columns, rows, aspect, height } = grid;
+    const { rows, aspect, whole } = grid;
+    // Its text stays in the part whose edges don't dissolve.
+    const middle = whole.left + whole.columns / 2;
+    const top = whole.top * aspect;
+    const height = whole.rows * aspect;
     const nodes = build();
-    const wide = Math.min(columns * 0.94, height * 1.9);
+    const wide = Math.min(whole.columns * 0.94, height * 1.9);
     const tall = Math.min(height * 0.57, wide * 0.7);
     const place = ({ x, depth }) => [
-      columns / 2 + (x - 0.5) * wide,
-      height * 0.13 + (depth / 3) * tall,
+      middle + (x - 0.5) * wide,
+      top + height * 0.13 + (depth / 3) * tall,
     ];
     const born = (i) => 0.4 + i * plants;
     const ready = 0.9 + inserted.length * plants;
