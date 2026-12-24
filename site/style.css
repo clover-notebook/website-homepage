@@ -1008,8 +1008,20 @@ select:disabled {
   padding: 28px 0;
   border-top: 1px solid var(--edge);
 }
-.library-list [data-library]:first-child {
+.library-list > div {
   margin-top: 28px;
+}
+/* The first results show without scrolling. */
+.searching .hero {
+  height: auto;
+  min-height: 0;
+  padding-block: 28px 0;
+}
+.searching .hero .stage {
+  display: none;
+}
+.searching .band {
+  padding-top: 40px;
 }
 .library-list [hidden],
 .docs [hidden] {

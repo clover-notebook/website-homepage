@@ -53,6 +53,9 @@ if (find) {
       found ||= any;
     }
     document.getElementById("not-found").hidden = found;
+    document
+      .querySelector("main")
+      .classList.toggle("searching", wanted.length > 0);
     for (const other of others) other.hidden = wanted.length > 0;
   };
   find.hidden = false;
