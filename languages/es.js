@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, reinventado",
+    title: 'C/C++, <span class="word">reinventado</span>',
     text: "Clover Notebook es un entorno de desarrollo C/C++ completo en una página web: editor, compilador Clang, terminal, notebooks y más de 20 bibliotecas. Es gratuito y de código abierto, sin instalación ni cuenta.",
     download: "Descargar",
     speed: "Velocidad de las animaciones",
@@ -294,6 +294,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["simplificado", "mejorado", "reimaginado", "sin límites"],
     useDark: "Usar el tema oscuro",
     useLight: "Usar el tema claro",
     pause: "Pausar las animaciones",

@@ -36,7 +36,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++&lrm; كما لم تعرفها من قبل",
+    title: 'C/C++&lrm; <span class="word">بحلّة جديدة</span>',
     text: "Clover Notebook بيئة تطوير كاملة للغتي C/C++&lrm; في صفحة ويب: محرر ومترجم Clang وطرفية ودفاتر وأكثر من 20 مكتبة. مجانية ومفتوحة المصدر، دون تثبيت ودون حساب.",
     download: "تنزيل",
     speed: "سرعة الرسوم المتحركة",
@@ -284,6 +284,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["ببساطة أكبر", "بشكل أفضل", "بحرية أكبر", "بلا حدود"],
     useDark: "استخدم السمة الداكنة",
     useLight: "استخدم السمة الفاتحة",
     pause: "أوقف الحركة",

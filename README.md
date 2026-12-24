@@ -27,6 +27,7 @@ node --test
 | `site/ascii/scenes/`               | The ASCII animations, one module each                  |
 | `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
 | `site/ascii/led.js`                | The wave behind the words of a button                  |
+| `site/words.js`                    | The last word of the title, which changes              |
 | `site/slider.js`                   | The endless row of features, which can be dragged      |
 | `site/clips.js`                    | Loads a clip and reads how long it lasts               |
 | `site/tabs.js`                     | Tabs, for the editions and the library examples        |
@@ -38,6 +39,8 @@ node --test
 **Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
 
 **Change a text:** pages hold names such as `{{hero.title}}`, and `languages/en.js` holds the English text. Change it in the other languages too. The tests find a missing text, link or tag, but not a translation that has become outdated.
+
+**Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks.
 
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
