@@ -56,7 +56,7 @@ function languageLinks(current, page, root) {
     .map(([language, { locale, name, direction }]) => {
       const href = root + addressOf(language, page) || "./";
       const mark = language === current ? ' aria-current="true"' : "";
-      return `<li><a href="${href}" data-language="${language}" lang="${locale}" dir="${direction}" hreflang="${language}"${mark}>${name}</a></li>`;
+      return `<li><a href="${href}" data-language="${language}" hreflang="${language}"${mark}><span lang="${locale}" dir="${direction}">${name}</span> <span class="code" dir="ltr">(${language})</span></a></li>`;
     })
     .join("\n");
 }
@@ -98,6 +98,7 @@ function render(language, page) {
     description: texts.meta[names.description],
     summary: texts.meta[names.short ?? names.description],
     address: website + addressOf(language, page),
+    code: language,
     ide: `https://ide.clover-notebook.net/?lang=${language}`,
     home: home ? "" : "index.html",
     brandLink: home ? "#top" : "index.html",

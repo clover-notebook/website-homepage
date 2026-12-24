@@ -325,11 +325,15 @@ button:hover {
 .languages a {
   display: flex;
   align-items: center;
+  gap: 8px;
   min-height: 40px;
   padding: 0 20px;
   color: var(--soft);
   text-decoration: none;
   white-space: nowrap;
+}
+.languages .code {
+  color: var(--muted);
 }
 /* The fonts of this page may lack the letters of other languages. */
 .languages :is([lang|="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) {
@@ -993,7 +997,7 @@ footer .stage {
 }
 
 @media (max-width: 1300px) {
-  .languages summary span {
+  .languages summary .name {
     display: none;
   }
 }
