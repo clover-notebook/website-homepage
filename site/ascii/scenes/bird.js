@@ -27,7 +27,6 @@ function sheet(values, a, b, c, spacing, tone) {
 
 // A folded paper bird flies with slow beats of its wings.
 export const bird = {
-  name: "Paper bird",
   seconds: 11,
   still: 2.6,
   create(grid) {

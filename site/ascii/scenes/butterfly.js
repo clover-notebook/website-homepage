@@ -47,7 +47,6 @@ function wing(spacing) {
 
 // A butterfly beats its wings above a drifting field of clover.
 export const butterfly = {
-  name: "Butterfly",
   seconds: 11,
   still: 2.1,
   create(grid) {

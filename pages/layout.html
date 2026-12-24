@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" data-scheme="dark">
+<html lang="{{locale}}" dir="{{direction}}" data-scheme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The story of Clover Notebook</title>
+    {{redirect}}
+    <title>{{title}}</title>
     <meta
       name="description"
-      content="Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises."
+      content="{{description}}"
     />
     <meta
       name="theme-color"
@@ -32,35 +33,37 @@
         dataset.follows = choice ? "visitor" : "system";
       }
     </script>
+    {{alternates}}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="The story of Clover Notebook" />
+    <meta property="og:title" content="{{title}}" />
     <meta
       property="og:description"
-      content="Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises."
+      content="{{summary}}"
     />
-    <meta property="og:url" content="https://clover-notebook.net/story.html" />
+    <meta property="og:url" content="{{address}}" />
     <meta
       property="og:image"
       content="https://clover-notebook.net/media/social.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="icons/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" href="{{root}}icons/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="{{root}}icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{root}}icons/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="fonts/jetbrains-mono-latin-700-normal.woff2"
+      href="{{root}}fonts/jetbrains-mono-latin-700-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="page.js"></script>
+    <link rel="stylesheet" href="{{root}}style.css" />
+    <script type="application/json" id="texts">{{scriptTexts}}</script>
+    <script type="module" src="{{root}}{{scriptFile}}"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to the content</a>
+    <a class="skip" href="#main">{{bar.skip}}</a>
     <header class="bar">
-      <a class="brand" href="index.html" aria-label="Clover Notebook, home page"
+      <a class="brand" href="{{brandLink}}" aria-label="{{brandLabel}}"
         ><svg viewBox="0 0 800 1000" width="22" height="27" aria-hidden="true">
           <path
             fill="currentColor"
@@ -85,12 +88,28 @@
           </g></svg
         ><span>CLOVER <span>NOTEBOOK</span></span></a
       >
-      <nav aria-label="Pages">
-        <a href="index.html#how">Introduction</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#libraries">Libraries</a>
-        <a href="story.html" aria-current="page">Why?</a>
+      <nav aria-label="{{bar.pages}}">
+        <a href="{{home}}#how">{{bar.introduction}}</a>
+        <a href="{{home}}#features">{{bar.features}}</a>
+        <a href="{{home}}#libraries">{{bar.libraries}}</a>
+        <a href="story.html"{{storyCurrent}}>{{bar.why}}</a>
       </nav>
+      <details class="languages">
+        <summary aria-label="{{bar.language}}: {{name}}" title="{{bar.language}}">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path
+              d="M2 10h16M10 2a8 8 0 0 1 0 16 8 8 0 0 1 0-16c-5 4.5-5 11.5 0 16 5-4.5 5-11.5 0-16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+          <span>{{name}}</span>
+        </summary>
+        <ul>
+          {{languageLinks}}
+        </ul>
+      </details>
       <button type="button" id="theme">
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
           <circle
@@ -105,77 +124,11 @@
         </svg>
       </button>
       <a class="button open" href="get.html#website"
-        ><span>Start coding</span></a
+        ><span>{{bar.start}}</span></a
       >
     </header>
-    <main id="main">
-      <section class="hero story-hero" id="top">
-        <div class="stage" data-stage="story"></div>
-        <div class="hero-text">
-          <h1>Why I made Clover Notebook</h1>
-          <p>
-            I teach C programming, and I use a lot of software for it every day.
-            One day I thought: it would be great to have everything in one
-            place, on any computer.
-          </p>
-        </div>
-      </section>
 
-      <section class="band">
-        <div class="notebooks">
-          <figure data-clip="exercise">
-            <img
-              draggable="false"
-              src="media/exercise-still.webp"
-              width="1120"
-              height="700"
-              loading="lazy"
-              alt="A notebook with an exercise. A function is completed, and after Run All the three checks below say correct."
-            />
-          </figure>
-          <div>
-            <h2>Why there’s a notebook</h2>
-            <p>
-              A notebook can hold the question, the code to complete and the
-              check, all in one file. That’s why I made it: you can write
-              exercises for others, or learn by yourself.
-            </p>
-            <p>
-              This one is ready to try:
-              <a href="exercise.ccnb" download>download the exercise</a> and
-              open it in Clover Notebook.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="band columns">
-        <div>
-          <h2>Still worth learning</h2>
-          <p>
-            We don’t really need to write big projects by hand nowadays. I still
-            find it really interesting to learn programming, and a small
-            notebook is a good place to begin.
-          </p>
-        </div>
-        <div>
-          <h2>One developer, with AI</h2>
-          <p>
-            It’s just me so far. Claude and ChatGPT are the tools that let one
-            person make a whole IDE, and I use the result for my own C
-            challenges.
-          </p>
-        </div>
-        <div>
-          <h2>What comes next</h2>
-          <p>
-            A desktop app, written in Rust, will join the website. It’s for what
-            a browser can’t do.
-          </p>
-          <p><a href="get.html#desktop">About the desktop app</a></p>
-        </div>
-      </section>
-    </main>
+    {{main}}
 
     <footer>
       <div class="stage" data-stage="footer"></div>
@@ -184,7 +137,7 @@
         <a href="https://github.com/clover-notebook">GitHub</a>
         <a
           href="https://github.com/clover-notebook/website-ide/blob/main/LICENSE"
-          >MIT license</a
+          >{{foot.license}}</a
         >
         <button type="button" class="icon motion">
           <svg
@@ -216,7 +169,7 @@
               stroke="currentColor"
               stroke-width="2.4"
             /></svg
-          >Back to top</a
+          >{{foot.top}}</a
         >
       </div>
     </footer>

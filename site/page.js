@@ -1,7 +1,9 @@
+import "./language.js";
 import { addWave } from "./ascii/led.js";
 import { createStage, motion } from "./ascii/stage.js";
 import { restartClips, showPictures } from "./pictures.js";
 import { createTabs } from "./tabs.js";
+import { texts } from "./texts.js";
 import { theme } from "./theme.js";
 
 // What all pages share. A page only has some of these elements.
@@ -19,12 +21,14 @@ const wide = matchMedia("(min-width: 900px)");
 const between = (low, value, high) => Math.max(low, Math.min(high, value));
 const large = (width) => between(5.5, width / 125, 10);
 const small = (width) => between(4.5, width / 72, 7);
-const beside = wide.matches ? "left bottom" : "bottom";
+// The side of the text next to an animation. It is the right one in Arabic.
+const side = document.documentElement.dir === "rtl" ? "right" : "left";
+const beside = wide.matches ? `${side} bottom` : "bottom";
 const stages = {
   nature: {
     order: shuffle(["night", "butterfly", "tree", "falling"]),
     cell: large,
-    fade: wide.matches ? "left top bottom" : "top bottom",
+    fade: wide.matches ? `${side} top bottom` : "top bottom",
   },
   story: {
     order: ["tree", "butterfly", "clover3d"],
@@ -74,8 +78,8 @@ document.querySelectorAll(".open").forEach(addWave);
 
 const themeButton = document.getElementById("theme");
 function showTheme() {
-  const other = theme.name === "light" ? "dark" : "light";
-  themeButton.title = themeButton.ariaLabel = `Use the ${other} theme`;
+  themeButton.title = themeButton.ariaLabel =
+    theme.name === "light" ? texts.useDark : texts.useLight;
   for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
     meta.content = theme.look.bg;
   showPictures();
@@ -91,7 +95,7 @@ function setMotion(allowed) {
   showPictures();
   for (const button of buttons) {
     button.classList.toggle("paused", !allowed);
-    button.title = button.ariaLabel = allowed ? "Pause motion" : "Play motion";
+    button.title = button.ariaLabel = allowed ? texts.pause : texts.play;
   }
 }
 buttons.forEach(

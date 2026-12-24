@@ -2,7 +2,6 @@ import { band, clamp, noiseAt, smooth } from "../math.js";
 
 // A flight over hills in the wind, with curtains of light in the sky.
 export const meadow = {
-  name: "Hills",
   seconds: 10,
   still: 4,
   create(grid, random) {

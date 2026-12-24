@@ -5,7 +5,6 @@ import { drawSolid, extrude, rasterize } from "../solid.js";
 
 // The logo of Clover as a solid object. Its hearts arrive after the C.
 export const logo = {
-  name: "The logo",
   seconds: 11,
   still: 3.4,
   create(grid, random) {

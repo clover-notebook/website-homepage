@@ -7,7 +7,6 @@ const strokes = ["-", "\\", "|", "/"].map((character) =>
 
 // A tree that calls itself for every branch, with a clover at each end.
 export const tree = {
-  name: "Recursion",
   seconds: 12,
   still: 7,
   create(grid, random) {

@@ -27,7 +27,6 @@ function quicksort(values) {
 
 // Columns of light find their order.
 export const sorting = {
-  name: "Quicksort",
   seconds: 11,
   still: 4,
   create(grid, random) {

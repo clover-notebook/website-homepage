@@ -4,7 +4,6 @@ import { band, clamp, smooth } from "../math.js";
 
 // Gears of rusty iron turn each other. The largest carries a clover.
 export const gears = {
-  name: "Gears",
   seconds: 11,
   still: 3,
   create(grid) {

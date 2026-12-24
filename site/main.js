@@ -3,6 +3,7 @@ import { loadClip } from "./clips.js";
 import { createHero, shuffle } from "./page.js";
 import { fileOf, setFront, takeTurns } from "./pictures.js";
 import { createSlider } from "./slider.js";
+import { texts } from "./texts.js";
 
 // The home page: its first animation and the row of features.
 
@@ -21,7 +22,7 @@ function heroOrder() {
 const name = document.getElementById("scene-name");
 const hero = createHero(document.getElementById("hero-stage"), {
   order: heroOrder(),
-  onScene: (scene) => (name.textContent = scene.name),
+  onScene: (id) => (name.textContent = texts.scenes[id]),
 });
 document.getElementById("next-scene").onclick = () => hero.next();
 

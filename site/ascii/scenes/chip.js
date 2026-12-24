@@ -6,7 +6,6 @@ const code = (character) => character.charCodeAt(0);
 
 // A processor. Signals run along its wires and feed the clover inside.
 export const chip = {
-  name: "Processor",
   seconds: 11,
   still: 4,
   create(grid, random) {

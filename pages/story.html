@@ -1,0 +1,45 @@
+<main id="main">
+  <section class="hero story-hero" id="top">
+    <div class="stage" data-stage="story"></div>
+    <div class="hero-text">
+      <h1>{{story.title}}</h1>
+      <p>{{story.text}}</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="notebooks">
+      <figure data-clip="exercise">
+        <img
+          draggable="false"
+          src="{{root}}media/exercise-still.webp"
+          width="1120"
+          height="700"
+          loading="lazy"
+          alt="{{story.exerciseImage}}"
+        />
+      </figure>
+      <div>
+        <h2>{{story.notebook}}</h2>
+        <p>{{story.notebookText}}</p>
+        <p>{{story.exercise}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band columns">
+    <div>
+      <h2>{{story.learning}}</h2>
+      <p>{{story.learningText}}</p>
+    </div>
+    <div>
+      <h2>{{story.developer}}</h2>
+      <p>{{story.developerText}}</p>
+    </div>
+    <div>
+      <h2>{{story.next}}</h2>
+      <p>{{story.nextText}}</p>
+      <p><a href="get.html#desktop">{{story.desktop}}</a></p>
+    </div>
+  </section>
+</main>

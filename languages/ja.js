@@ -1,0 +1,318 @@
+export default {
+  locale: "ja",
+  name: "日本語",
+  direction: "ltr",
+
+  meta: {
+    home: "Clover Notebook",
+    homeDescription:
+      "Clover Notebook は、ブラウザで動く無料でオープンソースの C 言語 IDE です。C を書いて Clang でコンパイルし、その場で実行できます。インストールは不要です。",
+    homeShort: "ブラウザで動く、無料でオープンソースの C 言語 IDE。",
+    get: "Clover Notebook を入手",
+    getDescription:
+      "Clover Notebook をオンラインで使う、ブラウザからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
+    story: "Clover Notebook の物語",
+    storyDescription:
+      "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+  },
+
+  bar: {
+    skip: "本文へ移動",
+    toTop: "Clover Notebook、ページの先頭へ",
+    toHome: "Clover Notebook、ホームページ",
+    pages: "ページ",
+    introduction: "はじめに",
+    features: "機能",
+    libraries: "ライブラリ",
+    why: "なぜ？",
+    language: "言語",
+    start: "コードを書く",
+  },
+
+  foot: {
+    license: "MIT ライセンス",
+    top: "先頭へ戻る",
+  },
+
+  hero: {
+    title: "C/C++ を書いて、ブラウザで実行",
+    text: "Clover Notebook は、Web ページ上の本格的な C/C++ 開発環境です。エディター、Clang コンパイラ、ターミナル、ノートブック、20 以上のライブラリがそろっています。無料でオープンソース、インストールもアカウントも不要です。",
+    download: "ダウンロード",
+    speed: "アニメーションの速さ",
+    slowest: "いちばん遅いアニメーション",
+    slower: "遅めのアニメーション",
+    normal: "通常の速さ",
+    next: "次のアニメーション",
+  },
+
+  how: {
+    title: "ソースから画面まで、すべてあなたのコンピューターで",
+    write: "C を書く",
+    writeText:
+      "ファイル、プロジェクト全体、またはノートブックを開きます。Clover Notebook が名前を補完し、シグネチャを表示し、定義へ移動します。",
+    writeImage:
+      "エディター内の C コード。カーソルの下のリストが名前 norm を補完しています。",
+    compile: "C コンパイラがまるごと 29 MB",
+    compileText:
+      "「実行」を押すと、コードがページの中で本物の WebAssembly プログラムになります。コンパイラのダウンロードは一度だけで、その後はいつでも使えます。",
+    compileImage: "Clover Notebook がコンパイルしている C ファイル。",
+    result: "プログラムはコードの隣で動く",
+    resultText:
+      "文字の出力、入力の受け取り、ファイルの読み込みに加え、グラフや画像、2D グラフィックスの表示、音の再生もできます。",
+    resultImage:
+      "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
+  },
+
+  get: {
+    title: "Clover Notebook を入手",
+    frameDesktop: "デスクトップ",
+    frameWebsite: "Web サイト",
+    desktop: `デスクトップアプリ <span class="tag">近日登場</span>`,
+    desktopText:
+      "ブラウザではできないことのための、Rust で書かれた専用アプリです。公開日はまだ決まっていません。",
+    follow: "GitHub で見守る",
+    more: "詳しく見る",
+    website: `Web サイト <span class="tag now">利用できます</span>`,
+    websiteText:
+      "Chrome、Edge、Firefox の現行バージョンで使える完全な IDE です。いつも最新で、インストールは不要です。",
+    versions: "バージョンと詳細",
+    install:
+      "<strong>Web サイトをアプリとしてインストール：</strong>Chrome または Edge で開き、アドレスバーのインストールボタンを使います。専用のウィンドウで開き、最初のビルドの後はオフラインでも動きます。",
+    copy: `<strong>自分用のコピーを保存：</strong><a href="get.html#website">バージョン 0.2</a> を 35 MB の ZIP でダウンロードし、自分で公開できます。Web サイトが変わっても、その内容は変わりません。`,
+  },
+
+  features: {
+    title: "Clover Notebook でできること",
+    notebook: "C のためのノートブック",
+    notebookText:
+      "文章、C コード、結果を一つの文書にまとめ、少しずつ実行できます。数値を変えてそのセルをもう一度実行すると、グラフも変わります。",
+    notebookCells:
+      "<strong>セルは変数を共有する</strong>ので、実行済みの内容に続けて書けます。",
+    notebookCharts:
+      "<strong>グラフ、画像、音</strong>は、それを作ったコードの下に表示されます。",
+    notebookFile:
+      "<strong>一つのファイル</strong>に文章、コード、グラフが入り、そのまま共有できます。",
+    notebookImage:
+      "文章、C のセル、六つのクローバーのグラフがあるノートブック。数値を変えてセルを再実行すると、クローバーの葉が増えます。",
+    steps: "プログラムを一歩ずつ追う",
+    stepsText:
+      "実行の様子を前にも後ろにも再生し、コールスタックとすべての変数の値を確認できます。",
+    stepsImage:
+      "ビジュアライザーが再帰的な階乗を再生しています。現在の行、コールスタック、変数が一歩ごとに変わります。",
+    project: "多数のファイルからなるプロジェクトを実行",
+    projectText:
+      "<code>main</code> のあるファイルで「実行」を押します。Clover Notebook が、プログラムに必要なほかの <code>.c</code> ファイルを見つけてリンクします。この例では、150 行の C が野原にたった一つの幸運のクローバーを描いています。",
+    projectImage:
+      "複数のファイルからなる C プロジェクト。「実行」を押すとコンパイルされ、コードの隣にクローバーの模様が現れます。",
+  },
+
+  more: {
+    title: "まだまだあります",
+    list: "機能",
+    historyName: "履歴",
+    errorsName: "エラー",
+    coverageName: "カバレッジ",
+    renameName: "名前の変更",
+    terminalName: "ターミナル",
+    librariesName: "ライブラリ",
+    filesName: "ファイル",
+    themesName: "テーマ",
+    githubText:
+      "ページを離れずにリポジトリを開き、編集してコミットできます。変更の取り込みや競合の解決もできます。",
+    githubImage:
+      "GitHub リポジトリを開きます。編集の後、コミットメッセージを書き、ファイルを main にコミットします。",
+    history: "履歴",
+    historyText:
+      "ファイルのすべての変更が一覧に残ります。クリック一つで以前の版に戻せ、今の版も一覧に残ります。",
+    historyImage:
+      "コード内の色を変更します。履歴パネルで前の行をクリックすると、元に戻ります。",
+    errors: "わかりやすいエラー",
+    errorsText:
+      "Clang のメッセージは該当する行に表示され、多くの場合は直し方も示されます。",
+    errorsImage:
+      "名前を打ち間違えた行の横にエラーメッセージが表示されます。名前を直すと、プログラムが動きます。",
+    coverage: "コードカバレッジ",
+    coverageText:
+      "どの行が何回実行され、どの行がテストから漏れたかがわかります。プロファイラーも同じ「実行」メニューにあります。",
+    coverageImage:
+      "カバレッジ付きで実行した後、実行された行は緑、一度も実行されなかった行は赤で表示されます。",
+    rename: "まとめて名前を変更",
+    renameText:
+      "名前の上で F2 を押します。変更の前に、関連するすべてのファイルで変わる箇所を確認できます。",
+    renameImage:
+      "関数の名前を変更します。変更の前に、三つのファイルにある六か所の使用箇所がウィンドウに並びます。",
+    terminal: "動かせるターミナル",
+    terminalText:
+      "プログラムの質問に答えたら、ターミナルを端に固定したり、浮かせたり、2 台目の画面に送ったりできます。",
+    terminalImage:
+      "プログラムがターミナルで名前を尋ねます。その後、ターミナルが右へ移り、コードの上に浮かびます。",
+    libraries: "クリック一つでライブラリ",
+    librariesText:
+      "一覧を検索して include を追加します。どのライブラリにも例とドキュメントがあります。",
+    librariesImage:
+      "ライブラリパネルで SQLite を検索しています。クリックすると、ファイルに include が追加されます。",
+    markdown: "GitHub と同じ Markdown",
+    markdownText: "数式、図、表をプレビューし、結果を PDF で保存できます。",
+    markdownImage: "数式、図、表のある Markdown ファイルと、その元のテキスト。",
+    files: "さまざまな種類のファイル",
+    filesText:
+      "CSV は表として、JSON はツリーとして開きます。PDF や画像も開け、そのほかのファイルはバイト列で表示されます。",
+    filesImage:
+      "CSV の表、JSON のツリー、画像、バイナリファイルのバイト列が順に表示されます。",
+    themes: "九つのテーマ",
+    themesText:
+      "どれも出発点にすぎません。すべての色を変えられるので、Clover Notebook を思いどおりの見た目にできます。",
+    themesImage: "同じプロジェクトを九つのテーマで順に表示しています。",
+  },
+
+  custom: {
+    title: "あなたの C を、あなたのやり方で",
+    text: "デスクトップアプリと同じように、ほとんどすべてを自由に設定できます。",
+    standard: "C90 から C17 まで",
+    standardText:
+      "C90、C99、C11、C17 から選べます。GNU 拡張の有無も選べて、いつでも変更できます。",
+    build: "ビルドを自分好みに",
+    buildText:
+      "最適化、警告、プログラムの引数、実行できる時間の上限を選べます。",
+    workspace: "ワークスペースを自分好みに",
+    workspaceText:
+      "ターミナルを動かし、すべての色と文字の大きさを変え、JavaScript で自作の拡張機能を追加できます。",
+  },
+
+  private: {
+    title: "コードはあなたの手元に",
+    text: "プログラムのコンパイルと実行はブラウザの中で行われ、ファイルも入力と同時にそこへ保存されます。一度プログラムをビルドすれば、Clover Notebook はオフラインでも動きます。",
+    github:
+      "コードがコンピューターの外に出るのは、自分の GitHub アカウントを接続して、非公開リポジトリでワークスペースを同期するときや、自分のプロジェクトにコミットするときだけです。",
+  },
+
+  libraries: {
+    title: "20 以上のライブラリを、最初から",
+    text: `SQLite、raylib<a class="star" href="#subset" aria-label="raylib についての注記">*</a>、SDL<a class="star" href="#subset" aria-label="SDL3 についての注記">*</a>、ニューラルネットワーク。<code>#include</code> を書いて「実行」を押すだけです。インストールもリンクも不要で、すべてブラウザの中で動きます。`,
+    examples: "ライブラリの例",
+    part: "2D 関数の一部",
+    sqlite: "データベース",
+    sqliteImage: "ターミナルに三つの植物が、葉の少ない順に並んでいます。",
+    raylib: "2D ゲームと描画",
+    raylibImage: "円で描かれた、緑と青の四つ葉の曲線。",
+    sdl: "2D グラフィックス",
+    sdlImage: "高さが波の形を描く、20 本の緑の棒。",
+    kann: "ニューラルネットワーク",
+    kannImage: "ネットワークの答えのグラフ。ハートの形になっています。",
+    miniaudio: "音と効果",
+    miniaudioImage: "「Four notes with an echo」という音のプレーヤー。",
+    stb: "画像",
+    stbImage: "クローバーの模様。右半分は四段階の灰色の版画風です。",
+    games: "ゲームとインターフェース",
+    gamesText: "ウィンドウとボタンの microui、ベクトルと行列の raymath",
+    signals: "信号と音楽",
+    signalsText: "周波数の KISS FFT、楽器と MIDI の TinySoundFont",
+    data: "データとテスト",
+    dataText: "cJSON、配列とハッシュテーブルの stb_ds、単体テストの Unity",
+    own: "Clover Notebook のために作成",
+    ownText: "グラフ、画像、音を表示したり、統計を計算したりする小さなヘッダー",
+    note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">すべてのライブラリのドキュメントを読む</a>`,
+  },
+
+  about: {
+    hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
+    reason:
+      "毎日 C を教えていると、性能の高いパソコンでもそうでなくても、全員がどのパソコンでも使える環境を見つけるのは、なかなか大変です。それが Clover Notebook を作ったきっかけです。",
+    ai: "先にお伝えしておくと、このプロジェクトはすべて AI ツール（Claude と ChatGPT）を使って作りました。この規模のプロジェクトは、個人開発者にとって本当に途方もないものです。それでも、気にせず使ってもらえたらうれしいです。",
+    use: "学習にも、自分のプロジェクトにも、チャレンジにも、何にでも役立つはずです。学習専用ではなく、ふつうの IDE と同じように使えます。私も自分の C プロジェクトで使っています。",
+    free: "完全に無料のオープンソースで、MIT ライセンスなので、自由に使ってください。手伝ってくれる方も大歓迎です！",
+    more: "作った理由をもっと詳しく",
+    ide: "オンライン IDE",
+    libraries: "C ライブラリとそのドキュメント",
+    page: "このページと ASCII アニメーション",
+    issues: "Issues",
+    issuesText: "不具合の報告やアイデアの提案",
+    credits: `Clang と LLVM、WASI libc、CodeMirror、React、Lucide などを使って作られています。ライセンスは<a href="https://ide.clover-notebook.net/third-party/notices.txt">サードパーティに関する通知</a>にあります。`,
+  },
+
+  editions: {
+    list: "エディション",
+    desktop: "<strong>デスクトップ</strong> 近日登場",
+    website: "<strong>Web サイト</strong> 利用できます",
+    version: "バージョン",
+    app: "専用のアプリ",
+    appText:
+      "デスクトップ版の Clover Notebook は、Rust で書かれた独立したアプリになります。スレッドやコンピューターへの直接アクセスなど、ブラウザではできないことのためのものです。",
+    none: "まだありません",
+    noDate:
+      "公開日はまだ決まっていません。最初のバージョンができたら、ここで選べるようになります。",
+    until: "それまでは",
+    untilText:
+      "Web サイトをアプリとしてインストールできます。Chrome または Edge で Clover Notebook を開き、アドレスバーのインストールボタンを使ってください。専用のウィンドウとアイコンが付きます。",
+    online: "完全な IDE を、ブラウザで",
+    latest: "最新版（オンライン）",
+    first: "0.2.0（2026年12月23日）",
+    onlineText:
+      "いつも最新のバージョンで、インストールもアカウントも不要です。Chrome、Edge、Firefox の現行バージョンで動きます。",
+    firstText:
+      "最初のリリースです。35 MB の ZIP で、内容が変わらないので、いつでも戻ってこられます。展開したら、そのフォルダーで小さな Web サーバーを起動します。",
+    firstOpen:
+      "次に <code>http://localhost:8000</code> を開きます。GitHub へのサインインは公式サイトでのみ使えます。",
+    download: "0.2.0 をダウンロード",
+    inside: "このバージョンの内容",
+    expect: "知っておきたいこと",
+    run: "<strong>最初の実行：</strong>コンパイラを一度だけダウンロードします（約 29 MB）。その後はオフラインでもビルドできます。",
+    install:
+      "<strong>アプリとして：</strong>Chrome や Edge では、アドレスバーのインストールボタンで専用のウィンドウになります。",
+    files:
+      "<strong>あなたのファイル</strong>はブラウザの中に残ります。別の場所にもコピーを残すには、ZIP で書き出すか GitHub を接続してください。",
+    limits:
+      "<strong>ブラウザの制限：</strong>スレッド、シグナル、ハードウェアへの直接アクセスは使えません。",
+  },
+
+  story: {
+    title: "Clover Notebook を作った理由",
+    text: "私は C 言語のプログラミングを教えていて、そのために毎日たくさんのソフトを使います。ある日、こう思いました。どのコンピューターでも、すべてが一か所にそろっていたら最高だ、と。",
+    notebook: "ノートブックがある理由",
+    notebookText:
+      "ノートブックには、問題、完成させるコード、答え合わせを、一つのファイルにまとめられます。それが作った理由です。ほかの人のために演習を書くことも、自分で学ぶこともできます。",
+    exercise: `こちらはすぐに試せます。<a href="{{root}}exercise.ccnb" download>演習をダウンロード</a>して、Clover Notebook で開いてください。`,
+    exerciseImage:
+      "演習のあるノートブック。関数を完成させて「すべて実行」を押すと、下の三つの確認がすべて正解になります。",
+    learning: "学ぶ価値は今もある",
+    learningText:
+      "今では、大きなプロジェクトを手で書く必要はあまりありません。それでも、プログラミングを学ぶのは本当に面白いと思います。小さなノートブックは、始めるのにちょうどいい場所です。",
+    developer: "一人の開発者と AI",
+    developerText:
+      "今のところ、開発しているのは私だけです。Claude と ChatGPT は、一人で IDE をまるごと作ることを可能にしてくれる道具です。できたものは、自分の C のチャレンジに使っています。",
+    next: "これから",
+    nextText:
+      "Rust で書かれたデスクトップアプリが Web サイトに加わります。ブラウザではできないことのためのものです。",
+    desktop: "デスクトップアプリについて",
+  },
+
+  script: {
+    useDark: "ダークテーマを使う",
+    useLight: "ライトテーマを使う",
+    pause: "アニメーションを止める",
+    play: "アニメーションを再生",
+    scenes: {
+      logo: "ロゴ",
+      clover3d: "3D クローバー",
+      butterfly: "蝶",
+      flower: "花",
+      dandelion: "タンポポ",
+      fern: "シダ",
+      bird: "紙の鳥",
+      globe: "Hello, world",
+      chip: "プロセッサー",
+      tunnel: "コードのトンネル",
+      tree: "再帰",
+      rain: "コードの雨",
+      title: "Clover Notebook",
+      night: "ホタル",
+      gears: "歯車",
+      terminal: "ターミナル",
+      sorting: "クイックソート",
+      waves: "波",
+      vines: "植物",
+      falling: "舞い落ちるクローバー",
+      meadow: "丘",
+    },
+  },
+};

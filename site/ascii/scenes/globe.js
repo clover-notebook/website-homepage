@@ -7,7 +7,6 @@ const greetings = 'printf("Hello, world!\\n");  ';
 // Hello, world: a planet wrapped in the first program of everyone. Clovers
 // grow on it, and one circles around.
 export const globe = {
-  name: "Hello, world",
   seconds: 12,
   still: 3,
   create(grid, random) {
