@@ -27,6 +27,7 @@ node --test
 | `site/ascii/scenes/`               | The ASCII animations, one module each                  |
 | `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
 | `site/ascii/led.js`                | The wave behind the words of a button                  |
+| `site/words.js`                    | The last word of the title, which changes              |
 | `site/slider.js`                   | The endless row of features, which can be dragged      |
 | `site/clips.js`                    | Loads a clip and reads how long it lasts               |
 | `site/tabs.js`                     | Tabs, for the editions and the library examples        |
@@ -39,13 +40,15 @@ node --test
 
 **Change a text:** pages hold names such as `{{hero.title}}`, and `languages/en.js` holds the English text. Change it in the other languages too. The tests find a missing text, link or tag, but not a translation that has become outdated.
 
+**Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks.
+
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
 
 **Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the page then plays it too. Scenes only say how bright each character is, so they need no canvas code.
 
-**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The pictures of the three steps (`step-…`) are 1120 × 840 and need no stills. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+**Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
 **Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 

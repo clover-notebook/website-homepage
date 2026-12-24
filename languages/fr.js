@@ -37,7 +37,7 @@ export default {
   },
 
   hero: {
-    title: "Le C/C++, réinventé",
+    title: 'Le C/C++, <span class="word">réinventé</span>',
     text: "Clover Notebook réunit tout ce qu’il faut pour programmer en C/C++ dans une simple page web : un éditeur, le compilateur Clang, un terminal, des notebooks et plus de 20 bibliothèques. C’est gratuit et open source, sans installation ni compte.",
     download: "Télécharger",
     speed: "Vitesse des animations",
@@ -48,20 +48,17 @@ export default {
   },
 
   how: {
-    title: "Du code source à l’écran, sur votre ordinateur",
-    write: "Écrivez votre code",
-    writeText:
-      "Ouvrez un fichier, un projet entier ou un notebook. Clover Notebook complète les noms, affiche les paramètres des fonctions et vous emmène à leur définition.",
-    writeImage:
-      "Du code C dans l’éditeur. Une liste sous le curseur complète le nom norm.",
-    compile: "Un compilateur C complet en 29 Mo",
-    compileText:
-      "Cliquez sur Exécuter : votre code devient un vrai programme WebAssembly, directement dans la page. Le compilateur ne se télécharge qu’une seule fois.",
-    compileImage: "Un fichier C pendant que Clover Notebook le compile.",
-    result: "Le résultat, juste à côté du code",
-    resultText:
-      "Votre programme peut afficher du texte, poser des questions, lire vos fichiers, tracer des graphiques, montrer des images, dessiner en 2D ou jouer du son.",
-    resultImage:
+    title: "Tout est déjà prêt",
+    install: "Rien à installer",
+    installText:
+      "Un compilateur C complet en 29 Mo et plus de 20 bibliothèques, déjà configurés.",
+    offline: "En ligne et hors ligne",
+    offlineText:
+      "Après votre première compilation, tout continue de fonctionner sans Internet.",
+    where: "Le site aujourd’hui, le bureau bientôt",
+    whereText:
+      "Utilisez-le dès maintenant dans votre navigateur. Une application de bureau est en préparation.",
+    image:
       "Le résultat du programme à côté du code : un motif de trèfles à trois feuilles, avec un trèfle à quatre feuilles lumineux.",
   },
 
@@ -296,6 +293,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["simplifié", "amélioré", "réimaginé", "libéré"],
     useDark: "Utiliser le thème sombre",
     useLight: "Utiliser le thème clair",
     pause: "Arrêter les animations",

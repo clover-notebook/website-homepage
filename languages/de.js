@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++, neu erfunden",
+    title: 'C/C++, <span class="word">neu erfunden</span>',
     text: "Clover Notebook ist eine vollständige C/C++-Entwicklungsumgebung auf einer Webseite: Editor, Clang-Compiler, Terminal, Notebooks und mehr als 20 Bibliotheken. Kostenlos und Open Source, ohne Installation und ohne Konto.",
     download: "Herunterladen",
     speed: "Geschwindigkeit der Animationen",
@@ -46,20 +46,17 @@ export default {
   },
 
   how: {
-    title: "Vom Quelltext auf den Bildschirm, auf deinem Computer",
-    write: "Du schreibst C",
-    writeText:
-      "Öffne eine Datei, ein ganzes Projekt oder ein Notebook. Clover Notebook vervollständigt Namen, zeigt Signaturen und springt zu Definitionen.",
-    writeImage:
-      "C-Code im Editor. Eine Liste unter dem Cursor vervollständigt den Namen norm.",
-    compile: "Ein ganzer C-Compiler in 29 MB",
-    compileText:
-      "Klick auf Ausführen, und dein Code wird zu einem echten WebAssembly-Programm, direkt auf der Seite. Der Compiler wird einmal heruntergeladen und ist ab dann bereit.",
-    compileImage: "Eine C-Datei, während Clover Notebook sie kompiliert.",
-    result: "Das Programm läuft neben deinem Code",
-    resultText:
-      "Es kann Text ausgeben, nach Eingaben fragen, deine Dateien lesen, Diagramme, Bilder und 2D-Grafik zeigen oder Ton abspielen.",
-    resultImage:
+    title: "Alles ist bereit",
+    install: "Nichts zu installieren",
+    installText:
+      "Ein ganzer C-Compiler in 29 MB und mehr als 20 Bibliotheken, fertig eingerichtet.",
+    offline: "Online und offline",
+    offlineText:
+      "Nach dem ersten Kompilieren läuft alles auch ohne Internet weiter.",
+    where: "Heute im Web, bald auf dem Desktop",
+    whereText:
+      "Nutze es jetzt in deinem Browser. Eine Desktop-App ist geplant.",
+    image:
       "Das Ergebnis des Programms neben dem Code: ein Muster aus dreiblättrigen Kleeblättern mit einem leuchtenden vierblättrigen.",
   },
 
@@ -293,6 +290,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["vereinfacht", "verbessert", "neu gedacht", "entfesselt"],
     useDark: "Dunkles Design verwenden",
     useLight: "Helles Design verwenden",
     pause: "Animationen anhalten",

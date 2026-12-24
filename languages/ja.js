@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "C/C++を、再発明。",
+    title: 'C/C++を、<span class="word">再発明。</span>',
     text: "Clover Notebook は、Web ページ上の本格的な C/C++ 開発環境です。エディター、Clang コンパイラ、ターミナル、ノートブック、20 以上のライブラリがそろっています。無料でオープンソース、インストールもアカウントも不要です。",
     download: "ダウンロード",
     speed: "アニメーションの速さ",
@@ -46,20 +46,15 @@ export default {
   },
 
   how: {
-    title: "ソースから画面まで、すべてあなたのコンピューターで",
-    write: "C を書く",
-    writeText:
-      "ファイル、プロジェクト全体、またはノートブックを開きます。Clover Notebook が名前を補完し、シグネチャを表示し、定義へ移動します。",
-    writeImage:
-      "エディター内の C コード。カーソルの下のリストが名前 norm を補完しています。",
-    compile: "C コンパイラがまるごと 29 MB",
-    compileText:
-      "「実行」を押すと、コードがページの中で本物の WebAssembly プログラムになります。コンパイラのダウンロードは一度だけで、その後はいつでも使えます。",
-    compileImage: "Clover Notebook がコンパイルしている C ファイル。",
-    result: "プログラムはコードの隣で動く",
-    resultText:
-      "文字の出力、入力の受け取り、ファイルの読み込みに加え、グラフや画像、2D グラフィックスの表示、音の再生もできます。",
-    resultImage:
+    title: "準備はすべて整っています",
+    install: "インストール不要",
+    installText:
+      "29 MB の本格的な C コンパイラと 20 以上のライブラリが、設定済みです。",
+    offline: "オンラインでもオフラインでも",
+    offlineText: "一度ビルドすれば、インターネットがなくても使い続けられます。",
+    where: "今は Web で、次はデスクトップで",
+    whereText: "今すぐブラウザで使えます。デスクトップアプリも登場予定です。",
+    image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
 
@@ -285,6 +280,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["シンプルに。", "もっと快適に。", "再構築。", "もっと自由に。"],
     useDark: "ダークテーマを使う",
     useLight: "ライトテーマを使う",
     pause: "アニメーションを止める",

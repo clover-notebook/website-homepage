@@ -409,6 +409,28 @@ button:hover {
   position: relative;
   max-width: min(42%, 860px);
 }
+/* All words of the title lie on each other, so the longest one gives the place
+   its size and nothing moves when they change. */
+.word {
+  display: inline-grid;
+}
+.word > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.5s,
+    translate 0.5s;
+}
+.word > .next {
+  opacity: 0;
+  translate: 0 0.4em;
+}
+.word > .gone {
+  opacity: 0;
+  translate: 0 -0.4em;
+}
+:root.still .word > * {
+  transition: none;
+}
 .hero-text p {
   margin-top: 1.3em;
 }
@@ -485,19 +507,17 @@ button:hover {
   margin: 0 auto;
   padding: clamp(56px, 7vw, 120px) var(--side) 0;
 }
-.steps {
+.points {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 3vw, 48px);
-  margin: 36px 0 0;
+  gap: 24px;
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
 }
-.steps img {
-  margin-bottom: 20px;
+.window {
   border: 1px solid var(--line);
 }
-.steps p,
+.points p,
 .ways p {
   margin-top: 0.5em;
 }
@@ -1032,7 +1052,6 @@ footer .stage {
     height: min(52svh, 440px);
     margin: 0 calc(-1 * var(--side)) 20px;
   }
-  .steps,
   .ways,
   .know-list,
   .main-features,

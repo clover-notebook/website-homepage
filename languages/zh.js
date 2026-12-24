@@ -35,7 +35,7 @@ export default {
   },
 
   hero: {
-    title: "重新定义 C/C++",
+    title: '<span class="word">重新定义</span> C/C++',
     text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
     download: "下载",
     speed: "动画速度",
@@ -46,19 +46,14 @@ export default {
   },
 
   how: {
-    title: "从源代码到屏幕，全在你自己的电脑上",
-    write: "你来写 C",
-    writeText:
-      "打开一个文件、整个项目或一个笔记本。Clover Notebook 会补全名称、显示函数签名，并能跳转到定义。",
-    writeImage: "编辑器中的 C 代码。光标下方的列表正在补全名称 norm。",
-    compile: "完整的 C 编译器，只有 29 MB",
-    compileText:
-      "点击“运行”，你的代码就会在页面中变成真正的 WebAssembly 程序。编译器只需下载一次，之后随时可用。",
-    compileImage: "Clover Notebook 正在编译一个 C 文件。",
-    result: "程序就在代码旁边运行",
-    resultText:
-      "它可以输出文字、请求输入、读取你的文件，显示图表、图片和 2D 图形，还能播放声音。",
-    resultImage: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
+    title: "一切准备就绪",
+    install: "无需安装",
+    installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
+    offline: "在线离线都能用",
+    offlineText: "完成首次构建后，没有网络也能继续使用。",
+    where: "现在用网站，将来有桌面版",
+    whereText: "现在就能在浏览器中使用。桌面应用即将推出。",
+    image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
   get: {
@@ -275,6 +270,8 @@ export default {
   },
 
   script: {
+    // They take turns with the last word of `hero.title`.
+    words: ["化繁为简", "全面升级", "重新构想", "自由畅写"],
     useDark: "使用深色主题",
     useLight: "使用浅色主题",
     pause: "暂停动画",
