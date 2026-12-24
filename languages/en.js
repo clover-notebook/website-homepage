@@ -79,9 +79,6 @@ export default {
     websiteText:
       "The complete IDE in current versions of Chrome, Edge and Firefox. It’s always up to date, with nothing to install.",
     versions: "Versions and details",
-    install:
-      "<strong>Install the website as an app:</strong> open it in Chrome or Edge and use the install button in the address bar. It gets its own window and works offline after the first build.",
-    copy: `<strong>Keep your own copy:</strong> download <a href="get.html#website">version 0.2</a> as a ZIP of 35 MB and serve it yourself. It never changes, even when the website does.`,
   },
 
   features: {
@@ -268,7 +265,8 @@ export default {
     expect: "What to expect",
     run: "<strong>First run:</strong> the compiler downloads once, about 29 MB. After that, building also works offline.",
     install:
-      "<strong>As an app:</strong> in Chrome or Edge, the install button in the address bar gives it its own window.",
+      "<strong>Install the website as an app:</strong> open it in Chrome or Edge and use the install button in the address bar. It gets its own window and works offline after the first build.",
+    copy: `<strong>Keep your own copy:</strong> download <a href="{{releaseZip}}">version 0.2</a> as a ZIP of 35 MB and serve it yourself. It never changes, even when the website does.`,
     files:
       "<strong>Your files</strong> stay in your browser. Export a ZIP or connect GitHub to keep a copy elsewhere.",
     limits:

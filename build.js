@@ -14,6 +14,8 @@ import { languages } from "./languages/index.js";
 // so that search engines find them and a page never shows in English first.
 
 const website = "https://clover-notebook.net/";
+const releaseZip =
+  "https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip";
 const folder = new URL("./", import.meta.url);
 const read = (file) =>
   readFileSync(new URL(`pages/${file}`, folder), "utf8").trim();
@@ -99,6 +101,7 @@ function render(language, page) {
     summary: texts.meta[names.short ?? names.description],
     address: website + addressOf(language, page),
     ide: `https://ide.clover-notebook.net/?lang=${language}`,
+    releaseZip,
     home: home ? "" : "index.html",
     brandLink: home ? "#top" : "index.html",
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
