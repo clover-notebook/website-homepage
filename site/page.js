@@ -1,5 +1,6 @@
 import "./language.js";
 import { addWave } from "./ascii/led.js";
+import { lowerScenes } from "./ascii/scenes.js";
 import { createStage, motion } from "./ascii/stage.js";
 import { restartClips, showPictures } from "./pictures.js";
 import { createTabs } from "./tabs.js";
@@ -26,7 +27,7 @@ const side = document.documentElement.dir === "rtl" ? "right" : "left";
 const beside = wide.matches ? `${side} bottom` : "bottom";
 const stages = {
   nature: {
-    order: shuffle(["night", "butterfly", "tree", "falling"]),
+    order: shuffle(lowerScenes),
     cell: large,
     fade: wide.matches ? `${side} top bottom` : "top bottom",
   },
