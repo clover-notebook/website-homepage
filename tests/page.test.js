@@ -80,8 +80,13 @@ for (const [language, texts] of Object.entries(languages)) {
         text.includes(`ide.clover-notebook.net/`) || page !== "index.html",
       );
       assert.equal(text.includes("location.replace"), language === "en");
+      // Whoever can't read the current language still finds theirs by its code.
       for (const other of Object.keys(languages))
-        assert.match(text, new RegExp(`<a [^>]*data-language="${other}"`));
+        assert.match(
+          text,
+          new RegExp(`<a [^>]*data-language="${other}".*>\\(${other}\\)<`),
+        );
+      assert.match(text, new RegExp(`\\(${language}\\)</span>\\s*</summary>`));
     }
   });
 }
