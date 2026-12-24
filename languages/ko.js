@@ -171,8 +171,7 @@ export default {
     build: "내 빌드",
     buildText: "최적화, 경고, 프로그램 인수, 최대 실행 시간을 선택하세요.",
     workspace: "내 작업 공간",
-    workspaceText:
-      "터미널을 옮기고, 모든 색과 글자 크기를 바꾸고, JavaScript로 만든 나만의 확장을 추가하세요.",
+    workspaceText: "터미널을 옮기고, 모든 색과 글자 크기를 바꾸세요.",
   },
 
   private: {

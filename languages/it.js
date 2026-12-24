@@ -175,7 +175,7 @@ export default {
       "Scegli l’ottimizzazione, gli avvisi, gli argomenti del programma e per quanto tempo può girare.",
     workspace: "Il tuo spazio di lavoro",
     workspaceText:
-      "Sposta il terminale, cambia ogni colore e la dimensione del testo, o aggiungi una tua estensione in JavaScript.",
+      "Sposta il terminale e cambia ogni colore e la dimensione del testo.",
   },
 
   private: {

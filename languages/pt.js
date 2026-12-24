@@ -175,8 +175,7 @@ export default {
     buildText:
       "Escolha a otimização, os avisos, os argumentos do programa e por quanto tempo ele pode rodar.",
     workspace: "Seu espaço de trabalho",
-    workspaceText:
-      "Mova o terminal, mude cada cor e o tamanho do texto, ou adicione sua própria extensão em JavaScript.",
+    workspaceText: "Mova o terminal e mude cada cor e o tamanho do texto.",
   },
 
   private: {
