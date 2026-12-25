@@ -20,7 +20,10 @@ import { languages } from "./languages/index.js";
 // in every language. English is at the root, and the others have a folder each,
 // so that search engines find them and a page never shows in English first.
 
-const website = "https://clover-notebook.net/";
+export const website = "https://clover-notebook.net/";
+// Shows IndexNow that announce.js speaks for this website, which publishes it
+// as a file. It is public by design, not a secret.
+export const indexNowKey = "b8726edb29615621cbdfbe4f15d03c10";
 const releaseZip =
   "https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip";
 const folder = new URL("./", import.meta.url);
@@ -194,6 +197,7 @@ export function searchFiles() {
     Object.keys(pages).map((page) => website + addressOf(language, page)),
   );
   return {
+    [`${indexNowKey}.txt`]: indexNowKey,
     "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${website}sitemap.xml\n`,
     "sitemap.xml": [
       '<?xml version="1.0" encoding="UTF-8"?>',
