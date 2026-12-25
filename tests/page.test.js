@@ -5,7 +5,7 @@ import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
-import { documentationPictures, renderPages } from "../build.js";
+import { documentationPictures, renderPages, searchFiles } from "../build.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import { languages } from "../languages/index.js";
 
@@ -40,6 +40,24 @@ test("every file and place the pages refer to exists", () => {
   assert.ok(pictures > 50);
   for (const file of new Set(files))
     assert.ok(existsSync(new URL(file, site)), file);
+});
+
+test("search engines find every page under one address", () => {
+  const files = searchFiles();
+  assert.match(files["robots.txt"], /^Sitemap: (.*)$/m);
+  const [, sitemap] = files["robots.txt"].match(/^Sitemap: (.*)$/m);
+  assert.equal(sitemap, `${website}sitemap.xml`);
+  const listed = [...files["sitemap.xml"].matchAll(/<loc>(.*?)<\/loc>/g)];
+  const own = Object.values(pages).map(
+    (page) => page.match(/<link rel="canonical" href="([^"]+)"/)[1],
+  );
+  assert.deepEqual(listed.map((found) => found[1]).sort(), own.sort());
+  assert.equal(new Set(own).size, own.length);
+  for (const [path, page] of Object.entries(pages))
+    assert.equal(
+      page.match(/<link rel="canonical" href="([^"]+)"/)[1],
+      website + path.replace(/(^|\/)index\.html$/, "$1"),
+    );
 });
 
 const namesIn = (texts, before = "") =>

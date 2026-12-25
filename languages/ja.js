@@ -4,10 +4,10 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · 無料のオンライン C/C++ IDE",
     homeDescription:
-      "Clover Notebook は、ブラウザで動く無料でオープンソースの C 言語 IDE です。C を書いて Clang でコンパイルし、その場で実行できます。インストールは不要です。",
-    homeShort: "ブラウザで動く、無料でオープンソースの C 言語 IDE。",
+      "Clover Notebook は、ブラウザで動く無料でオープンソースの C/C++ IDE です。コードを書いて Clang でコンパイルし、その場で実行できます。インストールは不要です。",
+    homeShort: "ブラウザで動く、無料でオープンソースの C/C++ IDE。",
     get: "Clover Notebook を入手",
     getDescription:
       "Clover Notebook をオンラインで使う、ブラウザからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
@@ -16,7 +16,7 @@ export default {
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
-      "Clover Notebook のために作られた C ライブラリのすべての関数を、ブラウザで実行できる完全なプログラム例で説明します。",
+      "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザで実行できる完全なプログラム例で説明します。",
   },
 
   bar: {

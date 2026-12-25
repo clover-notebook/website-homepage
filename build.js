@@ -106,6 +106,18 @@ function alternates(page) {
   ].join("\n");
 }
 
+/** Tells Google which name to show for the website. It reads only the home page. */
+function siteName(language, page) {
+  if (language !== "en" || page !== "index.html") return "";
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Clover Notebook",
+    url: website,
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+}
+
 /** Sends a visitor of an English page on to their language. See the file. */
 function redirect(page, root) {
   const others = Object.keys(languages).filter((name) => name !== "en");
@@ -144,6 +156,7 @@ function render(language, page) {
     scriptTexts: JSON.stringify(texts.script),
     redirect: language === "en" ? redirect(page, root) : "",
     alternates: alternates(page),
+    siteName: siteName(language, page),
     languageLinks: languageLinks(language, page, root),
     title,
     description,
@@ -175,6 +188,22 @@ export function renderPages() {
   return files;
 }
 
+/** What search engines read first: every page, and where that list is. */
+export function searchFiles() {
+  const addresses = Object.keys(languages).flatMap((language) =>
+    Object.keys(pages).map((page) => website + addressOf(language, page)),
+  );
+  return {
+    "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${website}sitemap.xml\n`,
+    "sitemap.xml": [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...addresses.map((address) => `  <url><loc>${address}</loc></url>`),
+      "</urlset>\n",
+    ].join("\n"),
+  };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL("dist/", folder);
   rmSync(dist, { recursive: true, force: true });
@@ -184,10 +213,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // The IDE reads it to recognize the programs of the documentation.
   cpSync(new URL("docs/examples.json", folder), new URL("examples.json", dist));
   const files = renderPages();
-  for (const [path, html] of Object.entries(files)) {
+  for (const [path, text] of Object.entries({ ...files, ...searchFiles() })) {
     const file = fileURLToPath(new URL(path, dist));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, html);
+    writeFileSync(file, text);
   }
   console.log(`Wrote ${Object.keys(files).length} pages into dist/`);
 }
