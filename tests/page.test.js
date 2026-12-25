@@ -71,7 +71,7 @@ test("search engines are told only about pages that changed", async () => {
   assert.equal(searchFiles()[keyFile], key);
   assert.deepEqual(urlList, [website]);
 
-  const live = { ...pages, [keyFile]: key };
+  const live = { ...pages };
   assert.deepEqual(await findChanged(async (path) => live[path]), []);
   live["fr/index.html"] = "older";
   delete live["get.html"];
@@ -79,8 +79,7 @@ test("search engines are told only about pages that changed", async () => {
     (await findChanged(async (path) => live[path])).sort(),
     [`${website}fr/`, `${website}get.html`].sort(),
   );
-  delete live[keyFile];
-  const all = await findChanged(async (path) => live[path]);
+  const all = await findChanged();
   assert.equal(all.length, Object.keys(pages).length);
 });
 
