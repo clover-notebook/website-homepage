@@ -6,7 +6,7 @@ export default {
   meta: {
     home: "Clover Notebook · Kostenlose C/C++-IDE online",
     homeDescription:
-      "Clover Notebook ist eine kostenlose Open-Source-IDE für C und C++, die im Browser läuft. Schreib Code, kompiliere ihn mit Clang und sieh zu, wie er läuft, ganz ohne Installation.",
+      "Clover Notebook ist eine kostenlose Open-Source-IDE für C und C++, die im Browser läuft. Sie kann jede Version, von C90 bis C23 und von C++98 bis C++26, ganz ohne Installation.",
     homeShort:
       "Eine kostenlose Open-Source-IDE für C und C++, direkt im Browser.",
     get: "Clover Notebook holen",
@@ -286,6 +286,8 @@ export default {
     download: "0.2.0 herunterladen",
     inside: "Was in dieser Version steckt",
     expect: "Was dich erwartet",
+    versions:
+      "<strong>Jede Version von C und C++:</strong> C90, C99, C11, C17 und C23 sowie C++98 bis C++26. Ein Klick genügt zum Wechseln.",
     run: "<strong>Erster Lauf:</strong> Der Compiler wird einmal heruntergeladen, etwa 29 MB. Danach klappt das Kompilieren auch offline.",
     install:
       "<strong>Website als App installieren:</strong> Öffne sie in Chrome oder Edge und nutze die Installationsschaltfläche in der Adressleiste. Sie bekommt ein eigenes Fenster und funktioniert nach dem ersten Kompilieren auch offline.",

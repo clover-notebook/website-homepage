@@ -6,7 +6,7 @@ export default {
   meta: {
     home: "Clover Notebook · 무료 온라인 C/C++ IDE",
     homeDescription:
-      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE입니다. 코드를 작성하고 Clang으로 컴파일해 바로 실행해 보세요. 설치할 것이 없습니다.",
+      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE입니다. C90부터 C23까지, C++98부터 C++26까지 모든 버전을 지원합니다. 설치할 것이 없습니다.",
     homeShort: "브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE.",
     get: "Clover Notebook 받기",
     getDescription:
@@ -276,6 +276,8 @@ export default {
     download: "0.2.0 다운로드",
     inside: "이 버전의 내용",
     expect: "알아 둘 점",
+    versions:
+      "<strong>C와 C++의 모든 버전:</strong> C90, C99, C11, C17, C23과 C++98부터 C++26까지. 클릭 한 번으로 바꿀 수 있습니다.",
     run: "<strong>첫 실행:</strong> 컴파일러를 한 번 내려받습니다(약 29MB). 그 뒤에는 오프라인에서도 빌드할 수 있습니다.",
     install:
       "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
