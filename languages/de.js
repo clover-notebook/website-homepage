@@ -168,9 +168,9 @@ export default {
   custom: {
     title: "Dein C, wie du es willst",
     text: "Wie in einer Desktop-App kannst du fast alles einstellen.",
-    standard: "Jedes C von C90 bis C17",
+    standard: "Jedes C und jedes C++",
     standardText:
-      "Wähl C90, C99, C11 oder C17, mit oder ohne GNU-Erweiterungen. Wechsle, wann immer du willst.",
+      "Wähl C von C90 bis C23 oder C++ von C++98 bis C++26, mit oder ohne GNU-Erweiterungen. Wechsle, wann immer du willst.",
     build: "Dein Build",
     buildText:
       "Bestimm die Optimierung, die Warnungen, die Argumente des Programms und wie lange es laufen darf.",
@@ -266,7 +266,7 @@ export default {
     version: "Version",
     app: "Eine eigene App",
     appText:
-      "Clover Notebook für den Desktop wird eine eigenständige App, geschrieben in Rust. Sie ist für alles, was ein Browser nicht kann, etwa Threads und direkten Zugriff auf deinen Computer.",
+      "Clover Notebook für den Desktop wird eine eigenständige App, geschrieben in Rust. Sie ist für alles, was ein Browser nicht kann, etwa alle Prozessorkerne nutzen und direkt auf deinen Computer zugreifen.",
     none: "Noch keine",
     noDate:
       "Ein Datum gibt es noch nicht. Sobald eine erste Version da ist, wählst du sie hier aus.",
@@ -292,7 +292,7 @@ export default {
     files:
       "<strong>Deine Dateien</strong> bleiben in deinem Browser. Exportier ein ZIP oder verbinde GitHub, um anderswo eine Kopie zu behalten.",
     limits:
-      "<strong>Grenzen des Browsers:</strong> Threads, Signale und direkter Zugriff auf Hardware sind nicht verfügbar.",
+      "<strong>Grenzen des Browsers:</strong> Threads wechseln sich auf einem Prozessorkern ab, und direkter Zugriff auf Hardware ist nicht verfügbar.",
   },
 
   story: {

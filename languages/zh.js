@@ -157,9 +157,9 @@ export default {
   custom: {
     title: "你的 C，由你做主",
     text: "就像桌面应用一样，几乎一切都可以由你设置。",
-    standard: "从 C90 到 C17，任你选择",
+    standard: "任选 C 与 C++ 标准",
     standardText:
-      "选择 C90、C99、C11 或 C17，可带或不带 GNU 扩展，随时都能切换。",
+      "可选 C90 到 C23 的 C，或 C++98 到 C++26 的 C++，可带或不带 GNU 扩展，随时都能切换。",
     build: "你的构建",
     buildText: "选择优化级别、警告、程序参数，以及程序最长可以运行多久。",
     workspace: "你的工作区",
@@ -245,7 +245,7 @@ export default {
     version: "版本",
     app: "独立的应用",
     appText:
-      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如线程和直接访问你的电脑。",
+      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如使用处理器的所有核心和直接访问你的电脑。",
     none: "暂无",
     noDate: "目前还没有发布日期。有了第一个版本之后，你就可以在这里选择。",
     until: "在那之前",
@@ -269,7 +269,7 @@ export default {
     copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
     files:
       "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
-    limits: "<strong>浏览器的限制：</strong>不支持线程、信号和直接访问硬件。",
+    limits: "<strong>浏览器的限制：</strong>线程在一个处理器核心上轮流运行，不支持直接访问硬件。",
   },
 
   story: {

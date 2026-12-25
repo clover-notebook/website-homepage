@@ -168,9 +168,9 @@ export default {
   custom: {
     title: "Tu C, a tu manera",
     text: "Como en una aplicación de escritorio, puedes ajustar casi todo.",
-    standard: "Cualquier C, de C90 a C17",
+    standard: "Cualquier C y cualquier C++",
     standardText:
-      "Elige C90, C99, C11 o C17, con o sin las extensiones GNU. Cámbialo cuando quieras.",
+      "Elige C, de C90 a C23, o C++, de C++98 a C++26, con o sin las extensiones GNU. Cámbialo cuando quieras.",
     build: "Tu compilación",
     buildText:
       "Elige la optimización, las advertencias, los argumentos del programa y cuánto tiempo puede ejecutarse.",
@@ -267,7 +267,7 @@ export default {
     version: "Versión",
     app: "Una aplicación propia",
     appText:
-      "Clover Notebook para el escritorio será una aplicación aparte, escrita en Rust. Servirá para lo que un navegador no puede hacer, como los hilos y el acceso directo a tu ordenador.",
+      "Clover Notebook para el escritorio será una aplicación aparte, escrita en Rust. Servirá para lo que un navegador no puede hacer, como usar todos los núcleos del procesador y acceder directamente a tu ordenador.",
     none: "Ninguna todavía",
     noDate:
       "Todavía no hay fecha. Cuando haya una primera versión, la elegirás aquí.",
@@ -293,7 +293,7 @@ export default {
     files:
       "<strong>Tus archivos</strong> se quedan en tu navegador. Exporta un ZIP o conecta GitHub para guardar una copia en otro lugar.",
     limits:
-      "<strong>Límites del navegador:</strong> los hilos, las señales y el acceso directo al hardware no están disponibles.",
+      "<strong>Límites del navegador:</strong> los hilos se turnan en un solo núcleo del procesador, y el acceso directo al hardware no está disponible.",
   },
 
   story: {

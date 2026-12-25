@@ -1,6 +1,6 @@
 # Clover Notebook home page
 
-The page at [clover-notebook.net](https://clover-notebook.net/) that presents Clover Notebook, a C IDE that runs in the browser. The IDE itself is at [ide.clover-notebook.net](https://ide.clover-notebook.net/), and its code is in [website-ide](https://github.com/clover-notebook/website-ide).
+The page at [clover-notebook.net](https://clover-notebook.net/) that presents Clover Notebook, a C and C++ IDE that runs in the browser. The IDE itself is at [ide.clover-notebook.net](https://ide.clover-notebook.net/), and its code is in [website-ide](https://github.com/clover-notebook/website-ide).
 
 ## Work on it
 
