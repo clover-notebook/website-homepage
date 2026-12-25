@@ -7,10 +7,11 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · Free online C/C++ IDE",
     homeDescription:
-      "Clover Notebook is a free, open source IDE for C that runs in your browser. Write C, compile it with Clang and see it run, with nothing to install.",
-    homeShort: "A free, open source IDE for C that runs in your browser.",
+      "Clover Notebook is a free, open source IDE for C and C++ that runs in your browser. Write code, compile it with Clang and see it run, with nothing to install.",
+    homeShort:
+      "A free, open source IDE for C and C++ that runs in your browser.",
     get: "Get Clover Notebook",
     getDescription:
       "Use Clover Notebook online, install it from your browser or download a version. A desktop app is upcoming.",
@@ -19,7 +20,7 @@ export default {
       "Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises.",
     docs: "Library documentation · Clover Notebook",
     docsDescription:
-      "Every function of the C libraries made for Clover Notebook, explained with complete examples that you can run in your browser.",
+      "Every function of the C and C++ libraries made for Clover Notebook, explained with complete examples that you can run in your browser.",
   },
 
   bar: {

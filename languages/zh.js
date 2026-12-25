@@ -4,10 +4,10 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · 免费在线 C/C++ IDE",
     homeDescription:
-      "Clover Notebook 是一款免费、开源的 C 语言 IDE，直接在浏览器中运行。编写 C 代码，用 Clang 编译并查看运行结果，无需安装任何东西。",
-    homeShort: "一款在浏览器中运行的免费开源 C 语言 IDE。",
+      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE，直接在浏览器中运行。编写代码，用 Clang 编译并查看运行结果，无需安装任何东西。",
+    homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
     get: "获取 Clover Notebook",
     getDescription:
       "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
@@ -16,7 +16,7 @@ export default {
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
     docs: "库文档 · Clover Notebook",
     docsDescription:
-      "为 Clover Notebook 编写的 C 库的每个函数，配有可在浏览器中运行的完整示例。",
+      "为 Clover Notebook 编写的 C 和 C++ 库的每个函数，配有可在浏览器中运行的完整示例。",
   },
 
   bar: {
@@ -269,7 +269,8 @@ export default {
     copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
     files:
       "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
-    limits: "<strong>浏览器的限制：</strong>线程在一个处理器核心上轮流运行，不支持直接访问硬件。",
+    limits:
+      "<strong>浏览器的限制：</strong>线程在一个处理器核心上轮流运行，不支持直接访问硬件。",
   },
 
   story: {

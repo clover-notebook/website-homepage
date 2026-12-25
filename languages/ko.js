@@ -4,10 +4,10 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · 무료 온라인 C/C++ IDE",
     homeDescription:
-      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C IDE입니다. C를 작성하고 Clang으로 컴파일해 바로 실행해 보세요. 설치할 것이 없습니다.",
-    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C IDE.",
+      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE입니다. 코드를 작성하고 Clang으로 컴파일해 바로 실행해 보세요. 설치할 것이 없습니다.",
+    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE.",
     get: "Clover Notebook 받기",
     getDescription:
       "Clover Notebook을 온라인으로 사용하거나, 브라우저에서 설치하거나, 원하는 버전을 내려받으세요. 데스크톱 앱도 나올 예정입니다.",
@@ -16,7 +16,7 @@ export default {
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
     docs: "라이브러리 문서 · Clover Notebook",
     docsDescription:
-      "Clover Notebook을 위해 만든 C 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
+      "Clover Notebook을 위해 만든 C/C++ 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
   },
 
   bar: {

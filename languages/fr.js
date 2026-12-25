@@ -5,11 +5,11 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · IDE C/C++ gratuit en ligne",
     homeDescription:
-      "Clover Notebook est un IDE gratuit et open source pour le C, qui fonctionne dans votre navigateur. Écrivez votre code, compilez-le avec Clang et regardez-le tourner, sans rien installer.",
+      "Clover Notebook est un IDE gratuit et open source pour le C et le C++, qui fonctionne dans votre navigateur. Écrivez votre code, compilez-le avec Clang et regardez-le tourner, sans rien installer.",
     homeShort:
-      "Un IDE gratuit et open source pour le C, dans votre navigateur.",
+      "Un IDE gratuit et open source pour le C et le C++, dans votre navigateur.",
     get: "Obtenir Clover Notebook",
     getDescription:
       "Utilisez Clover Notebook en ligne, installez-le depuis votre navigateur ou téléchargez une version. Une application de bureau est à venir.",
@@ -18,7 +18,7 @@ export default {
       "Pourquoi Clover Notebook existe : tous les outils au même endroit, et des notebooks pour les exercices.",
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
-      "Chaque fonction des bibliothèques C créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
+      "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
   },
 
   bar: {
