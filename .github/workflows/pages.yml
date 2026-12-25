@@ -38,9 +38,25 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
+      contents: read
       pages: write
       id-token: write
     steps:
+      # Search engines are told about changed pages, or about all pages when this
+      # is started by hand. The website is published all the same if that fails.
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Find the pages that change
+        id: changed
+        run: node announce.js find ${{ github.event_name == 'workflow_dispatch' && 'all' || '' }}
+        continue-on-error: true
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell search engines
+        if: steps.changed.outcome == 'success'
+        run: node announce.js send
+        continue-on-error: true
