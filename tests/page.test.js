@@ -6,6 +6,7 @@ import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import { documentationPictures, renderPages, searchFiles } from "../build.js";
+import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import { languages } from "../languages/index.js";
 
@@ -58,6 +59,28 @@ test("search engines find every page under one address", () => {
       page.match(/<link rel="canonical" href="([^"]+)"/)[1],
       website + path.replace(/(^|\/)index\.html$/, "$1"),
     );
+});
+
+test("search engines are told only about pages that changed", async () => {
+  const keyFile = Object.keys(searchFiles()).find((name) =>
+    /^[\da-f]{32}\.txt$/.test(name),
+  );
+  const { host, key, urlList } = messageFor([website]);
+  assert.equal(host, "clover-notebook.net");
+  assert.equal(`${key}.txt`, keyFile);
+  assert.equal(searchFiles()[keyFile], key);
+  assert.deepEqual(urlList, [website]);
+
+  const live = { ...pages };
+  assert.deepEqual(await findChanged(async (path) => live[path]), []);
+  live["fr/index.html"] = "older";
+  delete live["get.html"];
+  assert.deepEqual(
+    (await findChanged(async (path) => live[path])).sort(),
+    [`${website}fr/`, `${website}get.html`].sort(),
+  );
+  const all = await findChanged();
+  assert.equal(all.length, Object.keys(pages).length);
 });
 
 const namesIn = (texts, before = "") =>
