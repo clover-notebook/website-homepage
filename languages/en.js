@@ -169,9 +169,9 @@ export default {
   custom: {
     title: "Your C, your way",
     text: "Just like in a desktop app, almost everything is yours to set.",
-    standard: "Any C from C90 to C17",
+    standard: "Any C and any C++",
     standardText:
-      "Pick C90, C99, C11 or C17, with or without the GNU extensions. Change it whenever you like.",
+      "Pick C from C90 to C23 or C++ from C++98 to C++26, with or without the GNU extensions. Change it whenever you like.",
     build: "Your build",
     buildText:
       "Choose the optimization, the warnings, the program’s arguments and how long it may run.",
@@ -266,7 +266,7 @@ export default {
     version: "Version",
     app: "An app of its own",
     appText:
-      "Clover Notebook for the desktop will be a separate app, written in Rust. It’s for what a browser can’t do, such as threads and direct access to your computer.",
+      "Clover Notebook for the desktop will be a separate app, written in Rust. It’s for what a browser can’t do, such as using every core of your processor and direct access to your computer.",
     none: "None yet",
     noDate:
       "There’s no date yet. Once there is a first version, you’ll choose it here.",
@@ -292,7 +292,7 @@ export default {
     files:
       "<strong>Your files</strong> stay in your browser. Export a ZIP or connect GitHub to keep a copy elsewhere.",
     limits:
-      "<strong>Browser limits:</strong> threads, signals and direct access to hardware aren’t available.",
+      "<strong>Browser limits:</strong> threads take turns on one processor core, and direct access to hardware isn’t available.",
   },
 
   story: {

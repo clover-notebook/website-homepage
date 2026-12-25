@@ -168,9 +168,9 @@ export default {
   custom: {
     title: "Seu C, do seu jeito",
     text: "Como em um aplicativo para desktop, você pode ajustar quase tudo.",
-    standard: "Qualquer C, do C90 ao C17",
+    standard: "Qualquer C e C++",
     standardText:
-      "Escolha C90, C99, C11 ou C17, com ou sem as extensões GNU. Mude quando quiser.",
+      "Escolha C, do C90 ao C23, ou C++, do C++98 ao C++26, com ou sem as extensões GNU. Mude quando quiser.",
     build: "Sua compilação",
     buildText:
       "Escolha a otimização, os avisos, os argumentos do programa e por quanto tempo ele pode rodar.",
@@ -265,7 +265,7 @@ export default {
     version: "Versão",
     app: "Um aplicativo próprio",
     appText:
-      "O Clover Notebook para desktop será um aplicativo separado, escrito em Rust. Ele é para o que um navegador não consegue fazer, como threads e acesso direto ao seu computador.",
+      "O Clover Notebook para desktop será um aplicativo separado, escrito em Rust. Ele é para o que um navegador não consegue fazer, como usar todos os núcleos do processador e acessar diretamente o seu computador.",
     none: "Nenhuma ainda",
     noDate:
       "Ainda não há data. Quando houver uma primeira versão, você vai escolhê-la aqui.",
@@ -291,7 +291,7 @@ export default {
     files:
       "<strong>Seus arquivos</strong> ficam no seu navegador. Exporte um ZIP ou conecte o GitHub para guardar uma cópia em outro lugar.",
     limits:
-      "<strong>Limites do navegador:</strong> threads, sinais e acesso direto ao hardware não estão disponíveis.",
+      "<strong>Limites do navegador:</strong> as threads se revezam em um único núcleo do processador, e o acesso direto ao hardware não está disponível.",
   },
 
   story: {
