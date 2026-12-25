@@ -61,6 +61,18 @@ test("search engines find every page under one address", () => {
     );
 });
 
+test("Google can still see who owns the website", () => {
+  const name = "googlebc82584e4de55747.html";
+  assert.ok(
+    existsSync(new URL(name, site)),
+    `Don't remove site/${name}: Google checks it again and again, and without it Celeste loses access to Search Console.`,
+  );
+  assert.equal(
+    readFileSync(new URL(name, site), "utf8"),
+    `google-site-verification: ${name}`,
+  );
+});
+
 test("search engines are told only about pages that changed", async () => {
   const keyFile = Object.keys(searchFiles()).find((name) =>
     /^[\da-f]{32}\.txt$/.test(name),
