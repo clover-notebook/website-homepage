@@ -6,7 +6,7 @@ export default {
   meta: {
     home: "Clover Notebook · 免费在线 C/C++ IDE",
     homeDescription:
-      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE，直接在浏览器中运行。编写代码，用 Clang 编译并查看运行结果，无需安装任何东西。",
+      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE，直接在浏览器中运行。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本，无需安装任何东西。",
     homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
     get: "获取 Clover Notebook",
     getDescription:
@@ -263,6 +263,8 @@ export default {
     download: "下载 0.2.0",
     inside: "这个版本的内容",
     expect: "使用须知",
+    versions:
+      "<strong>支持 C 和 C++ 的所有版本：</strong>C90、C99、C11、C17 和 C23，以及 C++98 到 C++26，一键即可切换。",
     run: "<strong>首次运行：</strong>编译器只下载一次，约 29 MB。之后离线也能构建。",
     install:
       "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
