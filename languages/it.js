@@ -78,6 +78,14 @@ export default {
     versions: "Versioni e dettagli",
   },
 
+  news: {
+    title: "Novità",
+    all: "Tutte le novità",
+    older: "Mostra le precedenti",
+    english: "Le novità sono scritte in inglese.",
+    failed: `Al momento non è possibile caricare le novità. Le trovi anche nell’<a href="{{ide}}">IDE online</a>, nella pagina iniziale.`,
+  },
+
   features: {
     title: "Che cosa sa fare Clover Notebook",
     notebook: "Notebook, per il C",
@@ -326,6 +334,7 @@ export default {
     play: "Avvia le animazioni",
     copy: "Copia",
     copied: "Copiato",
+    seeMore: "Scopri di più",
     scenes: {
       logo: "Il logo",
       clover3d: "Quadrifoglio 3D",

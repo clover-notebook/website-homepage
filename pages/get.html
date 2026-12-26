@@ -59,6 +59,15 @@
         </div>
         <div class="stage" data-stage="desktop"></div>
       </div>
+      <section class="news" id="desktop-news" data-news="desktop">
+        <h2>{{news.title}}</h2>
+        <p class="english">{{news.english}}</p>
+        <div class="news-list news-rows"></div>
+        <p class="news-failed" hidden>{{news.failed}}</p>
+        <button type="button" class="button quiet news-older" hidden>
+          {{news.older}}
+        </button>
+      </section>
       <h2>{{editions.until}}</h2>
       <p>{{editions.untilText}}</p>
     </div>
@@ -106,6 +115,15 @@
         </div>
         <div class="stage" data-stage="website"></div>
       </div>
+      <section class="news" id="website-news" data-news="website">
+        <h2>{{news.title}}</h2>
+        <p class="english">{{news.english}}</p>
+        <div class="news-list news-rows"></div>
+        <p class="news-failed" hidden>{{news.failed}}</p>
+        <button type="button" class="button quiet news-older" hidden>
+          {{news.older}}
+        </button>
+      </section>
       <h2>{{editions.expect}}</h2>
       <ul class="know-list">
         <li>{{editions.versions}}</li>

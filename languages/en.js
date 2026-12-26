@@ -81,6 +81,14 @@ export default {
     versions: "Versions and details",
   },
 
+  news: {
+    title: "What’s new",
+    all: "All updates",
+    older: "Show older updates",
+    english: "The updates are written in English.",
+    failed: `The updates can’t be loaded right now. You’ll also find them in <a href="{{ide}}">the online IDE</a>, on its start page.`,
+  },
+
   features: {
     title: "What Clover Notebook can do",
     notebook: "Notebooks, for C",
@@ -329,6 +337,7 @@ export default {
     play: "Play motion",
     copy: "Copy",
     copied: "Copied",
+    seeMore: "See more",
     // The names of the ASCII animations, by the names of their files.
     scenes: {
       logo: "The logo",

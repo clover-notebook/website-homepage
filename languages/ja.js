@@ -77,6 +77,14 @@ export default {
     versions: "バージョンと詳細",
   },
 
+  news: {
+    title: "新機能",
+    all: "すべての新機能",
+    older: "以前の更新を表示",
+    english: "更新情報は英語で書かれています。",
+    failed: `現在、更新情報を読み込めません。<a href="{{ide}}">オンライン IDE</a> のスタートページでも確認できます。`,
+  },
+
   features: {
     title: "Clover Notebook でできること",
     notebook: "C のためのノートブック",
@@ -317,6 +325,7 @@ export default {
     play: "アニメーションを再生",
     copy: "コピー",
     copied: "コピーしました",
+    seeMore: "詳しく見る",
     scenes: {
       logo: "ロゴ",
       clover3d: "3D クローバー",
