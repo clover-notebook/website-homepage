@@ -155,6 +155,14 @@ for (const [language, texts] of Object.entries(languages)) {
       assert.ok(text.trim(), name);
     }
   });
+  test(`${language} names the supported notebook languages and browser libraries`, () => {
+    assert.match(texts.features.notebook, /C\+\+/);
+    assert.match(texts.features.notebook, /C(?!\+)/);
+    for (const name of ["raylib", "SDL3"]) {
+      assert.ok(texts.libraries.text.replace(/<[^>]*>/g, "").includes(name), name);
+      assert.ok(texts.libraries.note.includes(name), name);
+    }
+  });
   test(`${language} has the pages of the English website`, () => {
     const folder = language === "en" ? "" : `${language}/`;
     for (const page of ["index.html", "get.html", "story.html"]) {

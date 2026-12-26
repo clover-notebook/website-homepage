@@ -40,7 +40,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">새롭게 태어나다</span>',
-    text: "Clover Notebook은 웹 페이지에서 쓰는 완전한 C/C++ 개발 환경입니다. 편집기, Clang 컴파일러, 터미널, 노트북, 20개가 넘는 라이브러리를 갖추었습니다. 무료 오픈 소스이며, 설치도 계정도 필요 없습니다.",
+    text: "Clover Notebook은 브라우저에서 바로 쓰는 C/C++ 개발 환경입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 무료 오픈 소스 소프트웨어로, 설치나 회원 가입이 필요 없습니다.",
     download: "다운로드",
     speed: "애니메이션 속도",
     slowest: "가장 느린 애니메이션",
@@ -55,10 +55,10 @@ export default {
     installText:
       "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
     offline: "온라인에서도 오프라인에서도",
-    offlineText: "한 번 빌드하고 나면 인터넷 없이도 계속 작동합니다.",
-    where: "지금은 웹, 다음은 데스크톱",
+    offlineText: "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
+    where: "지금 바로 웹에서",
     whereText:
-      "지금 바로 브라우저에서 사용하세요. 데스크톱 앱도 출시될 예정입니다.",
+      "브라우저에서 바로 코딩을 시작하세요. 데스크톱 앱도 출시할 계획입니다.",
     image:
       "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
   },
@@ -69,7 +69,7 @@ export default {
     frameWebsite: "웹사이트",
     desktop: `데스크톱 앱 <span class="tag">출시 예정</span>`,
     desktopText:
-      "브라우저가 할 수 없는 일을 위해 Rust로 만드는 컴퓨터용 독립 앱입니다. 아직 정해진 날짜는 없습니다.",
+      "Rust로 독립 실행형 데스크톱 앱을 개발할 계획입니다. 출시일은 아직 정해지지 않았습니다.",
     follow: "GitHub에서 지켜보기",
     more: "자세히 보기",
     website: `웹사이트 <span class="tag now">사용 가능</span>`,
@@ -88,9 +88,9 @@ export default {
 
   features: {
     title: "Clover Notebook으로 할 수 있는 일",
-    notebook: "C를 위한 노트북",
+    notebook: "C와 C++ 노트북",
     notebookText:
-      "글, C 코드, 결과를 한 문서에 담고 조금씩 실행하세요. 숫자를 바꾸고 그 셀을 다시 실행하면 차트도 따라 바뀝니다.",
+      "메모와 코드, 실행 결과를 한 문서에 담고 셀 단위로 코드를 실행하세요. 값을 바꾸고 해당 셀을 다시 실행하면 차트가 업데이트됩니다.",
     notebookCells:
       "<strong>셀은 변수를 공유하므로</strong> 이미 실행한 내용에 이어서 작업할 수 있습니다.",
     notebookCharts:
@@ -131,7 +131,7 @@ export default {
       "파일의 모든 변경이 목록에 남습니다. 클릭 한 번으로 이전 버전을 되살릴 수 있고, 현재 버전도 목록에 그대로 남습니다.",
     historyImage:
       "코드의 색을 바꿉니다. 기록 패널에서 이전 줄을 클릭하자 원래대로 돌아옵니다.",
-    errors: "명확한 오류",
+    errors: "명확한 오류 메시지",
     errorsText:
       "Clang의 메시지가 해당하는 줄에 나타나며, 해결 방법도 함께 나올 때가 많습니다.",
     errorsImage:
@@ -141,12 +141,12 @@ export default {
       "어떤 줄이 몇 번 실행되었고 어떤 줄을 테스트가 놓쳤는지 확인하세요. 프로파일러도 같은 실행 메뉴에 있습니다.",
     coverageImage:
       "커버리지와 함께 실행한 뒤, 실행된 줄은 초록색, 한 번도 실행되지 않은 줄은 빨간색입니다.",
-    rename: "모든 곳에서 이름 바꾸기",
+    rename: "여러 파일에서 이름 바꾸기",
     renameText:
-      "이름 위에서 F2를 누르세요. 바뀌기 전에, 연결된 모든 파일에서 바뀔 곳을 전부 볼 수 있습니다.",
+      "심볼 이름에 커서를 놓고 F2를 누르세요. 확정하기 전에 관련 파일의 모든 변경 사항을 미리 볼 수 있습니다.",
     renameImage:
       "함수 이름을 바꿉니다. 바뀌기 전에 창이 파일 세 개에서 쓰인 여섯 곳을 보여 줍니다.",
-    terminal: "움직이는 터미널",
+    terminal: "원하는 위치로 옮기는 터미널",
     terminalText:
       "프로그램의 질문에 답한 다음, 터미널을 고정하거나, 띄우거나, 두 번째 화면으로 보내세요.",
     terminalImage:
@@ -171,9 +171,9 @@ export default {
   },
 
   custom: {
-    title: "나만의 방식으로 쓰는 C",
+    title: "내게 맞는 C와 C++ 개발 환경",
     text: "데스크톱 앱처럼 거의 모든 것을 직접 설정할 수 있습니다.",
-    standard: "모든 C와 C++ 표준",
+    standard: "언어 표준 선택",
     standardText:
       "C는 C90부터 C23까지, C++는 C++98부터 C++26까지 고르고 GNU 확장도 켜거나 끌 수 있습니다. 언제든 바꾸세요.",
     build: "내 빌드",
@@ -191,7 +191,7 @@ export default {
 
   libraries: {
     title: "20개가 넘는 라이브러리가 이미 준비되어 있습니다",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="raylib 관련 참고">*</a>, SDL<a class="star" href="#subset" aria-label="SDL3 관련 참고">*</a>, 신경망까지. <code>#include</code>를 쓰고 실행을 누르세요. 설치하거나 링크할 것이 없고, 모두 브라우저에서 실행됩니다.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="raylib 관련 참고">*</a>, SDL3<a class="star" href="#subset" aria-label="SDL3 관련 참고">*</a>, 신경망까지. <code>#include</code>를 쓰고 실행을 누르세요. 설치하거나 링크할 것이 없고, 모두 브라우저에서 실행됩니다.`,
     examples: "라이브러리 예제",
     part: "2D 함수의 일부",
     sqlite: "데이터베이스",
@@ -216,7 +216,7 @@ export default {
       "cJSON, 배열과 해시 테이블을 위한 stb_ds, 단위 테스트를 위한 Unity",
     own: "Clover Notebook을 위해 제작",
     ownText: "차트, 그림, 소리를 보여 주거나 통계를 계산하는 작은 헤더",
-    note: `<span class="star">*</span> raylib과 SDL3는 일부만 지원합니다. 브라우저에서 2D 함수의 일부를 쓸 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
+    note: `<span class="star">*</span> 브라우저에서는 raylib과 SDL3의 2D 함수 중 일부만 사용할 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
   },
 
   docs: {
@@ -246,8 +246,8 @@ export default {
     hello: "안녕하세요, C 프로그래밍을 가르치는 Simon입니다.",
     reason:
       "매일 C를 가르치다 보면, 성능이 좋든 나쁘든 어떤 컴퓨터에서나 모두에게 맞는 환경을 찾기가 꽤 힘듭니다. 그래서 Clover Notebook을 만들게 됐어요.",
-    ai: "미리 말씀드리면, 이 프로젝트 전체를 AI 도구(Claude와 ChatGPT)를 써서 만들었습니다. 이렇게 큰 프로젝트는 혼자 개발하는 사람에게 정말 엄청난 일이거든요. 그래도 그 때문에 사용을 망설이지는 않으셨으면 좋겠습니다.",
-    use: "공부에도, 개인 프로젝트에도, 챌린지에도, 무엇에든 정말 유용할 수 있어요. 공부용만은 아닙니다. 여느 IDE처럼 쓰면 됩니다. 저도 제 C 프로젝트에 그렇게 쓰고 있어요.",
+    ai: "Claude와 ChatGPT의 도움을 받아 Clover Notebook을 개발했습니다. 혼자서 IDE를 만드는 일은 큰 도전이었는데, 이 두 도구 덕분에 시작할 수 있었어요. 한번 써 보시면 좋겠습니다.",
+    use: "프로그래밍을 배우거나 코딩 문제를 풀 때도, 개인 프로젝트를 진행할 때도 쓸 수 있어요. 저도 제 C 프로젝트에 사용합니다.",
     free: "완전히 무료이고 MIT 라이선스의 오픈 소스이니 마음껏 활용하세요. 도와주고 싶으시다면 대환영입니다!",
     more: "만든 이유 더 보기",
     ide: "온라인 IDE",

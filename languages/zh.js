@@ -1,6 +1,6 @@
 export default {
   locale: "zh-CN",
-  name: "中文",
+  name: "简体中文",
   direction: "ltr",
 
   meta: {
@@ -10,7 +10,7 @@ export default {
     homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
     get: "获取 Clover Notebook",
     getDescription:
-      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
+      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面版也在计划中。",
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
@@ -40,7 +40,7 @@ export default {
 
   hero: {
     title: '<span class="word">重新定义</span> C/C++',
-    text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
+    text: "Clover Notebook 是一款在浏览器中运行的 C/C++ 开发环境，内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。免费开源，无需安装或注册。",
     download: "下载",
     speed: "动画速度",
     slowest: "最慢的动画",
@@ -54,9 +54,9 @@ export default {
     install: "无需安装",
     installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
     offline: "在线离线都能用",
-    offlineText: "完成首次构建后，没有网络也能继续使用。",
-    where: "现在用网站，将来有桌面版",
-    whereText: "现在就能在浏览器中使用。桌面应用即将推出。",
+    offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
+    where: "网页版现已上线",
+    whereText: "打开浏览器即可编程。桌面版也在计划中。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
@@ -64,9 +64,9 @@ export default {
     title: "获取 Clover Notebook",
     frameDesktop: "桌面",
     frameWebsite: "网站",
-    desktop: `桌面应用 <span class="tag">即将推出</span>`,
+    desktop: `桌面应用 <span class="tag">计划中</span>`,
     desktopText:
-      "为你的电脑打造的独立应用，用 Rust 编写，用来完成浏览器做不到的事。目前还没有发布日期。",
+      "计划使用 Rust 开发独立的桌面应用，发布日期尚未确定。",
     follow: "在 GitHub 上关注",
     more: "了解更多",
     website: `网站 <span class="tag now">现已可用</span>`,
@@ -85,9 +85,9 @@ export default {
 
   features: {
     title: "Clover Notebook 能做什么",
-    notebook: "为 C 准备的笔记本",
+    notebook: "C 和 C++ 笔记本",
     notebookText:
-      "把文字、C 代码和结果写在同一个文档里，一段一段地运行。改一个数字，再运行那个单元格，图表就会随之变化。",
+      "在同一份文档中记录笔记、代码和运行结果。代码可以逐个单元格运行。修改数值后，重新运行该单元格即可更新图表。",
     notebookCells:
       "<strong>单元格共享变量，</strong>因此你可以在已运行的内容上继续。",
     notebookCharts:
@@ -135,12 +135,12 @@ export default {
     coverageText:
       "看看哪些行运行过、运行了多少次，以及测试漏掉了哪些行。同一个“运行”菜单里还有性能分析器。",
     coverageImage: "以覆盖率模式运行后，运行过的行为绿色，从未运行的行为红色。",
-    rename: "处处重命名",
+    rename: "跨文件重命名",
     renameText:
-      "在名称上按 F2。在真正更改之前，你会看到所有相关文件中每一处将要更改的地方。",
+      "将光标放在符号名上，按 F2 即可在确认前预览所有相关文件中的改动。",
     renameImage:
       "正在重命名一个函数。更改之前，一个窗口列出了它在三个文件中的六处使用。",
-    terminal: "可以移动的终端",
+    terminal: "可移动的终端",
     terminalText:
       "回答程序提出的问题，然后把终端停靠在一边、让它浮动，或者移到第二块屏幕上。",
     terminalImage: "程序在终端中询问名字。随后终端移到右侧，并浮在代码上方。",
@@ -163,9 +163,9 @@ export default {
   },
 
   custom: {
-    title: "你的 C，由你做主",
+    title: "按需配置 C 和 C++",
     text: "就像桌面应用一样，几乎一切都可以由你设置。",
-    standard: "任选 C 与 C++ 标准",
+    standard: "选择语言标准",
     standardText:
       "可选 C90 到 C23 的 C，或 C++98 到 C++26 的 C++，可带或不带 GNU 扩展，随时都能切换。",
     build: "你的构建",
@@ -183,7 +183,7 @@ export default {
 
   libraries: {
     title: "20 多个库，已经就绪",
-    text: `SQLite、raylib<a class="star" href="#subset" aria-label="关于 raylib 的说明">*</a>、SDL<a class="star" href="#subset" aria-label="关于 SDL3 的说明">*</a>、神经网络：写下 <code>#include</code>，点击“运行”即可。无需安装或链接，一切都在浏览器中运行。`,
+    text: `SQLite、raylib<a class="star" href="#subset" aria-label="关于 raylib 的说明">*</a>、SDL3<a class="star" href="#subset" aria-label="关于 SDL3 的说明">*</a>、神经网络：写下 <code>#include</code>，点击“运行”即可。无需安装或链接，一切都在浏览器中运行。`,
     examples: "库的示例",
     part: "其 2D 函数的一部分",
     sqlite: "数据库",
@@ -206,7 +206,7 @@ export default {
     dataText: "cJSON，stb_ds 用于数组和哈希表，Unity 用于单元测试",
     own: "专为 Clover Notebook 编写",
     ownText: "小巧的头文件，用来显示图表、图片和声音，或计算统计数据",
-    note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
+    note: `<span class="star">*</span> 在浏览器中，Clover Notebook 支持 raylib 和 SDL3 的部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
   },
 
   docs: {
@@ -234,8 +234,8 @@ export default {
     hello: "嘿，我是 Simon，教 C 语言编程。",
     reason:
       "每天教 C 语言，要找到一套适合所有人、在任何电脑上都能用的环境，不管电脑性能强不强，还真有点头疼。这就是我做 Clover Notebook 的原因。",
-    ai: "先说明一下：整个项目是我借助 AI 工具（也就是 Claude 和 ChatGPT）完成的。对一个独立开发者来说，这么大的项目真的很疯狂。不过希望这不会让你打消使用它的念头。",
-    use: "它很适合学习，也适合做你自己的项目、参加挑战，什么都行。它不只是用来学习的：你可以像使用任何 IDE 一样使用它。我自己的 C 项目也是这么做的。",
+    ai: "我在 Claude 和 ChatGPT 的帮助下开发了 Clover Notebook。一个人开发一整套 IDE 是个不小的挑战，有了这两个工具，我才有信心动手。希望你也愿意试试！",
+    use: "你可以用 Clover Notebook 学习编程、做编程练习，也可以用它开发自己的项目。我也用它写自己的 C 程序。",
     free: "它完全免费、开源，采用 MIT 许可证，所以你想怎么用都可以。如果你想帮忙，非常欢迎！",
     more: "更多关于我为什么做它",
     ide: "在线 IDE",
@@ -248,7 +248,7 @@ export default {
 
   editions: {
     list: "版本类型",
-    desktop: "<strong>桌面</strong> 即将推出",
+    desktop: "<strong>桌面</strong> 计划中",
     website: "<strong>网站</strong> 现已可用",
     version: "版本",
     app: "独立的应用",

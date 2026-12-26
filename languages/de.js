@@ -41,7 +41,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">neu erfunden</span>',
-    text: "Clover Notebook ist eine vollständige C/C++-Entwicklungsumgebung auf einer Webseite: Editor, Clang-Compiler, Terminal, Notebooks und mehr als 20 Bibliotheken. Kostenlos und Open Source, ohne Installation und ohne Konto.",
+    text: "Clover Notebook ist eine komplette Entwicklungsumgebung für C/C++ im Browser. Editor, Clang-Compiler, Terminal, Notebooks und mehr als 20 Bibliotheken sind schon dabei. Kostenlos und quelloffen, ohne Installation und ohne Konto.",
     download: "Herunterladen",
     speed: "Geschwindigkeit der Animationen",
     slowest: "Sehr langsame Animationen",
@@ -57,10 +57,10 @@ export default {
       "Ein ganzer C-Compiler in 29 MB und mehr als 20 Bibliotheken, fertig eingerichtet.",
     offline: "Online und offline",
     offlineText:
-      "Nach dem ersten Kompilieren läuft alles auch ohne Internet weiter.",
-    where: "Heute im Web, bald auf dem Desktop",
+      "Nach dem ersten Kompilieren kannst du das Projekt auch offline kompilieren und ausführen.",
+    where: "Jetzt im Browser",
     whereText:
-      "Nutze es jetzt in deinem Browser. Eine Desktop-App ist geplant.",
+      "Leg direkt im Browser los. Eine Desktop-App ist geplant.",
     image:
       "Das Ergebnis des Programms neben dem Code: ein Muster aus dreiblättrigen Kleeblättern mit einem leuchtenden vierblättrigen.",
   },
@@ -71,7 +71,7 @@ export default {
     frameWebsite: "website",
     desktop: `Desktop-App <span class="tag">Geplant</span>`,
     desktopText:
-      "Eine eigene App für deinen Computer, geschrieben in Rust, für alles, was ein Browser nicht kann. Ein Datum gibt es noch nicht.",
+      "Eine eigenständige Desktop-App in Rust ist geplant. Einen Veröffentlichungstermin gibt es noch nicht.",
     follow: "Auf GitHub verfolgen",
     more: "Mehr dazu",
     website: `Website <span class="tag now">Verfügbar</span>`,
@@ -90,9 +90,9 @@ export default {
 
   features: {
     title: "Was Clover Notebook kann",
-    notebook: "Notebooks, für C",
+    notebook: "Notebooks für C und C++",
     notebookText:
-      "Text, C und Ergebnisse stehen in einem Dokument, das du Stück für Stück ausführst. Ändere eine Zahl, führ die Zelle noch einmal aus, und das Diagramm zieht mit.",
+      "Halte Notizen, Code und Ergebnisse in einem Dokument fest. Führe den Code Zelle für Zelle aus. Ändere eine Zahl und führe die Zelle erneut aus, um das Diagramm zu aktualisieren.",
     notebookCells:
       "<strong>Zellen teilen ihre Variablen,</strong> du baust also auf dem auf, was schon gelaufen ist.",
     notebookCharts:
@@ -103,9 +103,9 @@ export default {
       "Ein Notebook mit Text, einer C-Zelle und einem Diagramm aus sechs Kleeblättern. Eine Zahl wird geändert, die Zelle läuft noch einmal und die Kleeblätter bekommen mehr Blätter.",
     steps: "Einem Programm Schritt für Schritt folgen",
     stepsText:
-      "Spiel einen Lauf vorwärts oder rückwärts ab, mit seinem Aufrufstapel und dem Wert jeder Variablen.",
+      "Gehe die aufgezeichnete Ausführung vorwärts oder rückwärts durch und prüfe dabei den Aufrufstapel und die Werte der Variablen.",
     stepsImage:
-      "Der Visualizer spielt eine rekursive Fakultät ab. Aktuelle Zeile, Aufrufstapel und Variablen ändern sich bei jedem Schritt.",
+      "Die Visualisierung zeigt Schritt für Schritt, wie eine Funktion die Fakultät rekursiv berechnet. Dabei ändern sich die aktuelle Zeile, der Aufrufstapel und die Variablenwerte.",
     project: "Ein Projekt mit vielen Dateien ausführen",
     projectText:
       "Klick in der Datei mit <code>main</code> auf Ausführen. Clover Notebook findet die anderen <code>.c</code>-Dateien, die das Programm braucht, und linkt sie. Hier zeichnen 150 Zeilen C das eine Glückskleeblatt in einem Feld.",
@@ -125,7 +125,7 @@ export default {
     filesName: "Dateien",
     themesName: "Designs",
     githubText:
-      "Öffne ein Repository, bearbeite es und committe, ohne die Seite zu verlassen. Du kannst auch Änderungen holen und Konflikte lösen.",
+      "Öffne ein Repository, bearbeite Dateien und erstelle einen Commit direkt im Browser. Du kannst auch Änderungen abrufen und Konflikte lösen.",
     githubImage:
       "Ein GitHub-Repository öffnet sich. Nach einer Änderung wird eine Commit-Nachricht geschrieben und die Datei auf main committet.",
     history: "Verlauf",
@@ -143,9 +143,9 @@ export default {
       "Sieh, welche Zeilen liefen, wie oft, und welche deine Tests ausgelassen haben. Ein Profiler steckt im selben Menü Ausführen.",
     coverageImage:
       "Nach einem Lauf mit Abdeckung sind ausgeführte Zeilen grün und nie ausgeführte rot.",
-    rename: "Überall umbenennen",
+    rename: "Dateiübergreifend umbenennen",
     renameText:
-      "Drück F2 auf einem Namen. Du siehst jede Stelle, die sich ändern wird, in allen verbundenen Dateien, bevor etwas passiert.",
+      "Setze den Cursor auf ein Symbol und drücke F2. Prüfe die Änderungen in allen betroffenen Dateien, bevor du sie bestätigst.",
     renameImage:
       "Eine Funktion wird umbenannt. Ein Fenster listet ihre sechs Verwendungen in drei Dateien auf, bevor sich etwas ändert.",
     terminal: "Ein bewegliches Terminal",
@@ -175,9 +175,9 @@ export default {
   },
 
   custom: {
-    title: "Dein C, wie du es willst",
+    title: "C und C++ nach deinen Wünschen",
     text: "Wie in einer Desktop-App kannst du fast alles einstellen.",
-    standard: "Jedes C und jedes C++",
+    standard: "Sprachstandard wählen",
     standardText:
       "Wähl C von C90 bis C23 oder C++ von C++98 bis C++26, mit oder ohne GNU-Erweiterungen. Wechsle, wann immer du willst.",
     build: "Dein Build",
@@ -197,7 +197,7 @@ export default {
 
   libraries: {
     title: "Mehr als 20 Bibliotheken, schon dabei",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Hinweis zu raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Hinweis zu SDL3">*</a>, neuronale Netze: Schreib das <code>#include</code> und klick auf Ausführen. Es gibt nichts zu installieren oder zu linken, und alles läuft im Browser.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Hinweis zu raylib">*</a>, SDL3<a class="star" href="#subset" aria-label="Hinweis zu SDL3">*</a>, neuronale Netze: Schreib das <code>#include</code> und klick auf Ausführen. Es gibt nichts zu installieren oder zu linken, und alles läuft im Browser.`,
     examples: "Beispiele für Bibliotheken",
     part: "Ein Teil ihrer 2D-Funktionen",
     sqlite: "Eine Datenbank",
@@ -226,7 +226,7 @@ export default {
     own: "Für Clover Notebook gemacht",
     ownText:
       "Kleine Header, die Diagramme, Bilder und Töne zeigen oder Statistiken berechnen",
-    note: `<span class="star">*</span> raylib und SDL3 sind Teilmengen: Sie decken einen Teil ihrer 2D-Funktionen im Browser ab. <a href="docs/">Die Dokumentation aller Bibliotheken lesen</a>`,
+    note: `<span class="star">*</span> Im Browser unterstützt Clover Notebook einen Teil der 2D-Funktionen von raylib und SDL3. <a href="docs/">Die Dokumentation aller Bibliotheken lesen</a>`,
   },
 
   docs: {
@@ -256,8 +256,8 @@ export default {
     hello: "Hey, ich bin Simon und unterrichte Programmieren in C.",
     reason:
       "Wenn man jeden Tag C unterrichtet, ist es ganz schön mühsam, eine Umgebung zu finden, die für alle funktioniert, auf jedem Computer, ob leistungsstark oder nicht. Deshalb habe ich Clover Notebook entwickelt.",
-    ai: "Kleine Vorwarnung: Ich habe KI-Werkzeuge (nämlich Claude und ChatGPT) benutzt, um dieses ganze Projekt zu bauen. So große Projekte sind für einen einzelnen Entwickler echt verrückt. Aber ich hoffe, das hält dich nicht davon ab, es zu benutzen.",
-    use: "Es kann richtig gut sein zum Lernen, für deine eigenen Projekte, für Challenges, für alles. Es ist nicht nur zum Lernen da: Du kannst es wie jede andere IDE benutzen. Das mache ich auch, für meine eigenen C-Projekte.",
+    ai: "Bei der Entwicklung von Clover Notebook haben mir Claude und ChatGPT geholfen. Eine ganze IDE ist für einen Entwickler allein ein großes Projekt. Mit diesen Werkzeugen konnte ich es angehen. Ich hoffe, du probierst Clover Notebook aus!",
+    use: "Mit Clover Notebook kannst du programmieren lernen, Programmieraufgaben lösen oder an eigenen Projekten arbeiten. Ich nutze es selbst für meine C-Projekte.",
     free: "Es ist komplett kostenlos und Open Source, unter der MIT-Lizenz, also mach damit, was du willst. Und wenn du helfen möchtest, bist du herzlich willkommen!",
     more: "Mehr darüber, warum ich es entwickelt habe",
     ide: "Die Online-IDE",

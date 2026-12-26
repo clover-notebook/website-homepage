@@ -6,17 +6,17 @@ export default {
   meta: {
     home: "Clover Notebook · 無料のオンライン C/C++ IDE",
     homeDescription:
-      "Clover Notebook は、ブラウザで動く無料でオープンソースの C/C++ IDE です。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。インストールは不要です。",
-    homeShort: "ブラウザで動く、無料でオープンソースの C/C++ IDE。",
+      "Clover Notebook は、ブラウザーで動く無料でオープンソースの C/C++ IDE です。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。インストールは不要です。",
+    homeShort: "ブラウザーで動く、無料でオープンソースの C/C++ IDE。",
     get: "Clover Notebook を入手",
     getDescription:
-      "Clover Notebook をオンラインで使う、ブラウザからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
+      "Clover Notebook はオンラインで使えるほか、ブラウザーからのインストールや各バージョンのダウンロードもできます。デスクトップ版も予定しています。",
     story: "Clover Notebook の物語",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
-      "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザで実行できる完全なプログラム例で説明します。",
+      "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザーで実行できる完全なプログラム例で説明します。",
   },
 
   bar: {
@@ -40,7 +40,7 @@ export default {
 
   hero: {
     title: 'C/C++を、<span class="word">再発明。</span>',
-    text: "Clover Notebook は、Web ページ上の本格的な C/C++ 開発環境です。エディター、Clang コンパイラ、ターミナル、ノートブック、20 以上のライブラリがそろっています。無料でオープンソース、インストールもアカウントも不要です。",
+    text: "Clover Notebook はブラウザーで使える C/C++ 開発環境です。エディター、Clang コンパイラー、ターミナル、ノートブック、20 を超えるライブラリがそろっています。無料のオープンソースソフトウェアで、インストールもアカウントも不要です。",
     download: "ダウンロード",
     speed: "アニメーションの速さ",
     slowest: "いちばん遅いアニメーション",
@@ -53,11 +53,11 @@ export default {
     title: "準備はすべて整っています",
     install: "インストール不要",
     installText:
-      "29 MB の本格的な C コンパイラと 20 以上のライブラリが、設定済みです。",
+      "29 MB の本格的な C コンパイラーと 20 以上のライブラリが、設定済みです。",
     offline: "オンラインでもオフラインでも",
-    offlineText: "一度ビルドすれば、インターネットがなくても使い続けられます。",
-    where: "今は Web で、次はデスクトップで",
-    whereText: "今すぐブラウザで使えます。デスクトップアプリも登場予定です。",
+    offlineText: "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
+    where: "今すぐブラウザーで",
+    whereText: "ブラウザーですぐにコードを書けます。デスクトップ版も予定しています。",
     image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
@@ -66,9 +66,9 @@ export default {
     title: "Clover Notebook を入手",
     frameDesktop: "デスクトップ",
     frameWebsite: "Web サイト",
-    desktop: `デスクトップアプリ <span class="tag">近日登場</span>`,
+    desktop: `デスクトップアプリ <span class="tag">開発予定</span>`,
     desktopText:
-      "ブラウザではできないことのための、Rust で書かれた専用アプリです。公開日はまだ決まっていません。",
+      "Rust で独立したデスクトップアプリを開発する予定です。公開日は未定です。",
     follow: "GitHub で見守る",
     more: "詳しく見る",
     website: `Web サイト <span class="tag now">利用できます</span>`,
@@ -87,9 +87,9 @@ export default {
 
   features: {
     title: "Clover Notebook でできること",
-    notebook: "C のためのノートブック",
+    notebook: "C と C++ のノートブック",
     notebookText:
-      "文章、C コード、結果を一つの文書にまとめ、少しずつ実行できます。数値を変えてそのセルをもう一度実行すると、グラフも変わります。",
+      "メモ、コード、実行結果を一つの文書にまとめ、セルごとにコードを実行できます。数値を変えてセルを再実行すると、グラフが更新されます。",
     notebookCells:
       "<strong>セルは変数を共有する</strong>ので、実行済みの内容に続けて書けます。",
     notebookCharts:
@@ -116,7 +116,7 @@ export default {
     historyName: "履歴",
     errorsName: "エラー",
     coverageName: "カバレッジ",
-    renameName: "名前の変更",
+    renameName: "名前を変更",
     terminalName: "ターミナル",
     librariesName: "ライブラリ",
     filesName: "ファイル",
@@ -130,7 +130,7 @@ export default {
       "ファイルのすべての変更が一覧に残ります。クリック一つで以前の版に戻せ、今の版も一覧に残ります。",
     historyImage:
       "コード内の色を変更します。履歴パネルで前の行をクリックすると、元に戻ります。",
-    errors: "わかりやすいエラー",
+    errors: "わかりやすいエラーメッセージ",
     errorsText:
       "Clang のメッセージは該当する行に表示され、多くの場合は直し方も示されます。",
     errorsImage:
@@ -140,9 +140,9 @@ export default {
       "どの行が何回実行され、どの行がテストから漏れたかがわかります。プロファイラーも同じ「実行」メニューにあります。",
     coverageImage:
       "カバレッジ付きで実行した後、実行された行は緑、一度も実行されなかった行は赤で表示されます。",
-    rename: "まとめて名前を変更",
+    rename: "複数のファイルで名前を一括変更",
     renameText:
-      "名前の上で F2 を押します。変更の前に、関連するすべてのファイルで変わる箇所を確認できます。",
+      "シンボル名にカーソルを置いて F2 を押すと、確定する前に対象ファイルすべての変更箇所を確認できます。",
     renameImage:
       "関数の名前を変更します。変更の前に、三つのファイルにある六か所の使用箇所がウィンドウに並びます。",
     terminal: "動かせるターミナル",
@@ -170,9 +170,9 @@ export default {
   },
 
   custom: {
-    title: "あなたの C を、あなたのやり方で",
+    title: "自分に合った C と C++ の開発環境",
     text: "デスクトップアプリと同じように、ほとんどすべてを自由に設定できます。",
-    standard: "C も C++ もすべての規格",
+    standard: "言語規格を選択",
     standardText:
       "C は C90 から C23、C++ は C++98 から C++26 まで選べます。GNU 拡張の有無も選べて、いつでも変更できます。",
     build: "ビルドを自分好みに",
@@ -185,14 +185,14 @@ export default {
 
   private: {
     title: "コードはあなたの手元に",
-    text: "プログラムのコンパイルと実行はブラウザの中で行われ、ファイルも入力と同時にそこへ保存されます。一度プログラムをビルドすれば、Clover Notebook はオフラインでも動きます。",
+    text: "プログラムのコンパイルと実行はブラウザーの中で行われ、ファイルも入力と同時にそこへ保存されます。一度プログラムをビルドすれば、Clover Notebook はオフラインでも動きます。",
     github:
       "コードがコンピューターの外に出るのは、自分の GitHub アカウントを接続して、非公開リポジトリでワークスペースを同期するときや、自分のプロジェクトにコミットするときだけです。",
   },
 
   libraries: {
     title: "20 以上のライブラリを、最初から",
-    text: `SQLite、raylib<a class="star" href="#subset" aria-label="raylib についての注記">*</a>、SDL<a class="star" href="#subset" aria-label="SDL3 についての注記">*</a>、ニューラルネットワーク。<code>#include</code> を書いて「実行」を押すだけです。インストールもリンクも不要で、すべてブラウザの中で動きます。`,
+    text: `SQLite、raylib<a class="star" href="#subset" aria-label="raylib についての注記">*</a>、SDL3<a class="star" href="#subset" aria-label="SDL3 についての注記">*</a>、ニューラルネットワーク。<code>#include</code> を書いて「実行」を押すだけです。インストールもリンクも不要で、すべてブラウザーの中で動きます。`,
     examples: "ライブラリの例",
     part: "2D 関数の一部",
     sqlite: "データベース",
@@ -215,7 +215,7 @@ export default {
     dataText: "cJSON、配列とハッシュテーブルの stb_ds、単体テストの Unity",
     own: "Clover Notebook のために作成",
     ownText: "グラフ、画像、音を表示したり、統計を計算したりする小さなヘッダー",
-    note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="docs/">すべてのライブラリのドキュメントを読む</a>`,
+    note: `<span class="star">*</span> ブラウザー版の Clover Notebook では、raylib と SDL3 の 2D 関数の一部を利用できます。<a href="docs/">すべてのライブラリのドキュメントを読む</a>`,
   },
 
   docs: {
@@ -226,7 +226,7 @@ export default {
     own: "Clover Notebook のために作成",
     ownText:
       "小さなオープンソースの C ライブラリです。IDE に最初から入っていて、ほかの C や C++ のプログラムでも同じように動きます。",
-    browser: "ブラウザで使う raylib と SDL3",
+    browser: "ブラウザーで使う raylib と SDL3",
     browserText:
       "IDE には、この 2 つのライブラリの小さな独自版が入っています。現在使える関数は次のとおりです。",
     others: "IDE に入っているほかのライブラリ",
@@ -245,8 +245,8 @@ export default {
     hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
     reason:
       "毎日 C を教えていると、性能の高いパソコンでもそうでなくても、全員がどのパソコンでも使える環境を見つけるのは、なかなか大変です。それが Clover Notebook を作ったきっかけです。",
-    ai: "先にお伝えしておくと、このプロジェクトはすべて AI ツール（Claude と ChatGPT）を使って作りました。この規模のプロジェクトは、個人開発者にとって本当に途方もないものです。それでも、気にせず使ってもらえたらうれしいです。",
-    use: "学習にも、自分のプロジェクトにも、チャレンジにも、何にでも役立つはずです。学習専用ではなく、ふつうの IDE と同じように使えます。私も自分の C プロジェクトで使っています。",
+    ai: "Clover Notebook の開発には Claude と ChatGPT を使いました。IDE を一人で作るのは大変ですが、この二つのツールのおかげで挑戦できました。ぜひ使ってみてください。",
+    use: "プログラミングの学習やコーディングの課題、自分のプロジェクトに活用できます。私も自分の C のプロジェクトで使っています。",
     free: "完全に無料のオープンソースで、MIT ライセンスなので、自由に使ってください。手伝ってくれる方も大歓迎です！",
     more: "作った理由をもっと詳しく",
     ide: "オンライン IDE",
@@ -259,19 +259,19 @@ export default {
 
   editions: {
     list: "エディション",
-    desktop: "<strong>デスクトップ</strong> 近日登場",
+    desktop: "<strong>デスクトップ</strong> 開発予定",
     website: "<strong>Web サイト</strong> 利用できます",
     version: "バージョン",
     app: "専用のアプリ",
     appText:
-      "デスクトップ版の Clover Notebook は、Rust で書かれた独立したアプリになります。プロセッサの全コアの利用やコンピューターへの直接アクセスなど、ブラウザではできないことのためのものです。",
+      "デスクトップ版の Clover Notebook は、Rust で書かれた独立したアプリになります。プロセッサの全コアの利用やコンピューターへの直接アクセスなど、ブラウザーではできないことのためのものです。",
     none: "まだありません",
     noDate:
       "公開日はまだ決まっていません。最初のバージョンができたら、ここで選べるようになります。",
     until: "それまでは",
     untilText:
       "Web サイトをアプリとしてインストールできます。Chrome または Edge で Clover Notebook を開き、アドレスバーのインストールボタンを使ってください。専用のウィンドウとアイコンが付きます。",
-    online: "完全な IDE を、ブラウザで",
+    online: "完全な IDE を、ブラウザーで",
     latest: "最新版（オンライン）",
     first: "0.2.0（2026年12月23日）",
     onlineText:
@@ -285,14 +285,14 @@ export default {
     expect: "知っておきたいこと",
     versions:
       "<strong>C と C++ のすべてのバージョン：</strong>C90、C99、C11、C17、C23 と、C++98 から C++26 まで。ワンクリックで切り替えられます。",
-    run: "<strong>最初の実行：</strong>コンパイラを一度だけダウンロードします（約 29 MB）。その後はオフラインでもビルドできます。",
+    run: "<strong>最初の実行：</strong>コンパイラーを一度だけダウンロードします（約 29 MB）。その後はオフラインでもビルドできます。",
     install:
       "<strong>Web サイトをアプリとしてインストール：</strong>Chrome または Edge で開き、アドレスバーのインストールボタンを使います。専用のウィンドウで開き、最初のビルドの後はオフラインでも動きます。",
     copy: `<strong>自分用のコピーを保存：</strong><a href="{{releaseZip}}">バージョン 0.2</a> を 35 MB の ZIP でダウンロードし、自分で公開できます。Web サイトが変わっても、その内容は変わりません。`,
     files:
-      "<strong>あなたのファイル</strong>はブラウザの中に残ります。別の場所にもコピーを残すには、ZIP で書き出すか GitHub を接続してください。",
+      "<strong>あなたのファイル</strong>はブラウザーの中に残ります。別の場所にもコピーを残すには、ZIP で書き出すか GitHub を接続してください。",
     limits:
-      "<strong>ブラウザの制限：</strong>スレッドは一つのプロセッサコアで交代しながら動きます。ハードウェアへの直接アクセスは使えません。",
+      "<strong>ブラウザーの制限：</strong>スレッドは一つのプロセッサコアで交代しながら動きます。ハードウェアへの直接アクセスは使えません。",
   },
 
   story: {
@@ -312,7 +312,7 @@ export default {
       "今のところ、開発しているのは私だけです。Claude と ChatGPT は、一人で IDE をまるごと作ることを可能にしてくれる道具です。できたものは、自分の C のチャレンジに使っています。",
     next: "これから",
     nextText:
-      "Rust で書かれたデスクトップアプリが Web サイトに加わります。ブラウザではできないことのためのものです。",
+      "Rust で書かれたデスクトップアプリが Web サイトに加わります。ブラウザーではできないことのためのものです。",
     desktop: "デスクトップアプリについて",
   },
 
