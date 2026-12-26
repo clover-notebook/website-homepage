@@ -80,6 +80,14 @@ export default {
     versions: "Versionen und Details",
   },
 
+  news: {
+    title: "Neuigkeiten",
+    all: "Alle Neuigkeiten",
+    older: "Ältere anzeigen",
+    english: "Die Neuigkeiten sind auf Englisch geschrieben.",
+    failed: `Die Neuigkeiten können gerade nicht geladen werden. Du findest sie auch in <a href="{{ide}}">der Online-IDE</a>, auf ihrer Startseite.`,
+  },
+
   features: {
     title: "Was Clover Notebook kann",
     notebook: "Notebooks, für C",
@@ -328,6 +336,7 @@ export default {
     play: "Animationen abspielen",
     copy: "Kopieren",
     copied: "Kopiert",
+    seeMore: "Mehr ansehen",
     scenes: {
       logo: "Das Logo",
       clover3d: "Kleeblatt in 3D",

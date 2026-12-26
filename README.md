@@ -37,6 +37,8 @@ node --test
 | `site/words.js`                    | The last word of the title, edited like code           |
 | `site/slider.js`                   | The endless row of features, which can be dragged      |
 | `site/clips.js`                    | Loads a clip and reads how long it lasts               |
+| `site/news.js`, `site/news.css`    | The updates, on the home page and in both editions     |
+| `site/desktopNews.js`              | The news about the desktop app                         |
 | `site/tabs.js`                     | Tabs, for the editions and the library examples        |
 | `site/theme.js`                    | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                      | The clips as animated WebP, each with a still picture  |
@@ -44,6 +46,8 @@ node --test
 | `examples/libraries/`              | The library examples on the page                       |
 
 **Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
+
+**Announce something:** the updates of the online IDE need nothing here. `site/news.js` reads them from `ide.clover-notebook.net/updates.json`, which every build of website-ide writes, so they appear as soon as the IDE is published. For the desktop app, add an entry at the top of `site/desktopNews.js`. Updates are in English in every language, as in the IDE. Their drawings use the classes and colors in `site/news.css`, a copy of `banner.css` in website-ide.
 
 **Change a text:** pages hold names such as `{{hero.title}}`, and `languages/en.js` holds the English text. Change it in the other languages too. The tests find a missing text, link or tag, but not a translation that has become outdated.
 

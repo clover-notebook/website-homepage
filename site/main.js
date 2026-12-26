@@ -1,5 +1,6 @@
 import { topScenes } from "./ascii/scenes.js";
 import { loadClip } from "./clips.js";
+import "./news.js";
 import { createHero, shuffle } from "./page.js";
 import { fileOf, setFront, takeTurns } from "./pictures.js";
 import { createSlider } from "./slider.js";

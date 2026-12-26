@@ -42,7 +42,7 @@ const pages = {
   },
   "get.html": {
     texts: { title: "get", description: "getDescription" },
-    script: "page.js",
+    script: "news.js",
   },
   "story.html": {
     texts: { title: "story", description: "storyDescription" },

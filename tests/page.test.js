@@ -8,6 +8,7 @@ import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import { documentationPictures, renderPages, searchFiles } from "../build.js";
 import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
+import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -41,6 +42,23 @@ test("every file and place the pages refer to exists", () => {
   assert.ok(pictures > 50);
   for (const file of new Set(files))
     assert.ok(existsSync(new URL(file, site)), file);
+});
+
+test("the news about the desktop app is complete", () => {
+  const style = readFileSync(new URL("news.css", site), "utf8");
+  const dates = desktopNews.map(({ date }) => date);
+  assert.deepEqual(dates, dates.toSorted().reverse());
+  for (const { id, date, title, text, details, banner } of desktopNews) {
+    assert.equal(new Date(date).toISOString().slice(0, 10), date);
+    assert.ok(title && text && details.length, id);
+    const [, tone] = banner.match(/--tone: var\((--[\w-]+)\)/);
+    assert.ok(style.includes(`${tone}:`), tone);
+    for (const [, names] of banner.matchAll(/ class="([^"]*)"/g))
+      for (const name of names.split(" "))
+        assert.match(style, new RegExp(`\\.${name}\\b`));
+  }
+  const ids = desktopNews.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test("search engines find every page under one address", () => {

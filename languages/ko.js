@@ -78,6 +78,14 @@ export default {
     versions: "버전 및 자세한 정보",
   },
 
+  news: {
+    title: "새로운 소식",
+    all: "모든 소식",
+    older: "이전 소식 보기",
+    english: "소식은 영어로 작성되어 있습니다.",
+    failed: `지금은 소식을 불러올 수 없습니다. <a href="{{ide}}">온라인 IDE</a>의 시작 페이지에서도 볼 수 있습니다.`,
+  },
+
   features: {
     title: "Clover Notebook으로 할 수 있는 일",
     notebook: "C를 위한 노트북",
@@ -318,6 +326,7 @@ export default {
     play: "애니메이션 재생",
     copy: "복사",
     copied: "복사됨",
+    seeMore: "자세히 보기",
     scenes: {
       logo: "로고",
       clover3d: "3D 클로버",

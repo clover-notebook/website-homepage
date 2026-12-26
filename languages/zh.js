@@ -75,6 +75,14 @@ export default {
     versions: "版本与详情",
   },
 
+  news: {
+    title: "新功能",
+    all: "所有新功能",
+    older: "显示更早的更新",
+    english: "更新内容以英文撰写。",
+    failed: `目前无法加载更新内容。你也可以在<a href="{{ide}}">在线 IDE</a> 的起始页查看。`,
+  },
+
   features: {
     title: "Clover Notebook 能做什么",
     notebook: "为 C 准备的笔记本",
@@ -305,6 +313,7 @@ export default {
     play: "播放动画",
     copy: "复制",
     copied: "已复制",
+    seeMore: "查看详情",
     scenes: {
       logo: "标志",
       clover3d: "3D 四叶草",
