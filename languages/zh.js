@@ -210,8 +210,12 @@ export default {
   },
 
   academy: {
-    title: `Clover Notebook Academy <span class="tag">即将推出</span>`,
-    text: "用 Clover Notebook 学习 C 语言编程的地方。目前仍在筹备中，还没有上线日期。",
+    title: `Clover Academy <span class="tag">即将推出</span>`,
+    text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
+    course:
+      "<strong>课程：</strong>全部免费，每一章都有讲解、练习和视频。",
+    certification:
+      "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
   },
 
   docs: {

@@ -218,8 +218,12 @@ export default {
   },
 
   academy: {
-    title: `Clover Notebook Academy <span class="tag">قريبًا</span>`,
-    text: "مكان لتعلّم البرمجة بلغة C مع Clover Notebook. ما زال قيد الإعداد، ولا يوجد موعد بعد.",
+    title: `Clover Academy <span class="tag">قريبًا</span>`,
+    text: "مكان لتعلّم لغة C مع Clover Notebook، وداخل بيئة التطوير مباشرةً إن أردت. وستأتي لغة C++&lrm; لاحقًا. ما زال قيد الإعداد، ولا يوجد موعد بعد.",
+    course:
+      "<strong>الدورة:</strong> ستكون مجانية بالكامل، مع شروحات وتمارين وفيديو في كل فصل.",
+    certification:
+      "<strong>الشهادات:</strong> ستتمكن أيضًا من الحصول على شهادات بعدة مستويات. وسيكون فتح كل منها مقابل رسوم.",
   },
 
   docs: {
