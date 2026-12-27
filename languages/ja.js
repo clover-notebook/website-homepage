@@ -10,7 +10,7 @@ export default {
     homeShort: "ブラウザーで動く、無料でオープンソースの C/C++ IDE。",
     get: "Clover Notebook を入手",
     getDescription:
-      "Clover Notebook はオンラインで使えるほか、ブラウザーからのインストールや各バージョンのダウンロードもできます。デスクトップ版も予定しています。",
+      "Clover Notebook をオンラインで使う、ブラウザーからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
     story: "Clover Notebook の物語",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
@@ -56,8 +56,8 @@ export default {
       "29 MB の本格的な C コンパイラーと 20 以上のライブラリが、設定済みです。",
     offline: "オンラインでもオフラインでも",
     offlineText: "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
-    where: "今すぐブラウザーで",
-    whereText: "ブラウザーですぐにコードを書けます。デスクトップ版も予定しています。",
+    where: "今は Web で、次はデスクトップで",
+    whereText: "今すぐブラウザーで使えます。デスクトップアプリも登場予定です。",
     image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
@@ -66,9 +66,9 @@ export default {
     title: "Clover Notebook を入手",
     frameDesktop: "デスクトップ",
     frameWebsite: "Web サイト",
-    desktop: `デスクトップアプリ <span class="tag">開発予定</span>`,
+    desktop: `デスクトップアプリ <span class="tag">近日登場</span>`,
     desktopText:
-      "Rust で独立したデスクトップアプリを開発する予定です。公開日は未定です。",
+      "ブラウザーではできないことのための、Rust で書かれた専用アプリです。公開日はまだ決まっていません。",
     follow: "GitHub で見守る",
     more: "詳しく見る",
     website: `Web サイト <span class="tag now">利用できます</span>`,
@@ -250,8 +250,8 @@ export default {
     hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
     reason:
       "毎日 C を教えていると、性能の高いパソコンでもそうでなくても、全員がどのパソコンでも使える環境を見つけるのは、なかなか大変です。それが Clover Notebook を作ったきっかけです。",
-    ai: "Clover Notebook の開発には Claude と ChatGPT を使いました。IDE を一人で作るのは大変ですが、この二つのツールのおかげで挑戦できました。ぜひ使ってみてください。",
-    use: "プログラミングの学習やコーディングの課題、自分のプロジェクトに活用できます。私も自分の C のプロジェクトで使っています。",
+    ai: "先にお伝えしておくと、このプロジェクトはすべて AI ツール（Claude と ChatGPT）を使って作りました。この規模のプロジェクトは、個人開発者にとって本当に途方もないものです。それでも、気にせず使ってもらえたらうれしいです。",
+    use: "学習にも、自分のプロジェクトにも、チャレンジにも、何にでも役立つはずです。学習専用ではなく、ふつうの IDE と同じように使えます。私も自分の C プロジェクトで使っています。",
     free: "完全に無料のオープンソースで、MIT ライセンスなので、自由に使ってください。手伝ってくれる方も大歓迎です！",
     more: "作った理由をもっと詳しく",
     ide: "オンライン IDE",
@@ -264,7 +264,7 @@ export default {
 
   editions: {
     list: "エディション",
-    desktop: "<strong>デスクトップ</strong> 開発予定",
+    desktop: "<strong>デスクトップ</strong> 近日登場",
     website: "<strong>Web サイト</strong> 利用できます",
     version: "バージョン",
     app: "専用のアプリ",

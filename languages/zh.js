@@ -10,7 +10,7 @@ export default {
     homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
     get: "获取 Clover Notebook",
     getDescription:
-      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面版也在计划中。",
+      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
@@ -55,8 +55,8 @@ export default {
     installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
     offline: "在线离线都能用",
     offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
-    where: "网页版现已上线",
-    whereText: "打开浏览器即可编程。桌面版也在计划中。",
+    where: "现在用网站，将来有桌面版",
+    whereText: "现在就能在浏览器中使用。桌面应用即将推出。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
@@ -64,9 +64,9 @@ export default {
     title: "获取 Clover Notebook",
     frameDesktop: "桌面",
     frameWebsite: "网站",
-    desktop: `桌面应用 <span class="tag">计划中</span>`,
+    desktop: `桌面应用 <span class="tag">即将推出</span>`,
     desktopText:
-      "计划使用 Rust 开发独立的桌面应用，发布日期尚未确定。",
+      "为你的电脑打造的独立应用，用 Rust 编写，用来完成浏览器做不到的事。目前还没有发布日期。",
     follow: "在 GitHub 上关注",
     more: "了解更多",
     website: `网站 <span class="tag now">现已可用</span>`,
@@ -239,8 +239,8 @@ export default {
     hello: "嘿，我是 Simon，教 C 语言编程。",
     reason:
       "每天教 C 语言，要找到一套适合所有人、在任何电脑上都能用的环境，不管电脑性能强不强，还真有点头疼。这就是我做 Clover Notebook 的原因。",
-    ai: "我在 Claude 和 ChatGPT 的帮助下开发了 Clover Notebook。一个人开发一整套 IDE 是个不小的挑战，有了这两个工具，我才有信心动手。希望你也愿意试试！",
-    use: "你可以用 Clover Notebook 学习编程、做编程练习，也可以用它开发自己的项目。我也用它写自己的 C 程序。",
+    ai: "先说明一下：整个项目是我借助 AI 工具（也就是 Claude 和 ChatGPT）完成的。对一个独立开发者来说，这么大的项目真的很疯狂。不过希望这不会让你打消使用它的念头。",
+    use: "它很适合学习，也适合做你自己的项目、参加挑战，什么都行。它不只是用来学习的：你可以像使用任何 IDE 一样使用它。我自己的 C 项目也是这么做的。",
     free: "它完全免费、开源，采用 MIT 许可证，所以你想怎么用都可以。如果你想帮忙，非常欢迎！",
     more: "更多关于我为什么做它",
     ide: "在线 IDE",
@@ -253,7 +253,7 @@ export default {
 
   editions: {
     list: "版本类型",
-    desktop: "<strong>桌面</strong> 计划中",
+    desktop: "<strong>桌面</strong> 即将推出",
     website: "<strong>网站</strong> 现已可用",
     version: "版本",
     app: "独立的应用",

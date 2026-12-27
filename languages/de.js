@@ -58,9 +58,9 @@ export default {
     offline: "Online und offline",
     offlineText:
       "Nach dem ersten Kompilieren kannst du das Projekt auch offline kompilieren und ausführen.",
-    where: "Jetzt im Browser",
+    where: "Heute im Web, bald auf dem Desktop",
     whereText:
-      "Leg direkt im Browser los. Eine Desktop-App ist geplant.",
+      "Nutze es jetzt in deinem Browser. Eine Desktop-App ist geplant.",
     image:
       "Das Ergebnis des Programms neben dem Code: ein Muster aus dreiblättrigen Kleeblättern mit einem leuchtenden vierblättrigen.",
   },
@@ -71,7 +71,7 @@ export default {
     frameWebsite: "website",
     desktop: `Desktop-App <span class="tag">Geplant</span>`,
     desktopText:
-      "Eine eigenständige Desktop-App in Rust ist geplant. Einen Veröffentlichungstermin gibt es noch nicht.",
+      "Eine eigene App für deinen Computer, geschrieben in Rust, für alles, was ein Browser nicht kann. Ein Datum gibt es noch nicht.",
     follow: "Auf GitHub verfolgen",
     more: "Mehr dazu",
     website: `Website <span class="tag now">Verfügbar</span>`,
@@ -261,8 +261,8 @@ export default {
     hello: "Hey, ich bin Simon und unterrichte Programmieren in C.",
     reason:
       "Wenn man jeden Tag C unterrichtet, ist es ganz schön mühsam, eine Umgebung zu finden, die für alle funktioniert, auf jedem Computer, ob leistungsstark oder nicht. Deshalb habe ich Clover Notebook entwickelt.",
-    ai: "Bei der Entwicklung von Clover Notebook haben mir Claude und ChatGPT geholfen. Eine ganze IDE ist für einen Entwickler allein ein großes Projekt. Mit diesen Werkzeugen konnte ich es angehen. Ich hoffe, du probierst Clover Notebook aus!",
-    use: "Mit Clover Notebook kannst du programmieren lernen, Programmieraufgaben lösen oder an eigenen Projekten arbeiten. Ich nutze es selbst für meine C-Projekte.",
+    ai: "Kleine Vorwarnung: Ich habe KI-Werkzeuge (nämlich Claude und ChatGPT) benutzt, um dieses ganze Projekt zu bauen. So große Projekte sind für einen einzelnen Entwickler echt verrückt. Aber ich hoffe, das hält dich nicht davon ab, es zu benutzen.",
+    use: "Es kann richtig gut sein zum Lernen, für deine eigenen Projekte, für Challenges, für alles. Es ist nicht nur zum Lernen da: Du kannst es wie jede andere IDE benutzen. Das mache ich auch, für meine eigenen C-Projekte.",
     free: "Es ist komplett kostenlos und Open Source, unter der MIT-Lizenz, also mach damit, was du willst. Und wenn du helfen möchtest, bist du herzlich willkommen!",
     more: "Mehr darüber, warum ich es entwickelt habe",
     ide: "Die Online-IDE",

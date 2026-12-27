@@ -12,7 +12,7 @@ export default {
       "Un IDE gratuit et open source pour le C et le C++, dans votre navigateur.",
     get: "Obtenir Clover Notebook",
     getDescription:
-      "Utilisez Clover Notebook en ligne, installez l’application web depuis votre navigateur ou téléchargez une version. Une application de bureau est prévue.",
+      "Utilisez Clover Notebook en ligne, installez-le depuis votre navigateur ou téléchargez une version. Une application de bureau est à venir.",
     story: "L’histoire de Clover Notebook",
     storyDescription:
       "Pourquoi un enseignant en programmation C a créé Clover Notebook pour réunir ses outils de développement et ses exercices au même endroit.",
@@ -59,9 +59,9 @@ export default {
     offline: "En ligne et hors ligne",
     offlineText:
       "Après la première compilation, vous pouvez recompiler et exécuter le même projet hors ligne.",
-    where: "Dès maintenant en ligne",
+    where: "Le site aujourd’hui, le bureau bientôt",
     whereText:
-      "Commencez à coder dans votre navigateur. Une application de bureau est prévue.",
+      "Utilisez-le dès maintenant dans votre navigateur. Une application de bureau est en préparation.",
     image:
       "Le résultat du programme à côté du code : un motif de trèfles à trois feuilles, avec un trèfle à quatre feuilles lumineux.",
   },
@@ -72,7 +72,7 @@ export default {
     frameWebsite: "site web",
     desktop: `Application de bureau <span class="tag">À venir</span>`,
     desktopText:
-      "Une application de bureau indépendante, écrite en Rust, est prévue. La date de sortie reste à définir.",
+      "Une vraie application pour votre ordinateur, écrite en Rust, pour tout ce qu’un navigateur ne sait pas faire. Sa date de sortie n’est pas encore fixée.",
     follow: "Suivre sur GitHub",
     more: "En savoir plus",
     website: `Site web <span class="tag now">Disponible</span>`,
@@ -263,8 +263,8 @@ export default {
     hello: "Salut, moi c’est Simon, et j’enseigne la programmation en C.",
     reason:
       "Quand on enseigne le C tous les jours, c’est un peu la galère de trouver une configuration qui marche pour tout le monde, sur tous les ordinateurs, puissants ou non. C’est ce qui m’a poussé à créer Clover Notebook.",
-    ai: "J’ai utilisé des outils d’IA, Claude et ChatGPT, tout au long du développement. Créer un IDE en solo, c’est un sacré chantier. J’espère que ça ne vous empêchera pas d’essayer Clover Notebook !",
-    use: "Vous pouvez utiliser Clover Notebook pour apprendre, relever des défis de programmation ou travailler sur vos projets. Je m’en sers moi-même pour mes projets en C.",
+    ai: "Je préfère vous prévenir : j’ai utilisé des outils d’IA (Claude et ChatGPT) pour construire tout ce projet. Un projet de cette taille, en solo, c’est vraiment de la folie. Mais j’espère que ça ne vous empêchera pas de l’utiliser.",
+    use: "Il peut vraiment servir à tout : apprendre, avancer sur vos projets, relever des défis. Et ce n’est pas réservé à l’apprentissage : vous pouvez l’utiliser comme n’importe quel IDE. C’est d’ailleurs ce que je fais pour mes propres projets en C.",
     free: "Il est entièrement gratuit et open source, sous licence MIT, alors faites-en ce que vous voulez. Et si vous voulez aider, vous êtes les bienvenus !",
     more: "Pourquoi je l’ai créé, plus en détail",
     ide: "L’IDE en ligne",
