@@ -2,6 +2,7 @@ import { balloon } from "./scenes/balloon.js";
 import { bird } from "./scenes/bird.js";
 import { bonsai } from "./scenes/bonsai.js";
 import { butterfly } from "./scenes/butterfly.js";
+import { cap } from "./scenes/cap.js";
 import { chip } from "./scenes/chip.js";
 import { clover3d } from "./scenes/clover3d.js";
 import { coffee } from "./scenes/coffee.js";
@@ -71,6 +72,7 @@ export const scenes = {
   notebook,
   network,
   search,
+  cap,
 };
 
 // The home page has two large animations, and none plays in both. These are for
@@ -93,6 +95,9 @@ export const lowerScenes = [
   "search",
 ];
 
+// It belongs to the academy, so neither of the two plays it.
+export const academyScene = "cap";
+
 export const topScenes = Object.keys(scenes).filter(
-  (id) => !lowerScenes.includes(id),
+  (id) => !lowerScenes.includes(id) && id !== academyScene,
 );
