@@ -16,6 +16,9 @@ export default {
     story: "قصة Clover Notebook",
     storyDescription:
       "لماذا يصنع مدرّس للغة C برنامج Clover Notebook: كل الأدوات في مكان واحد، ودفاتر للتمارين.",
+    academy: "Clover Academy · تعلّم لغة C مع Clover Notebook",
+    academyDescription:
+      "قريبًا Clover Academy: دورة مجانية في لغة C مع شروحات وتمارين وفيديو في كل فصل، وشهادات بعدة مستويات.",
     docs: "توثيق المكتبات · Clover Notebook",
     docsDescription:
       "كل دالة في مكتبات C وC++&lrm; المصنوعة من أجل Clover Notebook، مشروحة بأمثلة كاملة يمكنك تشغيلها في المتصفح.",
@@ -220,8 +223,11 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">قريبًا</span>`,
     text: "مكان لتعلّم لغة C مع Clover Notebook، وداخل بيئة التطوير مباشرةً إن أردت. وستأتي لغة C++&lrm; لاحقًا. ما زال قيد الإعداد، ولا يوجد موعد بعد.",
+    planned: "ما نخطط له",
     course:
       "<strong>الدورة:</strong> ستكون مجانية بالكامل، مع شروحات وتمارين وفيديو في كل فصل.",
+    path:
+      "<strong>مسارك الخاص:</strong> ستكون الفصول مترابطة مثل شجرة المهارات في ألعاب الفيديو. أكمل فصلًا لتفتح الفصول التي تُبنى عليه.",
     certification:
       "<strong>الشهادات:</strong> ستتمكن أيضًا من الحصول على شهادات بعدة مستويات. وسيكون فتح كل منها مقابل رسوم.",
   },
@@ -367,6 +373,7 @@ export default {
       network: "شبكة عصبية",
       search: "شجرة بحث",
       cap: "قبعة التخرج",
+      skillTree: "شجرة المهارات",
     },
   },
 };

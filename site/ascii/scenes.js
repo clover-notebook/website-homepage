@@ -25,6 +25,7 @@ import { night } from "./scenes/night.js";
 import { notebook } from "./scenes/notebook.js";
 import { rain } from "./scenes/rain.js";
 import { search } from "./scenes/search.js";
+import { skillTree } from "./scenes/skillTree.js";
 import { sorting } from "./scenes/sorting.js";
 import { terminal } from "./scenes/terminal.js";
 import { title } from "./scenes/title.js";
@@ -73,6 +74,7 @@ export const scenes = {
   network,
   search,
   cap,
+  skillTree,
 };
 
 // The home page has two large animations, and none plays in both. These are for
@@ -95,9 +97,9 @@ export const lowerScenes = [
   "search",
 ];
 
-// It belongs to the academy, so neither of the two plays it.
-export const academyScene = "cap";
+// They belong to the academy, so neither of the two plays them.
+export const academyScenes = ["cap", "skillTree"];
 
 export const topScenes = Object.keys(scenes).filter(
-  (id) => !lowerScenes.includes(id) && id !== academyScene,
+  (id) => !lowerScenes.includes(id) && !academyScenes.includes(id),
 );

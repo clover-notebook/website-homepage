@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook 이야기",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    academy: "Clover Academy · Clover Notebook으로 C 배우기",
+    academyDescription:
+      "출시 예정인 Clover Academy: 모든 장에 설명과 연습 문제, 동영상이 있는 무료 C 강좌와 여러 단계의 인증.",
     docs: "라이브러리 문서 · Clover Notebook",
     docsDescription:
       "Clover Notebook을 위해 만든 C/C++ 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
@@ -222,8 +225,11 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">출시 예정</span>`,
     text: "Clover Notebook으로 C를 배우는 공간입니다. 원하면 IDE 안에서 바로 배울 수도 있습니다. C++는 나중에 추가됩니다. 아직 준비 중이며, 정해진 날짜는 없습니다.",
+    planned: "준비 중인 내용",
     course:
       "<strong>강좌:</strong> 전체가 무료로 제공되며, 모든 장에 설명과 연습 문제, 동영상이 있습니다.",
+    path:
+      "<strong>나만의 길:</strong> 각 장은 비디오 게임의 스킬 트리처럼 이어집니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다.",
     certification:
       "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
   },
@@ -371,6 +377,7 @@ export default {
       network: "신경망",
       search: "탐색 트리",
       cap: "학사모",
+      skillTree: "스킬 트리",
     },
   },
 };

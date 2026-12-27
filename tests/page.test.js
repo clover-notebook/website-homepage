@@ -5,7 +5,7 @@ import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import {
-  academyScene,
+  academyScenes,
   lowerScenes,
   scenes,
   topScenes,
@@ -118,6 +118,22 @@ test("search engines are told only about pages that changed", async () => {
   assert.equal(all.length, Object.keys(pages).length);
 });
 
+test("every page leads to the academy", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
+    const links = [...page.matchAll(/<a href="([^"]*)"([^>]*)>\s*Academy\s*</g)];
+    // One is in the menu, and one in the footer for phones, which hide the menu.
+    assert.equal(links.length, 2, path);
+    for (const [, link] of links)
+      assert.equal(
+        new URL(link, website + path).href,
+        `${website}${folder}academy/`,
+      );
+    const current = links[0][2].includes('aria-current="page"');
+    assert.equal(current, path === `${folder}academy/index.html`, path);
+  }
+});
+
 const namesIn = (texts, before = "") =>
   Object.entries(texts).flatMap(([name, text]) =>
     typeof text === "string"
@@ -170,7 +186,12 @@ for (const [language, texts] of Object.entries(languages)) {
   });
   test(`${language} has the pages of the English website`, () => {
     const folder = language === "en" ? "" : `${language}/`;
-    for (const page of ["index.html", "get.html", "story.html"]) {
+    for (const page of [
+      "index.html",
+      "get.html",
+      "story.html",
+      "academy/index.html",
+    ]) {
       const text = pages[folder + page];
       assert.deepEqual(tagsIn(text), tagsIn(pages[page]), page);
       assert.doesNotMatch(text, /\{\{|undefined/);
@@ -385,7 +406,7 @@ test("every scene is listed and has a name", () => {
 
 test("each scene plays in one of the two large spaces, or for the academy", () => {
   assert.deepEqual(
-    [...topScenes, ...lowerScenes, academyScene].sort(),
+    [...topScenes, ...lowerScenes, ...academyScenes].sort(),
     Object.keys(scenes).sort(),
   );
   assert.ok(Math.abs(topScenes.length - lowerScenes.length) <= 5);

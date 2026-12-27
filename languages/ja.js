@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook の物語",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+    academy: "Clover Academy · Clover Notebook で C 言語を学ぶ",
+    academyDescription:
+      "近日登場の Clover Academy。どの章にも解説、練習問題、動画が付いた無料の C 言語コースと、複数のレベルの認定。",
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
       "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザーで実行できる完全なプログラム例で説明します。",
@@ -221,8 +224,11 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">近日登場</span>`,
     text: "Clover Notebook で C 言語を学べる場所です。IDE の中でそのまま学ぶこともできます。C++ は後で加わります。まだ準備中で、公開日は決まっていません。",
+    planned: "予定している内容",
     course:
       "<strong>コース：</strong>すべて無料になります。どの章にも解説、練習問題、動画が付きます。",
+    path:
+      "<strong>自分の道：</strong>章は、ゲームのスキルツリーのようにつながります。一つの章を終えると、その先の章が開きます。",
     certification:
       "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
   },
@@ -370,6 +376,7 @@ export default {
       network: "ニューラルネットワーク",
       search: "探索木",
       cap: "卒業式の帽子",
+      skillTree: "スキルツリー",
     },
   },
 };
