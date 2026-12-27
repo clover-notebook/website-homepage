@@ -239,7 +239,7 @@ export default {
     text: "Un espace pour apprendre le C avec Clover Notebook, y compris directement dans l’IDE si vous le souhaitez. Le C++ viendra plus tard. Il est encore en préparation, et il n’y a pas encore de date.",
     planned: "Ce qui est prévu",
     course:
-      "<strong>Le cours :</strong> il sera entièrement gratuit, avec des explications, des exercices et une vidéo dans chaque chapitre.",
+      "<strong>Le cours principal :</strong> il sera gratuit, avec des explications, des exercices et une vidéo dans chaque chapitre.",
     path:
       "<strong>Votre propre parcours :</strong> les chapitres seront reliés comme l’arbre de compétences d’un jeu vidéo. Terminez-en un pour ouvrir ceux qui s’appuient sur lui.",
     certification:
