@@ -217,7 +217,7 @@ export default {
     text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
     planned: "计划内容",
     course:
-      "<strong>课程：</strong>全部免费，每一章都有讲解、练习和视频。",
+      "<strong>主课程：</strong>免费，每一章都有讲解、练习和视频。",
     path:
       "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
     certification:
