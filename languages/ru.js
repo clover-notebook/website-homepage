@@ -227,8 +227,10 @@ export default {
   },
 
   academy: {
-    title: `Clover Notebook Academy <span class="tag">Скоро</span>`,
-    text: "Место, где можно учиться программировать на C с Clover Notebook. Оно ещё готовится, и даты пока нет.",
+    title: `Clover Academy <span class="tag">Скоро</span>`,
+    text: "Место, где можно учить C с Clover Notebook, при желании прямо в IDE. C++ появится позже. Оно ещё готовится, и даты пока нет.",
+    certification:
+      "<strong>Сертификация:</strong> можно будет получить и сертификат. Доступ к сертификации будет платным.",
   },
 
   docs: {

@@ -230,8 +230,10 @@ export default {
   },
 
   academy: {
-    title: `Clover Notebook Academy <span class="tag">Upcoming</span>`,
-    text: "A place to learn C programming with Clover Notebook. It’s still being prepared, and there’s no date yet.",
+    title: `Clover Academy <span class="tag">Upcoming</span>`,
+    text: "A place to learn C with Clover Notebook, also right inside the IDE if you like. C++ will come later. It’s still being prepared, and there’s no date yet.",
+    certification:
+      "<strong>Certification:</strong> you’ll be able to get certified too. There will be a fee to unlock it.",
   },
 
   docs: {

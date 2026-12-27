@@ -230,8 +230,10 @@ export default {
   },
 
   academy: {
-    title: `Clover Notebook Academy <span class="tag">Geplant</span>`,
-    text: "Ein Ort, um mit Clover Notebook Programmieren in C zu lernen. Er ist noch in Vorbereitung, und ein Datum gibt es noch nicht.",
+    title: `Clover Academy <span class="tag">Geplant</span>`,
+    text: "Ein Ort, um mit Clover Notebook C zu lernen, auf Wunsch auch direkt in der IDE. C++ folgt später. Der Ort ist noch in Vorbereitung, und ein Datum gibt es noch nicht.",
+    certification:
+      "<strong>Zertifizierung:</strong> Du kannst dann auch ein Zertifikat erwerben. Das Freischalten ist kostenpflichtig.",
   },
 
   docs: {

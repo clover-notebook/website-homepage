@@ -828,6 +828,9 @@ figure img {
 #academy .stage {
   height: clamp(260px, 26vw, 420px);
 }
+#academy strong {
+  color: var(--text);
+}
 #academy .tag {
   display: inline-block;
   vertical-align: middle;
