@@ -14,6 +14,9 @@ export default {
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+    academy: "Clover Academy · 用 Clover Notebook 学习 C 语言",
+    academyDescription:
+      "即将推出的 Clover Academy：免费的 C 语言课程，每一章都有讲解、练习和视频，还有多个级别的认证。",
     docs: "库文档 · Clover Notebook",
     docsDescription:
       "为 Clover Notebook 编写的 C 和 C++ 库的每个函数，配有可在浏览器中运行的完整示例。",
@@ -212,8 +215,11 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">即将推出</span>`,
     text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
+    planned: "计划内容",
     course:
       "<strong>课程：</strong>全部免费，每一章都有讲解、练习和视频。",
+    path:
+      "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
     certification:
       "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
   },
@@ -358,6 +364,7 @@ export default {
       network: "神经网络",
       search: "搜索树",
       cap: "学士帽",
+      skillTree: "技能树",
     },
   },
 };

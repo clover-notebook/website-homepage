@@ -825,13 +825,14 @@ figure img {
   align-items: center;
   gap: clamp(32px, 5vw, 96px);
 }
-#academy .stage {
+.academy.split .stage,
+.academy .split .stage {
   height: clamp(260px, 26vw, 420px);
 }
-#academy strong {
+.academy strong {
   color: var(--text);
 }
-#academy .tag {
+.academy .tag {
   display: inline-block;
   vertical-align: middle;
 }
@@ -1384,12 +1385,15 @@ footer .stage {
   margin-inline-start: auto;
 }
 
-@media (max-width: 1300px) {
+@media (max-width: 1430px) {
   .languages summary .name {
     display: none;
   }
+  .bar nav {
+    gap: 15px;
+  }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1270px) {
   .bar nav {
     display: none;
   }

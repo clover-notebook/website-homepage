@@ -18,6 +18,7 @@ node --test
 | `pages/index.html`, `site/main.js` | The home page                                          |
 | `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
 | `pages/story.html`                 | Why Clover Notebook exists, with an exercise to try    |
+| `pages/academy.html`               | The upcoming Clover Academy, at `/academy/`            |
 | `pages/docs.html`                  | The list of all libraries and functions                |
 | `pages/docs-library.html`          | The documentation of one library                       |
 | `docs/`                            | Makes those pages from the Markdown of the libraries   |
@@ -53,6 +54,8 @@ node --test
 
 **Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks. `site/words.js` shows the change like code completion in the IDE, and its first lines hold the times.
 
+**Move the academy to its own address:** `academy.clover-notebook.net` is planned. Every link to the academy is `academyLink` in `build.js`, so change it there. Keep a page at `/academy/` that leads to the new address.
+
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
@@ -63,7 +66,7 @@ node --test
 
 **What the documentation looks like in Markdown:** a title such as `# plot.h: Charts`, then a paragraph that says what the library does. Tables whose first column links to a function (``[`plot`](#plot)``) or shows its declaration fill the list of functions. Every C program with a `main` gets a **Try it** button, so an example must be complete. The button opens `https://ide.clover-notebook.net/#name=…&code=…`, with the program in base64url. A picture for each theme goes in `<picture>`, as on GitHub, and must be WebP.
 
-**Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play in the space further down instead, add it to `lowerScenes` in the same file. No animation plays in both. `cap` only plays beside the text about the academy. Scenes only say how bright each character is, so they need no canvas code.
+**Add an animation:** write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play in the space further down instead, add it to `lowerScenes` in the same file. No animation plays in both. `cap` and `skillTree` only play for the academy. Scenes only say how bright each character is, so they need no canvas code.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 

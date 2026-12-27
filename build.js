@@ -48,6 +48,11 @@ const pages = {
     texts: { title: "story", description: "storyDescription" },
     script: "page.js",
   },
+  "academy/index.html": {
+    file: "academy.html",
+    texts: { title: "academy", description: "academyDescription" },
+    script: "page.js",
+  },
   "docs/index.html": {
     file: "docs.html",
     texts: { title: "docs", description: "docsDescription" },
@@ -135,7 +140,7 @@ function render(language, page) {
   const texts = languages[language];
   const { file = page, texts: names, script, documentation } = pages[page];
   // `base` leads to the pages in the same language, `root` to the shared files.
-  const base = documentation ? "../" : "";
+  const base = page.includes("/") ? "../" : "";
   const root = language === "en" ? base : `../${base}`;
   const home = page === "index.html";
   const doc = documentation?.({
@@ -172,6 +177,9 @@ function render(language, page) {
     brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
     docsCurrent: documentation ? ' aria-current="page"' : "",
+    // The only place to change once the academy has an address of its own.
+    academyLink: `${base}academy/`,
+    academyCurrent: page === "academy/index.html" ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
   return keepTogether(filled);

@@ -16,6 +16,9 @@ export default {
     story: "L’histoire de Clover Notebook",
     storyDescription:
       "Pourquoi un enseignant en programmation C a créé Clover Notebook pour réunir ses outils de développement et ses exercices au même endroit.",
+    academy: "Clover Academy · Apprendre le C avec Clover Notebook",
+    academyDescription:
+      "Bientôt, la Clover Academy : un cours de C gratuit avec des explications, des exercices et une vidéo dans chaque chapitre, et des certifications sur plusieurs niveaux.",
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
       "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
@@ -234,8 +237,11 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">À venir</span>`,
     text: "Un espace pour apprendre le C avec Clover Notebook, y compris directement dans l’IDE si vous le souhaitez. Le C++ viendra plus tard. Il est encore en préparation, et il n’y a pas encore de date.",
+    planned: "Ce qui est prévu",
     course:
       "<strong>Le cours :</strong> il sera entièrement gratuit, avec des explications, des exercices et une vidéo dans chaque chapitre.",
+    path:
+      "<strong>Votre propre parcours :</strong> les chapitres seront reliés comme l’arbre de compétences d’un jeu vidéo. Terminez-en un pour ouvrir ceux qui s’appuient sur lui.",
     certification:
       "<strong>Certifications :</strong> vous pourrez aussi obtenir des certifications, sur plusieurs niveaux. Il faudra payer pour débloquer chacune d’elles.",
   },
@@ -383,6 +389,7 @@ export default {
       network: "Réseau de neurones",
       search: "Arbre de recherche",
       cap: "Chapeau de diplômé",
+      skillTree: "Arbre de compétences",
     },
   },
 };
