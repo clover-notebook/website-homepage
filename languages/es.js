@@ -41,7 +41,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinventado</span>',
-    text: "Clover Notebook es un entorno de desarrollo C/C++ completo en una página web: editor, compilador Clang, terminal, notebooks y más de 20 bibliotecas. Es gratuito y de código abierto, sin instalación ni cuenta.",
+    text: "Clover Notebook es un entorno de desarrollo para C/C++ que funciona en tu navegador. Incluye un editor, el compilador Clang, un terminal, notebooks y más de 20 bibliotecas. Es gratuito y de código abierto. No necesitas instalar nada ni crear una cuenta.",
     download: "Descargar",
     speed: "Velocidad de las animaciones",
     slowest: "Animaciones muy lentas",
@@ -57,7 +57,7 @@ export default {
       "Todo un compilador de C en 29 MB y más de 20 bibliotecas, ya configurados.",
     offline: "Con y sin conexión",
     offlineText:
-      "Después de tu primera compilación, sigue funcionando sin internet.",
+      "Tras la primera compilación, puedes volver a compilar y ejecutar el proyecto sin conexión.",
     where: "Hoy en la web, pronto en el escritorio",
     whereText:
       "Úsalo ya en tu navegador. La aplicación de escritorio está en camino.",
@@ -90,9 +90,9 @@ export default {
 
   features: {
     title: "Lo que Clover Notebook puede hacer",
-    notebook: "Notebooks, para C",
+    notebook: "Notebooks para C y C++",
     notebookText:
-      "Reúne texto, C y resultados en un solo documento, y ejecútalo parte por parte. Cambia un número, ejecuta otra vez esa celda y el gráfico lo sigue.",
+      "Reúne notas, código y resultados en un solo documento. Ejecuta el código celda por celda. Cambia un valor y vuelve a ejecutar la celda para actualizar el gráfico.",
     notebookCells:
       "<strong>Las celdas comparten sus variables,</strong> así que continúas desde lo que ya se ejecutó.",
     notebookCharts:
@@ -119,7 +119,7 @@ export default {
     historyName: "Historial",
     errorsName: "Errores",
     coverageName: "Cobertura",
-    renameName: "Renombrar",
+    renameName: "Cambiar nombre",
     terminalName: "Terminal",
     librariesName: "Bibliotecas",
     filesName: "Archivos",
@@ -133,7 +133,7 @@ export default {
       "Cada cambio de un archivo aparece en la lista. Un clic recupera una versión anterior, y la actual sigue en la lista.",
     historyImage:
       "Se cambia un color en el código. En el panel Historial, un clic en una línea anterior lo restaura.",
-    errors: "Errores claros",
+    errors: "Mensajes de error claros",
     errorsText:
       "Los mensajes de Clang aparecen en la línea a la que se refieren, a menudo con la solución.",
     errorsImage:
@@ -143,12 +143,12 @@ export default {
       "Mira qué líneas se ejecutaron, cuántas veces y cuáles se saltaron tus pruebas. En el mismo menú Ejecutar hay un analizador de rendimiento.",
     coverageImage:
       "Tras una ejecución con cobertura, las líneas ejecutadas están en verde y las que nunca se ejecutaron, en rojo.",
-    rename: "Renombra en todas partes",
+    rename: "Cambiar nombres en varios archivos",
     renameText:
-      "Pulsa F2 sobre un nombre. Ves todos los sitios que cambiarán, en todos los archivos relacionados, antes de que nada cambie.",
+      "Coloca el cursor sobre un símbolo y pulsa F2. Revisa los cambios en todos los archivos afectados antes de confirmar.",
     renameImage:
       "Se renombra una función. Una ventana muestra sus seis usos en tres archivos antes de cambiar nada.",
-    terminal: "Un terminal que se mueve",
+    terminal: "Un terminal que puedes mover",
     terminalText:
       "Responde a las preguntas de tu programa y luego acopla el terminal, déjalo flotar o envíalo a una segunda pantalla.",
     terminalImage:
@@ -175,9 +175,9 @@ export default {
   },
 
   custom: {
-    title: "Tu C, a tu manera",
+    title: "C y C++ a tu manera",
     text: "Como en una aplicación de escritorio, puedes ajustar casi todo.",
-    standard: "Cualquier C y cualquier C++",
+    standard: "Elige el estándar del lenguaje",
     standardText:
       "Elige C, de C90 a C23, o C++, de C++98 a C++26, con o sin las extensiones GNU. Cámbialo cuando quieras.",
     build: "Tu compilación",
@@ -197,7 +197,7 @@ export default {
 
   libraries: {
     title: "Más de 20 bibliotecas, ya incluidas",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota sobre raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Nota sobre SDL3">*</a>, redes neuronales: escribe el <code>#include</code> y pulsa Ejecutar. No hay nada que instalar ni enlazar, y todo funciona en el navegador.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota sobre raylib">*</a>, SDL3<a class="star" href="#subset" aria-label="Nota sobre SDL3">*</a>, redes neuronales: escribe el <code>#include</code> y pulsa Ejecutar. No hay nada que instalar ni enlazar, y todo funciona en el navegador.`,
     examples: "Ejemplos de bibliotecas",
     part: "Una parte de sus funciones 2D",
     sqlite: "Una base de datos",
@@ -227,7 +227,7 @@ export default {
     own: "Hechas para Clover Notebook",
     ownText:
       "Pequeñas cabeceras que muestran gráficos, imágenes y sonidos, o calculan estadísticas",
-    note: `<span class="star">*</span> raylib y SDL3 son subconjuntos: cubren una parte de sus funciones 2D en el navegador. <a href="docs/">Lee la documentación de cada biblioteca</a>`,
+    note: `<span class="star">*</span> En el navegador, Clover Notebook admite parte de las funciones 2D de raylib y SDL3. <a href="docs/">Lee la documentación de cada biblioteca</a>`,
   },
 
   academy: {

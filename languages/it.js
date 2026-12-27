@@ -40,7 +40,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinventato</span>',
-    text: "Clover Notebook è un ambiente di sviluppo C/C++ completo in una pagina web: editor, compilatore Clang, terminale, notebook e più di 20 librerie. È gratuito e open source, senza installazione e senza account.",
+    text: "Clover Notebook è un ambiente di sviluppo per C/C++ che funziona nel browser. Include un editor, il compilatore Clang, un terminale, notebook e più di 20 librerie. È gratuito e open source. Non devi installare nulla né creare un account.",
     download: "Scarica",
     speed: "Velocità delle animazioni",
     slowest: "Animazioni molto lente",
@@ -56,7 +56,7 @@ export default {
       "Un intero compilatore C in 29 MB e più di 20 librerie, già configurati.",
     offline: "Online e offline",
     offlineText:
-      "Dopo la prima compilazione, continua a funzionare senza internet.",
+      "Dopo la prima compilazione puoi ricompilare ed eseguire il progetto anche offline.",
     where: "Oggi sul web, presto su desktop",
     whereText: "Usalo subito nel tuo browser. L’app desktop è in arrivo.",
     image:
@@ -88,9 +88,9 @@ export default {
 
   features: {
     title: "Che cosa sa fare Clover Notebook",
-    notebook: "Notebook, per il C",
+    notebook: "Notebook per C e C++",
     notebookText:
-      "Riunisci testo, C e risultati in un solo documento, ed eseguilo un pezzo alla volta. Cambia un numero, riesegui la cella e il grafico si aggiorna.",
+      "Raccogli appunti, codice e risultati in un unico documento. Esegui il codice una cella alla volta. Modifica un valore ed esegui di nuovo la cella per aggiornare il grafico.",
     notebookCells:
       "<strong>Le celle condividono le variabili,</strong> così prosegui da ciò che è già stato eseguito.",
     notebookCharts:
@@ -131,7 +131,7 @@ export default {
       "Ogni modifica di un file è elencata. Un clic riporta una versione precedente, e quella attuale resta nell’elenco.",
     historyImage:
       "Un colore cambia nel codice. Nel pannello Cronologia, un clic su una riga precedente lo ripristina.",
-    errors: "Errori chiari",
+    errors: "Messaggi di errore chiari",
     errorsText:
       "I messaggi di Clang compaiono sulla riga a cui si riferiscono, spesso con la correzione.",
     errorsImage:
@@ -141,12 +141,12 @@ export default {
       "Guarda quali righe sono state eseguite, quante volte, e quali sono sfuggite ai tuoi test. Nello stesso menu Esegui c’è anche un profiler.",
     coverageImage:
       "Dopo un’esecuzione con copertura, le righe eseguite sono verdi e quelle mai eseguite sono rosse.",
-    rename: "Rinomina ovunque",
+    rename: "Rinomina in più file",
     renameText:
-      "Premi F2 su un nome. Vedi ogni punto che cambierà, in tutti i file collegati, prima che cambi qualcosa.",
+      "Posiziona il cursore su un simbolo e premi F2. Controlla le modifiche in tutti i file interessati prima di confermare.",
     renameImage:
       "Una funzione viene rinominata. Una finestra elenca i suoi sei usi in tre file prima di ogni modifica.",
-    terminal: "Un terminale che si sposta",
+    terminal: "Un terminale che puoi spostare",
     terminalText:
       "Rispondi alle domande del programma, poi aggancia il terminale, lascialo fluttuare o mandalo su un secondo schermo.",
     terminalImage:
@@ -173,9 +173,9 @@ export default {
   },
 
   custom: {
-    title: "Il tuo C, a modo tuo",
+    title: "C e C++ a modo tuo",
     text: "Proprio come in un’app desktop, puoi regolare quasi tutto.",
-    standard: "Qualsiasi C e C++",
+    standard: "Scegli lo standard del linguaggio",
     standardText:
       "Scegli C, da C90 a C23, o C++, da C++98 a C++26, con o senza le estensioni GNU. Cambialo quando vuoi.",
     build: "La tua compilazione",
@@ -195,7 +195,7 @@ export default {
 
   libraries: {
     title: "Più di 20 librerie, già incluse",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota su raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Nota su SDL3">*</a>, reti neurali: scrivi l’<code>#include</code> e premi Esegui. Non c’è nulla da installare o collegare, e tutto gira nel browser.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota su raylib">*</a>, SDL3<a class="star" href="#subset" aria-label="Nota su SDL3">*</a>, reti neurali: scrivi l’<code>#include</code> e premi Esegui. Non c’è nulla da installare o collegare, e tutto gira nel browser.`,
     examples: "Esempi di librerie",
     part: "Una parte delle sue funzioni 2D",
     sqlite: "Un database",
@@ -224,7 +224,7 @@ export default {
     own: "Create per Clover Notebook",
     ownText:
       "Piccoli header che mostrano grafici, immagini e suoni, o calcolano statistiche",
-    note: `<span class="star">*</span> raylib e SDL3 sono sottoinsiemi: coprono una parte delle loro funzioni 2D nel browser. <a href="docs/">Leggi la documentazione di ogni libreria</a>`,
+    note: `<span class="star">*</span> Nel browser, Clover Notebook supporta solo alcune delle funzioni 2D di raylib e SDL3. <a href="docs/">Leggi la documentazione di ogni libreria</a>`,
   },
 
   academy: {

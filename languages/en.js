@@ -9,15 +9,15 @@ export default {
   meta: {
     home: "Clover Notebook · Free online C/C++ IDE",
     homeDescription:
-      "Clover Notebook is a free, open source IDE for C and C++ that runs in your browser. It runs every version, from C90 to C23 and from C++98 to C++26, with nothing to install.",
+      "Clover Notebook is a free, open-source IDE for C and C++ that runs in your browser. It supports standards from C90 to C23 and C++98 to C++26, with nothing to install.",
     homeShort:
-      "A free, open source IDE for C and C++ that runs in your browser.",
+      "A free, open-source IDE for C and C++ that runs in your browser.",
     get: "Get Clover Notebook",
     getDescription:
       "Use Clover Notebook online, install it from your browser or download a version. A desktop app is upcoming.",
     story: "The story of Clover Notebook",
     storyDescription:
-      "Why a C teacher makes Clover Notebook: every tool in one place, and notebooks for exercises.",
+      "Why a C programming teacher built Clover Notebook to bring development tools and programming exercises together in one place.",
     docs: "Library documentation · Clover Notebook",
     docsDescription:
       "Every function of the C and C++ libraries made for Clover Notebook, explained with complete examples that you can run in your browser.",
@@ -44,9 +44,9 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinvented</span>',
-    text: "Clover Notebook is a complete C/C++ development environment on a web page: editor, Clang compiler, terminal, notebooks and more than 20 libraries. It’s free and open source, with nothing to install and no account.",
+    text: "Clover Notebook is a free, open-source C/C++ IDE that runs in your browser. It includes an editor, the Clang compiler, a terminal, notebooks and more than 20 libraries. No installation or account required.",
     download: "Download",
-    speed: "Speed of the animations",
+    speed: "Animation speed",
     slowest: "Slowest animations",
     slower: "Slower animations",
     normal: "Normal speed",
@@ -57,9 +57,9 @@ export default {
     title: "Everything is ready",
     install: "Nothing to install",
     installText:
-      "A whole C compiler in 29 MB and more than 20 libraries, already set up.",
+      "A 29 MB C compiler and more than 20 libraries, ready to use.",
     offline: "Online and offline",
-    offlineText: "After your first build, it keeps working without internet.",
+    offlineText: "After your first build, you can compile and run the same project offline.",
     where: "Website today, desktop next",
     whereText: "Use it in your browser now. A desktop app is on its way.",
     image:
@@ -91,9 +91,9 @@ export default {
 
   features: {
     title: "What Clover Notebook can do",
-    notebook: "Notebooks, for C",
+    notebook: "Notebooks for C and C++",
     notebookText:
-      "Write text, C and results in one document, and run it piece by piece. Change a number, run that cell again, and the chart follows.",
+      "Keep notes, code and results in one document. Run the code one cell at a time. Change a number and rerun the cell to update the chart.",
     notebookCells:
       "<strong>Cells share their variables,</strong> so you build on what already ran.",
     notebookCharts:
@@ -104,12 +104,12 @@ export default {
       "A notebook with text, a cell of C and a chart of six clovers. A number is changed, the cell runs again and the clovers get more leaves.",
     steps: "Follow a program step by step",
     stepsText:
-      "Play back a run, forwards or backwards, with its call stack and the value of each variable.",
+      "Step forward or backward through a recorded run to inspect the call stack and variable values.",
     stepsImage:
-      "The visualizer plays a recursive factorial. The current line, the call stack and the variables change at each step.",
+      "The visualizer steps through a recursive factorial calculation. The current line, call stack and variable values change at each step.",
     project: "Run a project with many files",
     projectText:
-      "Press Run on the file with <code>main</code>. Clover Notebook finds the other <code>.c</code> files that the program needs and links them. Here, 150 lines of C draw the one lucky clover in a field.",
+      "Open the file that contains <code>main</code> and press Run. Clover Notebook finds and links the other <code>.c</code> files your program needs. Here, 150 lines of C draw a field of clovers with a single four-leaf clover.",
     projectImage:
       "A C project with several files. Pressing Run compiles it, and a pattern of clovers appears beside the code.",
   },
@@ -126,17 +126,17 @@ export default {
     filesName: "Files",
     themesName: "Themes",
     githubText:
-      "Open a repository, edit it and commit without leaving the page. You can also get changes and solve conflicts.",
+      "Open a repository, edit files and commit changes without leaving the page. You can also pull changes and resolve conflicts.",
     githubImage:
       "A GitHub repository opens. After an edit, a commit message is written and the file is committed to main.",
     history: "History",
     historyText:
-      "Every change of a file is listed. One click brings an earlier version back, and the present one stays in the list.",
+      "Review the changes to each file. Restore an earlier version with one click and keep the current version in your history.",
     historyImage:
       "A color in the code is changed. In the History panel, a click on an earlier line restores it.",
-    errors: "Clear errors",
+    errors: "Clear error messages",
     errorsText:
-      "Clang’s messages appear on the line they’re about, often with the fix.",
+      "Clang shows each message next to the relevant line of code, often with a suggested fix.",
     errorsImage:
       "An error message appears beside a line with a misspelled name. The name is corrected and the program runs.",
     coverage: "Code coverage",
@@ -144,24 +144,24 @@ export default {
       "See which lines ran, how often, and which ones your tests missed. A profiler is in the same Run menu.",
     coverageImage:
       "After a run with coverage, lines that ran are green and lines that never ran are red.",
-    rename: "Rename everywhere",
+    rename: "Rename across files",
     renameText:
-      "Press F2 on a name. You see every place it will change, in all connected files, before anything does.",
+      "Place the cursor on a symbol and press F2. Preview every change across the affected files before you confirm.",
     renameImage:
       "A function is renamed. A window lists its six uses in three files before anything changes.",
-    terminal: "A terminal that moves",
+    terminal: "A movable terminal",
     terminalText:
       "Answer your program’s questions, then dock the terminal, let it float, or send it to a second screen.",
     terminalImage:
       "A program asks for a name in the terminal. Then the terminal moves to the right and floats over the code.",
     libraries: "Libraries in one click",
     librariesText:
-      "Search the list and add an include. Each library has an example and its documentation.",
+      "Find a library and add its #include directive with one click. Each library comes with an example and documentation.",
     librariesImage:
       "A search for SQLite in the Libraries panel. A click adds its include to the file.",
     markdown: "Markdown as on GitHub",
     markdownText:
-      "Preview formulas, diagrams and tables, and save the result as PDF.",
+      "Preview formulas, diagrams and tables, then save the result as a PDF.",
     markdownImage:
       "A Markdown file with a formula, a diagram and a table, then its text.",
     files: "Many kinds of files",
@@ -176,9 +176,9 @@ export default {
   },
 
   custom: {
-    title: "Your C, your way",
+    title: "C and C++ your way",
     text: "Just like in a desktop app, almost everything is yours to set.",
-    standard: "Any C and any C++",
+    standard: "Choose a language standard",
     standardText:
       "Pick C from C90 to C23 or C++ from C++98 to C++26, with or without the GNU extensions. Change it whenever you like.",
     build: "Your build",
@@ -198,7 +198,7 @@ export default {
 
   libraries: {
     title: "More than 20 libraries, already there",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Note about raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Note about SDL3">*</a>, neural networks: write the <code>#include</code> and press Run. There’s nothing to install or link, and it all runs in the browser.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Note about raylib">*</a>, SDL3<a class="star" href="#subset" aria-label="Note about SDL3">*</a>, neural networks: write the <code>#include</code> and press Run. There’s nothing to install or link, and it all runs in the browser.`,
     examples: "Examples of libraries",
     part: "A part of its 2D functions",
     sqlite: "A database",
@@ -226,7 +226,7 @@ export default {
     own: "Made for Clover Notebook",
     ownText:
       "Small headers that show charts, pictures and sounds, or compute statistics",
-    note: `<span class="star">*</span> raylib and SDL3 are subsets: they cover a part of their 2D functions in the browser. <a href="docs/">Read the documentation of every library</a>`,
+    note: `<span class="star">*</span> In the browser, Clover Notebook supports a subset of the 2D functions in raylib and SDL3. <a href="docs/">Read the documentation of every library</a>`,
   },
 
   academy: {
@@ -241,7 +241,7 @@ export default {
     none: "No function has this name.",
     own: "Made for Clover Notebook",
     ownText:
-      "Small, open source C libraries. They’re built into the IDE and work the same in any other C or C++ program.",
+      "Small, open-source C libraries built into the IDE. You can also use them in your own C and C++ programs.",
     browser: "raylib and SDL3 in the browser",
     browserText:
       "The IDE has its own small versions of these two libraries. These functions work today.",
@@ -280,7 +280,7 @@ export default {
     version: "Version",
     app: "An app of its own",
     appText:
-      "Clover Notebook for the desktop will be a separate app, written in Rust. It’s for what a browser can’t do, such as using every core of your processor and direct access to your computer.",
+      "The standalone desktop app will be written in Rust. It will be able to use all your processor cores and access your computer’s resources directly.",
     none: "None yet",
     noDate:
       "There’s no date yet. Once there is a first version, you’ll choose it here.",
@@ -293,7 +293,7 @@ export default {
     onlineText:
       "Always the newest version, with nothing to install and no account. It works in current versions of Chrome, Edge and Firefox.",
     firstText:
-      "The first release, as a ZIP of 35 MB. It never changes, so you can come back to it. Unpack it, then start a small web server in its folder:",
+      "The first release is a 35 MB ZIP archive. You can always return to this version. Extract the archive, then start a local web server in the extracted folder.",
     firstOpen:
       "Then open <code>http://localhost:8000</code>. Signing in with GitHub only works on the official website.",
     download: "Download 0.2.0",
@@ -316,10 +316,10 @@ export default {
     text: "I teach C programming, and I use a lot of software for it every day. One day I thought: it would be great to have everything in one place, on any computer.",
     notebook: "Why there’s a notebook",
     notebookText:
-      "A notebook can hold the question, the code to complete and the check, all in one file. That’s why I made it: you can write exercises for others, or learn by yourself.",
+      "A notebook can combine a question, starter code and tests in one file. I created notebooks so you can write exercises for others or practice on your own.",
     exercise: `This one is ready to try: <a href="{{root}}exercise.ccnb" download>download the exercise</a> and open it in Clover Notebook.`,
     exerciseImage:
-      "A notebook with an exercise. A function is completed, and after Run All the three checks below say correct.",
+      "A notebook exercise. After the function is completed and Run All is pressed, all three tests pass.",
     learning: "Still worth learning",
     learningText:
       "We don’t really need to write big projects by hand nowadays. I still find it really interesting to learn programming, and a small notebook is a good place to begin.",
