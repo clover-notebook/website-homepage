@@ -226,6 +226,11 @@ export default {
     note: `<span class="star">*</span> В браузере Clover Notebook поддерживает часть функций raylib и SDL3 для двумерной графики. <a href="docs/">Документация всех библиотек</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">Скоро</span>`,
+    text: "Место, где можно учиться программировать на C с Clover Notebook. Оно ещё готовится, и даты пока нет.",
+  },
+
   docs: {
     title: "Документация библиотек",
     text: "Каждая функция объясняется на полных программах. Нажмите <strong>Попробовать</strong>, чтобы открыть программу в онлайн-IDE, затем запустите её и измените.",
@@ -368,6 +373,7 @@ export default {
       notebook: "Блокнот",
       network: "Нейронная сеть",
       search: "Дерево поиска",
+      cap: "Шапочка выпускника",
     },
   },
 };

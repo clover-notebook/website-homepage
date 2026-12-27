@@ -219,6 +219,11 @@ export default {
     note: `<span class="star">*</span> 브라우저에서는 raylib과 SDL3의 2D 함수 중 일부만 사용할 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">출시 예정</span>`,
+    text: "Clover Notebook으로 C 프로그래밍을 배우는 공간입니다. 아직 준비 중이며, 정해진 날짜는 없습니다.",
+  },
+
   docs: {
     title: "라이브러리 문서",
     text: "모든 함수를 완전한 프로그램으로 설명합니다. <strong>해 보기</strong>를 누르면 온라인 IDE에서 열립니다. 실행하고 마음껏 바꿔 보세요.",
@@ -361,6 +366,7 @@ export default {
       notebook: "노트북",
       network: "신경망",
       search: "탐색 트리",
+      cap: "학사모",
     },
   },
 };

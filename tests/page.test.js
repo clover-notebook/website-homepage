@@ -4,7 +4,12 @@ import { test } from "node:test";
 import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
-import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
+import {
+  academyScene,
+  lowerScenes,
+  scenes,
+  topScenes,
+} from "../site/ascii/scenes.js";
 import { documentationPictures, renderPages, searchFiles } from "../build.js";
 import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
@@ -378,9 +383,9 @@ test("every scene is listed and has a name", () => {
   );
 });
 
-test("each scene plays in one of the two large spaces of the home page", () => {
+test("each scene plays in one of the two large spaces, or for the academy", () => {
   assert.deepEqual(
-    [...topScenes, ...lowerScenes].sort(),
+    [...topScenes, ...lowerScenes, academyScene].sort(),
     Object.keys(scenes).sort(),
   );
   assert.ok(Math.abs(topScenes.length - lowerScenes.length) <= 5);

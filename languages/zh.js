@@ -209,6 +209,11 @@ export default {
     note: `<span class="star">*</span> 在浏览器中，Clover Notebook 支持 raylib 和 SDL3 的部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">即将推出</span>`,
+    text: "用 Clover Notebook 学习 C 语言编程的地方。目前仍在筹备中，还没有上线日期。",
+  },
+
   docs: {
     title: "库文档",
     text: "每个函数都用完整的程序来讲解。点击<strong>试一试</strong>，即可在在线 IDE 中打开程序，然后运行并修改它。",
@@ -348,6 +353,7 @@ export default {
       notebook: "笔记本",
       network: "神经网络",
       search: "搜索树",
+      cap: "学士帽",
     },
   },
 };

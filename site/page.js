@@ -43,6 +43,7 @@ const stages = {
   },
   desktop: { order: ["gears"], cell: small },
   website: { order: ["globe"], cell: small },
+  academy: { order: ["cap"], cell: (width) => between(4.5, width / 120, 7) },
   footer: {
     order: shuffle(["vines", "waves", "meadow"]),
     cell: large,

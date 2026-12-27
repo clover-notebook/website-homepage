@@ -229,6 +229,11 @@ export default {
     note: `<span class="star">*</span> In the browser, Clover Notebook supports a subset of the 2D functions in raylib and SDL3. <a href="docs/">Read the documentation of every library</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">Upcoming</span>`,
+    text: "A place to learn C programming with Clover Notebook. It’s still being prepared, and there’s no date yet.",
+  },
+
   docs: {
     title: "Library documentation",
     text: "Every function, explained with complete programs. Press <strong>Try it</strong> to open one in the online IDE, then run it and change it.",
@@ -373,6 +378,7 @@ export default {
       notebook: "Notebook",
       network: "Neural network",
       search: "Search tree",
+      cap: "Graduation cap",
     },
   },
 };
