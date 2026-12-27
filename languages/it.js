@@ -230,8 +230,10 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">In arrivo</span>`,
     text: "Uno spazio per imparare il C con Clover Notebook, anche direttamente nell’IDE, se vuoi. Il C++ arriverà più avanti. È ancora in preparazione e non c’è ancora una data.",
+    course:
+      "<strong>Il corso:</strong> sarà interamente gratuito, con spiegazioni, esercizi e un video in ogni capitolo.",
     certification:
-      "<strong>Certificazione:</strong> potrai anche ottenere una certificazione. Per sbloccarla bisognerà pagare.",
+      "<strong>Certificazioni:</strong> potrai anche ottenere certificazioni di vari livelli. Per sbloccare ciascuna bisognerà pagare.",
   },
 
   docs: {

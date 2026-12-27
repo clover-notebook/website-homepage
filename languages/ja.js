@@ -221,8 +221,10 @@ export default {
   academy: {
     title: `Clover Academy <span class="tag">近日登場</span>`,
     text: "Clover Notebook で C 言語を学べる場所です。IDE の中でそのまま学ぶこともできます。C++ は後で加わります。まだ準備中で、公開日は決まっていません。",
+    course:
+      "<strong>コース：</strong>すべて無料になります。どの章にも解説、練習問題、動画が付きます。",
     certification:
-      "<strong>認定：</strong>認定を取得することもできるようになります。認定の利用は有料です。",
+      "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
   },
 
   docs: {
