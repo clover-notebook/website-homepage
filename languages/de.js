@@ -229,6 +229,11 @@ export default {
     note: `<span class="star">*</span> raylib und SDL3 sind Teilmengen: Sie decken einen Teil ihrer 2D-Funktionen im Browser ab. <a href="docs/">Die Dokumentation aller Bibliotheken lesen</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">Geplant</span>`,
+    text: "Ein Ort, um mit Clover Notebook Programmieren in C zu lernen. Er ist noch in Vorbereitung, und ein Datum gibt es noch nicht.",
+  },
+
   docs: {
     title: "Dokumentation der Bibliotheken",
     text: "Jede Funktion, erklärt mit vollständigen Programmen. Klick auf <strong>Ausprobieren</strong>, um eines in der Online-IDE zu öffnen, dann führ es aus und ändere es.",
@@ -371,6 +376,7 @@ export default {
       notebook: "Notebook",
       network: "Neuronales Netz",
       search: "Suchbaum",
+      cap: "Doktorhut",
     },
   },
 };

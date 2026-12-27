@@ -231,6 +231,11 @@ export default {
     note: `<span class="star">*</span> raylib et SDL3 sont des sous-ensembles : une partie de leurs fonctions 2D est disponible dans le navigateur. <a href="docs/">Lire la documentation de chaque bibliothèque</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">À venir</span>`,
+    text: "Un espace pour apprendre la programmation en C avec Clover Notebook. Il est encore en préparation, et il n’y a pas encore de date.",
+  },
+
   docs: {
     title: "Documentation des bibliothèques",
     text: "Chaque fonction, expliquée avec des programmes complets. Cliquez sur <strong>Essayer</strong> pour en ouvrir un dans l’IDE en ligne, puis exécutez-le et modifiez-le.",
@@ -373,6 +378,7 @@ export default {
       notebook: "Notebook",
       network: "Réseau de neurones",
       search: "Arbre de recherche",
+      cap: "Chapeau de diplômé",
     },
   },
 };

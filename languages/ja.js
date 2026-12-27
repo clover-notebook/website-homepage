@@ -218,6 +218,11 @@ export default {
     note: `<span class="star">*</span> raylib と SDL3 はサブセットで、2D 関数の一部をブラウザで使えます。<a href="docs/">すべてのライブラリのドキュメントを読む</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">近日登場</span>`,
+    text: "Clover Notebook で C 言語のプログラミングを学べる場所です。まだ準備中で、公開日は決まっていません。",
+  },
+
   docs: {
     title: "ライブラリのドキュメント",
     text: "すべての関数を、完全なプログラムで説明します。<strong>試す</strong>を押すとオンライン IDE で開くので、実行して自由に変えてみてください。",
@@ -360,6 +365,7 @@ export default {
       notebook: "ノートブック",
       network: "ニューラルネットワーク",
       search: "探索木",
+      cap: "卒業式の帽子",
     },
   },
 };

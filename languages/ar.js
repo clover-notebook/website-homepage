@@ -217,6 +217,11 @@ export default {
     note: `<span class="star">*</span> تتوفر raylib وSDL3 جزئيًا: يعمل في المتصفح جزء من دوالهما ثنائية الأبعاد. <a href="docs/">اقرأ توثيق كل المكتبات</a>`,
   },
 
+  academy: {
+    title: `Clover Notebook Academy <span class="tag">قريبًا</span>`,
+    text: "مكان لتعلّم البرمجة بلغة C مع Clover Notebook. ما زال قيد الإعداد، ولا يوجد موعد بعد.",
+  },
+
   docs: {
     title: "توثيق المكتبات",
     text: "كل دالة مشروحة ببرامج كاملة. اضغط <strong>جرّب</strong> لفتح أحدها في بيئة التطوير على الإنترنت، ثم شغّله وعدّله.",
@@ -357,6 +362,7 @@ export default {
       notebook: "دفتر",
       network: "شبكة عصبية",
       search: "شجرة بحث",
+      cap: "قبعة التخرج",
     },
   },
 };
