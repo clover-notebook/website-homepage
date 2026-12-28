@@ -7,6 +7,11 @@ const ramp = " .,:;-~=+*oxX#%@";
 /** The colors of the theme a cell can have. */
 export const green = 0;
 export const plain = 1;
+// Touches of other colors. painter.js has them for light and dark themes.
+export const gold = 2;
+export const rose = 3;
+export const sky = 4;
+export const violet = 5;
 
 /** `aspect` is how much taller than wide one character is. */
 export function createGrid(columns, rows, aspect) {
