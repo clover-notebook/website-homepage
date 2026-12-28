@@ -1,6 +1,7 @@
 import { createGrid } from "./grid.js";
 import { clamp, noiseAt, randomFrom } from "./math.js";
 import { createPainter } from "./painter.js";
+import { followPointer, isPlaying, rest } from "./touch.js";
 import { theme } from "../theme.js";
 import { scenes } from "./scenes.js";
 
@@ -75,10 +76,17 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   let grid, paint, edge, draw, size, scale;
   let turn = 0;
   let time = 0;
+  // How long a scene stays after its end, because someone plays with it.
+  let longer = 0;
   let visible = false;
   let request = 0;
   let last = 0;
   let due = 0;
+
+  followPointer(element, canvas, () => ({
+    grid,
+    draw: motion.allowed ? draw : undefined,
+  }));
 
   const id = () => order[turn % order.length];
   const scene = () => scenes[id()];
@@ -86,6 +94,8 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     paint = createPainter(canvas, glow, grid, size, scale, theme.look);
   }
   function open() {
+    longer = 0;
+    grid.pointer.taps.length = 0;
     draw = scene().create(grid, randomFrom(seed + turn));
     onScene?.(id());
   }
@@ -94,7 +104,7 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     grid.clear();
     const { still, seconds } = scene();
     draw(motion.allowed ? time : still);
-    const left = seconds - time;
+    const left = seconds + longer - time;
     settle(
       grid,
       edge,
@@ -111,9 +121,15 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     if (now < due - 2) return;
     // After a pause, continue where it was. The first frame can carry a time
     // from just before the stage was ready.
-    time += clamp((now - last) / 1000, 0, 0.1) * motion.speed;
+    const passed = clamp((now - last) / 1000, 0, 0.1) * motion.speed;
+    time += passed;
     last = now;
-    if (time >= scene().seconds && order.length > 1) next();
+    rest(grid.pointer, now);
+    if (time >= scene().seconds + longer - changing && order.length > 1) {
+      // Nobody loses the picture that they play with.
+      if (draw.interactive && isPlaying(grid.pointer, now)) longer += passed;
+    }
+    if (time >= scene().seconds + longer && order.length > 1) next();
     const start = performance.now();
     frame();
     // Leave time for scrolling on a slow computer.

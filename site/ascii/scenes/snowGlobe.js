@@ -1,6 +1,7 @@
 import { gold, green, plain, rose, sky } from "../grid.js";
 import { createForm, createSet, drawGlow, pose } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createClock, spring } from "../touch.js";
 
 const name = "CLOVER NOTEBOOK";
 
@@ -127,26 +128,60 @@ export const snowGlobe = {
       random(),
       random(),
     ]);
-    return (time) => {
+    const { pointer } = grid;
+    const clock = createClock();
+    // A hand turns the globe and shakes it. The more it is shaken, the more
+    // snow whirls, which settles again slowly.
+    const moved = { at: 0, speed: 0 };
+    let [turned, turning, storm, before] = [0, 0, 0, 0];
+    const touch = (seconds) => {
+      const inside = Math.hypot(pointer.x - cx, pointer.y - cy) < size * 1.25;
+      const taps = pointer.taps.splice(0).length;
+      if (taps) {
+        storm = Math.min(1.3, storm + 0.55);
+        moved.speed += size * 1.6;
+      }
+      let goal = 0;
+      if (pointer.over && (inside || pointer.held)) {
+        const pushed = clamp(pointer.vx / size, -9, 9);
+        turning += pushed * seconds * (pointer.held ? 9 : 3);
+        if (pointer.held) {
+          goal = clamp((pointer.x - cx) * 0.3, -size * 0.3, size * 0.3);
+          // Changes of direction stir the snow, not the way itself.
+          storm = Math.min(1.3, storm + Math.abs(pushed - before) * 0.035);
+        }
+        before = pushed;
+      } else before = 0;
+      storm *= Math.exp(-0.42 * seconds);
+      turning = clamp(turning * Math.exp(-1.4 * seconds), -7, 7);
+      turned += turning * seconds;
+      spring(moved, goal, seconds, 120, 0.3);
+      moved.at = clamp(moved.at, -size * 0.35, size * 0.35);
+    };
+    const draw = (time) => {
+      const seconds = clock(time);
+      if (seconds) touch(seconds);
       const grown = unfold(time / 1);
       // Every seven seconds someone shakes it.
       const beat = time % 7;
-      const shaken = smooth(0.3, 0.7, beat) * smooth(5.6, 1.2, beat);
+      const shaken =
+        smooth(0.3, 0.7, beat) * smooth(5.6, 1.2, beat) + storm * 1.4;
       const shake = Math.sin(time * 24) * band(beat - 0.55, 0.3) * size * 0.035;
       const whole = size * grown;
-      const x0 = cx + shake;
+      const x0 = cx + shake + moved.at;
       set.look({
         x: x0,
         y: cy,
         size: whole,
         time,
         pitch: 0.12,
-        yaw: time * 0.42 + 0.5,
+        yaw: time * 0.42 + 0.5 + turned,
       });
       set.draw(points, undefined, { shine: 0.3, glow: 0.04 });
       set.draw(lights, undefined, { glow: 0.42 + 0.1 * Math.sin(time * 7) });
       for (const [turn, far, high, own] of flakes) {
-        const spin = turn + time * (0.25 + own * 0.4) + shaken * 2.2 * own;
+        const spin =
+          turn + time * (0.25 + own * 0.4) + turned * 0.8 + shaken * 2.2 * own;
         const fall = (((high + time * (0.045 + 0.05 * own)) % 1) + 1) % 1;
         const y =
           -0.82 +
@@ -227,5 +262,6 @@ export const snowGlobe = {
         plain,
       );
     };
+    return Object.assign(draw, { interactive: true });
   },
 };

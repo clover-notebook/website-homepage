@@ -1,6 +1,7 @@
 import { gold, green, plain, rose } from "../grid.js";
 import { drawGlow } from "../forms.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import { createClock } from "../touch.js";
 
 const inner = 2.7;
 const outer = 9;
@@ -78,7 +79,66 @@ export const blackHole = {
     const clean = cells.filter(({ i }) => kept.has(i));
     const seed = random() * 900;
     const rings = 34;
-    return (time) => {
+    const { pointer } = grid;
+    const clock = createClock();
+    // Stars that a hand throws in. The hole pulls them around, tears them
+    // into a trail of light, and flares up when it has swallowed one.
+    let thrown = [];
+    let flare = 0;
+    let spun = 0;
+    let since = 0;
+    const [cx, cy] = [columns / 2, height / 2];
+    const add = (x, y, vx, vy) => {
+      const [dx, dy] = [(x - cx) / unit, (y - cy) / unit];
+      const far = Math.max(2, Math.hypot(dx, dy));
+      // Enough to the side to circle the hole before it falls in.
+      const speed = 3.6 / Math.sqrt(far);
+      thrown.push({
+        x: dx,
+        y: dy,
+        vx: (-dy / far) * -speed + clamp(vx / unit / 6, -2, 2),
+        vy: (dx / far) * -speed + clamp(vy / unit / 6, -2, 2),
+        tail: [],
+        tone: [gold, plain, green, rose][
+          Math.floor(noiseAt(thrown.length * 7 + Math.floor(x * 31)) * 4)
+        ],
+        age: 0,
+      });
+      if (thrown.length > 24) thrown.shift();
+    };
+    const fall = (seconds) => {
+      for (const [x, y] of pointer.taps.splice(0))
+        for (let k = 0; k < 3; k++)
+          add(x + (k - 1) * unit * 0.7, y + (k % 2) * unit * 0.6, 0, 0);
+      since += seconds;
+      const quick = Math.hypot(pointer.vx, pointer.vy) > unit * 2;
+      if (pointer.over && quick && since > (pointer.held ? 0.07 : 0.16)) {
+        add(pointer.x, pointer.y, pointer.vx, pointer.vy);
+        since = 0;
+      }
+      flare *= Math.exp(-1.6 * seconds);
+      spun += flare * seconds * 1.2;
+      thrown = thrown.filter((star) => {
+        star.age += seconds;
+        star.tail.push([star.x, star.y]);
+        if (star.tail.length > 9) star.tail.shift();
+        for (let step = 0; step < 4; step++) {
+          const part = seconds / 4;
+          const far = Math.max(0.8, Math.hypot(star.x, star.y));
+          const pull = 13 / far ** 3;
+          star.vx -= (star.x * pull + star.vx * 0.32) * part;
+          star.vy -= (star.y * pull + star.vy * 0.32) * part;
+          star.x += star.vx * part;
+          star.y += star.vy * part;
+        }
+        if (Math.hypot(star.x, star.y) > 2.3) return star.age < 14;
+        flare = Math.min(1.4, flare + 0.4);
+        return false;
+      });
+    };
+    const draw = (time) => {
+      const seconds = clock(time);
+      if (seconds) fall(seconds);
       const shown = smooth(0, 1.8, time);
       for (let i = 0; i < dark.length; i++) {
         if (dark[i] || noiseAt(i * 3 + 11) < 0.986) continue;
@@ -101,7 +161,8 @@ export const blackHole = {
           // Inner gas is faster. Each ring turns as one, so it never winds up.
           const turned =
             angle -
-            time * (5.2 / (inner + (ring / rings) * (outer - inner)) ** 1.1);
+            (time + spun) *
+              (5.2 / (inner + (ring / rings) * (outer - inner)) ** 1.1);
           const phase = noiseAt(ring + seed) * 6.28;
           const streak =
             0.5 +
@@ -119,7 +180,7 @@ export const blackHole = {
             radius = far;
           }
         }
-        value = clamp(value * shown);
+        value = clamp(value * shown * (1 + 0.55 * flare));
         if (value < 0.05) continue;
         const mixed = radius + (noiseAt(i) - 0.5) * 0.9;
         grid.put(
@@ -128,6 +189,24 @@ export const blackHole = {
           value,
           0,
           mixed < 4.6 ? gold : mixed < 5.1 ? rose : green,
+        );
+      }
+      for (const { x, y, tail, tone } of thrown) {
+        tail.forEach(([tx, ty], k) =>
+          grid.put(
+            Math.round(cx + tx * unit),
+            Math.floor((cy + ty * unit) / aspect),
+            0.25 + (0.6 * k) / tail.length,
+            k > 5 ? 42 : k > 2 ? 43 : 46,
+            tone,
+          ),
+        );
+        drawGlow(
+          grid,
+          Math.round(cx + x * unit),
+          Math.floor((cy + y * unit) / aspect),
+          1,
+          tone,
         );
       }
       // Sparks spiral inward along the front of the disk.
@@ -149,5 +228,6 @@ export const blackHole = {
         );
       }
     };
+    return Object.assign(draw, { interactive: true });
   },
 };

@@ -1,3 +1,5 @@
+import { createPointer } from "./touch.js";
+
 // The characters a scene draws on. Scenes only say how bright a cell is, and
 // optionally which character it shows. src/loading/painter.ts gives it color.
 
@@ -29,6 +31,7 @@ export function createGrid(columns, rows, aspect) {
     // The part that stays whole when the stage dissolves its edges. Scenes
     // with text keep to it, so that no letter is missing.
     whole: { left: 0, top: 0, columns, rows },
+    pointer: createPointer(),
     light,
     glyph,
     tone,

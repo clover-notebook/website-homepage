@@ -2,6 +2,7 @@ import { gold, green, plain, rose, sky } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
 import { flat } from "../snippet.js";
+import { createClock } from "../touch.js";
 
 const codes = Uint8Array.from(flat, (letter) => letter.charCodeAt(0));
 /** The colors of an editor: words of the language, texts, numbers, functions. */
@@ -29,10 +30,43 @@ export const livingCode = {
       { length: rows },
       (_, row) => (row % 2 ? 1 : -1) * (0.7 + random() * 1.8),
     );
-    return (time) => {
+    const { pointer } = grid;
+    const clock = createClock();
+    // A hand turns the clover, which spins on for a while, and taps send
+    // waves of light through the code.
+    let [spin, spun, tip] = [0, 0, 0];
+    let waves = [];
+    const touch = (time, seconds) => {
+      for (const [x, y] of pointer.taps.splice(0))
+        waves.push({ x: x - columns / 2, y: y - height / 2, start: time });
+      waves = waves.filter(({ start }) => time - start < 2.2);
+      const inside =
+        pointer.over &&
+        Math.hypot(pointer.x - columns / 2, pointer.y - height / 2) <
+          radius * 1.1;
+      if (inside) {
+        const [x, y] = [
+          (pointer.x - columns / 2) / radius,
+          (pointer.y - height / 2) / radius,
+        ];
+        const turned = (x * pointer.vy - y * pointer.vx) / radius;
+        spun += clamp(turned, -14, 14) * seconds * (pointer.held ? 9 : 2.5);
+      }
+      spun = clamp(spun * Math.exp(-0.9 * seconds), -9, 9);
+      spin += spun * seconds;
+      const goal = pointer.over ? clamp((pointer.x / columns) * 2 - 1, -1) : 0;
+      tip += (goal - tip) * Math.min(1, seconds * 4);
+    };
+    const draw = (time) => {
+      const seconds = clock(time);
+      if (seconds) touch(time, seconds);
       const grown = unfold((time - 0.7) / 1.3);
-      const yaw = Math.sin(time * 0.55) * 0.85;
-      const turn = Math.PI / 4 + time * 0.16;
+      const yaw = clamp(
+        Math.sin(time * 0.55) * 0.85 * (1 - 0.7 * Math.abs(tip)) + tip * 0.7,
+        -0.95,
+        0.95,
+      );
+      const turn = Math.PI / 4 + time * 0.16 + spin;
       const size = Math.max(0.01, radius * grown);
       const [c, s] = [Math.cos(turn), Math.sin(turn)];
       const narrow = Math.cos(yaw);
@@ -55,7 +89,22 @@ export const livingCode = {
               ? leafLight(u * c + v * s, v * c - u * s, 4, 0.05)
               : undefined;
           const far = Math.hypot(x, y) / radius;
-          const ripple = band(far - ring, 0.09) * smooth(2.6, 1, ring);
+          let ripple = band(far - ring, 0.09) * smooth(2.6, 1, ring);
+          for (const wave of waves) {
+            const age = time - wave.start;
+            const from = Math.hypot(x - wave.x, y - wave.y) / radius;
+            ripple += 1.7 * band(from - age * 1.5, 0.12) * (1 - age / 2.2);
+          }
+          if (pointer.over)
+            ripple +=
+              1.1 *
+              Math.exp(
+                -(
+                  ((column - pointer.x) ** 2 +
+                    ((row + 0.5) * aspect - pointer.y) ** 2) /
+                  (radius * 0.24) ** 2
+                ),
+              );
           const i = row * columns + column;
           const flicker =
             noiseAt(i + Math.floor(time * 2 + noiseAt(i) * 9) * 613) > 0.988
@@ -63,7 +112,7 @@ export const livingCode = {
               : 0;
           if (leaf !== undefined && leaf > 0) {
             const shine = band(u + v * 0.8 - flash, 0.16);
-            const value = clamp(leaf * 1.02 + 0.65 * shine + 0.12 * ripple);
+            const value = clamp(leaf * 1.02 + 0.65 * shine + 0.3 * ripple);
             // A space would be a hole in the leaf.
             const tone = tones[at] === plain ? green : tones[at];
             grid.put(
@@ -85,5 +134,6 @@ export const livingCode = {
         }
       }
     };
+    return Object.assign(draw, { interactive: true });
   },
 };
