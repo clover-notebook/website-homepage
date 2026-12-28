@@ -1,6 +1,8 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, drawGlow, drawLeaf, pose } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createAir, createHand, createSparks, playable } from "../play.js";
+import { spring } from "../touch.js";
 
 // Mushrooms grow out of the clover and let their glowing spores go.
 export const mushrooms = {
@@ -88,13 +90,20 @@ export const mushrooms = {
       random(),
       random() * 6,
     ]);
-    return (time) => {
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 30, damped: 0.25 });
+    // A tap squashes the caps near it, and they puff out spores.
+    const sparks = createSparks(grid, { fall: -14, life: 2.4 });
+    const squashed = family.map(() => ({ at: 0, speed: 0 }));
+    const caps = family.map(() => [0, 0]);
+    const draw = (time) => {
       const [cx, floor] = [columns / 2, height * 0.88];
       const leaf = ({ x, tall, radius, turn, hearts }, light) => {
-        const sway = Math.sin(time * 1.1 + turn) * 1.1;
         const grown = smooth(0, 1.2, time - Math.abs(x) * 0.4);
         const high = tall * size * grown;
         const at = cx + x * size * 1.25;
+        const sway =
+          Math.sin(time * 1.1 + turn) * 1.1 + 0.8 * air.at(at, floor - high)[0];
         for (let y = 0; y < high; y += aspect * 0.8)
           grid.put(
             Math.round(at + (sway * y) / high),
@@ -123,11 +132,16 @@ export const mushrooms = {
         yaw: 0.25 * Math.sin(time * 0.35),
         time,
       });
-      for (const { x, z, tall, wide, start, lean } of family) {
+      for (const [i, own] of family.entries()) {
+        const { x, z, tall, wide, start, lean } = own;
         const grown = unfold((time - start) / 1.8);
         if (grown < 0.03) continue;
-        const roll = lean + 0.025 * Math.sin(time * 1.2 + x * 4);
-        const top = tall * grown;
+        const top = tall * grown * (1 - 0.35 * squashed[i].at);
+        caps[i] = [cx + (x + Math.sin(lean) * top) * size, floor - top * size];
+        const roll =
+          lean +
+          0.025 * Math.sin(time * 1.2 + x * 4) +
+          0.022 * air.at(...caps[i])[0];
         set.draw(
           stem,
           pose({ x, z, roll, sy: top, sx: wide * grown, sz: wide * grown }),
@@ -143,9 +157,9 @@ export const mushrooms = {
             z,
             roll: roll * 1.6,
             scale: wide * grown * breath,
-            sx: open,
-            sz: open,
-            sy: 1.5 - 0.5 * open,
+            sx: open * (1 + 0.5 * squashed[i].at),
+            sz: open * (1 + 0.5 * squashed[i].at),
+            sy: (1.5 - 0.5 * open) * (1 - 0.8 * squashed[i].at),
           }),
           { shine: 0.55 },
         );
@@ -172,6 +186,7 @@ export const mushrooms = {
         if (c > 0.45 && glow > 0.5) drawGlow(grid, column, row, clamp(glow));
         else if (glow > 0.1) grid.put(column, row, glow * 0.8, 46, plain);
       }
+      sparks.draw();
       for (let x = -1.35; x < 1.35; x += 1 / size) {
         const edge = 1 - band(x, 0.9);
         const cell = Math.round(cx + x * size);
@@ -184,5 +199,23 @@ export const mushrooms = {
           );
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      sparks.move(seconds);
+      squashed.forEach((squash, i) => {
+        const [x, y] = caps[i];
+        for (const tap of taps) {
+          const near = band(Math.hypot(x - tap[0], y - tap[1]), size * 0.45);
+          squash.speed += 7 * near;
+          const many = Math.round(near * 26);
+          if (many > 3)
+            sparks.burst(x, y, { many, speed: size * 0.7, wide: size * 0.4 });
+        }
+        const touched = 0.13 * hand.near(x, y, size * 0.3);
+        spring(squash, touched, seconds, 90, 0.2);
+        squash.at = clamp(squash.at, -0.35, 0.45);
+      });
+    });
   },
 };

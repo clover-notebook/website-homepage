@@ -1,5 +1,6 @@
 import { leafLight } from "../leaf.js";
 import { band, clamp, unfold } from "../math.js";
+import { createAir, createHand, createRings, playable } from "../play.js";
 
 const strokes = ["-", "\\", "|", "/"].map((character) =>
   character.charCodeAt(0),
@@ -63,7 +64,10 @@ export const tree = {
             grid.put(column, row, value < 0 ? 0 : clamp(value * shade));
         }
     };
-    return (time) => {
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 34, damped: 0.25 });
+    const rings = createRings(grid);
+    const draw = (time) => {
       const ends = [];
       for (const branch of branches) {
         const grown = clamp((time - branch.start) / branch.takes);
@@ -76,7 +80,12 @@ export const tree = {
           Math.sin(time * 1.2 + from.x * 0.03) *
           0.035 *
           (depth - branch.depth + 0.4);
-        const angle = from.angle + branch.angle + wind;
+        const [dx, dy] = air.at(from.x, from.y);
+        const pushed =
+          (dy * Math.cos(from.angle) - dx * Math.sin(from.angle)) *
+          0.024 *
+          (depth - branch.depth + 0.4);
+        const angle = from.angle + branch.angle + wind + pushed;
         const length = branch.length * grown;
         branch.end = {
           x: from.x + Math.cos(angle) * length,
@@ -122,11 +131,19 @@ export const tree = {
           end.y,
           radius,
           phase + Math.sin(time + phase) * 0.2,
-          0.95 + flash,
+          0.95 +
+            flash +
+            0.35 * hand.near(end.x, end.y, scale * 0.16) +
+            rings.at(end.x, end.y),
         );
       }
       for (let column = 0; column < columns; column++)
         grid.put(column, rows - 1, 0.22, column % 3 ? 95 : 46);
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+    });
   },
 };

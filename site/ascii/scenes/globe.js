@@ -1,6 +1,7 @@
 import { plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createSpin, playable } from "../play.js";
 
 const greetings = 'printf("Hello, world!\\n");  ';
 
@@ -24,12 +25,13 @@ export const globe = {
         turn: random() * 6,
       };
     });
-    return (time) => {
+    const turner = createSpin(grid);
+    const draw = (time) => {
       const radius = size * unfold(time / 1.1);
-      const spin = time * 0.45;
+      const spin = time * 0.45 + turner.yaw;
       const [cs, ss] = [Math.cos(spin), Math.sin(spin)];
       const light = [-0.55, -0.45, 0.7];
-      const orbit = time * 0.9;
+      const orbit = time * 0.9 - turner.yaw * 0.5;
       const moon = {
         x: columns / 2 + Math.cos(orbit) * size * 1.45,
         y:
@@ -104,12 +106,16 @@ export const globe = {
           }
           const line = Math.floor(((y + 1) * radius) / aspect);
           // The text slides as fast as the middle of the planet turns.
-          const place = column + Math.floor(spin * radius) + line * 11;
-          const character = greetings.charCodeAt(place % greetings.length);
+          const place = column - Math.floor(spin * radius) + line * 11;
+          const all = greetings.length;
+          const character = greetings.charCodeAt(((place % all) + all) % all);
           value += 0.5 * band(px + y - ((time * 0.7) % 4) + 2, 0.12) * lit;
           if (character > 32)
             grid.put(column, row, clamp(value), character, plain);
         }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      turner.move(seconds, taps);
+    });
   },
 };

@@ -2,6 +2,7 @@ import { green, plain } from "../grid.js";
 import { createForm, createSet, drawGlow, pose } from "../forms.js";
 import { leafLight } from "../leaf.js";
 import { clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createSpin, playable } from "../play.js";
 
 const half = 0.72;
 const top = -0.34;
@@ -55,19 +56,22 @@ export const cap = {
         },
       })
       .done();
-    return (time) => {
-      const own = time % round;
+    const turner = createSpin(grid, { faces: true, push: 0 });
+    // A tap skips the time until the next throw.
+    let skipped = 0;
+    const draw = (time) => {
+      const own = (time + skipped) % round;
       const flight = clamp((own - 5) / 2);
       const up = 4 * flight * (1 - flight);
       set.look({
         x: columns / 2,
         y: height * (0.52 - 0.1 * up),
         size: size * unfold(time / 0.9),
-        pitch: 0.36 + 0.04 * Math.sin(time * 0.7) + 0.2 * up,
+        pitch: 0.36 + 0.04 * Math.sin(time * 0.7) + 0.2 * up + turner.pitch,
         time,
       });
       const spin = Math.PI * 2 * smooth(0, 1, flight);
-      const yaw = spin + 0.2 * Math.sin(time * 0.5);
+      const yaw = spin + 0.2 * Math.sin(time * 0.5) + turner.yaw;
       const place = pose({ yaw: yaw + Math.PI / 4 });
       set.draw(headPoints, pose({ yaw }));
       set.draw(boardPoints, place);
@@ -127,5 +131,11 @@ export const cap = {
         );
       }
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      turner.move(seconds, taps);
+      const own = (time + skipped) % round;
+      if (taps.length && time > 1 && (own < 5 || own > 7))
+        skipped += (5 - own + round) % round;
+    });
   },
 };

@@ -1,6 +1,7 @@
 import { plain } from "../grid.js";
 import { heartDepth } from "../leaf.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import { createSpin, playable } from "../play.js";
 
 // A solid four-leaf clover that turns, with a ring of C around it.
 
@@ -72,18 +73,20 @@ export const clover3d = {
     const start = random() * 0.4 - 0.2;
     const tiltOfRing = 0.28 + random() * 0.2;
 
-    return (time) => {
+    const turner = createSpin(grid);
+    const draw = (time) => {
       depths.fill(-Infinity);
       const grown = unfold(time / 1.3);
       // Slower while its face shows than while its edge does.
       const turned = time * 0.95;
       const spin =
         direction *
-        (start +
-          turned -
-          0.32 * Math.sin(2 * turned) +
-          3 * (1 - clamp(time / 1.3)) ** 2);
-      const tilt = -0.32 + Math.sin(time * 0.6) * 0.16;
+          (start +
+            turned -
+            0.32 * Math.sin(2 * turned) +
+            3 * (1 - clamp(time / 1.3)) ** 2) +
+        turner.yaw;
+      const tilt = -0.32 + Math.sin(time * 0.6) * 0.16 - turner.pitch;
       const roll = Math.PI / 4 + Math.sin(time * 0.45) * 0.14;
       const [cr, sr] = [Math.cos(roll), Math.sin(roll)];
       const [cs, ss] = [Math.cos(spin), Math.sin(spin)];
@@ -146,7 +149,11 @@ export const clover3d = {
       for (let i = 0; i < shown; i++) {
         const character = code.charCodeAt(i % code.length);
         if (character === 32) continue;
-        const angle = (-i / total) * Math.PI * 2 + time * 0.35 + Math.PI / 2;
+        const angle =
+          (-i / total) * Math.PI * 2 +
+          time * 0.35 +
+          Math.PI / 2 -
+          turner.yaw * 0.6;
         const z = Math.sin(angle);
         const x = Math.cos(angle);
         const y = z * tiltOfRing + x * 0.16 * direction;
@@ -165,5 +172,8 @@ export const clover3d = {
         );
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      turner.move(seconds, taps);
+    });
   },
 };

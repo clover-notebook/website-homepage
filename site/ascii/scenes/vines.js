@@ -1,5 +1,12 @@
 import { leafLight } from "../leaf.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createRings,
+  playable,
+  shineOn,
+} from "../play.js";
 
 const growing = 3.2;
 
@@ -117,16 +124,18 @@ export const vines = {
     const blades = Array.from({ length: columns }, () => 1 + random() * 5);
     const sweep = columns + height;
 
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 24, damped: 0.25, most: 14 });
+    const rings = createRings(grid);
     // How far wind moves something at this height.
-    const wind = (y, time, phase = 0) =>
-      Math.sin(time * 1.1 + y * 0.05 + phase * 0.15) *
-      1.3 *
+    const wind = (x, y, time, phase = 0) =>
+      (Math.sin(time * 1.1 + y * 0.05 + phase * 0.15) * 1.3 + air.at(x, y)[0]) *
       clamp(1 - y / height);
 
     function drawLeaf(leaf, open, time) {
       const radius = leaf.radius * open;
       if (radius < 0.6) return;
-      const sway = wind(leaf.y, time, leaf.phase);
+      const sway = wind(leaf.x, leaf.y, time, leaf.phase);
       const x = leaf.x + sway;
       const y = leaf.y + Math.sin(time * 0.9 + leaf.phase) * 0.4;
       const turn =
@@ -153,7 +162,7 @@ export const vines = {
       }
     }
 
-    return (time) => {
+    const draw = (time) => {
       const ground = smooth(0, 1.2, time);
       for (let column = 0; column < columns; column++) {
         // Grass is low in the middle, where the text is.
@@ -174,7 +183,7 @@ export const vines = {
           const { x, y, angle } = points[i];
           const fresh = band(last - i, 7) * (1 - smooth(0.96, 1, grown));
           grid.put(
-            Math.round(x + wind(y, time)),
+            Math.round(x + wind(x, y, time)),
             Math.floor(y / aspect),
             0.5 + 0.5 * fresh,
             strokeFor(angle),
@@ -190,9 +199,10 @@ export const vines = {
           const steps = Math.hypot(leaf.x - leaf.from.x, leaf.y - leaf.from.y);
           const angle = Math.atan2(leaf.y - leaf.from.y, leaf.x - leaf.from.x);
           for (let i = 1; i < steps * reach; i++) {
+            const x = leaf.from.x + Math.cos(angle) * i;
             const y = leaf.from.y + Math.sin(angle) * i;
             grid.put(
-              Math.round(leaf.from.x + Math.cos(angle) * i + wind(y, time)),
+              Math.round(x + wind(x, y, time)),
               Math.floor(y / aspect),
               0.44,
               strokeFor(angle),
@@ -201,6 +211,7 @@ export const vines = {
           drawLeaf(leaf, open, time);
         }
       }
+      shineOn(grid, hand, rings, { strong: 0.3 });
       // Light crosses the grown plants from the lower left.
       if (time < growing) return;
       const travel = ((time - growing) * 0.42) % 1.35;
@@ -211,5 +222,10 @@ export const vines = {
           if (light > 0.02) grid.shine(row * columns + column, light * 0.45);
         }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+    });
   },
 };

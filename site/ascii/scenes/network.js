@@ -1,6 +1,13 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, drawLeaf, pose } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import {
+  createHand,
+  createRings,
+  createSpin,
+  playable,
+  shineOn,
+} from "../play.js";
 
 const layers = [4, 6, 6, 3];
 const names = ["2 leaves", "3 leaves", "4 leaves"];
@@ -29,9 +36,15 @@ export const network = {
         id: layer * 10 + i,
       })),
     );
-    return (time) => {
-      const run = Math.floor(Math.max(0, time - 0.8) / every);
-      const own = time < 0.8 ? -1 : (time - 0.8) % every;
+    const hand = createHand(grid);
+    const rings = createRings(grid);
+    const turner = createSpin(grid, { faces: true, push: 0 });
+    // A tap starts the next run.
+    let skipped = 0;
+    const draw = (time) => {
+      const passed = time + skipped - 0.8;
+      const run = Math.floor(Math.max(0, passed) / every);
+      const own = passed < 0 ? -1 : passed % every;
       const answer = [2, 1, 2][run % 3];
       const strength = (id) =>
         0.15 + 0.85 * noiseAt(id * 31 + run * 577) ** 1.3;
@@ -50,8 +63,8 @@ export const network = {
         x: cx,
         y: cy,
         size,
-        pitch: 0.12 * Math.sin(time * 0.5),
-        yaw: 0.36 * Math.sin(time * 0.42),
+        pitch: 0.12 * Math.sin(time * 0.5) + turner.pitch,
+        yaw: 0.36 * Math.sin(time * 0.42) + turner.yaw,
         time,
       });
       nodes.forEach((layer, l) =>
@@ -124,6 +137,15 @@ export const network = {
             );
         });
       });
+      shineOn(grid, hand, rings);
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+      turner.move(seconds, taps);
+      const own = (time + skipped - 0.8) % every;
+      if (taps.length && time > 1.6 && own < every - 0.5)
+        skipped += every - 0.5 - own;
+    });
   },
 };

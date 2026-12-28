@@ -2,6 +2,7 @@ import { green, plain } from "../grid.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
 import { clover, notebook } from "../shapes.js";
 import { rasterize } from "../solid.js";
+import { createAir, createHand, createRings, playable } from "../play.js";
 
 const positions = [0, 102, 220, 322, 412, 510, 628, 746];
 
@@ -36,7 +37,11 @@ export const title = {
     const gap = Math.max(1, Math.round(rows * 0.05));
     const top = Math.round((rows - first.tall - second.tall - gap) / 2);
     const left = Math.round((columns - wide) / 2);
-    return (time) => {
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 46, damped: 0.3, most: 7 });
+    const rings = createRings(grid);
+    const reach = Math.min(columns, height) * 0.13;
+    const draw = (time) => {
       for (let i = 0; i < light.length; i++) {
         const column = i % columns;
         const row = Math.floor(i / columns);
@@ -62,18 +67,25 @@ export const title = {
               noiseAt(y * across + x);
             if (ahead < 0) continue;
             const wave = Math.sin(place * 7 - time * 1.7);
-            const row = Math.round(start + y + wave * rows * 0.018);
+            // The letters are cloth, and the hand moves it.
+            const from = [left + x + 0.5, (start + y + 0.5) * aspect];
+            const [dx, dy] = air.at(...from);
+            const row = Math.round(
+              start + y + wave * rows * 0.018 + dy / aspect,
+            );
+            const touched = hand.near(...from, reach) * 0.4 + rings.at(...from);
             const shine = band(
               place * 1.4 + y / tall / 4 - ((time * 0.5) % 2.4) + 0.3,
               0.07,
             );
             grid.put(
-              left + x,
+              Math.round(left + x + dx),
               row,
               clamp(
                 0.46 +
                   0.2 * Math.cos(place * 7 - time * 1.7) +
                   0.6 * shine +
+                  touched +
                   (ahead < 0.15 ? 0.3 : 0),
               ),
               0,
@@ -84,5 +96,10 @@ export const title = {
       draw(first, top, plain, 0.2);
       draw(second, top + first.tall + gap, green, 0.7);
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+    });
   },
 };

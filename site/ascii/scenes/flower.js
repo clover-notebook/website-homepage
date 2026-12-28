@@ -1,5 +1,12 @@
 import { plain } from "../grid.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import {
+  createHand,
+  createPulse,
+  createSpin,
+  createVisitor,
+  playable,
+} from "../play.js";
 
 // Rings of petals, from the center outward: how many, how long, how wide.
 const rings = [
@@ -23,12 +30,19 @@ export const flower = {
     const { columns, rows, aspect, height } = grid;
     const size = Math.min(columns * 0.36, height * 0.38);
     const lean = random() < 0.5 ? 1 : -1;
-    return (time) => {
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { part: 0.32, stiff: 18, damped: 0.4 });
+    const turner = createSpin(grid, { push: 0 });
+    // A tap closes it for a moment.
+    const closing = createPulse(0.25, 0.1, 1.5);
+    const draw = (time) => {
       const sway = Math.sin(time * 0.9) * 0.06;
-      const top = height * 0.42;
-      const cx = columns / 2 + sway * height * 0.6;
+      const top = height * 0.42 + visitor.y;
+      const cx = columns / 2 + sway * height * 0.6 + visitor.x;
       const stemAt = (down) =>
-        cx + (lean * 0.1 * down * down - sway * down) * height * 0.6;
+        cx -
+        visitor.x * down * (2 - down) +
+        (lean * 0.1 * down * down - sway * down) * height * 0.6;
       const risen = smooth(0, 1, time);
 
       // The stem, with a leaf on each side.
@@ -60,7 +74,7 @@ export const flower = {
           }
       }
 
-      const turn = time * 0.08 * lean;
+      const turn = time * 0.08 * lean - turner.yaw * 0.5;
       const flash = ((time * 0.45) % 2.6) - 1.3;
       for (let row = 0; row < rows; row++)
         for (let column = 0; column < columns; column++) {
@@ -82,7 +96,10 @@ export const flower = {
             continue;
           }
           for (const [i, ring] of rings.entries()) {
-            const long = ring.long * unfold((time - ring.opens) / 1.3);
+            const long =
+              ring.long *
+              unfold((time - ring.opens) / 1.3) *
+              (1 - 0.55 * closing.at);
             if (long < 0.05) continue;
             const share = (Math.PI * 2) / ring.petals;
             const angle = Math.atan2(y, x) + turn + (i * share) / 2;
@@ -108,5 +125,12 @@ export const flower = {
           }
         }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, columns / 2, height * 0.42);
+      turner.move(seconds, taps);
+      closing.move(seconds);
+      if (taps.length) closing.start();
+    });
   },
 };

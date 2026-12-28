@@ -1,6 +1,7 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, drawLeaf } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createSpin, playable } from "../play.js";
 
 const orbit = "for(;;){ spin(donut); }  ";
 
@@ -62,7 +63,8 @@ export const donut = {
       turn: random() * 6,
       hearts: random() < 0.4 ? 4 : 3,
     }));
-    return (time) => {
+    const turner = createSpin(grid, { push: 12 });
+    const draw = (time) => {
       const [cx, cy] = [columns / 2, height / 2];
       const shown = smooth(0, 1, time);
       for (const { x, y, radius, turn, hearts } of leaves)
@@ -79,8 +81,8 @@ export const donut = {
         y: cy,
         size: size * unfold(time / 1.1),
         time,
-        pitch: 0.85 + 0.55 * Math.sin(time * 0.55),
-        yaw: time * 0.7,
+        pitch: 0.85 + 0.55 * Math.sin(time * 0.55) + turner.pitch,
+        yaw: time * 0.7 + turner.yaw,
         roll: 0.4 * Math.sin(time * 0.43),
       });
       set.draw(points, undefined, { shine: 0.5 });
@@ -91,7 +93,8 @@ export const donut = {
         Math.floor((reach * size * 6.2832) / 2 / orbit.length) * orbit.length ||
         orbit.length;
       for (let i = 0; i < count * smooth(0.6, 2, time); i++) {
-        const angle = -(i / count) * 6.2832 + time * 0.4 + 1.6;
+        const angle =
+          -(i / count) * 6.2832 + time * 0.4 + 1.6 - turner.yaw * 0.4;
         const z = Math.sin(angle);
         const letter = orbit.charCodeAt(i % orbit.length);
         const { column, row } = set.spot([
@@ -114,5 +117,8 @@ export const donut = {
         );
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      turner.move(seconds, taps);
+    });
   },
 };

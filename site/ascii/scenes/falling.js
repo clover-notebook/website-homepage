@@ -1,5 +1,6 @@
 import { leafLight } from "../leaf.js";
 import { band, clamp, smooth } from "../math.js";
+import { createHand, playable } from "../play.js";
 
 // Clovers drift down and tumble at different distances. Each one flashes when
 // its face catches the light.
@@ -23,20 +24,25 @@ export const falling = {
         spin: (random() - 0.5) * 1.1,
         flip: 0.7 + random() * 0.9,
         phase: random() * 6.28,
+        at: [0, 0],
       };
     });
-    return (time) => {
+    const hand = createHand(grid);
+    for (const clover of clovers)
+      Object.assign(clover, { px: 0, py: 0, vx: 0, vy: 0, turned: 0, rush: 0 });
+    const draw = (time) => {
       const arrived = smooth(0, 1.4, time);
       for (const c of clovers) {
         const { near, phase } = c;
         const radius = c.radius;
         const span = height + radius * 2;
-        const y = ((c.y + time * c.fall) % 1) * span - radius;
-        const x = c.x + Math.sin(time * 0.7 + phase) * (3 + near * 6);
+        const y = ((c.y + time * c.fall) % 1) * span - radius + c.py;
+        const x = c.x + Math.sin(time * 0.7 + phase) * (3 + near * 6) + c.px;
+        c.at = [x, y];
         // A flat leaf, turned in space. Undo the turn for every cell.
         const a = Math.sin(time * c.flip + phase) * 1.15;
         const b = Math.cos(time * c.flip * 0.8 + phase * 2) * 0.95;
-        const turn = phase + time * c.spin;
+        const turn = phase + time * c.spin + c.turned;
         const [ca, sa] = [Math.cos(a), Math.sin(a)];
         const [cb, sb] = [Math.cos(b), Math.sin(b)];
         const [ct, st] = [Math.cos(turn) / radius, Math.sin(turn) / radius];
@@ -69,5 +75,38 @@ export const falling = {
         }
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      const { pointer } = grid;
+      for (const clover of clovers) {
+        const [dx, dy] = [clover.at[0] - hand.x, clover.at[1] - hand.y];
+        const far = Math.hypot(dx, dy) || 1;
+        const near = hand.near(...clover.at, clover.radius + 10);
+        // The hand pushes them aside and takes them along.
+        const aside = near * seconds * 150;
+        const along = near * seconds * 2.5;
+        clover.vx += (dx / far) * aside + pointer.vx * along;
+        clover.vy += (dy / far) * aside + pointer.vy * along;
+        clover.rush += near * seconds * (pointer.vx + pointer.vy) * 0.25;
+        for (const [x, y] of taps) {
+          const [ax, ay] = [clover.at[0] - x, clover.at[1] - y];
+          const away = Math.hypot(ax, ay) || 1;
+          const force = 85 * Math.exp(-((away / (columns * 0.3)) ** 2));
+          clover.vx += (ax / away) * force;
+          clover.vy += (ay / away) * force;
+          clover.rush += (force / 12) * Math.sign(clover.spin);
+        }
+        clover.vx = clamp(clover.vx, -160, 160);
+        clover.vy = clamp(clover.vy, -160, 160);
+        clover.rush = clamp(clover.rush, -9, 9) * Math.exp(-seconds * 1.2);
+        // Then they drift back to where they would be.
+        const slower = Math.exp(-seconds * 1.8);
+        clover.vx = (clover.vx - clover.px * 2.5 * seconds) * slower;
+        clover.vy = (clover.vy - clover.py * 2.5 * seconds) * slower;
+        clover.px += clover.vx * seconds;
+        clover.py += clover.vy * seconds;
+        clover.turned += clover.rush * seconds;
+      }
+    });
   },
 };

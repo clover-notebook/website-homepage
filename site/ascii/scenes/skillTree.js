@@ -1,6 +1,14 @@
 import { green, plain } from "../grid.js";
 import { drawGlow, drawLeaf } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createRings,
+  createSparks,
+  playable,
+  shineOn,
+} from "../play.js";
 
 /** How long it takes to fill the tree and start again. */
 const round = 13;
@@ -32,13 +40,21 @@ export const skillTree = {
     const wide = Math.min(columns * 0.4, height * 0.62);
     const tall = height * 0.64;
     const radius = Math.max(1.9, Math.min(wide * 0.13, height * 0.062));
-    const places = skills.map(({ x, y }) => [
+    const homes = skills.map(({ x, y }) => [
       columns / 2 + x * wide,
       height * 0.88 - y * tall,
     ]);
+    const places = [...homes];
     const opens = skills.map(({ after }) =>
       Math.max(0, ...after.map((id) => skills[id].at + travel)),
     );
+
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 40, damped: 0.25, most: 8 });
+    const rings = createRings(grid);
+    const sparks = createSparks(grid, { fall: 14 });
+    // The skills that someone touched, or tapped, glow for a moment.
+    const touched = skills.map(() => 0);
 
     function drawLink(from, to, time, shown) {
       const [ax, ay] = places[from];
@@ -64,7 +80,10 @@ export const skillTree = {
     function drawSkill(id, time, shown) {
       const [x, y] = places[id];
       const learned = smooth(0, 0.35, time - skills[id].at);
-      const flash = band(time - skills[id].at - 0.2, 0.3);
+      const flash = Math.max(
+        band(time - skills[id].at - 0.2, 0.3),
+        touched[id],
+      );
       const open = smooth(0, 0.3, time - opens[id]);
       // An open skill waits for its turn and breathes.
       const waiting = open * (1 - learned) * (0.25 + 0.2 * Math.sin(time * 6));
@@ -96,7 +115,7 @@ export const skillTree = {
         }
     }
 
-    return (now) => {
+    const draw = (now) => {
       const time = now % round;
       const shown = smooth(0, 0.8, time) * smooth(round, round - 0.9, time);
       if (!shown) return;
@@ -111,8 +130,10 @@ export const skillTree = {
       drawLeaf(grid, {
         x,
         y,
-        radius: radius * (2.2 + (learned > 0 ? 0.7 * grown : 0)),
-        turn: 0.25 * Math.sin(time * 0.8),
+        radius:
+          radius *
+          (2.2 + (learned > 0 ? 0.7 * grown : 0) + 0.5 * touched[last]),
+        turn: 0.25 * Math.sin(time * 0.8) + touched[last] * 0.8,
         hearts: 4,
         light:
           (learned > 0 ? 1 : 0.35 + 0.15 * smooth(0, 0.3, time - opens[last])) *
@@ -132,6 +153,26 @@ export const skillTree = {
           i % 2 ? plain : green,
         );
       }
+      sparks.draw();
+      shineOn(grid, hand, rings, { strong: 0.3 });
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+      sparks.move(seconds);
+      homes.forEach((home, id) => {
+        const moved = air.at(...home);
+        places[id] = home.map((n, axis) => n + moved[axis]);
+        const [x, y] = places[id];
+        let glow = hand.near(x, y, radius * 2) * 0.7;
+        for (const tap of taps)
+          if (Math.hypot(x - tap[0], y - tap[1]) < radius * 3) {
+            glow = 1;
+            sparks.burst(x, y, { many: 22, speed: radius * 14, wide: radius });
+          }
+        touched[id] = Math.max(glow, touched[id] * Math.exp(-seconds * 2.5));
+      });
+    });
   },
 };

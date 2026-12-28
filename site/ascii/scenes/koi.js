@@ -1,6 +1,13 @@
 import { green, plain } from "../grid.js";
 import { drawLeaf } from "../forms.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createRings,
+  createVisitor,
+  playable,
+} from "../play.js";
 
 // Two koi circle each other in a pond with floating clover.
 export const koi = {
@@ -42,7 +49,11 @@ export const koi = {
         const angle = turn - (way * t * long) / ring;
         const wave = Math.sin(time * 4.2 - t * 5 + seed) * t * t * 0.09 * long;
         const r = ring + wave;
-        return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, angle];
+        return [
+          cx + visitor.x + Math.cos(angle) * r,
+          cy + visitor.y + Math.sin(angle) * r,
+          angle,
+        ];
       };
       const step = 0.45;
       const stamp = (t, across, value, tone) => {
@@ -118,7 +129,14 @@ export const koi = {
           stamp(0.085 + nudge / long, side * 0.062 * long, 0.05, plain);
     }
 
-    return (time) => {
+    const hand = createHand(grid);
+    // Both fish come to the hand, as if it had food.
+    const visitor = createVisitor(hand, { part: 0.55, stiff: 4, damped: 1 });
+    const air = createAir(grid, { stiff: 5, damped: 0.8, most: 9 });
+    const rings = createRings(grid, { speed: 0.4, wide: 0.022 });
+    let swum = 0;
+    let hurry = 0;
+    const draw = (time) => {
       const shown = smooth(0, 1.2, time);
       for (let row = 0; row < rows; row++)
         for (let column = 0; column < columns; column++) {
@@ -136,11 +154,13 @@ export const koi = {
               ) / size;
             wave += band(d - age * 0.5, 0.025) * clamp(1.2 - age * 0.6);
           }
+          wave += rings.at(column + 0.5, (row + 0.5) * aspect);
           const edge = smooth(1.06, 0.85, r);
           const calm =
             Math.sin(x * 0.16 + time) *
             Math.sin(y * 0.3 - time * 0.8 + x * 0.05);
-          const value = (0.05 + 0.1 * clamp(calm) + 0.42 * wave) * edge * shown;
+          const value =
+            clamp(0.05 + 0.1 * clamp(calm) + 0.42 * wave) * edge * shown;
           if (value > 0.035)
             grid.put(
               column,
@@ -153,14 +173,16 @@ export const koi = {
                   : 46 - (noiseAt(row * columns + column) > 0.6),
             );
         }
-      const turn = way * time * 0.55;
-      fish(turn, 0.6, time);
-      fish(turn + Math.PI, 3.1, time * 1.03);
+      const turn = way * (time * 0.55 + swum);
+      fish(turn, 0.6, time + swum);
+      fish(turn + Math.PI, 3.1, time * 1.03 + swum);
       for (const { angle, far, radius, turn: own, hearts } of leaves) {
         const drift = angle + time * 0.04 * way;
+        const [x, y] = [cx + Math.cos(drift) * far, cy + Math.sin(drift) * far];
+        const [dx, dy] = air.at(x, y);
         drawLeaf(grid, {
-          x: cx + Math.cos(drift) * far,
-          y: cy + Math.sin(drift) * far + Math.sin(time + own) * 0.6,
+          x: x + dx,
+          y: y + dy + Math.sin(time + own) * 0.6,
           radius: radius * shown,
           turn: own + time * 0.1,
           hearts,
@@ -169,5 +191,14 @@ export const koi = {
         });
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, cx, cy);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+      if (taps.length) hurry = 2.6;
+      hurry *= Math.exp(-seconds * 1.4);
+      swum += seconds * (hurry + 0.7 * hand.on);
+    });
   },
 };

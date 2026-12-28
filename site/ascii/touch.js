@@ -62,6 +62,7 @@ export function followPointer(element, canvas, current) {
   };
   const ready = () => current().grid && current().draw?.interactive;
   let last = 0;
+  let pressed = [0, 0];
   const move = (event) => {
     if (!ready()) return;
     const { grid, draw } = current();
@@ -91,6 +92,7 @@ export function followPointer(element, canvas, current) {
   element.addEventListener("pointerdown", (event) => {
     if (!ready() || event.button) return;
     const { pointer } = current().grid;
+    pressed = [event.clientX, event.clientY];
     pointer.over = false;
     move(event);
     pointer.held = true;
@@ -109,7 +111,12 @@ export function followPointer(element, canvas, current) {
   element.addEventListener("pointercancel", leave);
   element.addEventListener("pointerleave", leave);
   element.addEventListener("click", (event) => {
-    if (ready()) current().grid.pointer.taps.push(place(event));
+    // The mouse also clicks at the end of a swipe, which is no tap.
+    const swiped = Math.hypot(
+      event.clientX - pressed[0],
+      event.clientY - pressed[1],
+    );
+    if (ready() && swiped < 12) current().grid.pointer.taps.push(place(event));
   });
   element.addEventListener(
     "touchstart",
