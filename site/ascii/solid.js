@@ -111,7 +111,7 @@ export function drawSolid(grid, depths, points, view) {
         0.08,
       ),
       0,
-      points[i + 6] ? plain : green,
+      points[i + 6],
     );
   }
 }
