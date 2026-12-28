@@ -1,6 +1,7 @@
 import { green, plain, violet, rose } from "../grid.js";
 import { mirror, stars } from "../effects.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import { createClock } from "../touch.js";
 
 // Northern lights over mountains and a lake.
 export const aurora = {
@@ -37,7 +38,59 @@ export const aurora = {
         tall: height * (0.03 + 0.17 * edge ** 3 * (0.5 + random() * 0.6)),
       };
     });
-    return (time) => {
+    const { pointer } = grid;
+    const clock = createClock();
+    // The curtains hang like a string that a hand can pluck.
+    const shift = new Float32Array(columns);
+    const speed = new Float32Array(columns);
+    const spark = new Float32Array(columns);
+    const pluck = (seconds) => {
+      const reach = Math.max(5, columns * 0.045);
+      const tapped = pointer.taps.splice(0);
+      for (let column = 0; column < columns; column++) {
+        if (pointer.over) {
+          const near = band(column - pointer.x, reach);
+          speed[column] += clamp(pointer.vy, -90, 90) * near * seconds * 5;
+          speed[column] +=
+            Math.abs(clamp(pointer.vx, -90, 90)) * near * seconds * 1.4;
+          spark[column] = Math.max(
+            spark[column],
+            near * (pointer.held ? 1 : 0.7),
+          );
+        }
+        for (const [x] of tapped) {
+          speed[column] += band(column - x, reach) * height * 2;
+          spark[column] = Math.max(spark[column], band(column - x, reach * 2));
+        }
+      }
+      // Small steps keep the waves stable at every width.
+      const quick = columns * 0.7;
+      const steps = Math.ceil(quick * seconds) || 1;
+      const part = seconds / steps;
+      for (let step = 0; step < steps; step++) {
+        for (let i = 0; i < columns; i++) {
+          const [before, after] = [
+            shift[i - 1] ?? shift[i],
+            shift[i + 1] ?? shift[i],
+          ];
+          speed[i] +=
+            ((before + after - 2 * shift[i]) * quick * quick * 0.4 -
+              shift[i] * 5 -
+              speed[i] * 1.3) *
+            part;
+        }
+        for (let i = 0; i < columns; i++)
+          shift[i] = clamp(
+            shift[i] + speed[i] * part,
+            -height * 0.22,
+            height * 0.16,
+          );
+      }
+      for (let i = 0; i < columns; i++) spark[i] *= Math.exp(-1.3 * seconds);
+    };
+    const draw = (time) => {
+      const seconds = clock(time);
+      if (seconds) pluck(seconds);
       const risen = smooth(0, 2, time);
       for (const { y, long, speed, phase, power } of curtains)
         for (let column = 0; column < columns; column++) {
@@ -45,7 +98,8 @@ export const aurora = {
           const fold =
             Math.sin(x * 1.3 + time * speed * 2 + phase) +
             0.5 * Math.sin(x * 3.1 - time * speed * 3 + phase * 2);
-          const base = height * (y + 0.07 * fold);
+          const base =
+            height * (y + 0.07 * fold) + shift[column] * (0.6 + power * 0.5);
           // Rays stand close where the curtain turns away from us.
           const wander = x * 9 + fold * 5;
           const ray =
@@ -53,17 +107,23 @@ export const aurora = {
             0.28 * Math.sin(wander * 2.3 + time * 0.9) +
             0.22 * Math.sin(wander * 5.1 - time * 1.3);
           const strength =
-            clamp(
-              0.62 + 0.55 * Math.sin(x * 0.9 - time * speed * 2.6 + phase * 3),
-              0.06,
+            Math.max(
+              0.75 * spark[column],
+              clamp(
+                0.62 +
+                  0.55 * Math.sin(x * 0.9 - time * speed * 2.6 + phase * 3),
+                0.06,
+              ),
             ) *
             power *
             risen;
           const reach = height * long * (0.45 + 0.75 * ray);
-          const flash = band(
-            ((((x / 6.5 - time * 0.16 + phase * 0.13) % 1) + 1) % 1) - 0.5,
-            0.05,
-          );
+          const flash =
+            spark[column] * 1.1 +
+            band(
+              ((((x / 6.5 - time * 0.16 + phase * 0.13) % 1) + 1) % 1) - 0.5,
+              0.05,
+            );
           for (
             let row = Math.max(0, Math.floor((base - reach * 1.5) / aspect));
             row * aspect < base + aspect;
@@ -146,5 +206,6 @@ export const aurora = {
         }
       mirror(grid, shore, time, 0.8);
     };
+    return Object.assign(draw, { interactive: true });
   },
 };

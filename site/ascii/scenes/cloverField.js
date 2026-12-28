@@ -2,6 +2,7 @@ import { gold, green, plain } from "../grid.js";
 import { stars, sweep } from "../effects.js";
 import { drawGlow, drawLeaf } from "../forms.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import { createClock, spring } from "../touch.js";
 
 // A field of clovers in the wind. One of them is golden and has four leaves.
 export const cloverField = {
@@ -24,6 +25,8 @@ export const cloverField = {
           y: height * (0.36 + 0.46 * near) + (random() - 0.5) * radius * 0.8,
           turn: random() * 6,
           phase: random() * 6,
+          // How far a hand bends it.
+          bend: { at: 0, speed: 0 },
         });
     }
     // The golden one stands in the second line from the front.
@@ -44,7 +47,48 @@ export const cloverField = {
       random(),
       random() * 6,
     ]);
-    return (time) => {
+    const { pointer } = grid;
+    const clock = createClock();
+    // Taps send a ring of wind over the field.
+    let gusts = [];
+    const blow = (time, seconds) => {
+      for (const [x, y] of pointer.taps.splice(0))
+        gusts.push({ x, y, start: time });
+      gusts = gusts.filter(({ start }) => time - start < 1.6);
+      const reach = Math.max(biggest * 1.1, 7);
+      for (const { x, y, radius, bend } of plants) {
+        let goal = 0;
+        if (pointer.over) {
+          const [dx, dy] = [x - pointer.x, y - pointer.y];
+          const near = Math.exp(-((dx * dx + dy * dy) / (reach * reach)));
+          // They make room for the hand, and follow when it moves.
+          goal =
+            (dx < 0 ? -1 : 1) * near * radius * (pointer.held ? 0.85 : 0.55);
+          bend.speed +=
+            clamp(pointer.vx, -150, 150) *
+            near *
+            seconds *
+            6 *
+            (radius / biggest);
+        }
+        for (const gust of gusts) {
+          const far = Math.hypot(x - gust.x, y - gust.y);
+          const ring = band(far - (time - gust.start) * columns * 0.7, biggest);
+          bend.speed +=
+            Math.sign(x - gust.x) *
+            ring *
+            radius *
+            seconds *
+            34 *
+            (1 - (time - gust.start) / 1.6);
+        }
+        spring(bend, goal, seconds, 45, 0.28);
+        bend.at = clamp(bend.at, -radius * 1.1, radius * 1.1);
+      }
+    };
+    const draw = (time) => {
+      const seconds = clock(time);
+      if (seconds) blow(time, seconds);
       stars(grid, time, Math.floor(rows * 0.4), plain, 0.988);
       const wind = (x, y) =>
         band(
@@ -52,17 +96,22 @@ export const cloverField = {
             0.75,
           0.13,
         );
-      for (const { x, y, radius, turn, near, phase, lucky } of plants) {
+      for (const { x, y, radius, turn, near, phase, lucky, bend } of plants) {
         const grown = unfold(
           (time - 0.2 - (x / columns) * 0.7 - (1 - near) * 0.3) / 0.9,
         );
         if (grown <= 0) continue;
-        const gust = wind(x, y);
+        const bent = bend.at / radius;
+        const gust = wind(x, y) + Math.min(0.7, Math.abs(bent) * 0.5);
         const sway =
-          (Math.sin(time * 1.3 + phase) * 0.12 + gust * 0.4) * radius;
+          (Math.sin(time * 1.3 + phase) * 0.12 + wind(x, y) * 0.4) * radius +
+          bend.at;
         const [px, py] = [
           x + sway,
-          y + height * 0.3 * (1 - grown) + gust * radius * 0.08,
+          y +
+            height * 0.3 * (1 - grown) +
+            gust * radius * 0.08 +
+            Math.abs(bend.at) * 0.18,
         ];
         for (let sy = py; sy < height; sy += aspect * 0.9) {
           const t = (sy - py) / (height - py);
@@ -82,7 +131,11 @@ export const cloverField = {
           x: px,
           y: py,
           radius: radius * grown,
-          turn: turn + sway * 0.03 + Math.sin(time * 0.6 + phase) * 0.08,
+          turn:
+            turn +
+            (sway - bend.at) * 0.03 +
+            bent * 0.5 +
+            Math.sin(time * 0.6 + phase) * 0.08,
           hearts: lucky ? 4 : 3,
           light: lucky ? 1.12 : (0.42 + 0.5 * near) * (1 + 0.75 * gust),
           flat: lucky ? 0.95 : 0.8 + 0.1 * near,
@@ -122,5 +175,6 @@ export const cloverField = {
       }
       sweep(grid, time, { amount: 0.45 });
     };
+    return Object.assign(draw, { interactive: true });
   },
 };
