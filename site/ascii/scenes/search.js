@@ -1,6 +1,13 @@
 import { green, plain } from "../grid.js";
 import { drawGlow, drawLeaf } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createRings,
+  playable,
+  shineOn,
+} from "../play.js";
 
 const inserted = [50, 25, 75, 12, 37, 62, 87, 6, 18, 31, 43, 56, 68, 81, 93];
 const wanted = [43, 81, 18];
@@ -41,19 +48,31 @@ export const search = {
     const nodes = build();
     const wide = Math.min(whole.columns * 0.94, height * 1.9);
     const tall = Math.min(height * 0.57, wide * 0.7);
-    const place = ({ x, depth }) => [
-      middle + (x - 0.5) * wide,
-      top + height * 0.13 + (depth / 3) * tall,
-    ];
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 40, damped: 0.25, most: 9 });
+    const rings = createRings(grid);
+    const place = ({ x, depth }) => {
+      const home = [
+        middle + (x - 0.5) * wide,
+        top + height * 0.13 + (depth / 3) * tall,
+      ];
+      const moved = air.at(...home);
+      return home.map((n, axis) => n + moved[axis]);
+    };
     const born = (i) => 0.4 + i * plants;
     const ready = 0.9 + inserted.length * plants;
-    return (time) => {
+    // The number that someone tapped, and when. The tree looks for it.
+    let chosen;
+    const draw = (time) => {
       const round = Math.floor((time - ready) / seeks);
-      const own = time - ready - round * seeks;
-      const goal =
-        time > ready
-          ? nodes.find(({ value }) => value === wanted[round % 3])
-          : undefined;
+      const begun = ready + round * seeks;
+      const asked = chosen && time - chosen.from < seeks;
+      const own = time - (asked ? chosen.from : begun);
+      let goal;
+      if (asked) goal = chosen.node;
+      // The next search waits until the one that was asked for is over.
+      else if (time > ready && !(chosen?.from + seeks > begun))
+        goal = nodes.find(({ value }) => value === wanted[round % 3]);
       const path = [];
       for (let node = goal; node; node = node.parent) path.unshift(node);
       const wind = Math.sin(time * 1.1);
@@ -159,6 +178,21 @@ export const search = {
               );
           }
       });
+      shineOn(grid, hand, rings, { strong: 0.3 });
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+      for (const [x, y] of taps) {
+        if (time < ready) continue;
+        const far = (node) => {
+          const [nx, ny] = place(node);
+          return Math.hypot(nx - x, ny - y);
+        };
+        const nearest = nodes.reduce((a, b) => (far(b) < far(a) ? b : a));
+        if (far(nearest) < wide * 0.09) chosen = { node: nearest, from: time };
+      }
+    });
   },
 };

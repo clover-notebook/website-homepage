@@ -1,6 +1,13 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, pose } from "../forms.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createSparks,
+  createSpin,
+  playable,
+} from "../play.js";
 
 // Where each cushion of leaves is, how large, and when it opens.
 const cushions = [
@@ -116,7 +123,17 @@ export const bonsai = {
       random(),
       random() * 6,
     ]);
-    return (time) => {
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 30, damped: 0.25 });
+    const turner = createSpin(grid, { push: 0 });
+    const fallen = createSparks(grid, {
+      fall: 16,
+      life: 3,
+      codes: [42, 39, 45],
+    });
+    const crownsAt = cushions.map(() => [0, 0]);
+    let since = 0;
+    const draw = (time) => {
       const cx = columns / 2;
       const middle = height * 0.62;
       const wind = Math.sin(time * 0.8) + 0.4 * Math.sin(time * 1.9);
@@ -125,21 +142,24 @@ export const bonsai = {
         y: middle,
         size: size * unfold(time / 1),
         pitch: 0.16,
-        yaw: 0.45 * Math.sin(time * 0.32) - 0.1,
+        yaw: 0.45 * Math.sin(time * 0.32) - 0.1 + turner.yaw,
         time,
       });
       set.draw(pot);
       set.draw(bark);
       cushions.forEach(([x, y, z, , , start], i) => {
         const open = unfold((time - start + 0.6) / 1.3);
+        const spot = set.spot([x, y, z]);
+        crownsAt[i] = [spot.column, spot.row * aspect];
+        const [dx, dy] = air.at(...crownsAt[i]).map((n) => (0.6 * n) / size);
         if (open > 0.03)
           set.draw(
             crowns[i],
             pose({
-              x: x + 0.012 * wind,
-              y: y + 0.01 * Math.sin(time * 1.4 + i),
+              x: x + 0.012 * wind + dx * Math.cos(turner.yaw),
+              y: y + 0.01 * Math.sin(time * 1.4 + i) + dy,
               z,
-              roll: 0.03 * wind,
+              roll: 0.03 * wind + dx,
               scale: open,
             }),
             { shine: 0.55 },
@@ -167,6 +187,7 @@ export const bonsai = {
             b > 0.4 ? plain : green,
           );
       }
+      fallen.draw();
       // The shadow of the pot on a table.
       const floor = Math.floor((middle + size * 0.79) / aspect);
       for (let x = -1.1; x < 1.1; x += 1 / size)
@@ -178,5 +199,28 @@ export const bonsai = {
             61 - line * 16,
           );
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      turner.move(seconds, taps);
+      fallen.move(seconds);
+      since += seconds;
+      const { vx, vy, over } = grid.pointer;
+      const shakes = over && Math.hypot(vx, vy) > size && since > 0.12;
+      if (shakes) since = 0;
+      crownsAt.forEach(([x, y], i) => {
+        if (time < cushions[i][5] + 0.5) return;
+        const wide = size * cushions[i][3];
+        let many = shakes && hand.near(x, y, wide) > 0.4 ? 3 : 0;
+        for (const tap of taps)
+          many += 16 * band(Math.hypot(x - tap[0], y - tap[1]), wide * 1.3);
+        if (many > 1)
+          fallen.burst(x, y, {
+            many: Math.round(many),
+            speed: size * 0.5,
+            wide: wide * 1.4,
+          });
+      });
+    });
   },
 };

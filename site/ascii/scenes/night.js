@@ -1,6 +1,13 @@
 import { plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import {
+  createAir,
+  createHand,
+  createRings,
+  createVisitor,
+  playable,
+} from "../play.js";
 
 // A pond at night: a moon, its reflection, clover on the shore and fireflies.
 export const night = {
@@ -47,7 +54,18 @@ export const night = {
       }
       return value;
     };
-    return (time) => {
+    const hand = createHand(grid);
+    const air = createAir(grid, { stiff: 26, damped: 0.25 });
+    const rings = createRings(grid, { speed: 0.4, wide: 0.035 });
+    // Fireflies come to the hand, some faster than others.
+    const guests = flies.map(([a, b]) => ({
+      visitor: createVisitor(hand, {
+        part: 0.7 + 0.2 * b,
+        stiff: 2 + a * 5,
+      }),
+      home: [columns / 2, height / 2],
+    }));
+    const draw = (time) => {
       const rise = smooth(0, 2.2, time);
       const my = height * 0.33 + (1 - rise) * height * 0.4;
       for (let row = 0; row < rows; row++)
@@ -72,9 +90,11 @@ export const night = {
               );
           } else {
             const deep = (y - water) / (height - water);
+            const ring = rings.at(column + 0.5, y);
             const ripple =
               Math.sin(y * 1.9 - time * 2.6) * (1 + deep * 7) +
-              Math.sin(y * 0.8 + time * 1.7) * deep * 4;
+              Math.sin(y * 0.8 + time * 1.7) * deep * 4 +
+              ring * 7;
             const x = (column + 0.5 - mx + ripple) / (size * (1 + deep * 0.25));
             const mirrored = shade(x, (2 * water - y - my) / size);
             const sparkle = noiseAt(i + Math.floor(time * 4) * 977) > 0.55;
@@ -89,19 +109,20 @@ export const night = {
             else {
               const wave =
                 Math.sin(column * 0.22 + y * 1.4 + time * 1.3) *
-                Math.sin(y * 0.7 - time);
+                  Math.sin(y * 0.7 - time) +
+                ring * 2;
               grid.put(
                 column,
                 row,
-                0.05 + 0.2 * clamp(wave),
+                0.05 + 0.2 * clamp(wave, 0, 2.4),
                 wave > 0.3 ? 126 : 45,
               );
             }
           }
         }
       for (const { x, tall, radius, turn } of plants) {
-        const sway = Math.sin(time * 1.1 + x * 0.05) * 1.4;
         const top = height - tall * rise;
+        const sway = Math.sin(time * 1.1 + x * 0.05) * 1.4 + air.at(x, top)[0];
         for (let y = height; y > top; y -= aspect * 0.9)
           grid.put(
             Math.round(x + sway * ((height - y) / tall)),
@@ -135,17 +156,21 @@ export const night = {
               grid.put(column, row, leaf < 0 ? 0 : clamp(leaf * 0.72));
           }
       }
-      for (const [a, b, phase] of flies) {
-        const x =
+      flies.forEach(([a, b, phase], i) => {
+        const { visitor, home } = guests[i];
+        home[0] =
           (a +
             0.05 * Math.sin(time * 0.7 + phase) +
             0.02 * Math.sin(time * 1.9 + phase * 3)) *
           columns;
-        const y =
+        home[1] =
           height * (0.45 + 0.45 * b) +
           Math.sin(time * 0.9 + phase * 2) * height * 0.05;
-        const glow = clamp(Math.sin(time * 2.1 + phase * 4) * 1.4) * rise;
-        if (glow < 0.1) continue;
+        const x = home[0] + visitor.x;
+        const y = home[1] + visitor.y;
+        const blink = Math.sin(time * 2.1 + phase * 4) * 1.4;
+        const glow = clamp(blink + 0.8 * hand.on) * rise;
+        if (glow < 0.1) return;
         const [column, row] = [Math.round(x), Math.floor(y / aspect)];
         grid.put(column, row, glow, 42);
         for (const [dx, dy] of [
@@ -162,7 +187,13 @@ export const night = {
             glow * (Math.abs(dx) > 1 ? 0.25 : 0.5),
             46,
           );
-      }
+      });
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      air.move(seconds, taps);
+      rings.move(seconds, taps);
+      for (const guest of guests) guest.visitor.move(seconds, ...guest.home);
+    });
   },
 };

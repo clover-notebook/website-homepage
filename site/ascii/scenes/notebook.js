@@ -2,6 +2,8 @@ import { green, plain } from "../grid.js";
 import { createForm, createSet, pose } from "../forms.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import { createHand, createRings, playable, shineOn } from "../play.js";
+import { spring } from "../touch.js";
 
 // What is written on the left pages. Each has its drawing on the right.
 const pages = [
@@ -94,17 +96,24 @@ export const notebook = {
       );
     }
     const points = book.done();
-    return (time) => {
-      const turn = Math.floor(time / spread);
-      const own = time - turn * spread;
+    const hand = createHand(grid);
+    const rings = createRings(grid, { trail: false });
+    const lean = { at: 0, speed: 0 };
+    const tip = { at: 0, speed: 0 };
+    // A tap turns the page at once.
+    let skipped = 0;
+    const draw = (time) => {
+      const read = time + skipped;
+      const turn = Math.floor(read / spread);
+      const own = read - turn * spread;
       const page = pages[turn % 3];
-      const pitch = 0.95 + 0.04 * Math.sin(time * 0.5);
+      const pitch = 0.95 + 0.04 * Math.sin(time * 0.5) + tip.at;
       set.look({
         x: middle,
         y: height * 0.52,
         size: size * unfold(time / 0.9),
         pitch,
-        roll: 0.012 * Math.sin(time * 0.6),
+        roll: 0.012 * Math.sin(time * 0.6) + lean.at,
         time,
       });
       set.draw(points, undefined, { shine: 0.25 });
@@ -219,6 +228,17 @@ export const notebook = {
           .done();
         set.draw(sheet, pose({}), { shine: 0.2 });
       }
+      shineOn(grid, hand, rings, { strong: 0.3 });
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+      const aside = (hand.on * (hand.x - middle)) / whole.columns;
+      spring(lean, aside * 0.16, seconds, 30, 0.5);
+      spring(tip, hand.on * (hand.y / height - 0.5) * 0.3, seconds, 30, 0.5);
+      const own = (time + skipped) % spread;
+      if (taps.length && time > 0.8 && own < spread - 0.95)
+        skipped += spread - 0.95 - own;
+    });
   },
 };

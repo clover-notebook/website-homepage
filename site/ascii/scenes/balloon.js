@@ -2,6 +2,7 @@ import { green, plain } from "../grid.js";
 import { createForm, createSet } from "../forms.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth, unfold } from "../math.js";
+import { createAir, createHand, createVisitor, playable } from "../play.js";
 
 // A hot-air balloon with a clover on it drifts between the clouds.
 export const balloon = {
@@ -96,13 +97,19 @@ export const balloon = {
         0.12 + 0.13 * random() * (1 - Math.abs(k - 2.5) / 4),
       ]),
     }));
-    return (time) => {
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { part: 0.75, stiff: 5, damped: 0.7 });
+    const air = createAir(grid, { stiff: 3, damped: 0.9, most: 16 });
+    let home = [columns / 2, height * 0.53];
+    const draw = (time) => {
       const shown = smooth(0, 1.4, time);
       const cloud = ({ x, y, wide, speed, puffs, front }) => {
         const span = columns + size * 2;
-        const cx =
+        const free =
           ((((x - time * speed * (front ? 2 : 1)) % 1) + 1) % 1) * span - size;
-        const cy = y * height + (front ? height * 0.08 : 0);
+        const level = y * height + (front ? height * 0.08 : 0);
+        const [dx, dy] = air.at(free, level);
+        const [cx, cy] = [free + dx, level + dy];
         const unit = size * wide;
         for (
           let row = Math.floor((cy - unit * 0.4) / aspect);
@@ -164,19 +171,29 @@ export const balloon = {
         );
       }
       const drift = Math.sin(time * 0.5);
+      // It needs its flame to rise to the hand.
       const flame =
-        clamp(Math.sin(time * 0.9) * 3 - 1.2) *
+        clamp(
+          Math.sin(time * 0.9) * 3 -
+            1.2 +
+            Math.max(0, (-visitor.vy / size) * 3),
+        ) *
         (0.75 + 0.25 * Math.sin(time * 31));
-      set.look({
-        x: columns / 2 + drift * size * 0.13,
-        y:
-          height * 0.53 +
+      home = [
+        columns / 2 + drift * size * 0.13,
+        height * 0.53 +
           (Math.sin(time * 0.75) * 0.05 + 0.5 * (1 - smooth(0, 2, time))) *
             size,
+      ];
+      set.look({
+        x: home[0] + visitor.x,
+        y: home[1] + visitor.y,
         size: size * unfold(time / 1.1),
         pitch: 0.05,
         yaw: 0.45 * Math.sin(time * 0.38),
-        roll: 0.045 * Math.cos(time * 0.5),
+        roll:
+          0.045 * Math.cos(time * 0.5) +
+          clamp((-visitor.vx / size) * 0.18, -0.35, 0.35),
         time,
       });
       set.draw(envelope, undefined, { glow: 0.1 * flame });
@@ -203,5 +220,15 @@ export const balloon = {
           );
       clouds.filter(({ front }) => front).forEach(cloud);
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, ...home);
+      air.move(seconds, taps);
+      for (const [x, y] of taps)
+        visitor.push(
+          Math.sign(home[0] + visitor.x - x) * size * 0.7,
+          Math.sign(home[1] + visitor.y - y) * size * 0.7,
+        );
+    });
   },
 };

@@ -1,6 +1,7 @@
 import { plain } from "../grid.js";
 import { createForm, createSet, drawLeaf, join, pose } from "../forms.js";
 import { band, clamp, smooth, unfold } from "../math.js";
+import { createHand, createVisitor, playable } from "../play.js";
 
 /** One wing from the body outward. `long` is how far, `wide` how broad. */
 function wing(spacing, long, wide) {
@@ -76,7 +77,13 @@ export const dragonfly = {
     const loop = 11;
     const start = random() * Math.PI * 2;
     const reach = Math.min(columns * 0.5 - size * 0.95, size * 1.25);
-    return (time) => {
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { part: 0.9, stiff: 22, damped: 0.75 });
+    // How far its head is turned away from the way it would fly alone.
+    let aside = 0;
+    let home = [columns / 2, height / 2];
+    let heading = 0;
+    const draw = (time) => {
       for (const { x, y, radius, turn, hearts } of leaves)
         drawLeaf(grid, {
           x:
@@ -95,22 +102,29 @@ export const dragonfly = {
       const x = Math.sin(at) * reach;
       const y = Math.sin(at * 2) * height * 0.2;
       // The head points where it flies, and it leans into the bends.
-      const heading = Math.atan2(
+      heading = Math.atan2(
         Math.cos(at) * reach,
         -Math.cos(at * 2) * height * 0.4,
       );
       const bend = Math.sin(at);
       const near = 1 + 0.24 * Math.sin(at * 2 + 0.8);
+      home = [
+        columns / 2 + x,
+        height * 0.48 + y + Math.sin(time * 2.6) * size * 0.03,
+      ];
       set.look({
-        x: columns / 2 + x,
-        y: height * 0.48 + y + Math.sin(time * 2.6) * size * 0.03,
+        x: home[0] + visitor.x,
+        y: home[1] + visitor.y,
         size: size * near * unfold(time / 0.9),
         // The side it is seen from changes all the time.
         pitch: -0.15 + 0.75 * Math.sin(time * 0.85 + 0.6),
         yaw: 0.7 * Math.sin(time * 0.62),
         time,
       });
-      const own = join(pose({ roll: heading }), pose({ yaw: 0.55 * bend }));
+      const own = join(
+        pose({ roll: heading + aside }),
+        pose({ yaw: 0.55 * bend }),
+      );
       set.draw(body, own);
       set.draw(
         tail,
@@ -146,5 +160,25 @@ export const dragonfly = {
           );
         }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, ...home);
+      for (const [x, y] of taps) {
+        const away = Math.atan2(
+          home[1] + visitor.y - y,
+          home[0] + visitor.x - x,
+        );
+        visitor.push(Math.cos(away) * size * 7, Math.sin(away) * size * 7);
+      }
+      // It looks where it flies to.
+      const flies = Math.hypot(visitor.vx, visitor.vy) > size * 0.5;
+      const wish = flies
+        ? Math.atan2(visitor.vx, -visitor.vy) - heading
+        : hand.on > 0.5
+          ? aside
+          : 0;
+      const turn = Math.atan2(Math.sin(wish - aside), Math.cos(wish - aside));
+      aside += turn * (1 - Math.exp(-seconds * (flies ? 9 : 2)));
+    });
   },
 };

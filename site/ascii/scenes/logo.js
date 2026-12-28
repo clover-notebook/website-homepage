@@ -2,6 +2,7 @@ import { green, plain } from "../grid.js";
 import { clamp, smooth, unfold } from "../math.js";
 import { letterC, smallHeart } from "../shapes.js";
 import { drawSolid, extrude, rasterize } from "../solid.js";
+import { createSpin, playable } from "../play.js";
 
 // The logo of Clover as a solid object. Its hearts arrive after the C.
 export const logo = {
@@ -37,15 +38,17 @@ export const logo = {
     );
     const depths = new Float32Array(columns * rows);
     const direction = random() < 0.5 ? 1 : -1;
-    return (time) => {
+    const turner = createSpin(grid, { faces: true, push: 11 });
+    const draw = (time) => {
       depths.fill(-Infinity);
       const view = {
         x: columns / 2,
         y: height * 0.48,
         spin:
           direction *
-          (Math.sin(time * 0.75) * 0.5 + 5 * (1 - smooth(0, 1.6, time))),
-        tilt: Math.sin(time * 0.6) * 0.2,
+            (Math.sin(time * 0.75) * 0.5 + 5 * (1 - smooth(0, 1.6, time))) +
+          turner.yaw,
+        tilt: Math.sin(time * 0.6) * 0.2 - turner.pitch,
         time,
       };
       drawSolid(grid, depths, c, { ...view, size: size * unfold(time / 1.2) });
@@ -58,5 +61,8 @@ export const logo = {
           });
       });
     };
+    return playable(grid, draw, (seconds, taps) => {
+      turner.move(seconds, taps);
+    });
   },
 };

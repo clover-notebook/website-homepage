@@ -1,6 +1,7 @@
 import { green, plain } from "../grid.js";
 import { createForm, createSet, drawLeaf, join, pose } from "../forms.js";
 import { clamp, smooth, unfold } from "../math.js";
+import { createHand, createPulse, createVisitor, playable } from "../play.js";
 
 const dots = [
   [0.27, 0.13],
@@ -92,9 +93,16 @@ export const ladybug = {
       )
       .done();
     const turn = random() * 6;
-    return (time) => {
-      const flies = smooth(6.9, 9.6, time);
-      const opens = smooth(6, 6.9, time);
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { part: 0.75, stiff: 7, damped: 0.9 });
+    // A tap makes it fly for a while, and its walk waits until it is back.
+    const hop = createPulse(1.6, 2.4, 1.6);
+    let waited = 0;
+    const home = [columns / 2, height / 2];
+    const draw = (time) => {
+      const own = time - waited;
+      const flies = Math.max(smooth(6.9, 9.6, own), smooth(0.3, 1, hop.at));
+      const opens = Math.max(smooth(6, 6.9, own), smooth(0, 0.3, hop.at));
       drawLeaf(grid, {
         x: columns / 2,
         y: height * 0.5,
@@ -103,16 +111,18 @@ export const ladybug = {
         hearts: 4,
         light: 0.42,
       });
-      const walked = Math.min(time, 6);
+      const walked = Math.min(own, 6);
       const heading = -0.9 + walked * 0.34 + Math.sin(walked * 0.9) * 0.2;
-      const stride = Math.min(1, 6.2 - Math.min(6.2, time));
+      const stride = Math.min(1, 6.2 - Math.min(6.2, own)) * (1 - opens);
       const angle = -2.4 + walked * 0.42;
-      const x =
+      home[0] =
         columns / 2 +
         Math.cos(angle) * size * 0.34 +
         flies * size * 0.3 * Math.sin(time * 1.4);
-      const y =
+      home[1] =
         height * 0.52 + Math.sin(angle) * size * 0.3 - flies * height * 0.28;
+      const x = home[0] + visitor.x;
+      const y = home[1] + visitor.y;
       set.look({
         x,
         y,
@@ -193,5 +203,12 @@ export const ladybug = {
           );
         }
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      visitor.move(seconds, ...home);
+      hop.move(seconds);
+      if (taps.length && time - waited < 6) hop.start();
+      if (hop.at) waited += seconds;
+    });
   },
 };

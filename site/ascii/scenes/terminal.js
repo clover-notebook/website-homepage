@@ -1,6 +1,13 @@
 import { green, plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, unfold } from "../math.js";
+import {
+  createHand,
+  createRings,
+  createSpin,
+  playable,
+  shineOn,
+} from "../play.js";
 
 const code = (character) => character.charCodeAt(0);
 // The program that is typed first. It really prints what the terminal shows.
@@ -47,7 +54,10 @@ export const terminal = {
     const tall = Math.min(whole.rows - 2, Math.round((wide * 0.72) / aspect));
     const left = whole.left + Math.floor((whole.columns - wide) / 2);
     const top = whole.top + Math.floor((whole.rows - tall) / 2);
-    return (time) => {
+    const hand = createHand(grid);
+    const rings = createRings(grid, { wide: 0.07 });
+    const turner = createSpin(grid);
+    const draw = (time) => {
       const opened = unfold(time / 0.5);
       const middle = top + tall / 2;
       for (let y = 0; y < tall; y++)
@@ -120,7 +130,7 @@ export const terminal = {
       if (time > grows && radius > 1) {
         const cx = wide / 2;
         const cy = (from + room / 2) * aspect;
-        const turn = Math.PI / 4 + (time - grows) * 0.5;
+        const turn = Math.PI / 4 + (time - grows) * 0.5 + turner.yaw;
         const [c, s] = [Math.cos(turn) / radius, Math.sin(turn) / radius];
         for (let y = from; y < tall - 1; y++)
           for (let x = 1; x < wide - 1; x++) {
@@ -137,6 +147,12 @@ export const terminal = {
       }
       if (time % 1 < 0.55)
         grid.put(left + last[0], top + last[1], 0.9, 64, plain);
+      shineOn(grid, hand, rings, { reach: 0.16 });
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+      turner.move(seconds, taps);
+    });
   },
 };
