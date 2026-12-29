@@ -79,6 +79,17 @@ export default {
     versions: "版本与详情",
   },
 
+  editors: {
+    title: `在你常用的编辑器中也能用 <span class="tag">即将推出</span>`,
+    text: "同样的 C 和 C++ 笔记本，以免费扩展的形式进入你正在使用的编辑器。它们与编辑器的外观融为一体，同一个 <code>.ccnb</code> 文件可以在所有这些编辑器和 Clover Notebook 中打开。目前还没有发布日期。",
+    vscode: "用起来和 VS Code 中的其他笔记本一样。可以使用你自己的 GCC 或 Clang，没有编译器时也可以使用内置的编译器。",
+    vscodeImage: "VS Code 中的 C 笔记本，有两个代码单元格，下方是一条波形图。",
+    clion: "使用你在 CLion 中配置的工具链运行单元格，并在你输入时显示建议和错误。",
+    clionImage: "CLion 中的 C 笔记本，有两个代码单元格，下方是一条波形图。",
+    codeblocks: "在标签页中打开笔记本，使用你熟悉的编译器和按钮。支持 Windows 和 Linux。",
+    codeblocksImage: "Code::Blocks 中的 C 笔记本，有多个代码单元格，下方是一张有四条曲线的图表。",
+  },
+
   news: {
     title: "新功能",
     all: "所有新功能",

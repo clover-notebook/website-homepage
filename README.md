@@ -86,6 +86,8 @@ node --test
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
+**The editors on the home page:** the extensions for VS Code, CLion and Code::Blocks are shown as upcoming, without links. Once people can install one, change the texts under `editors` in every language and add its link. The pictures are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
+
 **Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 
 `grid.js`, `leaf.js`, `math.js` and the scenes `vines`, `clover3d`, `falling` and `meadow` come from the loading screen of website-ide.
