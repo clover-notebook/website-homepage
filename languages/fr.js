@@ -16,6 +16,9 @@ export default {
     story: "À propos du projet · Clover Notebook",
     storyDescription:
       "Pourquoi un enseignant en programmation C a créé Clover Notebook pour réunir ses outils de développement et ses exercices au même endroit.",
+    support: "Soutenir Clover Notebook",
+    supportDescription:
+      "Ce que coûte Clover Notebook, et comment un don, un sponsor ou une étoile aide à le garder gratuit.",
     academy: "Clover Academy · Apprendre le C avec Clover Notebook",
     academyDescription:
       "Bientôt, la Clover Academy : un cours de C gratuit avec des explications, des exercices et une vidéo dans chaque chapitre, et des certifications sur plusieurs niveaux.",
@@ -35,6 +38,7 @@ export default {
     libraries: "Bibliothèques",
     docs: "Documentation",
     project: "Le projet",
+    support: "Soutenir",
     language: "Langue",
     start: "Coder",
   },
@@ -47,8 +51,7 @@ export default {
 
   hero: {
     title: 'Le C/C++, <span class="word">réinventé</span>',
-    text:
-      "Clover Notebook est un IDE C/C++ gratuit et open source, pour votre navigateur et votre ordinateur. Il réunit un éditeur, le compilateur Clang, un terminal, des notebooks et plus de 20 bibliothèques. Utilisez-le en ligne sans rien installer, ou téléchargez l’application pour Windows, macOS et Linux.",
+    text: "Clover Notebook est un IDE C/C++ gratuit et open source, pour votre navigateur et votre ordinateur. Il réunit un éditeur, le compilateur Clang, un terminal, des notebooks et plus de 20 bibliothèques. Utilisez-le en ligne sans rien installer, ou téléchargez l’application pour Windows, macOS et Linux.",
     download: "Télécharger",
     speed: "Vitesse des animations",
     slowest: "Animations très lentes",
@@ -94,16 +97,24 @@ export default {
     for: "Clover Notebook pour {{editor.name}}",
     others: "Également à venir",
     noDate: "La date de sortie n’est pas encore fixée.",
-    vscode: "Fonctionne comme n’importe quel notebook de VS Code. Utilisez votre GCC ou votre Clang, ou le compilateur intégré si vous n’en avez pas.",
-    vscodeImage: "Un notebook C dans VS Code, avec deux cellules de code et le graphique d’une onde en dessous.",
-    clion: "Exécute vos cellules avec les chaînes d’outils configurées dans CLion, et affiche les suggestions et les erreurs pendant que vous tapez.",
-    clionImage: "Un notebook C dans CLion, avec deux cellules de code et le graphique d’une onde en dessous.",
-    codeblocks: "Ouvre les notebooks dans un onglet, avec le compilateur et les boutons que vous connaissez. Pour Windows et Linux.",
-    codeblocksImage: "Un notebook C dans Code::Blocks, avec des cellules de code et un graphique de quatre courbes en dessous.",
+    vscode:
+      "Fonctionne comme n’importe quel notebook de VS Code. Utilisez votre GCC ou votre Clang, ou le compilateur intégré si vous n’en avez pas.",
+    vscodeImage:
+      "Un notebook C dans VS Code, avec deux cellules de code et le graphique d’une onde en dessous.",
+    clion:
+      "Exécute vos cellules avec les chaînes d’outils configurées dans CLion, et affiche les suggestions et les erreurs pendant que vous tapez.",
+    clionImage:
+      "Un notebook C dans CLion, avec deux cellules de code et le graphique d’une onde en dessous.",
+    codeblocks:
+      "Ouvre les notebooks dans un onglet, avec le compilateur et les boutons que vous connaissez. Pour Windows et Linux.",
+    codeblocksImage:
+      "Un notebook C dans Code::Blocks, avec des cellules de code et un graphique de quatre courbes en dessous.",
     typing: "De l’aide pendant la saisie",
-    typingText: "Suggestions, paramètres et erreurs, directement dans la cellule.",
+    typingText:
+      "Suggestions, paramètres et erreurs, directement dans la cellule.",
     files: "Les fichiers de votre projet",
-    filesText: "Les cellules incluent ses en-têtes et lisent ses fichiers de données.",
+    filesText:
+      "Les cellules incluent ses en-têtes et lisent ses fichiers de données.",
     charts: "Graphiques, images et son",
     chartsText: "Tout ce que montre votre programme apparaît sous sa cellule.",
     stays: "Les variables restent",
@@ -269,8 +280,7 @@ export default {
     planned: "Ce qui est prévu",
     course:
       "<strong>Le cours principal :</strong> il sera gratuit, avec des explications, des exercices et une vidéo dans chaque chapitre.",
-    path:
-      "<strong>Votre propre parcours :</strong> les chapitres seront reliés comme l’arbre de compétences d’un jeu vidéo. Terminez-en un pour ouvrir ceux qui s’appuient sur lui.",
+    path: "<strong>Votre propre parcours :</strong> les chapitres seront reliés comme l’arbre de compétences d’un jeu vidéo. Terminez-en un pour ouvrir ceux qui s’appuient sur lui.",
     certification:
       "<strong>Certifications :</strong> vous pourrez aussi obtenir des certifications, sur plusieurs niveaux. Il faudra payer pour débloquer chacune d’elles.",
   },
@@ -279,8 +289,7 @@ export default {
   schools: {
     link: "Pour les écoles : nous contacter",
     title: "Pour les écoles",
-    text:
-      "Clover Academy n’est pas encore ouverte, mais les écoles peuvent déjà écrire à l’équipe de Clover Notebook. Dites-nous ce que vous aimeriez pour vos élèves, et nous vous répondrons par e-mail.",
+    text: "Clover Academy n’est pas encore ouverte, mais les écoles peuvent déjà écrire à l’équipe de Clover Notebook. Dites-nous ce que vous aimeriez pour vos élèves, et nous vous répondrons par e-mail.",
     school: "Votre école",
     name: "Nom de l’école",
     nameHint:
@@ -307,13 +316,13 @@ export default {
     when: "Commencer quand ?",
     whenHint: "Par exemple : septembre 2027",
     message: "Message",
-    messageHint: "De préférence en anglais, mais les autres langues conviennent aussi.",
+    messageHint:
+      "De préférence en anglais, mais les autres langues conviennent aussi.",
     privacy:
       "Rien ne quitte cette page tant que vous n’envoyez pas l’e-mail vous-même. Ce que vous écrivez sert uniquement à vous répondre.",
     prepare: "Préparer l’e-mail",
     ready: "Votre e-mail est prêt",
-    send:
-      "Envoyez-le depuis l’adresse que vous avez indiquée, pour que la réponse vous parvienne.",
+    send: "Envoyez-le depuis l’adresse que vous avez indiquée, pour que la réponse vous parvienne.",
     open: "L’ouvrir dans ma messagerie",
     copy: "Copier le texte",
   },
@@ -339,6 +348,58 @@ export default {
     try: "Essayer",
     tryTitle: "Ouvrir ce programme dans Clover Notebook",
     read: "Lire la documentation",
+  },
+
+  support: {
+    page: "Soutenir le projet",
+    title: "Gratuit pour vous, mais pas à créer",
+    text: "Clover Notebook est gratuit et open source. Le faire vivre demande quand même de l’argent, et beaucoup de temps. Voici où tout cela passe, et comment vous pouvez aider.",
+    help: "Voir comment aider",
+    costs: "Ce qu’il y a dans la bouteille",
+    costsText:
+      "Clover Notebook demande environ {{price.total}} par an, lait compris. Sans le lait, c’est {{price.project}}. Touchez une couche pour voir ce que c’est.",
+    scale:
+      "Chaque couche est à l’échelle. Tous les montants sont pour un an, et approximatifs. Les frais d’Apple sont prévus, donc pas dans le total.",
+    milk: "Le lait",
+    milkText:
+      "Certains développeurs carburent au café. Moi, je suis accro au lait, et il coûte presque autant que toute l’IA. Pas de lait, pas de code.",
+    domain: "Domaine et e-mail",
+    domainText:
+      "clover-notebook.net doit être renouvelé chaque année. C’est là qu’on trouve le site et l’IDE en ligne, et là qu’arrivent vos e-mails.",
+    apple: "Le programme développeur d’Apple",
+    applePrice: "99 $ US, prévu",
+    appleText:
+      "Apple l’exige pour qu’une application s’ouvre sur un Mac sans avertissement. Nous n’y sommes pas encore inscrits, et votre soutien nous aiderait à y arriver.",
+    ai: "Les abonnements d’IA",
+    aiText:
+      "Claude en représente environ {{price.claude}} et ChatGPT environ {{price.chatgpt}}. C’est grâce à eux qu’une seule personne peut créer un IDE entier.",
+    time: "Le temps",
+    timePrice: "inestimable",
+    timeText:
+      "Il n’est pas dans la bouteille. Il est la bouteille : écrire, tester, corriger, puis recommencer.",
+    ways: "Trois façons d’aider",
+    donateFrame: "don",
+    donate: "Faire un don",
+    soon: "Bientôt",
+    donateText:
+      "Une petite somme, une fois ou chaque mois. Nous préparons GitHub Sponsors pour cela, et le bouton sera juste ici.",
+    sponsorFrame: "sponsor",
+    sponsor: "Devenir sponsor",
+    sponsorText:
+      "Pour les entreprises, les écoles et tous ceux qui veulent être vus. Votre nom obtient une place sur cette page, dessiné en ASCII.",
+    sponsorButton: "Voir votre nom",
+    freeFrame: "gratuit",
+    free: "Aider gratuitement",
+    freeText:
+      "Donnez-nous une étoile sur GitHub, signalez un bug ou parlez-en autour de vous. Ça ne coûte rien et ça aide beaucoup.",
+    cloudflare: "Cloudflare",
+    cloudflareText:
+      "Il fait tourner le petit serveur de la connexion, et celui des comptes.",
+    gift: "Que paierait un don ?",
+    more: "Avec votre soutien, Clover Notebook peut s’améliorer, encore et encore, et payer plus de services gratuits pour tout le monde. Le rêve : être au niveau des plus grandes entreprises, pour que chacun puisse en profiter.",
+    optional: "C’est totalement facultatif.",
+    optionalText:
+      "Personne n’est obligé de donner. Faites-le si vous avez envie de soutenir un projet open source. Et surtout, ne donnez jamais si vous n’en avez pas les moyens, ou si cela vous mettait en difficulté.",
   },
 
   sponsor: {
@@ -475,14 +536,20 @@ export default {
     copied: "Copié",
     seeMore: "En savoir plus",
     selected: "Sélectionné, il reste à copier",
+    milk: {
+      sip: "Boire une gorgée",
+      pour: "Ouvrir une nouvelle bouteille",
+      full: "Du lait frais ! Au travail.",
+      less: "Mmh. Où en étions-nous ? Ah oui, les pointeurs.",
+      empty: "Vide. C’est maintenant une urgence.",
+    },
     schools: {
       missing: "À compléter : {field}",
       wrongEmail: "Cette adresse e-mail n’est pas complète.",
       wrongNumber: "Écrivez un nombre entier d’élèves, à partir de 1.",
       ifNothing:
         "Si aucun e-mail ne s’est ouvert, copiez le texte et envoyez-le à",
-      long:
-        "Votre texte est long : copiez-le ici et collez-le dans l’e-mail. L’adresse est",
+      long: "Votre texte est long : copiez-le ici et collez-le dans l’e-mail. L’adresse est",
       longCopied:
         "Votre texte est long, il a donc été copié. Collez-le dans l’e-mail. L’adresse est",
       sendTo: "Envoyez-le à",

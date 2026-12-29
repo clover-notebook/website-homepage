@@ -14,6 +14,9 @@ export default {
     story: "关于项目 · Clover Notebook",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+    support: "支持 Clover Notebook",
+    supportDescription:
+      "制作 Clover Notebook 需要哪些花费，以及一笔捐款、一份赞助或一颗星如何帮助它保持免费。",
     academy: "Clover Academy · 用 Clover Notebook 学习 C 语言",
     academyDescription:
       "即将推出的 Clover Academy：免费的 C 语言课程，每一章都有讲解、练习和视频，还有多个级别的认证。",
@@ -33,6 +36,7 @@ export default {
     libraries: "库",
     docs: "文档",
     project: "项目",
+    support: "支持",
     language: "语言",
     start: "开始编程",
   },
@@ -45,8 +49,7 @@ export default {
 
   hero: {
     title: '<span class="word">重新定义</span> C/C++',
-    text:
-      "Clover Notebook 是一款免费开源的 C/C++ IDE，可在浏览器中使用，也可安装到电脑上。它内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。在线使用无需安装，也可以下载适用于 Windows、macOS 和 Linux 的应用。",
+    text: "Clover Notebook 是一款免费开源的 C/C++ IDE，可在浏览器中使用，也可安装到电脑上。它内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。在线使用无需安装，也可以下载适用于 Windows、macOS 和 Linux 的应用。",
     download: "下载",
     speed: "动画速度",
     slowest: "最慢的动画",
@@ -62,7 +65,8 @@ export default {
     offline: "在线离线都能用",
     offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
     where: "用浏览器，或用应用",
-    whereText: "打开网站，或下载适用于 Windows、macOS 和 Linux 的全新桌面应用。",
+    whereText:
+      "打开网站，或下载适用于 Windows、macOS 和 Linux 的全新桌面应用。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
@@ -71,7 +75,8 @@ export default {
     frameDesktop: "桌面",
     frameWebsite: "网站",
     desktop: `桌面应用 <span class="tag now">预览版</span>`,
-    desktopText: "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
+    desktopText:
+      "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
     stars: "星标：",
     more: "了解更多",
     website: `网站 <span class="tag now">现已可用</span>`,
@@ -87,12 +92,16 @@ export default {
     for: "适用于 {{editor.name}} 的 Clover Notebook",
     others: "同样即将推出",
     noDate: "目前还没有发布日期。",
-    vscode: "用起来和 VS Code 中的其他笔记本一样。可以使用你自己的 GCC 或 Clang，没有编译器时也可以使用内置的编译器。",
+    vscode:
+      "用起来和 VS Code 中的其他笔记本一样。可以使用你自己的 GCC 或 Clang，没有编译器时也可以使用内置的编译器。",
     vscodeImage: "VS Code 中的 C 笔记本，有两个代码单元格，下方是一条波形图。",
-    clion: "使用你在 CLion 中配置的工具链运行单元格，并在你输入时显示建议和错误。",
+    clion:
+      "使用你在 CLion 中配置的工具链运行单元格，并在你输入时显示建议和错误。",
     clionImage: "CLion 中的 C 笔记本，有两个代码单元格，下方是一条波形图。",
-    codeblocks: "在标签页中打开笔记本，使用你熟悉的编译器和按钮。支持 Windows 和 Linux。",
-    codeblocksImage: "Code::Blocks 中的 C 笔记本，有多个代码单元格，下方是一张有四条曲线的图表。",
+    codeblocks:
+      "在标签页中打开笔记本，使用你熟悉的编译器和按钮。支持 Windows 和 Linux。",
+    codeblocksImage:
+      "Code::Blocks 中的 C 笔记本，有多个代码单元格，下方是一张有四条曲线的图表。",
     typing: "输入时的帮助",
     typingText: "建议、参数和错误直接显示在单元格中。",
     files: "你的项目文件",
@@ -244,10 +253,8 @@ export default {
     title: `Clover Academy <span class="tag">即将推出</span>`,
     text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
     planned: "计划内容",
-    course:
-      "<strong>主课程：</strong>免费，每一章都有讲解、练习和视频。",
-    path:
-      "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
+    course: "<strong>主课程：</strong>免费，每一章都有讲解、练习和视频。",
+    path: "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
     certification:
       "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
   },
@@ -256,8 +263,7 @@ export default {
   schools: {
     link: "学校请看：联系我们",
     title: "致学校",
-    text:
-      "Clover Academy 尚未开放，但学校现在就可以写信给 Clover Notebook 团队。告诉我们你希望为学生准备什么，我们会通过电子邮件回复。",
+    text: "Clover Academy 尚未开放，但学校现在就可以写信给 Clover Notebook 团队。告诉我们你希望为学生准备什么，我们会通过电子邮件回复。",
     school: "你的学校",
     name: "学校名称",
     nameHint: "如果列表中出现，请直接选择；否则输入名称即可。",
@@ -313,6 +319,56 @@ export default {
     read: "阅读文档",
   },
 
+  support: {
+    page: "支持这个项目",
+    title: "对你免费，制作却并不免费",
+    text: "Clover Notebook 免费且开源。但维持它仍然需要钱，还有大量时间。来看看这些都花在哪里，以及你可以怎样帮忙。",
+    help: "看看如何帮忙",
+    costs: "瓶子里有什么",
+    costsText:
+      "算上牛奶，Clover Notebook 每年大约需要 {{price.total}}。不算牛奶，则是 {{price.project}}。点一下某一层，看看它是什么。",
+    scale:
+      "每一层都按比例绘制。所有金额都是一年的大致数字。Apple 的费用还在计划中，所以没有算进总数。",
+    milk: "牛奶",
+    milkText:
+      "有些开发者靠咖啡运行，而我对牛奶上瘾，它的花费几乎和所有 AI 一样多。没有牛奶，就没有代码。",
+    domain: "域名和邮箱",
+    domainText:
+      "clover-notebook.net 每年都要续费。大家在那里找到网站和在线 IDE，你的邮件也会送到那里。",
+    apple: "Apple 开发者计划",
+    applePrice: "99 美元，计划中",
+    appleText:
+      "应用要在 Mac 上打开而不出现警告，Apple 就要求加入这个计划。我们还没有加入，你的支持能帮我们实现。",
+    ai: "AI 订阅",
+    aiText:
+      "其中 Claude 大约 {{price.claude}}，ChatGPT 大约 {{price.chatgpt}}。正是它们让一个人也能做出完整的 IDE。",
+    time: "时间",
+    timePrice: "无价",
+    timeText: "它不在瓶子里，它就是瓶子本身：编写、测试、修复，然后从头再来。",
+    ways: "三种帮忙的方式",
+    donateFrame: "捐款",
+    donate: "捐一笔款",
+    soon: "即将推出",
+    donateText:
+      "一点小钱，一次或每月都可以。我们正在为此准备 GitHub Sponsors，按钮就会出现在这里。",
+    sponsorFrame: "赞助",
+    sponsor: "成为赞助者",
+    sponsorText:
+      "适合公司、学校和任何想被看到的人。你的名字会以 ASCII 艺术的形式出现在这个页面上。",
+    sponsorButton: "看看你的名字",
+    freeFrame: "免费",
+    free: "免费帮忙",
+    freeText:
+      "在 GitHub 上给我们一颗星、报告一个错误，或者告诉朋友。不花一分钱，却很有帮助。",
+    cloudflare: "Cloudflare",
+    cloudflareText: "它运行着用于登录的小服务器，以及用于账户的服务器。",
+    gift: "一笔捐款能支付什么？",
+    more: "有了你的支持，Clover Notebook 可以一次又一次地变得更好，并为所有人支付更多免费服务。我们的梦想是与最大的公司并驾齐驱，而且人人都能使用。",
+    optional: "这完全是自愿的。",
+    optionalText:
+      "没有人必须捐款。如果你想支持一个开源项目，那就捐。但如果你负担不起，或者这会让你陷入困境，请千万不要捐。",
+  },
+
   sponsor: {
     frame: "赞助者 #1",
     custom: "你的展示位可以为你的品牌定制：用 ASCII 艺术展现你是谁、在做什么。",
@@ -360,13 +416,19 @@ export default {
       "<strong>Windows</strong> 会显示警告，因为应用尚未签名。请选择<b>更多信息</b>，再选择<b>仍要运行</b>。如果开启了智能应用控制（Smart App Control），它会阻止安装。",
     startMac:
       "<strong>macOS</strong> 也会显示警告。请选择<b>系统设置 &gt; 隐私与安全性 &gt; 仍要打开</b>。",
-    startLinux: "<strong>Linux：</strong>.deb 和 .rpm 软件包还会安装系统的编译器和调试器。",
+    startLinux:
+      "<strong>Linux：</strong>.deb 和 .rpm 软件包还会安装系统的编译器和调试器。",
     inApp: "应用的内容",
-    appCode: "<strong>支持 C 和 C++ 的所有版本</strong>，从 C90 到 C23，从 C++98 到 C++26。",
-    appProjects: "<strong>你的项目：</strong>支持 CMake、Make 和 Meson，没有构建文件也可以。",
-    appDebugger: "<strong>完整的调试器</strong>，还能画出程序的内存，并提供测试、覆盖率和性能分析。",
-    appLibraries: "<strong>一键添加库：</strong>raylib、SQLite、Dear ImGui 等。",
-    appFiles: "<strong>与网站相同的笔记本</strong>。可以通过私有 GitHub 仓库让两边保持同步。",
+    appCode:
+      "<strong>支持 C 和 C++ 的所有版本</strong>，从 C90 到 C23，从 C++98 到 C++26。",
+    appProjects:
+      "<strong>你的项目：</strong>支持 CMake、Make 和 Meson，没有构建文件也可以。",
+    appDebugger:
+      "<strong>完整的调试器</strong>，还能画出程序的内存，并提供测试、覆盖率和性能分析。",
+    appLibraries:
+      "<strong>一键添加库：</strong>raylib、SQLite、Dear ImGui 等。",
+    appFiles:
+      "<strong>与网站相同的笔记本</strong>。可以通过私有 GitHub 仓库让两边保持同步。",
     appUpdates: "<strong>更新：</strong>有新版本时应用会提醒你，由你自己安装。",
     online: "完整的 IDE，就在你的浏览器中",
     latest: "最新版，在线",
@@ -413,7 +475,8 @@ export default {
     developerText:
       "到目前为止只有我一个人。Claude 和 ChatGPT 是让一个人也能做出完整 IDE 的工具，而我用它来完成自己的 C 语言挑战。",
     next: "接下来",
-    nextText: "用 Rust 编写的桌面应用已有第一个预览版。后续版本会逐步增加更多功能。",
+    nextText:
+      "用 Rust 编写的桌面应用已有第一个预览版。后续版本会逐步增加更多功能。",
     desktop: "关于桌面应用",
   },
 
@@ -437,6 +500,13 @@ export default {
     copied: "已复制",
     seeMore: "查看详情",
     selected: "已选中，请复制",
+    milk: {
+      sip: "喝一口",
+      pour: "开一瓶新的",
+      full: "新鲜牛奶！继续干活。",
+      less: "嗯。刚才说到哪儿了？哦对，指针。",
+      empty: "空了。现在是紧急情况。",
+    },
     schools: {
       missing: "请填写：{field}",
       wrongEmail: "电子邮箱地址不完整。",

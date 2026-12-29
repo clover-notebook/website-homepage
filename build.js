@@ -15,6 +15,7 @@ import {
   summaryOf,
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
+import { amounts, formatPrice, prices } from "./site/prices.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
 // in every language. English is at the root, and the others have a folder each,
@@ -52,6 +53,10 @@ const pages = {
   "story.html": {
     texts: { title: "story", description: "storyDescription" },
     script: "contact.js",
+  },
+  "support.html": {
+    texts: { title: "support", description: "supportDescription" },
+    script: "costs.js",
   },
   "academy/index.html": {
     file: "academy.html",
@@ -273,17 +278,31 @@ function render(language, page) {
     main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),
-    // The sponsor area was on the home page first, and links still lead there.
+    // The sponsor area was on the home page first and then on the one about the
+    // project, and links still lead there.
     redirect: redirect(
       language,
       page,
       root,
-      home
-        ? 'if (location.hash === "#sponsor") location.replace("story.html#sponsor");'
+      home || page === "story.html"
+        ? 'if (location.hash === "#sponsor") location.replace("support.html#sponsor");'
         : "",
     ),
     alternates: alternates(page),
     siteName: siteName(language, page),
+    price: Object.fromEntries(
+      Object.entries(amounts).map(([name, amount]) => [
+        name,
+        formatPrice(texts.locale, amount),
+      ]),
+    ),
+    // How long the bar of each cost is, beside the longest one.
+    part: Object.fromEntries(
+      Object.entries(prices).map(([name, price]) => [
+        name,
+        `${Math.round((price / Math.max(...Object.values(prices))) * 100)}%`,
+      ]),
+    ),
     languageLinks: languageLinks(language, page, root),
     title,
     description,
@@ -303,6 +322,7 @@ function render(language, page) {
     // The only place to change once the academy has an address of its own.
     academyLink: `${base}academy/`,
     academyCurrent: page === "academy/index.html" ? ' aria-current="page"' : "",
+    supportCurrent: page === "support.html" ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
   return keepTogether(filled);

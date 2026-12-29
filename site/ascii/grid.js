@@ -14,6 +14,8 @@ export const gold = 2;
 export const rose = 3;
 export const sky = 4;
 export const violet = 5;
+// White that stays white: it glows in its own color and is pale on light pages.
+export const cream = 6;
 
 /** `aspect` is how much taller than wide one character is. */
 export function createGrid(columns, rows, aspect) {

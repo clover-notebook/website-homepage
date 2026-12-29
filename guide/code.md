@@ -15,7 +15,9 @@ node --test
 | ------------------------------------- | ------------------------------------------------------ |
 | `pages/index.html`, `site/main.js`    | The home page                                          |
 | `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                    | About the project: why it exists, sponsors, contact    |
+| `pages/story.html`                    | About the project: why it exists, and the contact      |
+| `pages/support.html`, `site/costs.js` | What the project costs, donations and sponsors         |
+| `site/prices.js`                      | Those costs, for the page, its bottle and calculator   |
 | `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
 | `pages/extension.html`                | The page of each extension for another editor          |
 | `pages/github-button.html`            | The GitHub button of both editions, with its stars     |
@@ -42,6 +44,7 @@ node --test
 | `site/ascii/forms.js`                 | Round shapes for scenes, lit and turned in space       |
 | `site/ascii/stage.js`                 | Plays scenes in an element, only while it is on screen |
 | `site/ascii/later.js`                 | Calculates large shapes in small steps, ahead of time  |
+| `site/ascii/bottle.js`                | The milk bottle that is filled with the costs          |
 | `site/ascii/sponsor.js`               | The sponsor's place, which shows any name              |
 | `site/ascii/led.js`                   | The wave behind the words of a button                  |
 | `site/words.js`                       | The last word of the title, edited like code           |

@@ -18,6 +18,9 @@ export default {
     story: "About the project · Clover Notebook",
     storyDescription:
       "Why a C programming teacher built Clover Notebook to bring development tools and programming exercises together in one place.",
+    support: "Support Clover Notebook",
+    supportDescription:
+      "What Clover Notebook costs to make, and how a donation, a sponsorship or a star helps to keep it free.",
     academy: "Clover Academy · Learn C with Clover Notebook",
     academyDescription:
       "The upcoming Clover Academy: a free C course with explanations, exercises and a video in every chapter, and certifications at several levels.",
@@ -37,6 +40,7 @@ export default {
     libraries: "Libraries",
     docs: "Docs",
     project: "The project",
+    support: "Support",
     language: "Language",
     start: "Start coding",
   },
@@ -49,8 +53,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinvented</span>',
-    text:
-      "Clover Notebook is a free, open-source C/C++ IDE for your browser and your computer. It includes an editor, the Clang compiler, a terminal, notebooks and more than 20 libraries. Use it online with nothing to install, or get the app for Windows, macOS and Linux.",
+    text: "Clover Notebook is a free, open-source C/C++ IDE for your browser and your computer. It includes an editor, the Clang compiler, a terminal, notebooks and more than 20 libraries. Use it online with nothing to install, or get the app for Windows, macOS and Linux.",
     download: "Download",
     speed: "Animation speed",
     slowest: "Slowest animations",
@@ -62,10 +65,10 @@ export default {
   how: {
     title: "Everything is ready",
     install: "Nothing to install",
-    installText:
-      "A 29 MB C compiler and more than 20 libraries, ready to use.",
+    installText: "A 29 MB C compiler and more than 20 libraries, ready to use.",
     offline: "Online and offline",
-    offlineText: "After your first build, you can compile and run the same project offline.",
+    offlineText:
+      "After your first build, you can compile and run the same project offline.",
     where: "In your browser or as an app",
     whereText:
       "Open the website, or download the new desktop app for Windows, macOS and Linux.",
@@ -95,12 +98,18 @@ export default {
     for: "Clover Notebook for {{editor.name}}",
     others: "Also upcoming",
     noDate: "There’s no date yet.",
-    vscode: "Works like any other notebook in VS Code. Use your own GCC or Clang, or the built-in compiler if you have none.",
-    vscodeImage: "A C notebook in VS Code, with two cells of code and a chart of a wave below them.",
-    clion: "Runs your cells with the toolchains you set up in CLion, and shows suggestions and mistakes as you type.",
-    clionImage: "A C notebook in CLion, with two cells of code and a chart of a wave below them.",
-    codeblocks: "Opens notebooks in a tab, with the compiler and buttons you know. For Windows and Linux.",
-    codeblocksImage: "A C notebook in Code::Blocks, with cells of code and a chart of four curves below them.",
+    vscode:
+      "Works like any other notebook in VS Code. Use your own GCC or Clang, or the built-in compiler if you have none.",
+    vscodeImage:
+      "A C notebook in VS Code, with two cells of code and a chart of a wave below them.",
+    clion:
+      "Runs your cells with the toolchains you set up in CLion, and shows suggestions and mistakes as you type.",
+    clionImage:
+      "A C notebook in CLion, with two cells of code and a chart of a wave below them.",
+    codeblocks:
+      "Opens notebooks in a tab, with the compiler and buttons you know. For Windows and Linux.",
+    codeblocksImage:
+      "A C notebook in Code::Blocks, with cells of code and a chart of four curves below them.",
     typing: "Help as you type",
     typingText: "Suggestions, parameters and mistakes, right in the cell.",
     files: "Your project’s files",
@@ -268,8 +277,7 @@ export default {
     planned: "What’s planned",
     course:
       "<strong>The main course:</strong> it will be free, with explanations, exercises and a video in every chapter.",
-    path:
-      "<strong>Your own path:</strong> the chapters will be linked like a skill tree in a video game. Finish one to open those that build on it.",
+    path: "<strong>Your own path:</strong> the chapters will be linked like a skill tree in a video game. Finish one to open those that build on it.",
     certification:
       "<strong>Certifications:</strong> you’ll be able to get certified too, at several levels. There will be a fee to unlock each one.",
   },
@@ -278,8 +286,7 @@ export default {
   schools: {
     link: "For schools: get in touch",
     title: "For schools",
-    text:
-      "Clover Academy isn’t open yet, but schools can already write to the Clover Notebook team. Tell us what you’d like for your students, and we’ll answer by email.",
+    text: "Clover Academy isn’t open yet, but schools can already write to the Clover Notebook team. Tell us what you’d like for your students, and we’ll answer by email.",
     school: "Your school",
     name: "Name of the school",
     nameHint: "Pick it if it shows up. If not, just type it.",
@@ -310,8 +317,7 @@ export default {
       "Nothing leaves this page until you send the email yourself. What you write is only used to answer you.",
     prepare: "Prepare the email",
     ready: "Your email is ready",
-    send:
-      "Send it from the address that you gave, so that the answer reaches you.",
+    send: "Send it from the address that you gave, so that the answer reaches you.",
     open: "Open it in my email app",
     copy: "Copy the text",
   },
@@ -337,6 +343,58 @@ export default {
     try: "Try it",
     tryTitle: "Open this program in Clover Notebook",
     read: "Read the documentation",
+  },
+
+  support: {
+    page: "Support the project",
+    title: "Free for you, not free to make",
+    text: "Clover Notebook is free and open source. Keeping it going still takes money, and a lot of time. Here’s where it goes, and how you can help.",
+    help: "See how to help",
+    costs: "What’s in the bottle",
+    costsText:
+      "Clover Notebook takes about {{price.total}} a year, milk included. Without the milk, it’s {{price.project}}. Tap a layer to see what it is.",
+    scale:
+      "Every layer is to scale. All amounts are for one year, and approximate. Apple’s fee is planned, so it isn’t in the total.",
+    milk: "Milk",
+    milkText:
+      "Some developers run on coffee. I’m addicted to milk, and it costs nearly as much as all the AI. No milk, no code.",
+    domain: "Domain and email",
+    domainText:
+      "clover-notebook.net has to be renewed every year. It’s where people find the website and the online IDE, and where your emails arrive.",
+    apple: "Apple’s developer program",
+    applePrice: "US$99, planned",
+    appleText:
+      "Apple asks for it before an app can open on a Mac without a warning. We haven’t joined yet, and your support would help us get there.",
+    ai: "AI subscriptions",
+    aiText:
+      "Claude is about {{price.claude}} of it and ChatGPT about {{price.chatgpt}}. They’re what lets one person make a whole IDE.",
+    time: "Time",
+    timePrice: "priceless",
+    timeText:
+      "It isn’t in the bottle. It is the bottle: writing, testing, fixing, then starting again.",
+    ways: "Three ways to help",
+    donateFrame: "donate",
+    donate: "Make a donation",
+    soon: "Soon",
+    donateText:
+      "A small amount, once or every month. We’re getting GitHub Sponsors ready for it, and its button will be right here.",
+    sponsorFrame: "sponsor",
+    sponsor: "Become a sponsor",
+    sponsorText:
+      "For companies, schools and anyone who’d like to be seen. Your name gets a place on this page, drawn in ASCII.",
+    sponsorButton: "See your name in it",
+    freeFrame: "free",
+    free: "Help for free",
+    freeText:
+      "Give us a star on GitHub, report a bug, or tell a friend. It costs nothing and helps a lot.",
+    cloudflare: "Cloudflare",
+    cloudflareText:
+      "It runs the small server behind signing in, and the one for accounts.",
+    gift: "What would a gift pay for?",
+    more: "With your support, Clover Notebook can get better, again and again, and pay for more services that are free for everyone. The dream is to be on a par with the biggest companies, for anyone to use.",
+    optional: "It’s completely optional.",
+    optionalText:
+      "Nobody has to give anything. Do it if you feel like supporting an open source project. And please, never give if you can’t afford to, or if it would put you in a difficult situation.",
   },
 
   sponsor: {
@@ -474,13 +532,19 @@ export default {
     copied: "Copied",
     seeMore: "See more",
     selected: "Selected, now copy it",
+    milk: {
+      sip: "Take a sip",
+      pour: "Open a new bottle",
+      full: "Fresh milk! Back to work.",
+      less: "Mmh. Where were we? Ah yes, pointers.",
+      empty: "Empty. This is now an emergency.",
+    },
     schools: {
       missing: "Please fill in: {field}",
       wrongEmail: "This email address isn’t complete.",
       wrongNumber: "Write a whole number of students, from 1.",
       ifNothing: "If no email opened, copy the text and send it to",
-      long:
-        "Your text is long, so copy it here and paste it into the email. The address is",
+      long: "Your text is long, so copy it here and paste it into the email. The address is",
       longCopied:
         "Your text is long, so it was copied. Paste it into the email. The address is",
       sendTo: "Send it to",

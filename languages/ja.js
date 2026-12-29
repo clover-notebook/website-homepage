@@ -7,13 +7,17 @@ export default {
     home: "Clover Notebook · 無料のオンライン C/C++ IDE",
     homeDescription:
       "Clover Notebook は、無料でオープンソースの C/C++ IDE です。インストールせずにブラウザーで使うことも、Windows、macOS、Linux 用のアプリとして使うこともできます。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。",
-    homeShort: "ブラウザーでもアプリでも使える、無料でオープンソースの C/C++ IDE。",
+    homeShort:
+      "ブラウザーでもアプリでも使える、無料でオープンソースの C/C++ IDE。",
     get: "Clover Notebook を入手",
     getDescription:
       "Windows、macOS、Linux 用の Clover Notebook アプリをダウンロードするか、インストールせずにオンラインで使えます。",
     story: "プロジェクトについて · Clover Notebook",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+    support: "Clover Notebook を支援する",
+    supportDescription:
+      "Clover Notebook を作るのにかかるもの、そして寄付やスポンサー、スターが無料での提供をどう支えるか。",
     academy: "Clover Academy · Clover Notebook で C 言語を学ぶ",
     academyDescription:
       "近日登場の Clover Academy。どの章にも解説、練習問題、動画が付いた無料の C 言語コースと、複数のレベルの認定。",
@@ -33,6 +37,7 @@ export default {
     libraries: "ライブラリ",
     docs: "ドキュメント",
     project: "プロジェクト",
+    support: "支援",
     language: "言語",
     start: "コードを書く",
   },
@@ -45,8 +50,7 @@ export default {
 
   hero: {
     title: 'C/C++を、<span class="word">再発明。</span>',
-    text:
-      "Clover Notebook は、ブラウザーでもコンピューターでも使える、無料でオープンソースの C/C++ IDE です。エディター、Clang コンパイラー、ターミナル、ノートブック、20 を超えるライブラリがそろっています。インストールせずにオンラインで使うことも、Windows、macOS、Linux 用のアプリをダウンロードすることもできます。",
+    text: "Clover Notebook は、ブラウザーでもコンピューターでも使える、無料でオープンソースの C/C++ IDE です。エディター、Clang コンパイラー、ターミナル、ノートブック、20 を超えるライブラリがそろっています。インストールせずにオンラインで使うことも、Windows、macOS、Linux 用のアプリをダウンロードすることもできます。",
     download: "ダウンロード",
     speed: "アニメーションの速さ",
     slowest: "いちばん遅いアニメーション",
@@ -61,9 +65,11 @@ export default {
     installText:
       "29 MB の本格的な C コンパイラーと 20 以上のライブラリが、設定済みです。",
     offline: "オンラインでもオフラインでも",
-    offlineText: "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
+    offlineText:
+      "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
     where: "ブラウザーでも、アプリでも",
-    whereText: "Web サイトを開くか、Windows、macOS、Linux 用の新しいデスクトップアプリをダウンロードしてください。",
+    whereText:
+      "Web サイトを開くか、Windows、macOS、Linux 用の新しいデスクトップアプリをダウンロードしてください。",
     image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
@@ -90,21 +96,29 @@ export default {
     for: "{{editor.name}} 用 Clover Notebook",
     others: "こちらも近日登場",
     noDate: "公開日はまだ決まっていません。",
-    vscode: "VS Code のほかのノートブックと同じように使えます。手持ちの GCC や Clang のほか、コンパイラーがなければ内蔵のものを使えます。",
-    vscodeImage: "VS Code で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
-    clion: "CLion で設定したツールチェーンでセルを実行し、入力中に候補やエラーを表示します。",
-    clionImage: "CLion で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
-    codeblocks: "使い慣れたコンパイラーとボタンで、ノートブックをタブに開きます。Windows と Linux に対応します。",
-    codeblocksImage: "Code::Blocks で開いた C のノートブック。コードセルの下に四本の曲線のグラフがあります。",
+    vscode:
+      "VS Code のほかのノートブックと同じように使えます。手持ちの GCC や Clang のほか、コンパイラーがなければ内蔵のものを使えます。",
+    vscodeImage:
+      "VS Code で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
+    clion:
+      "CLion で設定したツールチェーンでセルを実行し、入力中に候補やエラーを表示します。",
+    clionImage:
+      "CLion で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
+    codeblocks:
+      "使い慣れたコンパイラーとボタンで、ノートブックをタブに開きます。Windows と Linux に対応します。",
+    codeblocksImage:
+      "Code::Blocks で開いた C のノートブック。コードセルの下に四本の曲線のグラフがあります。",
     typing: "入力中のサポート",
     typingText: "候補、引数、エラーをセルの中に表示します。",
     files: "プロジェクトのファイル",
-    filesText: "セルからプロジェクトのヘッダーをインクルードし、データファイルを読み込めます。",
+    filesText:
+      "セルからプロジェクトのヘッダーをインクルードし、データファイルを読み込めます。",
     charts: "グラフ、画像、サウンド",
     chartsText: "プログラムが表示するものは、すべてセルの下に出ます。",
     stays: "変数はそのまま",
     staysText: "どのセルも、前のセルが終わったところから続きます。",
-    vscodeNeeds: "パソコンの VS Code 用です。ブラウザー版には対応していません。",
+    vscodeNeeds:
+      "パソコンの VS Code 用です。ブラウザー版には対応していません。",
     clionNeeds: "CLion 2026.3 以降に対応します。",
     codeblocksNeeds: "Windows と Linux の Code::Blocks 25.03 に対応します。",
   },
@@ -256,8 +270,7 @@ export default {
     planned: "予定している内容",
     course:
       "<strong>メインコース：</strong>無料になります。どの章にも解説、練習問題、動画が付きます。",
-    path:
-      "<strong>自分の道：</strong>章は、ゲームのスキルツリーのようにつながります。一つの章を終えると、その先の章が開きます。",
+    path: "<strong>自分の道：</strong>章は、ゲームのスキルツリーのようにつながります。一つの章を終えると、その先の章が開きます。",
     certification:
       "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
   },
@@ -266,8 +279,7 @@ export default {
   schools: {
     link: "学校の方へ：お問い合わせ",
     title: "学校の方へ",
-    text:
-      "Clover Academy はまだ公開前ですが、学校からのご連絡は Clover Notebook チームがすでに受け付けています。生徒や学生のためのご希望をお聞かせください。チームからメールでお返事します。",
+    text: "Clover Academy はまだ公開前ですが、学校からのご連絡は Clover Notebook チームがすでに受け付けています。生徒や学生のためのご希望をお聞かせください。チームからメールでお返事します。",
     school: "学校について",
     name: "学校名",
     nameHint:
@@ -327,6 +339,58 @@ export default {
     read: "ドキュメントを読む",
   },
 
+  support: {
+    page: "プロジェクトを支援する",
+    title: "使うのは無料、作るのは無料ではありません",
+    text: "Clover Notebook は無料のオープンソースです。それでも、続けるにはお金と多くの時間がかかります。何に使われているのか、どう支援できるのかをご紹介します。",
+    help: "支援の方法を見る",
+    costs: "ボトルの中身",
+    costsText:
+      "Clover Notebook には、牛乳込みで年間およそ {{price.total}} かかります。牛乳を除くと {{price.project}} です。層をタップすると、それが何か分かります。",
+    scale:
+      "どの層も実際の比率です。金額はすべて一年分のおおよその額です。Apple の費用は予定なので、合計に含まれていません。",
+    milk: "牛乳",
+    milkText:
+      "コーヒーで動く開発者もいますが、私は牛乳中毒で、その費用は AI 全体とほぼ同じです。牛乳がなければ、コードもありません。",
+    domain: "ドメインとメール",
+    domainText:
+      "clover-notebook.net は毎年更新が必要です。ウェブサイトとオンライン IDE はここにあり、皆さんのメールもここに届きます。",
+    apple: "Apple の開発者プログラム",
+    applePrice: "99 米ドル、予定",
+    appleText:
+      "Mac でアプリを警告なしに開けるようにするには、Apple への登録が必要です。まだ登録していませんが、ご支援があれば実現に近づきます。",
+    ai: "AI のサブスクリプション",
+    aiText:
+      "そのうち Claude が約 {{price.claude}}、ChatGPT が約 {{price.chatgpt}} です。一人で IDE をまるごと作れるのは、そのおかげです。",
+    time: "時間",
+    timePrice: "プライスレス",
+    timeText:
+      "ボトルの中にはありません。時間こそがボトルです。書いて、試して、直して、また最初から。",
+    ways: "支援する三つの方法",
+    donateFrame: "寄付",
+    donate: "寄付する",
+    soon: "近日公開",
+    donateText:
+      "少額を一度だけ、または毎月。そのために GitHub Sponsors を準備中で、ボタンはここに置かれます。",
+    sponsorFrame: "スポンサー",
+    sponsor: "スポンサーになる",
+    sponsorText:
+      "企業、学校、そして名前を見てもらいたいすべての人に。あなたの名前が ASCII アートでこのページに載ります。",
+    sponsorButton: "あなたの名前で見る",
+    freeFrame: "無料",
+    free: "無料で応援する",
+    freeText:
+      "GitHub でスターを付ける、バグを報告する、友だちに話す。お金はかからず、とても助かります。",
+    cloudflare: "Cloudflare",
+    cloudflareText:
+      "サインインのための小さなサーバーと、アカウント用のサーバーを動かしています。",
+    gift: "寄付で何がまかなえる？",
+    more: "ご支援があれば、Clover Notebook は何度でも良くなり、誰もが無料で使えるサービスをさらに増やせます。目標は、大企業と肩を並べるものを、誰でも使えるようにすることです。",
+    optional: "支援は完全に任意です。",
+    optionalText:
+      "寄付の義務は一切ありません。オープンソースのプロジェクトを応援したいと思ったときだけで十分です。余裕がないときや、生活が苦しくなるようなときは、決して寄付しないでください。",
+  },
+
   sponsor: {
     frame: "スポンサー #1",
     custom:
@@ -364,7 +428,8 @@ export default {
     appText:
       "コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。ライブラリはボタン一つで追加できます。プログラムはコンピューター上で直接、プロセッサの全コアを使って動きます。無料でオープンソース、Rust で書かれています。",
     appVersion: "0.1.0 プレビュー版（2026年12月29日）",
-    appImage: "C++ のプロジェクトを開いたデスクトップアプリ。コードの下のターミナルでプログラムが実行されています。",
+    appImage:
+      "C++ のプロジェクトを開いたデスクトップアプリ。コードの下のターミナルでプログラムが実行されています。",
     windowsNeeds: "Windows 10 または 11（64 ビット）",
     macNeeds: "macOS 12 以降（Apple シリコンと Intel）",
     linuxNeeds:
@@ -384,9 +449,12 @@ export default {
       "<strong>プロジェクト：</strong>CMake、Make、Meson に対応。ビルドファイルがなくても動きます。",
     appDebugger:
       "<strong>本格的なデバッガー</strong>。プログラムのメモリも図で表示します。テスト、カバレッジ、プロファイラーもあります。",
-    appLibraries: "<strong>ボタン一つでライブラリ：</strong>raylib、SQLite、Dear ImGui など。",
-    appFiles: "<strong>Web サイトと同じノートブック</strong>。非公開の GitHub リポジトリで両方を同期できます。",
-    appUpdates: "<strong>アップデート：</strong>新しいバージョンが出るとアプリが知らせます。インストールは自分で行います。",
+    appLibraries:
+      "<strong>ボタン一つでライブラリ：</strong>raylib、SQLite、Dear ImGui など。",
+    appFiles:
+      "<strong>Web サイトと同じノートブック</strong>。非公開の GitHub リポジトリで両方を同期できます。",
+    appUpdates:
+      "<strong>アップデート：</strong>新しいバージョンが出るとアプリが知らせます。インストールは自分で行います。",
     online: "完全な IDE を、ブラウザーで",
     latest: "最新版（オンライン）",
     second: "0.3.0（2026年12月29日）",
@@ -432,7 +500,8 @@ export default {
     developerText:
       "今のところ、開発しているのは私だけです。Claude と ChatGPT は、一人で IDE をまるごと作ることを可能にしてくれる道具です。できたものは、自分の C のチャレンジに使っています。",
     next: "これから",
-    nextText: "Rust で書かれたデスクトップアプリの、最初のプレビュー版ができました。これからのバージョンで少しずつ機能が増えていきます。",
+    nextText:
+      "Rust で書かれたデスクトップアプリの、最初のプレビュー版ができました。これからのバージョンで少しずつ機能が増えていきます。",
     desktop: "デスクトップアプリについて",
   },
 
@@ -456,14 +525,20 @@ export default {
     copied: "コピーしました",
     seeMore: "詳しく見る",
     selected: "選択しました。コピーしてください",
+    milk: {
+      sip: "ひと口飲む",
+      pour: "新しい瓶を開ける",
+      full: "新鮮な牛乳！さあ、作業に戻ろう。",
+      less: "ふう。どこまで話したっけ？ああ、ポインタだ。",
+      empty: "空っぽ。これは緊急事態です。",
+    },
     schools: {
       missing: "入力してください：{field}",
       wrongEmail: "メールアドレスが正しくありません。",
       wrongNumber: "人数は 1 以上の整数で入力してください。",
       ifNothing:
         "メールが開かない場合は、テキストをコピーして次の宛先に送ってください：",
-      long:
-        "長い文章なので、ここでコピーしてメールに貼り付けてください。宛先：",
+      long: "長い文章なので、ここでコピーしてメールに貼り付けてください。宛先：",
       longCopied:
         "長い文章なのでコピーしました。メールに貼り付けてください。宛先：",
       sendTo: "宛先：",
