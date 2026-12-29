@@ -22,6 +22,9 @@ export default {
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
       "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
+    contact: "Contacter Clover Notebook",
+    contactDescription:
+      "Sponsorisez Clover Notebook, posez une question ou dites simplement bonjour.",
   },
 
   bar: {
@@ -269,6 +272,18 @@ export default {
     read: "Lire la documentation",
   },
 
+  sponsor: {
+    frame: "sponsor n° 1",
+    custom:
+      "Votre espace peut être créé pour votre marque : de l’art ASCII qui montre qui vous êtes et ce que vous faites.",
+    title: "Votre nom pourrait pousser ici",
+    text: "Clover Notebook est gratuit pour tout le monde. Les sponsors aident à payer le site et tout ce qui le fait grandir, et obtiennent une place ici même.",
+    first: `Personne n’a encore sponsorisé le projet, c’est à vous de <em class="shine">briller</em>.`,
+    try: "Voyez ce que donne votre nom",
+    name: "Votre nom",
+    button: "Devenir le premier sponsor",
+  },
+
   about: {
     hello: "Salut, moi c’est Simon, et j’enseigne la programmation en C.",
     reason:
@@ -344,6 +359,15 @@ export default {
     desktop: "À propos de l’application de bureau",
   },
 
+  contact: {
+    title: "Dites bonjour",
+    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-moi, en français ou en anglais.",
+    program: "Exécutez ce code pour obtenir mon adresse e-mail.",
+    issues: `Pour un bug ou une idée, <a href="https://github.com/clover-notebook/website-ide/issues">ouvrez une issue sur GitHub</a>, où d’autres pourront aussi la trouver.`,
+    run: "Exécuter",
+    copy: "Copier",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["simplifié", "amélioré", "réimaginé", "libéré"],
@@ -354,6 +378,7 @@ export default {
     copy: "Copier",
     copied: "Copié",
     seeMore: "En savoir plus",
+    selected: "Sélectionné, il reste à copier",
     scenes: {
       logo: "Le logo",
       clover3d: "Trèfle en 3D",

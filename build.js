@@ -48,6 +48,10 @@ const pages = {
     texts: { title: "story", description: "storyDescription" },
     script: "page.js",
   },
+  "contact.html": {
+    texts: { title: "contact", description: "contactDescription" },
+    script: "contact.js",
+  },
   "academy/index.html": {
     file: "academy.html",
     texts: { title: "academy", description: "academyDescription" },
