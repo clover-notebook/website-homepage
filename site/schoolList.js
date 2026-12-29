@@ -1,7 +1,7 @@
 // Finds a school in the open list (schools.txt), and says what an email address
 // tells about it. The list only helps: a school that isn't in it is as welcome.
 
-const plain = (text) =>
+export const plain = (text) =>
   text
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -39,8 +39,16 @@ export function readSchools(text) {
       refused.add(line.slice(1));
       continue;
     }
-    const [domain, ...names] = line.split("\t");
-    const school = { domain, name: names[0], names: names.map(plain) };
+    const [domain, country, town, web, ...names] = line.split("\t");
+    const school = {
+      domain,
+      // Without a place, only the end of the address tells the country.
+      country: country || countryOf(domain),
+      town,
+      web,
+      name: names[0],
+      names: names.map(plain),
+    };
     schools.push(school);
     byDomain.set(domain, school);
   }
@@ -64,16 +72,24 @@ export function findSchools({ schools }, typed, country, count = 6) {
   for (const school of schools) {
     const points = Math.max(...school.names.map(score));
     if (!points) continue;
-    const near = country && countryOf(school.domain) === country ? 3 : 0;
-    found.push([points + near - school.name.length / 200, school]);
+    const near = country && school.country === country ? 3 : 0;
+    const known = school.town ? 0.5 : 0;
+    found.push([points + near + known - school.name.length / 200, school]);
   }
   found.sort((a, b) => b[0] - a[0]);
-  const byName = new Map();
+  const best = [];
   for (const [, school] of found) {
-    if (byName.size === count) break;
-    if (!byName.has(plain(school.name))) byName.set(plain(school.name), school);
+    if (best.length === count) break;
+    // A school can be there with several addresses, and a name can be the one of
+    // several schools. Only different towns are sure to be different schools.
+    const isShown = best.some(
+      ({ name, town }) =>
+        plain(name) === plain(school.name) &&
+        (!school.town || town === school.town),
+    );
+    if (!isShown) best.push(school);
   }
-  return [...byName.values()];
+  return best;
 }
 
 /**

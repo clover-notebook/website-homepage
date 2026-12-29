@@ -1,11 +1,6 @@
 import "./page.js";
 import { ourAddress } from "./address.js";
-import {
-  checkSchool,
-  countryOf,
-  findSchools,
-  readSchools,
-} from "./schoolList.js";
+import { checkSchool, findSchools, readSchools } from "./schoolList.js";
 import { texts } from "./texts.js";
 
 // The form for schools. A school writes what it would like, and gets a finished
@@ -79,17 +74,17 @@ function suggest() {
   found = findSchools(schools, fields.school.value, fields.country.value);
   if (!found.length) return;
   list.replaceChildren(
-    ...found.map(({ name, domain }, i) => {
+    ...found.map(({ name, town, domain }, i) => {
       const row = document.createElement("li");
       row.id = `school-${i}`;
       row.role = "option";
       row.ariaSelected = "false";
       const title = document.createElement("bdi");
       title.textContent = name;
-      const site = document.createElement("small");
-      site.dir = "ltr";
-      site.textContent = domain;
-      row.append(title, site);
+      const place = document.createElement("small");
+      place.dir = "ltr";
+      place.textContent = [town, domain].filter(Boolean).join(" · ");
+      row.append(title, place);
       row.onclick = () => take(found[i]);
       return row;
     }),
@@ -97,11 +92,22 @@ function suggest() {
   list.hidden = false;
   fields.school.setAttribute("aria-expanded", "true");
 }
-function take({ name, domain }) {
+// What the list filled in. Another school can replace it, but never what someone
+// wrote or changed.
+const filled = {};
+function fill(name, value) {
+  const field = fields[name];
+  if (field.value && field.value !== filled[name]) return;
+  field.value = value ?? "";
+  // A country that isn't in the list.
+  if (field.selectedIndex < 0) field.value = "";
+  filled[name] = field.value;
+}
+function take({ name, country, town, web }) {
   fields.school.value = name;
-  // Stays empty for a code that isn't in the list.
-  if (!fields.country.value) fields.country.value = countryOf(domain) ?? "";
-  if (fields.country.selectedIndex < 0) fields.country.value = "";
+  fill("country", country);
+  fill("town", town);
+  fill("web", web);
   closeList();
 }
 fields.school.addEventListener("input", async () => {
@@ -170,7 +176,10 @@ function summary() {
 function writeLetter() {
   const lines = [...fields]
     .filter((field) => field.name && field.name !== "message" && field.value)
-    .map((field) => `${labelOf(field)}: ${shownOf(field)}`);
+    .map((field) => {
+      const label = labelOf(field);
+      return `${label}${/[?？؟]$/.test(label) ? "" : ":"} ${shownOf(field)}`;
+    });
   return [...lines, "", valueOf("message"), "", summary()].join("\n");
 }
 

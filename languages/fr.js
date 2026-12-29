@@ -13,7 +13,7 @@ export default {
     get: "Obtenir Clover Notebook",
     getDescription:
       "Utilisez Clover Notebook en ligne, installez-le depuis votre navigateur ou téléchargez une version. Une application de bureau est à venir.",
-    story: "L’histoire de Clover Notebook",
+    story: "À propos du projet · Clover Notebook",
     storyDescription:
       "Pourquoi un enseignant en programmation C a créé Clover Notebook pour réunir ses outils de développement et ses exercices au même endroit.",
     academy: "Clover Academy · Apprendre le C avec Clover Notebook",
@@ -22,9 +22,6 @@ export default {
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
       "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
-    contact: "Contacter Clover Notebook",
-    contactDescription:
-      "Sponsorisez Clover Notebook, posez une question ou dites simplement bonjour.",
   },
 
   bar: {
@@ -32,16 +29,17 @@ export default {
     toTop: "Clover Notebook, haut de la page",
     toHome: "Clover Notebook, page d’accueil",
     pages: "Pages",
-    introduction: "Introduction",
+    about: "À propos",
     features: "Fonctionnalités",
     libraries: "Bibliothèques",
     docs: "Documentation",
-    why: "Pourquoi ?",
+    project: "Le projet",
     language: "Langue",
     start: "Coder",
   },
 
   foot: {
+    contact: "Contact",
     license: "Licence MIT",
     top: "Haut de page",
   },
@@ -262,10 +260,10 @@ export default {
 
   // The contact form for schools, on the page of the academy.
   schools: {
-    link: "Pour les écoles : me contacter",
+    link: "Pour les écoles : nous contacter",
     title: "Pour les écoles",
     text:
-      "Clover Academy n’est pas encore ouverte, mais les écoles peuvent déjà m’écrire. Dites-moi ce que vous aimeriez pour vos élèves, et je vous répondrai par e-mail.",
+      "Clover Academy n’est pas encore ouverte, mais les écoles peuvent déjà écrire à l’équipe de Clover Notebook. Dites-nous ce que vous aimeriez pour vos élèves, et nous vous répondrons par e-mail.",
     school: "Votre école",
     name: "Nom de l’école",
     nameHint:
@@ -289,9 +287,10 @@ export default {
       "Utilisez une adresse de l’école si vous en avez une. Elle montre que c’est bien vous.",
     wish: "Votre demande",
     students: "Nombre d’élèves",
-    when: "À partir de quand",
+    when: "Commencer quand ?",
+    whenHint: "Par exemple : septembre 2027",
     message: "Message",
-    messageHint: "En français ou en anglais, si possible.",
+    messageHint: "De préférence en anglais, mais les autres langues conviennent aussi.",
     privacy:
       "Rien ne quitte cette page tant que vous n’envoyez pas l’e-mail vous-même. Ce que vous écrivez sert uniquement à vous répondre.",
     prepare: "Préparer l’e-mail",
@@ -392,6 +391,7 @@ export default {
   },
 
   story: {
+    page: "À propos du projet",
     title: "Pourquoi j’ai créé Clover Notebook",
     text: "J’enseigne la programmation en C, et pour ça, j’utilise beaucoup de logiciels tous les jours. Je me suis dit que ce serait génial de tout avoir au même endroit, sur n’importe quel ordinateur.",
     notebook: "Pourquoi il y a un notebook",
@@ -414,8 +414,8 @@ export default {
 
   contact: {
     title: "Dites bonjour",
-    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-moi, en français ou en anglais.",
-    program: "Exécutez ce code pour obtenir mon adresse e-mail.",
+    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-nous. De préférence en anglais, mais les autres langues conviennent aussi.",
+    program: "Exécutez ce code pour obtenir notre adresse e-mail.",
     issues: `Pour un bug ou une idée, <a href="https://github.com/clover-notebook/website-ide/issues">ouvrez une issue sur GitHub</a>, où d’autres pourront aussi la trouver.`,
     run: "Exécuter",
     copy: "Copier",

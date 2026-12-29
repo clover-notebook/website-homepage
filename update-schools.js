@@ -1,7 +1,8 @@
 // Writes site/schools.txt: the names of schools and what their email addresses end
-// with, from JetBrains' open list. It has universities and other schools with higher
-// education, so a school that is missing can be as real. Change the commit for a
-// newer list, and run `node update-schools.js`.
+// with, from JetBrains' open list, and their towns and websites from ROR, the open
+// list of research organizations. Both have mostly universities, so a school that is
+// missing can be as real. For newer lists, change the commits and the name of the
+// file, and run `node update-schools.js`.
 import { execFileSync } from "node:child_process";
 import {
   mkdtempSync,
@@ -12,17 +13,27 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
+import { findPlace, readPlaces } from "./school-places.js";
 
 const commit = "c33b028649f984ef0ad16729bf243ab360843502";
+const rorCommit = "a63a96024ffd0f20fb3c8495ca88a36464b29979";
+const rorFile = "v2.17-2026-12-14-ror-data";
 const folder = mkdtempSync(join(tmpdir(), "schools-"));
-const archive = join(folder, "swot.tar.gz");
-execFileSync("curl", [
-  "-fsSL",
-  "-o",
-  archive,
+const download = (name, url) => {
+  const path = join(folder, name);
+  execFileSync("curl", ["-fsSL", "-o", path, url]);
+  return path;
+};
+const archive = download(
+  "swot.tar.gz",
   `https://codeload.github.com/JetBrains/swot/tar.gz/${commit}`,
-]);
+);
 execFileSync("tar", ["xzf", archive, "-C", folder]);
+const rorArchive = download(
+  "ror.zip",
+  `https://raw.githubusercontent.com/ror-community/ror-data/${rorCommit}/${rorFile}.zip`,
+);
+execFileSync("unzip", ["-q", rorArchive, `${rorFile}.json`, "-d", folder]);
 const root = join(folder, `swot-${commit}`);
 const domains = join(root, "lib", "domains");
 const read = (...path) => readFileSync(join(...path), "utf8");
@@ -52,6 +63,14 @@ const schools = readdirSync(domains, { recursive: true, withFileTypes: true })
   })
   .filter(([domain, name]) => name && !refused.has(domain))
   .sort(([a], [b]) => (a < b ? -1 : 1));
+const places = readPlaces(JSON.parse(read(folder, `${rorFile}.json`)));
+let known = 0;
+const lines = schools.map(([domain, ...names]) => {
+  const place = findPlace(places, domain, names);
+  if (place) known++;
+  const { country = "", town = "", web = "" } = place ?? {};
+  return [domain, country, town, web, ...names].join("\t");
+});
 const license = read(root, "LICENSE.txt").trim().split("\n");
 
 writeFileSync(
@@ -59,9 +78,16 @@ writeFileSync(
   [
     `# From https://github.com/JetBrains/swot, commit ${commit}`,
     ...license.map((line) => `# ${line}`.trimEnd()),
-    ...schools.map((school) => school.join("\t")),
+    "#",
+    `# Countries, towns and websites from https://ror.org, ${rorFile} (CC0),`,
+    "# whose towns come from https://www.geonames.org (CC BY 4.0)",
+    "#",
+    "# Email address, country, town, website, names",
+    ...lines,
     ...[...refused].sort().map((domain) => `!${domain}`),
   ].join("\n") + "\n",
 );
 rmSync(folder, { recursive: true });
-console.log(`${schools.length} schools, ${refused.size} refused addresses`);
+console.log(
+  `${schools.length} schools, ${known} with a place, ${refused.size} refused addresses`,
+);

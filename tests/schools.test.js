@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderPages } from "../build.js";
+import { findPlace, readPlaces } from "../school-places.js";
 import { ourAddress } from "../site/address.js";
 import {
   checkSchool,
@@ -17,9 +18,9 @@ const list = readSchools(
 const small = readSchools(
   [
     "# A comment",
-    "leeds.ac.uk\tUniversity of Leeds",
-    "univ-exemple.fr\tUniversité d’Exemple\tExample University",
-    "example.edu\tExample University",
+    "leeds.ac.uk\tGB\tLeeds\thttps://leeds.ac.uk\tUniversity of Leeds",
+    "univ-exemple.fr\t\t\t\tUniversité d’Exemple\tExample University",
+    "example.edu\t\t\t\tExample University",
     "!alumni.example.edu",
   ].join("\n"),
 );
@@ -63,6 +64,63 @@ test("a school is found by any words of its name, without accents", () => {
   assert.equal(names("example university")[0], "Example University");
   assert.equal(names("university", "GB")[0], "University of Leeds");
   assert.equal(findSchools(list, "university").length, 6);
+});
+
+test("a school comes with its country, its town and its website", () => {
+  const pick = (search) => {
+    const [{ country, town, web }] = findSchools(list, search);
+    return [country, town, web];
+  };
+  assert.deepEqual(pick("Ecole Centrale d'Electronique"), [
+    "FR",
+    "Paris",
+    "https://www.ece.fr/",
+  ]);
+  assert.equal(findSchools(small, "exemple")[0].country, "FR");
+  for (const { web } of list.schools) assert.match(web, /^(https?:\/\/|$)/);
+});
+
+test("schools with the same name show once for each town", () => {
+  const same = readSchools(
+    [
+      "one.example\tUS\tSalem\t\tLincoln School",
+      "students.one.example\tUS\tSalem\t\tLincoln School",
+      "two.example\tUS\tDover\t\tLincoln School",
+      "three.example\t\t\t\tLincoln School",
+    ].join("\n"),
+  );
+  assert.deepEqual(
+    findSchools(same, "lincoln").map(({ town }) => town),
+    ["Salem", "Dover"],
+  );
+});
+
+test("a place is only given to a school when it's certain", () => {
+  const school = (name, country, town, web, more) => ({
+    status: "active",
+    types: ["education"],
+    names: [{ value: name, types: ["label"] }],
+    links: [{ type: "website", value: web }],
+    domains: [],
+    locations: [{ geonames_details: { country_code: country, name: town } }],
+    ...more,
+  });
+  const places = readPlaces([
+    school("University of Leeds", "GB", "Leeds", "https://www.leeds.ac.uk/en"),
+    school("Trinity College", "GB", "Oxford", "https://trinity.example"),
+    school("Trinity College", "GB", "Cambridge", "https://trin.example"),
+    school("Closed School", "FR", "Lyon", "https://closed.fr", {
+      status: "inactive",
+    }),
+  ]);
+  const townOf = (domain, name) => findPlace(places, domain, [name])?.town;
+  assert.equal(townOf("leeds.ac.uk", "Leeds"), "Leeds");
+  assert.equal(townOf("mail.leeds.ac.uk", "University of Leeds"), "Leeds");
+  assert.equal(townOf("other.leeds.ac.uk", "Another School"), undefined);
+  assert.equal(townOf("leeds-uni.uk", "University of Leeds"), "Leeds");
+  assert.equal(townOf("leeds.com.au", "University of Leeds"), undefined);
+  assert.equal(townOf("trinity.uk", "Trinity College"), undefined);
+  assert.equal(townOf("closed.fr", "Closed School"), undefined);
 });
 
 test("an email address shows which school it belongs to", () => {

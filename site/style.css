@@ -1100,9 +1100,6 @@ pre .n {
   }
 }
 
-.contact {
-  min-height: 62svh;
-}
 .contact pre,
 .contact [data-frame] p {
   margin: 0;
@@ -1216,6 +1213,9 @@ select:disabled {
 .story-hero {
   height: min(620px, 70svh);
   min-height: 460px;
+}
+.hero-text h1 + h2 {
+  margin-top: 14px;
 }
 .columns {
   display: grid;
