@@ -51,11 +51,14 @@ export const logo = {
         tilt: Math.sin(time * 0.6) * 0.2 - turner.pitch,
         time,
       };
-      drawSolid(grid, depths, c, { ...view, size: size * unfold(time / 1.2) });
+      drawSolid(grid, depths, c.value, {
+        ...view,
+        size: size * unfold(time / 1.2),
+      });
       hearts.forEach((points, i) => {
         const grown = clamp((time - 1.1 - i * 0.18) / 0.7);
         if (grown)
-          drawSolid(grid, depths, points, {
+          drawSolid(grid, depths, points.value, {
             ...view,
             size: size * unfold(grown),
           });

@@ -1,4 +1,5 @@
 import { green, plain } from "./grid.js";
+import { later } from "./later.js";
 import { leafLight } from "./leaf.js";
 import { band, clamp } from "./math.js";
 
@@ -8,73 +9,112 @@ import { band, clamp } from "./math.js";
 // Each point is x, y, z, its normal, its color and how light its surface is.
 const stride = 8;
 
-/** Collects surfaces. `spacing` is the largest distance between two points. */
+/** Numbers in a row that grows. */
+function createValues() {
+  let values = new Float32Array(1 << 12);
+  let length = 0;
+  return {
+    get length() {
+      return length;
+    },
+    add(point, normal, side, color, light) {
+      if (length + stride > values.length) {
+        const larger = new Float32Array(values.length * 2);
+        larger.set(values);
+        values = larger;
+      }
+      for (let n = 0; n < 3; n++) {
+        values[length + n] = point[n];
+        values[length + 3 + n] = normal[n] * side;
+      }
+      values[length + 6] = color;
+      values[length + 7] = light;
+      length += stride;
+    },
+    turnNormals(from) {
+      for (let i = from; i < length; i += stride)
+        for (let n = 3; n < 6; n++) values[i + n] *= -1;
+    },
+    done: () => values.slice(0, length),
+  };
+}
+
+/**
+ * Collects surfaces. `spacing` is the largest distance between two points.
+ * The points are only calculated later, see later.js.
+ */
 export function createForm(spacing) {
-  const values = [];
+  const surfaces = [];
   const cache = [0, 0, 0];
   const read = (value, u, v) =>
     typeof value === "function" ? value(u, v) : value;
+  function* calculate(
+    values,
+    at,
+    { tone = green, shade = 1, open = false } = {},
+  ) {
+    const longest = (point, parts) => {
+      let most = 0;
+      let before = point(0);
+      for (let i = 1; i <= parts; i++) {
+        const next = point(i / parts);
+        most = Math.max(
+          most,
+          Math.hypot(
+            next[0] - before[0],
+            next[1] - before[1],
+            next[2] - before[2],
+          ),
+        );
+        before = next;
+      }
+      return Math.max(1, Math.ceil((most * parts) / spacing));
+    };
+    let across = 1;
+    for (let v = 0; v < 8; v++)
+      across = Math.max(
+        across,
+        longest((u) => at(u, v / 8), 20),
+      );
+    const start = values.length;
+    let volume = 0;
+    const e = 1e-3;
+    for (let i = 0; i < across; i++) {
+      const u = (i + 0.5) / across;
+      const around = longest((v) => at(u, v), 20);
+      for (let j = 0; j < around; j++) {
+        const v = (j + 0.5) / around;
+        const p = at(u, v);
+        const a = at(Math.min(1, u + e), v);
+        const b = at(Math.max(0, u - e), v);
+        const c = at(u, Math.min(1, v + e));
+        const d = at(u, Math.max(0, v - e));
+        const [ux, uy, uz] = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        const [vx, vy, vz] = [c[0] - d[0], c[1] - d[1], c[2] - d[2]];
+        cache[0] = uy * vz - uz * vy;
+        cache[1] = uz * vx - ux * vz;
+        cache[2] = ux * vy - uy * vx;
+        const length = Math.hypot(...cache) || 1;
+        volume +=
+          (p[0] * cache[0] + p[1] * cache[1] + p[2] * cache[2]) / around;
+        const normal = cache.map((n) => n / length);
+        const color = read(tone, u, v);
+        const light = read(shade, u, v);
+        values.add(p, normal, 1, color, light);
+        if (open) values.add(p, normal, -1, color, light);
+      }
+      yield;
+    }
+    // The volume is negative when the normals point into the shape.
+    if (!open && volume < 0) values.turnNormals(start);
+  }
   const form = {
     /**
      * `at(u, v)` returns a point for u and v from 0 to 1. `tone` and `shade`
      * can be functions of u and v. An `open` surface has two visible sides.
      */
-    surface(at, { tone = green, shade = 1, open = false } = {}) {
-      const longest = (point, parts) => {
-        let most = 0;
-        let before = point(0);
-        for (let i = 1; i <= parts; i++) {
-          const next = point(i / parts);
-          most = Math.max(
-            most,
-            Math.hypot(
-              next[0] - before[0],
-              next[1] - before[1],
-              next[2] - before[2],
-            ),
-          );
-          before = next;
-        }
-        return Math.max(1, Math.ceil((most * parts) / spacing));
-      };
-      let across = 1;
-      for (let v = 0; v < 8; v++)
-        across = Math.max(
-          across,
-          longest((u) => at(u, v / 8), 20),
-        );
-      const start = values.length;
-      let volume = 0;
-      const e = 1e-3;
-      for (let i = 0; i < across; i++) {
-        const u = (i + 0.5) / across;
-        const around = longest((v) => at(u, v), 20);
-        for (let j = 0; j < around; j++) {
-          const v = (j + 0.5) / around;
-          const p = at(u, v);
-          const a = at(Math.min(1, u + e), v);
-          const b = at(Math.max(0, u - e), v);
-          const c = at(u, Math.min(1, v + e));
-          const d = at(u, Math.max(0, v - e));
-          const [ux, uy, uz] = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-          const [vx, vy, vz] = [c[0] - d[0], c[1] - d[1], c[2] - d[2]];
-          cache[0] = uy * vz - uz * vy;
-          cache[1] = uz * vx - ux * vz;
-          cache[2] = ux * vy - uy * vx;
-          const length = Math.hypot(...cache) || 1;
-          volume +=
-            (p[0] * cache[0] + p[1] * cache[1] + p[2] * cache[2]) / around;
-          const normal = cache.map((n) => n / length);
-          const color = read(tone, u, v);
-          const light = read(shade, u, v);
-          values.push(...p, ...normal, color, light);
-          if (open) values.push(...p, ...normal.map((n) => -n), color, light);
-        }
-      }
-      // The volume is negative when the normals point into the shape.
-      if (!open && volume < 0)
-        for (let i = start; i < values.length; i += stride)
-          for (let n = 3; n < 6; n++) values[i + n] *= -1;
+    surface(at, options) {
+      surfaces.push([at, options]);
       return form;
     },
     /** `u` goes from the top to the bottom, and `v` around. */
@@ -134,7 +174,14 @@ export function createForm(spacing) {
         ];
       }, options);
     },
-    done: () => new Float32Array(values),
+    /** The points, for `draw` of a set. */
+    done: () =>
+      later(function* () {
+        const values = createValues();
+        for (const [at, options] of surfaces)
+          yield* calculate(values, at, options);
+        return values.done();
+      }),
   };
   return form;
 }
@@ -250,7 +297,7 @@ export function createSet(grid) {
       return column + text.length;
     },
     /** `glow` adds light. */
-    draw(points, own, { glow = 0, dim = 1, shine = 0.4 } = {}) {
+    draw({ value: points }, own, { glow = 0, dim = 1, shine = 0.4 } = {}) {
       const m = own ? join(camera, own) : camera;
       const [lx, ly, lz] = light;
       const half = Math.hypot(lx, ly, lz + 1);
