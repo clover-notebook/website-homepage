@@ -1028,9 +1028,6 @@ pre .n {
     transition: none;
   }
 }
-#editors > p {
-  margin-top: 28px;
-}
 .extension-head {
   display: flex;
   align-items: center;

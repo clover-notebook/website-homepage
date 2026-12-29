@@ -80,8 +80,8 @@ export default {
   },
 
   editors: {
-    title: "在你最喜欢的 IDE 中使用笔记本！",
-    text: "你的笔记本（<code>.ccnb</code>/<code>.cppcnb</code>）在那里也能打开，用起来和在 Clover Notebook 中一样流畅。",
+    title: "在你最喜欢的 IDE 中使用 C/C++ 笔记本！",
+    text: "想继续使用自己的 IDE？安装我们的扩展，在那里也能运行你的笔记本。",
     soon: "即将推出",
     for: "适用于 {{editor.name}} 的 Clover Notebook",
     others: "同样即将推出",

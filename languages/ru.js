@@ -84,8 +84,8 @@ export default {
   },
 
   editors: {
-    title: "Блокноты в вашей любимой IDE!",
-    text: "Ваши блокноты (<code>.ccnb</code>/<code>.cppcnb</code>) открываются и там и работают так же гладко, как в Clover Notebook.",
+    title: "Блокноты C/C++ в вашей любимой IDE!",
+    text: "Хотите остаться в своей IDE? Установите наше расширение и запускайте блокноты и там.",
     soon: "Скоро",
     for: "Clover Notebook для {{editor.name}}",
     others: "Тоже скоро",

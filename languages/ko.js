@@ -83,8 +83,8 @@ export default {
   },
 
   editors: {
-    title: "좋아하는 IDE에서 노트북을 만나 보세요!",
-    text: "노트북(<code>.ccnb</code>/<code>.cppcnb</code>)은 그곳에서도 열리고, Clover Notebook에서처럼 매끄럽게 작동합니다.",
+    title: "좋아하는 IDE에서 C/C++ 노트북을 만나 보세요!",
+    text: "쓰던 IDE를 계속 쓰고 싶으신가요? 확장 기능을 설치하면 그곳에서도 노트북을 실행할 수 있습니다.",
     soon: "출시 예정",
     for: "{{editor.name}}용 Clover Notebook",
     others: "함께 출시 예정",
