@@ -6,11 +6,11 @@ export default {
   meta: {
     home: "Clover Notebook · 免费在线 C/C++ IDE",
     homeDescription:
-      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE，直接在浏览器中运行。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本，无需安装任何东西。",
-    homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
+      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE。可以在浏览器中直接使用，无需安装，也可以作为应用在 Windows、macOS 和 Linux 上使用。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本。",
+    homeShort: "一款免费开源的 C 和 C++ IDE，可在浏览器中使用，也有桌面应用。",
     get: "获取 Clover Notebook",
     getDescription:
-      "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
+      "下载适用于 Windows、macOS 和 Linux 的 Clover Notebook 应用，或在线使用 Clover Notebook，无需安装。",
     story: "关于项目 · Clover Notebook",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
@@ -44,7 +44,8 @@ export default {
 
   hero: {
     title: '<span class="word">重新定义</span> C/C++',
-    text: "Clover Notebook 是一款在浏览器中运行的 C/C++ 开发环境，内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。免费开源，无需安装或注册。",
+    text:
+      "Clover Notebook 是一款免费开源的 C/C++ IDE，可在浏览器中使用，也可安装到电脑上。它内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。在线使用无需安装，也可以下载适用于 Windows、macOS 和 Linux 的应用。",
     download: "下载",
     speed: "动画速度",
     slowest: "最慢的动画",
@@ -59,8 +60,8 @@ export default {
     installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
     offline: "在线离线都能用",
     offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
-    where: "现在用网站，将来有桌面版",
-    whereText: "现在就能在浏览器中使用。桌面应用即将推出。",
+    where: "用浏览器，或用应用",
+    whereText: "打开网站，或下载适用于 Windows、macOS 和 Linux 的全新桌面应用。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
@@ -68,9 +69,8 @@ export default {
     title: "获取 Clover Notebook",
     frameDesktop: "桌面",
     frameWebsite: "网站",
-    desktop: `桌面应用 <span class="tag">即将推出</span>`,
-    desktopText:
-      "为你的电脑打造的独立应用，用 Rust 编写，用来完成浏览器做不到的事。目前还没有发布日期。",
+    desktop: `桌面应用 <span class="tag now">预览版</span>`,
+    desktopText: "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
     follow: "在 GitHub 上关注",
     more: "了解更多",
     website: `网站 <span class="tag now">现已可用</span>`,
@@ -341,17 +341,32 @@ export default {
 
   editions: {
     list: "版本类型",
-    desktop: "<strong>桌面</strong> 即将推出",
+    desktop: "<strong>桌面</strong> 预览版",
     website: "<strong>网站</strong> 现已可用",
     version: "版本",
     app: "独立的应用",
     appText:
-      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如使用处理器的所有核心和直接访问你的电脑。",
-    none: "暂无",
-    noDate: "目前还没有发布日期。有了第一个版本之后，你就可以在这里选择。",
-    until: "在那之前",
-    untilText:
-      "你可以把网站安装为应用。在 Chrome 或 Edge 中打开 Clover Notebook，点击地址栏中的安装按钮。它会有自己的窗口和图标。",
+      "安装后，编译器、调试器和笔记本即可使用，添加库只需点一下按钮。程序直接在你的电脑上运行，可以使用处理器的所有核心。它免费、开源，用 Rust 编写。",
+    appVersion: "0.1.0 预览版，2026 年 12 月 29 日",
+    appImage: "打开了一个 C++ 项目的桌面应用。程序已在代码下方的终端中运行。",
+    windowsNeeds: "Windows 10 或 11，64 位",
+    macNeeds: "macOS 12 或更高版本，Apple 芯片和 Intel",
+    linuxNeeds:
+      "64 位：.deb 用于 Ubuntu 和 Debian，.rpm 用于 Fedora 和 openSUSE，.tar.xz 用于其他系统",
+    firstStart: "首次启动",
+    preview: `<strong>这是预览版。</strong>自动测试在三个系统上都已通过，但目前只在 Linux 上由人试用过。<a href="https://github.com/clover-notebook/desktop-ide/issues">如果遇到问题，请告诉我们</a>。`,
+    startWindows:
+      "<strong>Windows</strong> 会显示警告，因为应用尚未签名。请选择<b>更多信息</b>，再选择<b>仍要运行</b>。如果开启了智能应用控制（Smart App Control），它会阻止安装。",
+    startMac:
+      "<strong>macOS</strong> 也会显示警告。请选择<b>系统设置 &gt; 隐私与安全性 &gt; 仍要打开</b>。",
+    startLinux: "<strong>Linux：</strong>.deb 和 .rpm 软件包还会安装系统的编译器和调试器。",
+    inApp: "应用的内容",
+    appCode: "<strong>支持 C 和 C++ 的所有版本</strong>，从 C90 到 C23，从 C++98 到 C++26。",
+    appProjects: "<strong>你的项目：</strong>支持 CMake、Make 和 Meson，没有构建文件也可以。",
+    appDebugger: "<strong>完整的调试器</strong>，还能画出程序的内存，并提供测试、覆盖率和性能分析。",
+    appLibraries: "<strong>一键添加库：</strong>raylib、SQLite、Dear ImGui 等。",
+    appFiles: "<strong>与网站相同的笔记本</strong>。可以通过私有 GitHub 仓库让两边保持同步。",
+    appUpdates: "<strong>更新：</strong>有新版本时应用会提醒你，由你自己安装。",
     online: "完整的 IDE，就在你的浏览器中",
     latest: "最新版，在线",
     first: "0.2.0，2026 年 12 月 23 日",
@@ -393,8 +408,7 @@ export default {
     developerText:
       "到目前为止只有我一个人。Claude 和 ChatGPT 是让一个人也能做出完整 IDE 的工具，而我用它来完成自己的 C 语言挑战。",
     next: "接下来",
-    nextText:
-      "一个用 Rust 编写的桌面应用将与网站并存。它用来完成浏览器做不到的事。",
+    nextText: "用 Rust 编写的桌面应用已有第一个预览版。后续版本会逐步增加更多功能。",
     desktop: "关于桌面应用",
   },
 

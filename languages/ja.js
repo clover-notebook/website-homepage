@@ -6,11 +6,11 @@ export default {
   meta: {
     home: "Clover Notebook · 無料のオンライン C/C++ IDE",
     homeDescription:
-      "Clover Notebook は、ブラウザーで動く無料でオープンソースの C/C++ IDE です。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。インストールは不要です。",
-    homeShort: "ブラウザーで動く、無料でオープンソースの C/C++ IDE。",
+      "Clover Notebook は、無料でオープンソースの C/C++ IDE です。インストールせずにブラウザーで使うことも、Windows、macOS、Linux 用のアプリとして使うこともできます。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。",
+    homeShort: "ブラウザーでもアプリでも使える、無料でオープンソースの C/C++ IDE。",
     get: "Clover Notebook を入手",
     getDescription:
-      "Clover Notebook をオンラインで使う、ブラウザーからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
+      "Windows、macOS、Linux 用の Clover Notebook アプリをダウンロードするか、インストールせずにオンラインで使えます。",
     story: "プロジェクトについて · Clover Notebook",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
@@ -44,7 +44,8 @@ export default {
 
   hero: {
     title: 'C/C++を、<span class="word">再発明。</span>',
-    text: "Clover Notebook はブラウザーで使える C/C++ 開発環境です。エディター、Clang コンパイラー、ターミナル、ノートブック、20 を超えるライブラリがそろっています。無料のオープンソースソフトウェアで、インストールもアカウントも不要です。",
+    text:
+      "Clover Notebook は、ブラウザーでもコンピューターでも使える、無料でオープンソースの C/C++ IDE です。エディター、Clang コンパイラー、ターミナル、ノートブック、20 を超えるライブラリがそろっています。インストールせずにオンラインで使うことも、Windows、macOS、Linux 用のアプリをダウンロードすることもできます。",
     download: "ダウンロード",
     speed: "アニメーションの速さ",
     slowest: "いちばん遅いアニメーション",
@@ -60,8 +61,8 @@ export default {
       "29 MB の本格的な C コンパイラーと 20 以上のライブラリが、設定済みです。",
     offline: "オンラインでもオフラインでも",
     offlineText: "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
-    where: "今は Web で、次はデスクトップで",
-    whereText: "今すぐブラウザーで使えます。デスクトップアプリも登場予定です。",
+    where: "ブラウザーでも、アプリでも",
+    whereText: "Web サイトを開くか、Windows、macOS、Linux 用の新しいデスクトップアプリをダウンロードしてください。",
     image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
@@ -70,9 +71,9 @@ export default {
     title: "Clover Notebook を入手",
     frameDesktop: "デスクトップ",
     frameWebsite: "Web サイト",
-    desktop: `デスクトップアプリ <span class="tag">近日登場</span>`,
+    desktop: `デスクトップアプリ <span class="tag now">プレビュー版</span>`,
     desktopText:
-      "ブラウザーではできないことのための、Rust で書かれた専用アプリです。公開日はまだ決まっていません。",
+      "Windows、macOS、Linux 用の、Rust で書かれたアプリです。コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。",
     follow: "GitHub で見守る",
     more: "詳しく見る",
     website: `Web サイト <span class="tag now">利用できます</span>`,
@@ -355,18 +356,36 @@ export default {
 
   editions: {
     list: "エディション",
-    desktop: "<strong>デスクトップ</strong> 近日登場",
+    desktop: "<strong>デスクトップ</strong> プレビュー版",
     website: "<strong>Web サイト</strong> 利用できます",
     version: "バージョン",
     app: "専用のアプリ",
     appText:
-      "デスクトップ版の Clover Notebook は、Rust で書かれた独立したアプリになります。プロセッサの全コアの利用やコンピューターへの直接アクセスなど、ブラウザーではできないことのためのものです。",
-    none: "まだありません",
-    noDate:
-      "公開日はまだ決まっていません。最初のバージョンができたら、ここで選べるようになります。",
-    until: "それまでは",
-    untilText:
-      "Web サイトをアプリとしてインストールできます。Chrome または Edge で Clover Notebook を開き、アドレスバーのインストールボタンを使ってください。専用のウィンドウとアイコンが付きます。",
+      "コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。ライブラリはボタン一つで追加できます。プログラムはコンピューター上で直接、プロセッサの全コアを使って動きます。無料でオープンソース、Rust で書かれています。",
+    appVersion: "0.1.0 プレビュー版（2026年12月29日）",
+    appImage: "C++ のプロジェクトを開いたデスクトップアプリ。コードの下のターミナルでプログラムが実行されています。",
+    windowsNeeds: "Windows 10 または 11（64 ビット）",
+    macNeeds: "macOS 12 以降（Apple シリコンと Intel）",
+    linuxNeeds:
+      "64 ビット：Ubuntu と Debian は .deb、Fedora と openSUSE は .rpm、その他は .tar.xz",
+    firstStart: "最初の起動",
+    preview: `<strong>これはプレビュー版です。</strong>自動テストは三つのシステムすべてで通っていますが、人の手で試したのはまだ Linux だけです。<a href="https://github.com/clover-notebook/desktop-ide/issues">うまく動かないことがあれば教えてください</a>。`,
+    startWindows:
+      "<strong>Windows</strong> では、アプリにまだ署名がないため警告が出ます。<b>詳細情報</b>、<b>実行</b>の順に選んでください。スマート アプリ コントロール（Smart App Control）が有効な場合は、インストールがブロックされます。",
+    startMac:
+      "<strong>macOS</strong> でも警告が出ます。<b>システム設定 &gt; プライバシーとセキュリティ &gt; このまま開く</b>を選んでください。",
+    startLinux:
+      "<strong>Linux：</strong>.deb と .rpm のパッケージは、システムのコンパイラーとデバッガーもインストールします。",
+    inApp: "アプリの内容",
+    appCode:
+      "<strong>C と C++ のすべてのバージョン</strong>。C90 から C23、C++98 から C++26 まで。",
+    appProjects:
+      "<strong>プロジェクト：</strong>CMake、Make、Meson に対応。ビルドファイルがなくても動きます。",
+    appDebugger:
+      "<strong>本格的なデバッガー</strong>。プログラムのメモリも図で表示します。テスト、カバレッジ、プロファイラーもあります。",
+    appLibraries: "<strong>ボタン一つでライブラリ：</strong>raylib、SQLite、Dear ImGui など。",
+    appFiles: "<strong>Web サイトと同じノートブック</strong>。非公開の GitHub リポジトリで両方を同期できます。",
+    appUpdates: "<strong>アップデート：</strong>新しいバージョンが出るとアプリが知らせます。インストールは自分で行います。",
     online: "完全な IDE を、ブラウザーで",
     latest: "最新版（オンライン）",
     first: "0.2.0（2026年12月23日）",
@@ -408,8 +427,7 @@ export default {
     developerText:
       "今のところ、開発しているのは私だけです。Claude と ChatGPT は、一人で IDE をまるごと作ることを可能にしてくれる道具です。できたものは、自分の C のチャレンジに使っています。",
     next: "これから",
-    nextText:
-      "Rust で書かれたデスクトップアプリが Web サイトに加わります。ブラウザーではできないことのためのものです。",
+    nextText: "Rust で書かれたデスクトップアプリの、最初のプレビュー版ができました。これからのバージョンで少しずつ機能が増えていきます。",
     desktop: "デスクトップアプリについて",
   },
 

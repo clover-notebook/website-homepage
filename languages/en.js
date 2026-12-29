@@ -9,12 +9,12 @@ export default {
   meta: {
     home: "Clover Notebook · Free online C/C++ IDE",
     homeDescription:
-      "Clover Notebook is a free, open-source IDE for C and C++ that runs in your browser. It supports standards from C90 to C23 and C++98 to C++26, with nothing to install.",
+      "Clover Notebook is a free, open-source IDE for C and C++. Use it in your browser with nothing to install, or as an app for Windows, macOS and Linux. It supports standards from C90 to C23 and C++98 to C++26.",
     homeShort:
-      "A free, open-source IDE for C and C++ that runs in your browser.",
+      "A free, open-source IDE for C and C++, in your browser or as an app.",
     get: "Get Clover Notebook",
     getDescription:
-      "Use Clover Notebook online, install it from your browser or download a version. A desktop app is upcoming.",
+      "Download the Clover Notebook app for Windows, macOS and Linux, or use Clover Notebook online with nothing to install.",
     story: "About the project · Clover Notebook",
     storyDescription:
       "Why a C programming teacher built Clover Notebook to bring development tools and programming exercises together in one place.",
@@ -48,7 +48,8 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinvented</span>',
-    text: "Clover Notebook is a free, open-source C/C++ IDE that runs in your browser. It includes an editor, the Clang compiler, a terminal, notebooks and more than 20 libraries. No installation or account required.",
+    text:
+      "Clover Notebook is a free, open-source C/C++ IDE for your browser and your computer. It includes an editor, the Clang compiler, a terminal, notebooks and more than 20 libraries. Use it online with nothing to install, or get the app for Windows, macOS and Linux.",
     download: "Download",
     speed: "Animation speed",
     slowest: "Slowest animations",
@@ -64,8 +65,9 @@ export default {
       "A 29 MB C compiler and more than 20 libraries, ready to use.",
     offline: "Online and offline",
     offlineText: "After your first build, you can compile and run the same project offline.",
-    where: "Website today, desktop next",
-    whereText: "Use it in your browser now. A desktop app is on its way.",
+    where: "In your browser or as an app",
+    whereText:
+      "Open the website, or download the new desktop app for Windows, macOS and Linux.",
     image:
       "The program’s result beside the code: a pattern of three-leaf clovers with one bright four-leaf clover.",
   },
@@ -74,9 +76,9 @@ export default {
     title: "Get Clover Notebook",
     frameDesktop: "desktop",
     frameWebsite: "website",
-    desktop: `Desktop app <span class="tag">Upcoming</span>`,
+    desktop: `Desktop app <span class="tag now">Preview</span>`,
     desktopText:
-      "An app of its own for your computer, written in Rust, for what a browser can’t do. There’s no date yet.",
+      "For Windows, macOS and Linux, written in Rust. The compiler, the debugger and notebooks are ready as soon as it’s installed.",
     follow: "Follow it on GitHub",
     more: "More about it",
     website: `Website <span class="tag now">Ready to use</span>`,
@@ -366,18 +368,40 @@ export default {
 
   editions: {
     list: "Editions",
-    desktop: "<strong>Desktop</strong> Upcoming",
+    desktop: "<strong>Desktop</strong> Preview",
     website: "<strong>Website</strong> Ready to use",
     version: "Version",
     app: "An app of its own",
     appText:
-      "The standalone desktop app will be written in Rust. It will be able to use all your processor cores and access your computer’s resources directly.",
-    none: "None yet",
-    noDate:
-      "There’s no date yet. Once there is a first version, you’ll choose it here.",
-    until: "Until then",
-    untilText:
-      "You can install the website as an app. In Chrome or Edge, open Clover Notebook and use the install button in the address bar. It gets its own window and icon.",
+      "The compiler, the debugger and notebooks are ready as soon as it’s installed, and libraries are one button away. Your programs run directly on your computer, on all its processor cores. It’s free, open source and written in Rust.",
+    appVersion: "0.1.0 preview, December 29, 2026",
+    appImage:
+      "The desktop app with a C++ project. The program has run in the terminal below the code.",
+    windowsNeeds: "Windows 10 or 11, 64-bit",
+    macNeeds: "macOS 12 or later, Apple and Intel",
+    linuxNeeds:
+      "64-bit: .deb for Ubuntu and Debian, .rpm for Fedora and openSUSE, .tar.xz for others",
+    firstStart: "The first start",
+    preview: `<strong>This is a preview.</strong> Automatic tests pass on all three systems, but so far it was only tried by hand on Linux. Please <a href="https://github.com/clover-notebook/desktop-ide/issues">tell us what goes wrong</a>.`,
+    startWindows:
+      "<strong>Windows</strong> warns you because the app isn’t signed yet. Choose <b>More info</b>, then <b>Run anyway</b>. If Smart App Control is on, it blocks the installer.",
+    startMac:
+      "<strong>macOS</strong> warns you too. Choose <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
+    startLinux:
+      "<strong>Linux:</strong> the .deb and .rpm packages also install the compiler and the debugger of your system.",
+    inApp: "What’s in the app",
+    appCode:
+      "<strong>Every version of C and C++</strong>, from C90 to C23 and from C++98 to C++26.",
+    appProjects:
+      "<strong>Your projects:</strong> CMake, Make and Meson, or no build file at all.",
+    appDebugger:
+      "<strong>A full debugger</strong> that also draws the memory of your program, with tests, coverage and a profiler.",
+    appLibraries:
+      "<strong>Libraries with one button:</strong> raylib, SQLite, Dear ImGui and more.",
+    appFiles:
+      "<strong>The same notebooks</strong> as on the website. A private GitHub repository can keep both in sync.",
+    appUpdates:
+      "<strong>Updates:</strong> the app tells you about a new version, and you install it yourself.",
     online: "The complete IDE, in your browser",
     latest: "Latest, online",
     first: "0.2.0, December 23, 2026",
@@ -420,7 +444,7 @@ export default {
       "It’s just me so far. Claude and ChatGPT are the tools that let one person make a whole IDE, and I use the result for my own C challenges.",
     next: "What comes next",
     nextText:
-      "A desktop app, written in Rust, will join the website. It’s for what a browser can’t do.",
+      "The desktop app, written in Rust, has its first preview. New versions will add to it step by step.",
     desktop: "About the desktop app",
   },
 

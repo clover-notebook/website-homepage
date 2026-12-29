@@ -1228,6 +1228,38 @@ pre .n {
 .edition-main .button {
   margin-inline-end: 16px;
 }
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 clamp(40px, 4vw, 64px);
+  padding: 0;
+  list-style: none;
+}
+.downloads li {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.downloads p {
+  margin-top: 0.5em;
+}
+.edition .know-list + .news {
+  margin-top: clamp(40px, 4vw, 64px);
+}
+/* The buttons are in one line, however long the texts above are. */
+.downloads p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.downloads small {
+  font-size: 0.85em;
+  font-weight: 400;
+}
 .edition pre {
   margin: 1em 0 0;
   padding: 12px 16px;
@@ -1603,6 +1635,7 @@ footer .stage {
   .notebooks,
   .libraries,
   .edition-main,
+  .downloads,
   .columns,
   .library-examples [role="tabpanel"],
   .split,

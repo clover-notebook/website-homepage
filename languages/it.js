@@ -6,11 +6,12 @@ export default {
   meta: {
     home: "Clover Notebook · IDE C/C++ gratuito online",
     homeDescription:
-      "Clover Notebook è un IDE gratuito e open source per C e C++ che funziona nel browser. Supporta tutte le versioni, da C90 a C23 e da C++98 a C++26, senza installare nulla.",
-    homeShort: "Un IDE gratuito e open source per C e C++, nel tuo browser.",
+      "Clover Notebook è un IDE gratuito e open source per C e C++. Usalo nel browser senza installare nulla, oppure come app per Windows, macOS e Linux. Supporta tutte le versioni, da C90 a C23 e da C++98 a C++26.",
+    homeShort:
+      "Un IDE gratuito e open source per C e C++, nel browser o come app.",
     get: "Ottieni Clover Notebook",
     getDescription:
-      "Usa Clover Notebook online, installalo dal browser o scarica una versione. È in arrivo un’app desktop.",
+      "Scarica l’app Clover Notebook per Windows, macOS e Linux, oppure usa Clover Notebook online senza installare nulla.",
     story: "Informazioni sul progetto · Clover Notebook",
     storyDescription:
       "Perché un insegnante di C crea Clover Notebook: tutti gli strumenti in un solo posto, e notebook per gli esercizi.",
@@ -44,7 +45,8 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinventato</span>',
-    text: "Clover Notebook è un ambiente di sviluppo per C/C++ che funziona nel browser. Include un editor, il compilatore Clang, un terminale, notebook e più di 20 librerie. È gratuito e open source. Non devi installare nulla né creare un account.",
+    text:
+      "Clover Notebook è un IDE C/C++ gratuito e open source per il browser e per il computer. Include un editor, il compilatore Clang, un terminale, notebook e più di 20 librerie. Usalo online senza installare nulla, oppure scarica l’app per Windows, macOS e Linux.",
     download: "Scarica",
     speed: "Velocità delle animazioni",
     slowest: "Animazioni molto lente",
@@ -61,8 +63,9 @@ export default {
     offline: "Online e offline",
     offlineText:
       "Dopo la prima compilazione puoi ricompilare ed eseguire il progetto anche offline.",
-    where: "Oggi sul web, presto su desktop",
-    whereText: "Usalo subito nel tuo browser. L’app desktop è in arrivo.",
+    where: "Nel browser o come app",
+    whereText:
+      "Apri il sito, oppure scarica la nuova app desktop per Windows, macOS e Linux.",
     image:
       "Il risultato del programma accanto al codice: un motivo di trifogli con un luminoso quadrifoglio.",
   },
@@ -71,9 +74,9 @@ export default {
     title: "Ottieni Clover Notebook",
     frameDesktop: "desktop",
     frameWebsite: "sito web",
-    desktop: `App desktop <span class="tag">In arrivo</span>`,
+    desktop: `App desktop <span class="tag now">Anteprima</span>`,
     desktopText:
-      "Un’app vera e propria per il tuo computer, scritta in Rust, per ciò che un browser non può fare. Non c’è ancora una data.",
+      "Per Windows, macOS e Linux, scritta in Rust. Il compilatore, il debugger e i notebook sono pronti appena la installi.",
     follow: "Seguila su GitHub",
     more: "Scopri di più",
     website: `Sito web <span class="tag now">Disponibile</span>`,
@@ -365,18 +368,40 @@ export default {
 
   editions: {
     list: "Edizioni",
-    desktop: "<strong>Desktop</strong> In arrivo",
+    desktop: "<strong>Desktop</strong> Anteprima",
     website: "<strong>Sito web</strong> Disponibile",
     version: "Versione",
     app: "Un’app vera e propria",
     appText:
-      "Clover Notebook per desktop sarà un’app separata, scritta in Rust. Servirà per ciò che un browser non può fare, come usare tutti i core del processore e accedere direttamente al computer.",
-    none: "Ancora nessuna",
-    noDate:
-      "Non c’è ancora una data. Quando ci sarà una prima versione, la sceglierai qui.",
-    until: "Fino ad allora",
-    untilText:
-      "Puoi installare il sito come app. In Chrome o Edge, apri Clover Notebook e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra e un’icona tutte sue.",
+      "Il compilatore, il debugger e i notebook sono pronti appena la installi, e le librerie si aggiungono con un solo pulsante. I tuoi programmi girano direttamente sul computer, su tutti i core del processore. È gratuita, open source e scritta in Rust.",
+    appVersion: "0.1.0, anteprima, 29 dicembre 2026",
+    appImage:
+      "L’app desktop con un progetto C++. Il programma è stato eseguito nel terminale sotto il codice.",
+    windowsNeeds: "Windows 10 o 11, 64 bit",
+    macNeeds: "macOS 12 o successivo, Apple e Intel",
+    linuxNeeds:
+      "64 bit: .deb per Ubuntu e Debian, .rpm per Fedora e openSUSE, .tar.xz per gli altri",
+    firstStart: "Il primo avvio",
+    preview: `<strong>È un’anteprima.</strong> I test automatici passano su tutti e tre i sistemi, ma finora è stata provata a mano solo su Linux. <a href="https://github.com/clover-notebook/desktop-ide/issues">Dicci che cosa non funziona</a>.`,
+    startWindows:
+      "<strong>Windows</strong> mostra un avviso perché l’app non è ancora firmata. Scegli <b>Ulteriori informazioni</b>, poi <b>Esegui comunque</b>. Se Smart App Control è attivo, blocca il programma di installazione.",
+    startMac:
+      "Anche <strong>macOS</strong> mostra un avviso. Scegli <b>Impostazioni di Sistema &gt; Privacy e sicurezza &gt; Apri comunque</b>.",
+    startLinux:
+      "<strong>Linux:</strong> i pacchetti .deb e .rpm installano anche il compilatore e il debugger del sistema.",
+    inApp: "Che cosa c’è nell’app",
+    appCode:
+      "<strong>Tutte le versioni di C e C++</strong>, da C90 a C23 e da C++98 a C++26.",
+    appProjects:
+      "<strong>I tuoi progetti:</strong> CMake, Make e Meson, o nessun file di build.",
+    appDebugger:
+      "<strong>Un debugger completo</strong> che disegna anche la memoria del programma, con test, copertura e un profiler.",
+    appLibraries:
+      "<strong>Librerie con un pulsante:</strong> raylib, SQLite, Dear ImGui e altre.",
+    appFiles:
+      "<strong>Gli stessi notebook</strong> del sito. Un repository GitHub privato può tenere sincronizzati entrambi.",
+    appUpdates:
+      "<strong>Aggiornamenti:</strong> l’app ti avvisa di una nuova versione e la installi tu.",
     online: "L’IDE completo, nel tuo browser",
     latest: "Più recente, online",
     first: "0.2.0, 23 dicembre 2026",
@@ -419,7 +444,7 @@ export default {
       "Per ora ci sono solo io. Claude e ChatGPT sono gli strumenti che permettono a una sola persona di creare un intero IDE, e uso il risultato per le mie sfide in C.",
     next: "Che cosa verrà dopo",
     nextText:
-      "Un’app desktop, scritta in Rust, si unirà al sito web. Servirà per ciò che un browser non può fare.",
+      "L’app desktop, scritta in Rust, ha la sua prima anteprima. Le prossime versioni la arricchiranno passo dopo passo.",
     desktop: "Informazioni sull’app desktop",
   },
 

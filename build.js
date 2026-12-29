@@ -26,6 +26,11 @@ export const website = "https://clover-notebook.net/";
 export const indexNowKey = "b8726edb29615621cbdfbe4f15d03c10";
 const releaseZip =
   "https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip";
+// The newest desktop app. Every installer starts with `desktopFile`.
+const desktopVersion = "0.1.0";
+const desktopRepository = "https://github.com/clover-notebook/desktop-ide";
+const desktopRelease = `${desktopRepository}/releases/tag/v${desktopVersion}`;
+const desktopFile = `${desktopRepository}/releases/download/v${desktopVersion}/clover-notebook-${desktopVersion}`;
 const folder = new URL("./", import.meta.url);
 const read = (file) =>
   readFileSync(new URL(`pages/${file}`, folder), "utf8").trim();
@@ -281,6 +286,8 @@ function render(language, page) {
     code: language,
     ide: `https://ide.clover-notebook.net/?lang=${language}`,
     releaseZip,
+    desktopRelease,
+    desktopFile,
     home: home ? "" : `${base}index.html`,
     brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,

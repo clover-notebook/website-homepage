@@ -7,10 +7,35 @@ const banner = (tone, drawing) =>
 
 export default [
   {
+    id: "desktop-0-1",
+    date: "2026-12-29",
+    title: "The desktop app is here",
+    text: "Version 0.1, the first preview, is ready to download for Windows, macOS and Linux. It’s free, open source and written in Rust.",
+    details: [
+      "The compiler, the debugger and notebooks are ready as soon as it’s installed. raylib, SQLite and other libraries are one button away.",
+      "It opens projects with CMake, Make or Meson, draws the memory of your program while you debug, and has tests, coverage and a profiler.",
+      "It isn’t signed yet, so Windows and macOS warn you at the first start. People have only tried it on Linux so far, so please tell us what goes wrong.",
+    ],
+    link: {
+      label: "Everything in version 0.1",
+      url: "https://github.com/clover-notebook/desktop-ide/releases/tag/v0.1.0",
+    },
+    // A window on a screen, with an arrow that brings it there.
+    banner: banner(
+      "keyword",
+      `<rect class="surface" x="92" y="8" width="136" height="54" rx="6" />
+      <path class="thin" d="M92 20H228M118 20V62" />
+      <path class="stroke soft" d="M99 30H111M99 39H108M99 48H111" />
+      <path class="stroke soft" d="M128 30H146M128 41H142M128 52H150M182 30H218M190 41H214M184 52H206" />
+      <path class="stroke" d="M166 26V48M157 40L166 49L175 40" />
+      <path class="thin" d="M150 62V72M170 62V72M136 72H184" />`,
+    ),
+  },
+  {
     id: "desktop-plan",
     date: "2026-12-26",
-    title: "The desktop app is being planned",
-    text: "It will be an app of its own for Windows, macOS and Linux, written in Rust. There’s nothing to download yet, but its place on GitHub is ready.",
+    title: "Work on the desktop app begins",
+    text: "It will be an app of its own for Windows, macOS and Linux, written in Rust.",
     details: [
       "The goal is everything that the online IDE does, notebooks and libraries included, and then what a browser can’t do.",
       "Like the online IDE, it will be free and open source.",
