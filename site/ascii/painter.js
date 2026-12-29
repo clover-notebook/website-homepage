@@ -4,9 +4,13 @@ import { clamp } from "./math.js";
 
 // Shows a grid on a canvas. Every character is drawn once in every color it
 // can have, and then only copied. A frame copies only the cells that changed.
+// Drawing all characters at once would stop the page for a moment, so a frame
+// draws the few that it lacks, and `prepare` the others while there is time.
 // A tiny second canvas, stretched over the first, makes bright areas glow.
 
 const levels = 14;
+// Those from the space to the tilde.
+const characters = 95;
 // Gold, rose, sky and violet, in the order of grid.js.
 const touches = {
   dark: ["#ffc64a", "#ff7f9f", "#5bb8ff", "#b18cff"],
@@ -24,7 +28,11 @@ const blend = (from, to, amount) =>
 const css = (color) => `rgb(${color.join(" ")})`;
 const sum = (color) => color.reduce((a, b) => a + b);
 
-/** `look` holds the colors `bg`, `fg` and `accent`, each as #rrggbb. */
+/**
+ * `look` holds the colors `bg`, `fg` and `accent`, each as #rrggbb.
+ * `show(grid)` shows a grid. `prepare(end)` draws characters ahead until the
+ * clock shows `end`.
+ */
 export function createPainter(
   canvas,
   glow,
@@ -62,31 +70,49 @@ export function createPainter(
     Array.from({ length: levels }, (_, i) => css(ramp(i / (levels - 1)))),
   );
 
-  const atlas = document.createElement("canvas");
-  atlas.width = 95 * width;
-  atlas.height = colors.length * height;
-  const letters = atlas.getContext("2d", { alpha: false });
-  letters.fillStyle = css(bg);
-  letters.fillRect(0, 0, atlas.width, atlas.height);
-  letters.font = `600 ${width / 0.6}px ${font}`;
-  letters.textAlign = "center";
-  letters.textBaseline = "middle";
-  // Most scenes use few colors, so each is only drawn once it is needed.
-  const ready = new Uint8Array(colors.length);
-  const drawLetters = (line) => {
-    ready[line] = 1;
+  // Each tone has a canvas for its characters, one line for each brightness.
+  // Most scenes use few tones, and browsers copy a whole canvas when it changes
+  // between two frames that use it.
+  const atlases = [];
+  const createAtlas = () => {
+    const atlas = document.createElement("canvas");
+    atlas.width = characters * width;
+    atlas.height = levels * height;
+    const letters = atlas.getContext("2d", { alpha: false });
+    letters.fillStyle = css(bg);
+    letters.fillRect(0, 0, atlas.width, atlas.height);
+    letters.font = `600 ${width / 0.6}px ${font}`;
+    letters.textAlign = "center";
+    letters.textBaseline = "middle";
+    return { atlas, letters };
+  };
+  const perTone = characters * levels;
+  const ready = new Uint8Array(colors.length * characters);
+  /** `code` counts through all characters of all colors. */
+  const drawLetter = (code) => {
+    ready[code] = 1;
+    const { letters } = (atlases[(code / perTone) | 0] ??= createAtlas());
+    const character = code % characters;
+    if (!character) return;
+    const line = (code / characters) | 0;
+    const [x, y] = [character * width, (line % levels) * height];
     letters.fillStyle = colors[line];
-    for (let i = 1; i < 95; i++) {
-      letters.save();
-      letters.beginPath();
-      letters.rect(i * width, line * height, width, height);
-      letters.clip();
-      letters.fillText(
-        String.fromCharCode(32 + i),
-        (i + 0.5) * width,
-        (line + 0.5) * height,
-      );
-      letters.restore();
+    letters.save();
+    letters.beginPath();
+    letters.rect(x, y, width, height);
+    letters.clip();
+    letters.fillText(
+      String.fromCharCode(32 + character),
+      x + width / 2,
+      y + height / 2,
+    );
+    letters.restore();
+  };
+  let prepared = 0;
+  const prepare = (end) => {
+    while (prepared < ready.length && performance.now() < end) {
+      if (!ready[prepared]) drawLetter(prepared);
+      prepared++;
     }
   };
   context.fillStyle = css(bg);
@@ -104,7 +130,9 @@ export function createPainter(
   glow.style.mixBlendMode = dark ? "screen" : "multiply";
 
   const shown = new Int32Array(columns * rows);
-  return (grid) => {
+  const changed = new Int32Array(columns * rows);
+  const show = (grid) => {
+    let changes = 0;
     sums.fill(0);
     for (let i = 0, row = 0; row < rows; row++) {
       const glowRow = Math.floor(row / glowRows) * glow.width;
@@ -121,22 +149,29 @@ export function createPainter(
         const line = character
           ? grid.tone[i] * levels + Math.round(clamp(light) * (levels - 1))
           : 0;
-        const cell = line * 95 + character;
-        if (cell === shown[i]) continue;
-        shown[i] = cell;
-        if (!ready[line]) drawLetters(line);
-        context.drawImage(
-          atlas,
-          character * width,
-          line * height,
-          width,
-          height,
-          column * width,
-          row * height,
-          width,
-          height,
-        );
+        const code = line * characters + character;
+        if (code === shown[i]) continue;
+        shown[i] = code;
+        changed[changes++] = i;
+        if (!ready[code]) drawLetter(code);
       }
+    }
+    // Only now, because switching between drawing and copying is slow.
+    for (let k = 0; k < changes; k++) {
+      const i = changed[k];
+      const code = shown[i];
+      const line = (code / characters) | 0;
+      context.drawImage(
+        atlases[(code / perTone) | 0].atlas,
+        (code % characters) * width,
+        (line % levels) * height,
+        width,
+        height,
+        (i % columns) * width,
+        ((i / columns) | 0) * height,
+        width,
+        height,
+      );
     }
     for (let i = 0; i < sums.length; i += 4) {
       const bright = sums[i + 3];
@@ -146,4 +181,5 @@ export function createPainter(
     }
     glowContext.putImageData(haze, 0, 0);
   };
+  return { show, prepare };
 }

@@ -39,6 +39,7 @@ node --test
 | `site/ascii/scenes/`                    | The ASCII animations, one module each                  |
 | `site/ascii/forms.js`                   | Round shapes for scenes, lit and turned in space       |
 | `site/ascii/stage.js`                   | Plays scenes in an element, only while it is on screen |
+| `site/ascii/later.js`                   | Calculates large shapes in small steps, ahead of time  |
 | `site/ascii/sponsor.js`                 | The sponsor's place, which shows any name              |
 | `site/ascii/led.js`                     | The wave behind the words of a button                  |
 | `site/words.js`                         | The last word of the title, edited like code           |
