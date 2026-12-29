@@ -130,7 +130,7 @@ test("every page leads to the academy", () => {
     const links = [
       ...page.matchAll(/<a href="([^"]*)"([^>]*)>\s*Academy\s*</g),
     ];
-    // One is in the menu, and one in the footer for phones, which hide the menu.
+    // One is in the menu, and one in the footer for whoever reads to the end.
     assert.equal(links.length, 2, path);
     for (const [, link] of links)
       assert.equal(
@@ -139,6 +139,17 @@ test("every page leads to the academy", () => {
       );
     const current = links[0][2].includes('aria-current="page"');
     assert.equal(current, path === `${folder}academy/index.html`, path);
+  }
+});
+
+test("small screens have a button that opens the links of the bar", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const [, button] = page.match(/<button[^>]*popovertarget="([^"]*)"/);
+    const [, menu] = page.match(
+      new RegExp(`<nav id="${button}"[^>]* popover>([^]*?)</nav>`),
+    );
+    for (const link of ["#features", "docs/", "story.html#contact", "get.html"])
+      assert.ok(menu.includes(link), `${path} ${link}`);
   }
 });
 

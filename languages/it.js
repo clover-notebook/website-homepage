@@ -28,6 +28,7 @@ export default {
     toTop: "Clover Notebook, inizio della pagina",
     toHome: "Clover Notebook, pagina iniziale",
     pages: "Pagine",
+    menu: "Menu",
     about: "Informazioni",
     features: "Funzioni",
     libraries: "Librerie",

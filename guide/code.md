@@ -34,6 +34,7 @@ node --test
 | `pages/redirect.js`                   | Opens the visitor’s language on the first visit        |
 | `languages/`                          | Every text of the website, one file for each language  |
 | `site/language.js`                    | The language menu                                      |
+| `site/menu.js`                        | The menu of pages on small screens                     |
 | `site/style.css`                      | The look of all pages                                  |
 | `site/page.js`                        | What all pages share: scenes, theme, speed and buttons |
 | `site/pictures.js`                    | The clips and pictures, in the theme that is shown     |
