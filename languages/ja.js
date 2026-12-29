@@ -11,7 +11,7 @@ export default {
     get: "Clover Notebook を入手",
     getDescription:
       "Clover Notebook をオンラインで使う、ブラウザーからインストールする、またはバージョンをダウンロードできます。デスクトップアプリも登場予定です。",
-    story: "Clover Notebook の物語",
+    story: "プロジェクトについて · Clover Notebook",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
     academy: "Clover Academy · Clover Notebook で C 言語を学ぶ",
@@ -20,9 +20,6 @@ export default {
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
       "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザーで実行できる完全なプログラム例で説明します。",
-    contact: "Clover Notebook へのお問い合わせ",
-    contactDescription:
-      "Clover Notebook のスポンサーになる、質問する、あるいは気軽にあいさつを。",
   },
 
   bar: {
@@ -30,11 +27,11 @@ export default {
     toTop: "Clover Notebook、ページの先頭へ",
     toHome: "Clover Notebook、ホームページ",
     pages: "ページ",
-    introduction: "はじめに",
+    about: "概要",
     features: "機能",
     libraries: "ライブラリ",
     docs: "ドキュメント",
-    why: "なぜ？",
+    project: "プロジェクト",
     language: "言語",
     start: "コードを書く",
   },
@@ -326,6 +323,7 @@ export default {
   },
 
   story: {
+    page: "プロジェクトについて",
     title: "Clover Notebook を作った理由",
     text: "私は C 言語のプログラミングを教えていて、そのために毎日たくさんのソフトを使います。ある日、こう思いました。どのコンピューターでも、すべてが一か所にそろっていたら最高だ、と。",
     notebook: "ノートブックがある理由",

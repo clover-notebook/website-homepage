@@ -12,7 +12,7 @@ export default {
     get: "Получить Clover Notebook",
     getDescription:
       "Пользуйтесь Clover Notebook онлайн, установите его из браузера или скачайте нужную версию. Скоро появится приложение для компьютера.",
-    story: "История Clover Notebook",
+    story: "О проекте · Clover Notebook",
     storyDescription:
       "Почему преподаватель C создаёт Clover Notebook: все инструменты в одном месте и блокноты для упражнений.",
     academy: "Clover Academy · Учите C с Clover Notebook",
@@ -21,9 +21,6 @@ export default {
     docs: "Документация библиотек · Clover Notebook",
     docsDescription:
       "Каждая функция библиотек C и C++, созданных для Clover Notebook, с полными примерами, которые можно запустить в браузере.",
-    contact: "Связаться с Clover Notebook",
-    contactDescription:
-      "Поддержите Clover Notebook как спонсор, задайте вопрос или просто поздоровайтесь.",
   },
 
   bar: {
@@ -31,11 +28,11 @@ export default {
     toTop: "Clover Notebook, к началу страницы",
     toHome: "Clover Notebook, главная страница",
     pages: "Страницы",
-    introduction: "Введение",
+    about: "О программе",
     features: "Возможности",
     libraries: "Библиотеки",
     docs: "Документация",
-    why: "Зачем?",
+    project: "Проект",
     language: "Язык",
     start: "Писать код",
   },
@@ -334,6 +331,7 @@ export default {
   },
 
   story: {
+    page: "О проекте",
     title: "Зачем я делаю Clover Notebook",
     text: "Я преподаю программирование на C и каждый день пользуюсь для этого множеством программ. Однажды я подумал: было бы здорово иметь всё в одном месте, на любом компьютере.",
     notebook: "Зачем нужен блокнот",

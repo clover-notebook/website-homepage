@@ -11,7 +11,7 @@ export default {
     get: "Clover Notebook 받기",
     getDescription:
       "Clover Notebook을 온라인으로 사용하거나, 브라우저에서 설치하거나, 원하는 버전을 내려받으세요. 데스크톱 앱도 나올 예정입니다.",
-    story: "Clover Notebook 이야기",
+    story: "프로젝트 소개 · Clover Notebook",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
     academy: "Clover Academy · Clover Notebook으로 C 배우기",
@@ -20,9 +20,6 @@ export default {
     docs: "라이브러리 문서 · Clover Notebook",
     docsDescription:
       "Clover Notebook을 위해 만든 C/C++ 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
-    contact: "Clover Notebook 문의",
-    contactDescription:
-      "Clover Notebook을 후원하거나, 질문하거나, 가볍게 인사해 보세요.",
   },
 
   bar: {
@@ -30,11 +27,11 @@ export default {
     toTop: "Clover Notebook, 페이지 맨 위로",
     toHome: "Clover Notebook, 홈페이지",
     pages: "페이지",
-    introduction: "소개",
+    about: "소개",
     features: "기능",
     libraries: "라이브러리",
     docs: "문서",
-    why: "왜?",
+    project: "프로젝트",
     language: "언어",
     start: "코딩 시작",
   },
@@ -327,6 +324,7 @@ export default {
   },
 
   story: {
+    page: "프로젝트 소개",
     title: "Clover Notebook을 만든 이유",
     text: "저는 C 프로그래밍을 가르치고, 그 때문에 매일 많은 소프트웨어를 씁니다. 어느 날 이런 생각이 들었어요. 어떤 컴퓨터에서든 모든 것이 한곳에 있으면 정말 좋겠다고요.",
     notebook: "노트북이 있는 이유",

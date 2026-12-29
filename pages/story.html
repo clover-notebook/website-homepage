@@ -2,7 +2,8 @@
   <section class="hero story-hero" id="top">
     <div class="stage" data-stage="story"></div>
     <div class="hero-text">
-      <h1>{{story.title}}</h1>
+      <h1>{{story.page}}</h1>
+      <h2>{{story.title}}</h2>
       <p>{{story.text}}</p>
     </div>
   </section>
@@ -40,6 +41,68 @@
       <h2>{{story.next}}</h2>
       <p>{{story.nextText}}</p>
       <p><a href="get.html#desktop">{{story.desktop}}</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="sponsor">
+    <div class="sponsor">
+      <div>
+        <div data-frame="{{sponsor.frame}}">
+          <div class="stage" id="sponsor-stage"></div>
+        </div>
+        <p class="sponsor-custom">{{sponsor.custom}}</p>
+      </div>
+      <div>
+        <h2>{{sponsor.title}}</h2>
+        <p>{{sponsor.text}}</p>
+        <p class="sponsor-first">{{sponsor.first}}</p>
+        <p class="sponsor-try">
+          <label for="sponsor-name">{{sponsor.try}}</label>
+          <input
+            id="sponsor-name"
+            type="text"
+            maxlength="28"
+            placeholder="{{sponsor.name}}"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </p>
+        <!-- Once GitHub Sponsors is set up, add its button here. -->
+        <p class="actions">
+          <a class="button quiet" href="#contact">{{sponsor.button}}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band split contact" id="contact">
+    <div>
+      <h2>{{contact.title}}</h2>
+      <p>{{contact.text}}</p>
+      <p>{{contact.program}}</p>
+      <p class="note">{{contact.issues}}</p>
+    </div>
+    <div data-frame="contact.c">
+      <pre
+        tabindex="0"
+      ><code id="contact-code"><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const char</i> *who = <i class="s">"contact"</i>;
+    <i class="k">const char</i> *where = <i class="s">"clover-notebook.net"</i>;
+    printf(<i class="s">"%s%c%s\n"</i>, who, <i class="n">64</i>, where);
+}</code></pre>
+      <p class="actions">
+        <button type="button" class="button" id="contact-run">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M6 3.5v17L20 12z" fill="currentColor" /></svg
+          >{{contact.run}}
+        </button>
+      </p>
+      <p class="contact-answer" id="contact-answer" hidden>
+        <a id="contact-address" dir="ltr"></a>
+        <button type="button" id="contact-copy">{{contact.copy}}</button>
+      </p>
     </div>
   </section>
 </main>

@@ -13,40 +13,41 @@ python3 -m http.server --directory dist    # then open http://localhost:8000
 node --test
 ```
 
-| Path                                    | What it holds                                          |
-| --------------------------------------- | ------------------------------------------------------ |
-| `pages/index.html`, `site/main.js`      | The home page                                          |
-| `pages/get.html`                        | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                      | Why Clover Notebook exists, with an exercise to try    |
-| `pages/contact.html`, `site/contact.js` | How to get in touch, without an address for spam bots  |
-| `pages/academy.html`                    | The upcoming Clover Academy, at `/academy/`            |
-| `pages/docs.html`                       | The list of all libraries and functions                |
-| `pages/docs-library.html`               | The documentation of one library                       |
-| `docs/`                                 | Makes those pages from the Markdown of the libraries   |
-| `docs/copy/`                            | That Markdown, copied. Never edit it here.             |
-| `site/docs.js`                          | The search and the copy buttons of the documentation   |
-| `pages/layout.html`                     | The header, footer and head of all pages               |
-| `pages/redirect.js`                     | Opens the visitor’s language on the first visit        |
-| `languages/`                            | Every text of the website, one file for each language  |
-| `site/language.js`                      | The language menu                                      |
-| `site/style.css`                        | The look of all pages                                  |
-| `site/page.js`                          | What all pages share: scenes, theme, speed and buttons |
-| `site/pictures.js`                      | The clips and pictures, in the theme that is shown     |
-| `site/ascii/scenes/`                    | The ASCII animations, one module each                  |
-| `site/ascii/forms.js`                   | Round shapes for scenes, lit and turned in space       |
-| `site/ascii/stage.js`                   | Plays scenes in an element, only while it is on screen |
-| `site/ascii/sponsor.js`                 | The sponsor's place, which shows any name              |
-| `site/ascii/led.js`                     | The wave behind the words of a button                  |
-| `site/words.js`                         | The last word of the title, edited like code           |
-| `site/slider.js`                        | The endless row of features, which can be dragged      |
-| `site/clips.js`                         | Loads a clip and reads how long it lasts               |
-| `site/news.js`, `site/news.css`         | The updates, on the home page and in both editions     |
-| `site/desktopNews.js`                   | The news about the desktop app                         |
-| `site/tabs.js`                          | Tabs, for the editions and the library examples        |
-| `site/theme.js`                         | Light and dark: the system's, or the visitor's choice  |
-| `site/media/`                           | The clips as animated WebP, each with a still picture  |
-| `examples/clover-render/`               | The C project in the clips                             |
-| `examples/libraries/`                   | The library examples on the page                       |
+| Path                               | What it holds                                          |
+| ---------------------------------- | ------------------------------------------------------ |
+| `pages/index.html`, `site/main.js` | The home page                                          |
+| `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
+| `pages/story.html`                 | About the project: why it exists, sponsors, contact    |
+| `site/contact.js`                  | Shows how to get in touch, but not to spam bots        |
+| `pages/moved.html`                 | Leads from `contact.html`, an old address, to there    |
+| `pages/academy.html`               | The upcoming Clover Academy, at `/academy/`            |
+| `pages/docs.html`                  | The list of all libraries and functions                |
+| `pages/docs-library.html`          | The documentation of one library                       |
+| `docs/`                            | Makes those pages from the Markdown of the libraries   |
+| `docs/copy/`                       | That Markdown, copied. Never edit it here.             |
+| `site/docs.js`                     | The search and the copy buttons of the documentation   |
+| `pages/layout.html`                | The header, footer and head of all pages               |
+| `pages/redirect.js`                | Opens the visitor’s language on the first visit        |
+| `languages/`                       | Every text of the website, one file for each language  |
+| `site/language.js`                 | The language menu                                      |
+| `site/style.css`                   | The look of all pages                                  |
+| `site/page.js`                     | What all pages share: scenes, theme, speed and buttons |
+| `site/pictures.js`                 | The clips and pictures, in the theme that is shown     |
+| `site/ascii/scenes/`               | The ASCII animations, one module each                  |
+| `site/ascii/forms.js`              | Round shapes for scenes, lit and turned in space       |
+| `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
+| `site/ascii/sponsor.js`            | The sponsor's place, which shows any name              |
+| `site/ascii/led.js`                | The wave behind the words of a button                  |
+| `site/words.js`                    | The last word of the title, edited like code           |
+| `site/slider.js`                   | The endless row of features, which can be dragged      |
+| `site/clips.js`                    | Loads a clip and reads how long it lasts               |
+| `site/news.js`, `site/news.css`    | The updates, on the home page and in both editions     |
+| `site/desktopNews.js`              | The news about the desktop app                         |
+| `site/tabs.js`                     | Tabs, for the editions and the library examples        |
+| `site/theme.js`                    | Light and dark: the system's, or the visitor's choice  |
+| `site/media/`                      | The clips as animated WebP, each with a still picture  |
+| `examples/clover-render/`          | The C project in the clips                             |
+| `examples/libraries/`              | The library examples on the page                       |
 
 **Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
 
@@ -72,9 +73,9 @@ node --test
 
 **Let people play with an animation:** every animation reacts to the mouse or a finger. End `create` with `return playable(grid, draw, (seconds, taps) => { … })` and pick what suits the scene from `play.js`: something that turns (`createSpin`), comes to the hand (`createVisitor`), bends in the wind (`createAir`), or shows rings (`createRings`). All of them stay at zero while nobody plays, so the animation looks the same then. A scene with its own rules reads `grid.pointer`, as `lanterns` does. `touch.js` fills it from the mouse or a finger. Swiping up and down over a picture must keep scrolling the page, so only claim a finger with `grabs(x, y)` on something small that can be carried. An animation doesn't change while someone plays with it. `tests/play.test.js` plays with each of them.
 
-**Set up sponsoring:** there is no sponsor yet, so the section with the id `sponsor` in `pages/index.html` invites the first one. Its button leads to `pages/contact.html`. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id.
+**Set up sponsoring:** there is no sponsor yet, so the section with the id `sponsor` in `pages/story.html` invites the first one. Its button leads to the contact below it. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id. The home page sends old links to `#sponsor` there.
 
-**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/contact.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program.
+**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/story.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 

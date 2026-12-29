@@ -15,7 +15,7 @@ export default {
     get: "Get Clover Notebook",
     getDescription:
       "Use Clover Notebook online, install it from your browser or download a version. A desktop app is upcoming.",
-    story: "The story of Clover Notebook",
+    story: "About the project · Clover Notebook",
     storyDescription:
       "Why a C programming teacher built Clover Notebook to bring development tools and programming exercises together in one place.",
     academy: "Clover Academy · Learn C with Clover Notebook",
@@ -24,9 +24,6 @@ export default {
     docs: "Library documentation · Clover Notebook",
     docsDescription:
       "Every function of the C and C++ libraries made for Clover Notebook, explained with complete examples that you can run in your browser.",
-    contact: "Contact Clover Notebook",
-    contactDescription:
-      "Sponsor Clover Notebook, ask a question or just say hello.",
   },
 
   bar: {
@@ -34,11 +31,11 @@ export default {
     toTop: "Clover Notebook, to the top",
     toHome: "Clover Notebook, home page",
     pages: "Pages",
-    introduction: "Introduction",
+    about: "About",
     features: "Features",
     libraries: "Libraries",
     docs: "Docs",
-    why: "Why?",
+    project: "The project",
     language: "Language",
     start: "Start coding",
   },
@@ -337,6 +334,7 @@ export default {
   },
 
   story: {
+    page: "About the project",
     title: "Why I made Clover Notebook",
     text: "I teach C programming, and I use a lot of software for it every day. One day I thought: it would be great to have everything in one place, on any computer.",
     notebook: "Why there’s a notebook",

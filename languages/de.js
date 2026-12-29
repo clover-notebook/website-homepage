@@ -12,7 +12,7 @@ export default {
     get: "Clover Notebook holen",
     getDescription:
       "Nutze Clover Notebook online, installiere es aus dem Browser oder lade eine Version herunter. Eine Desktop-App ist geplant.",
-    story: "Die Geschichte von Clover Notebook",
+    story: "Über das Projekt · Clover Notebook",
     storyDescription:
       "Warum ein C-Lehrer Clover Notebook entwickelt: alle Werkzeuge an einem Ort, und Notebooks für Übungen.",
     academy: "Clover Academy · C lernen mit Clover Notebook",
@@ -21,9 +21,6 @@ export default {
     docs: "Dokumentation der Bibliotheken · Clover Notebook",
     docsDescription:
       "Jede Funktion der C- und C++-Bibliotheken für Clover Notebook, erklärt mit vollständigen Beispielen, die im Browser laufen.",
-    contact: "Kontakt zu Clover Notebook",
-    contactDescription:
-      "Clover Notebook sponsern, eine Frage stellen oder einfach Hallo sagen.",
   },
 
   bar: {
@@ -31,11 +28,11 @@ export default {
     toTop: "Clover Notebook, zum Seitenanfang",
     toHome: "Clover Notebook, Startseite",
     pages: "Seiten",
-    introduction: "Einführung",
+    about: "Überblick",
     features: "Funktionen",
     libraries: "Bibliotheken",
     docs: "Dokumentation",
-    why: "Warum?",
+    project: "Das Projekt",
     language: "Sprache",
     start: "Loslegen",
   },
@@ -337,6 +334,7 @@ export default {
   },
 
   story: {
+    page: "Über das Projekt",
     title: "Warum ich Clover Notebook entwickelt habe",
     text: "Ich unterrichte Programmieren in C und benutze dafür jeden Tag viel Software. Eines Tages dachte ich: Es wäre toll, alles an einem Ort zu haben, auf jedem Computer.",
     notebook: "Warum es ein Notebook gibt",

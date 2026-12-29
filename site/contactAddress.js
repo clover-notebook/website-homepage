@@ -1,5 +1,5 @@
 /**
- * What the C program on the contact page prints, read from its code. Spam bots
+ * What the C program on the page about the project prints, read from its code. Spam bots
  * search pages and repositories for addresses, so ours is written nowhere else.
  */
 export function contactAddress(program) {

@@ -11,7 +11,12 @@ import {
   scenes,
   topScenes,
 } from "../site/ascii/scenes.js";
-import { documentationPictures, renderPages, searchFiles } from "../build.js";
+import {
+  documentationPictures,
+  renderMoved,
+  renderPages,
+  searchFiles,
+} from "../build.js";
 import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
@@ -199,7 +204,6 @@ for (const [language, texts] of Object.entries(languages)) {
       "index.html",
       "get.html",
       "story.html",
-      "contact.html",
       "academy/index.html",
     ]) {
       const text = pages[folder + page];
@@ -209,7 +213,7 @@ for (const [language, texts] of Object.entries(languages)) {
       assert.ok(
         text.includes(`ide.clover-notebook.net/`) || page !== "index.html",
       );
-      assert.equal(text.includes("location.replace"), language === "en");
+      assert.equal(text.includes("navigator.languages"), language === "en");
       // Whoever can't read the current language still finds theirs by its code.
       for (const other of Object.keys(languages))
         assert.match(
@@ -224,7 +228,7 @@ for (const [language, texts] of Object.entries(languages)) {
 /** Where the script of an English page sends a visitor. */
 function openEnglish(page, visitor) {
   const [, script] = pages[page].match(
-    /<script>([^<]*location\.replace[^<]*)<\/script>/,
+    /<script>([^<]*navigator\.languages[^<]*)<\/script>/,
   );
   let target;
   const location = {
@@ -266,6 +270,46 @@ test("the first visit opens in the language of the browser", () => {
     hash: "#plot",
   });
   assert.equal(plot, "../fr/docs/plot.html#plot");
+});
+
+test("old links to the sponsor area and the contact page still lead there", () => {
+  const visit = (page, path, hash, languages) => {
+    const location = {
+      origin: "https://clover-notebook.net",
+      search: "",
+      hash,
+      replace: (address) => (location.target = address),
+    };
+    for (const [, script] of page.matchAll(
+      /<script>([^<]*location\.replace[^<]*)<\/script>/g,
+    ))
+      new Function("document", "navigator", "localStorage", "location", script)(
+        { referrer: "" },
+        { languages },
+        { getItem: () => null },
+        location,
+      );
+    return location.target && new URL(location.target, website + path).href;
+  };
+  const moved = renderMoved();
+  for (const language of Object.keys(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    const home = pages[`${folder}index.html`];
+    const story = `${website}${folder}story.html`;
+    assert.equal(visit(home, folder, "#sponsor", ["en"]), `${story}#sponsor`);
+    assert.equal(visit(home, folder, "", ["en"]), undefined);
+    const contact = moved[`${folder}contact.html`];
+    assert.equal(visit(contact, folder, "", ["en"]), `${story}#contact`);
+    for (const id of ["sponsor", "contact"])
+      assert.ok(pages[`${folder}story.html`].includes(` id="${id}"`));
+  }
+  // The language comes first, and its own page leads on from there.
+  const french = (page, hash) => visit(page, "", hash, ["fr"]);
+  assert.equal(
+    french(pages["index.html"], "#sponsor"),
+    `${website}fr/#sponsor`,
+  );
+  assert.equal(french(moved["contact.html"], ""), `${website}fr/contact.html`);
 });
 
 test("a chosen language wins over the one of the browser", () => {
@@ -489,7 +533,7 @@ test("the sponsor's place draws any name, also while it changes", async () => {
 });
 
 test("the contact address is never written where spam bots can read it", () => {
-  const [, code] = pages["contact.html"].match(
+  const [, code] = pages["story.html"].match(
     /id="contact-code">([^]*?)<\/code>/,
   );
   const address = contactAddress(code.replace(/<[^>]+>/g, ""));
