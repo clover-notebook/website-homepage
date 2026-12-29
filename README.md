@@ -87,7 +87,13 @@ node --test
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
-**The extensions for other editors:** the home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. They are upcoming and have no links yet. Once people can install one, add its link there and change `soon`, `noDate` and `others` under `editors` in every language. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme. The icons in `site/icons/` are ours: [Microsoft](https://code.visualstudio.com/brand) doesn't allow its icon to promote an extension, so don't replace them with the logos of the editors.
+**The extensions for other editors:** the home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. They are upcoming and have no links yet. Once people can install one, add its link there and change `soon`, `noDate` and `others` under `editors` in every language. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
+
+**The icons of the extensions:** each maker has its own rules, so read them before you change one.
+
+- **CLion:** the [brand guidelines of JetBrains](https://www.jetbrains.com/company/brand/) allow the real icon to show that something works with CLion. It must stay as it is, without effects or animation, with a link to jetbrains.com and the words in `iconCredits` in `build.js`.
+- **Visual Studio Code:** [Microsoft](https://code.visualstudio.com/brand) doesn't allow its icon to promote an extension. So ours is the symbol of the Extensions view in VS Code, from [Codicons](https://github.com/microsoft/vscode-codicons) (CC BY 4.0). That package has the logo too, but its license leaves logos out.
+- **Code::Blocks:** the real icon, from its source code (GPL v3). We found no rules about it.
 
 **Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 
@@ -99,4 +105,4 @@ Every push to `main` runs the tests, builds the website and publishes `dist/` wi
 
 ## License
 
-[MIT](LICENSE). The fonts have their own licenses in `site/fonts/`.
+[MIT](LICENSE). The fonts have their own licenses in `site/fonts/`, and so do the icons of the extensions, see above.

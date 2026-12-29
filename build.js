@@ -73,11 +73,20 @@ for (const { name } of libraries)
 const extensions = {
   vscode: {
     name: "Visual Studio Code",
+    icon: "extension-vscode.svg",
     light: true,
     points: ["typing", "files", "charts"],
   },
-  clion: { name: "CLion", points: ["stays", "files", "charts"] },
-  codeblocks: { name: "Code::Blocks", points: ["stays", "files", "charts"] },
+  clion: {
+    name: "CLion",
+    icon: "extension-clion.svg",
+    points: ["stays", "files", "charts"],
+  },
+  codeblocks: {
+    name: "Code::Blocks",
+    icon: "extension-codeblocks.webp",
+    points: ["stays", "files", "charts"],
+  },
 };
 for (const extension of Object.keys(extensions))
   pages[`extensions/${extension}.html`] = {
@@ -162,24 +171,32 @@ function redirect(language, page, root, otherwise = "") {
   })}\n</script>`;
 }
 
+// Where the icons come from. Their licenses and rules ask for these words, so
+// they are the same in every language. README.md says what each maker allows.
+const iconCredits = [
+  'Copyright © 2026 JetBrains s.r.o. CLion and the CLion logo are trademarks of <a href="https://www.jetbrains.com/">JetBrains s.r.o.</a>',
+  'Extensions symbol, recolored, from <a href="https://github.com/microsoft/vscode-codicons">Codicons</a> by Microsoft, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',
+  'Code::Blocks icon from <a href="https://www.codeblocks.org/">Code::Blocks</a>, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3</a>.',
+].join(" ");
+
 /** The icons that lead to the pages of the extensions, except `current`. */
 const extensionLinks = (base, root, current) =>
   Object.entries(extensions)
     .filter(([id]) => id !== current)
     .map(
-      ([id, { name }]) =>
-        `<li><a href="${base}extensions/${id}.html"><img draggable="false" src="${root}icons/extension-${id}.svg" width="96" height="96" loading="lazy" alt="" />${name}</a></li>`,
+      ([id, { name, icon }]) =>
+        `<li><a href="${base}extensions/${id}.html"><img draggable="false" src="${root}icons/${icon}" width="96" height="96" loading="lazy" alt="" />${name}</a></li>`,
     )
     .join("\n");
 
 /** What the page of an extension shows. */
 function extensionTexts(id, base, root) {
-  const { name, light, points } = extensions[id];
+  const { name, icon, light, points } = extensions[id];
   const picture = `editor-${id}`;
   return {
     name,
     picture,
-    icon: `extension-${id}.svg`,
+    icon,
     text: `{{editors.${id}}}`,
     image: `{{editors.${id}Image}}`,
     needs: `{{editors.${id}Needs}}`,
@@ -241,6 +258,7 @@ function render(language, page) {
     doc,
     editor: extension && extensionTexts(extension, base, root),
     extensionLinks: extensionLinks(base, root),
+    iconCredits,
     main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),

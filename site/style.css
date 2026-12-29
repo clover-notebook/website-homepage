@@ -1012,21 +1012,18 @@ pre .n {
 }
 .extensions img {
   width: clamp(84px, 8vw, 120px);
-  transition: transform 0.15s;
 }
 .extensions a:hover {
   color: var(--accent);
 }
-.extensions a:hover img {
-  transform: translateY(-4px);
+.icon-credits {
+  max-width: 90ch;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 12px;
 }
-.still .extensions img {
-  transition: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .extensions img {
-    transition: none;
-  }
+.icon-credits a {
+  color: inherit;
 }
 .extension-head {
   display: flex;
