@@ -11,7 +11,7 @@ export default {
     get: "获取 Clover Notebook",
     getDescription:
       "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
-    story: "Clover Notebook 的故事",
+    story: "关于项目 · Clover Notebook",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
     academy: "Clover Academy · 用 Clover Notebook 学习 C 语言",
@@ -20,8 +20,6 @@ export default {
     docs: "库文档 · Clover Notebook",
     docsDescription:
       "为 Clover Notebook 编写的 C 和 C++ 库的每个函数，配有可在浏览器中运行的完整示例。",
-    contact: "联系 Clover Notebook",
-    contactDescription: "赞助 Clover Notebook、提个问题，或者只是打个招呼。",
   },
 
   bar: {
@@ -29,16 +27,17 @@ export default {
     toTop: "Clover Notebook，回到页面顶部",
     toHome: "Clover Notebook，首页",
     pages: "页面",
-    introduction: "简介",
+    about: "关于",
     features: "功能",
     libraries: "库",
     docs: "文档",
-    why: "为什么？",
+    project: "项目",
     language: "语言",
     start: "开始编程",
   },
 
   foot: {
+    contact: "联系我们",
     license: "MIT 许可证",
     top: "回到顶部",
   },
@@ -352,6 +351,7 @@ export default {
   },
 
   story: {
+    page: "关于项目",
     title: "我为什么做 Clover Notebook",
     text: "我教 C 语言编程，每天都要为此使用很多软件。有一天我想：要是能把所有东西放在一处，在任何电脑上都能用，那该多好。",
     notebook: "为什么有笔记本",
@@ -374,8 +374,8 @@ export default {
 
   contact: {
     title: "打个招呼",
-    text: "想赞助 Clover Notebook，或者有问题？欢迎用英语或法语写信给我。",
-    program: "运行这段代码，即可获得我的电子邮箱地址。",
+    text: "想赞助 Clover Notebook，或者有问题？欢迎写信给我们。最好用英语，其他语言也可以。",
+    program: "运行这段代码，即可获得我们的电子邮箱地址。",
     issues: `如果发现错误或有想法，请<a href="https://github.com/clover-notebook/website-ide/issues">在 GitHub 上提交 issue</a>，这样其他人也能看到。`,
     run: "运行",
     copy: "复制",

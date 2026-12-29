@@ -13,7 +13,7 @@ export default {
     get: "احصل على Clover Notebook",
     getDescription:
       "استخدم Clover Notebook على الإنترنت، أو ثبّته من متصفحك، أو نزّل أحد الإصدارات. تطبيق سطح المكتب قادم.",
-    story: "قصة Clover Notebook",
+    story: "عن المشروع · Clover Notebook",
     storyDescription:
       "لماذا يصنع مدرّس للغة C برنامج Clover Notebook: كل الأدوات في مكان واحد، ودفاتر للتمارين.",
     academy: "Clover Academy · تعلّم لغة C مع Clover Notebook",
@@ -22,9 +22,6 @@ export default {
     docs: "توثيق المكتبات · Clover Notebook",
     docsDescription:
       "كل دالة في مكتبات C وC++&lrm; المصنوعة من أجل Clover Notebook، مشروحة بأمثلة كاملة يمكنك تشغيلها في المتصفح.",
-    contact: "التواصل مع Clover Notebook",
-    contactDescription:
-      "ارعَ Clover Notebook أو اطرح سؤالًا أو ألقِ التحية فقط.",
   },
 
   bar: {
@@ -32,16 +29,17 @@ export default {
     toTop: "Clover Notebook، إلى أعلى الصفحة",
     toHome: "Clover Notebook، الصفحة الرئيسية",
     pages: "الصفحات",
-    introduction: "مقدمة",
+    about: "نبذة",
     features: "المزايا",
     libraries: "المكتبات",
     docs: "التوثيق",
-    why: "لماذا؟",
+    project: "المشروع",
     language: "اللغة",
     start: "ابدأ البرمجة",
   },
 
   foot: {
+    contact: "تواصل معنا",
     license: "رخصة MIT",
     top: "إلى الأعلى",
   },
@@ -364,6 +362,7 @@ export default {
   },
 
   story: {
+    page: "عن المشروع",
     title: "لماذا أنشأت Clover Notebook",
     text: "أدرّس البرمجة بلغة C، وأستخدم لذلك برامج كثيرة كل يوم. وذات يوم فكرت: سيكون رائعًا أن أجد كل شيء في مكان واحد، على أي حاسوب.",
     notebook: "لماذا يوجد دفتر",
@@ -386,8 +385,8 @@ export default {
 
   contact: {
     title: "ألقِ التحية",
-    text: "هل تودّ رعاية Clover Notebook أو لديك سؤال؟ راسلني بالإنجليزية أو الفرنسية.",
-    program: "شغّل هذا الكود لتحصل على بريدي الإلكتروني.",
+    text: "هل تودّ رعاية Clover Notebook أو لديك سؤال؟ راسلنا. يُفضَّل بالإنجليزية، لكن لا بأس بلغات أخرى.",
+    program: "شغّل هذا الكود لتحصل على بريدنا الإلكتروني.",
     issues: `إن وجدت خللًا أو كانت لديك فكرة، <a href="https://github.com/clover-notebook/website-ide/issues">فافتح تذكرة على GitHub</a> ليجدها الآخرون أيضًا.`,
     run: "تشغيل",
     copy: "نسخ",

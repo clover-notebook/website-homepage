@@ -13,7 +13,7 @@ export default {
     get: "Obtenir Clover Notebook",
     getDescription:
       "Utilisez Clover Notebook en ligne, installez-le depuis votre navigateur ou téléchargez une version. Une application de bureau est à venir.",
-    story: "L’histoire de Clover Notebook",
+    story: "À propos du projet · Clover Notebook",
     storyDescription:
       "Pourquoi un enseignant en programmation C a créé Clover Notebook pour réunir ses outils de développement et ses exercices au même endroit.",
     academy: "Clover Academy · Apprendre le C avec Clover Notebook",
@@ -22,9 +22,6 @@ export default {
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
       "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
-    contact: "Contacter Clover Notebook",
-    contactDescription:
-      "Sponsorisez Clover Notebook, posez une question ou dites simplement bonjour.",
   },
 
   bar: {
@@ -32,16 +29,17 @@ export default {
     toTop: "Clover Notebook, haut de la page",
     toHome: "Clover Notebook, page d’accueil",
     pages: "Pages",
-    introduction: "Introduction",
+    about: "À propos",
     features: "Fonctionnalités",
     libraries: "Bibliothèques",
     docs: "Documentation",
-    why: "Pourquoi ?",
+    project: "Le projet",
     language: "Langue",
     start: "Coder",
   },
 
   foot: {
+    contact: "Contact",
     license: "Licence MIT",
     top: "Haut de page",
   },
@@ -382,6 +380,7 @@ export default {
   },
 
   story: {
+    page: "À propos du projet",
     title: "Pourquoi j’ai créé Clover Notebook",
     text: "J’enseigne la programmation en C, et pour ça, j’utilise beaucoup de logiciels tous les jours. Je me suis dit que ce serait génial de tout avoir au même endroit, sur n’importe quel ordinateur.",
     notebook: "Pourquoi il y a un notebook",
@@ -404,8 +403,8 @@ export default {
 
   contact: {
     title: "Dites bonjour",
-    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-moi, en français ou en anglais.",
-    program: "Exécutez ce code pour obtenir mon adresse e-mail.",
+    text: "Vous aimeriez sponsoriser Clover Notebook, ou vous avez une question ? Écrivez-nous. De préférence en anglais, mais les autres langues conviennent aussi.",
+    program: "Exécutez ce code pour obtenir notre adresse e-mail.",
     issues: `Pour un bug ou une idée, <a href="https://github.com/clover-notebook/website-ide/issues">ouvrez une issue sur GitHub</a>, où d’autres pourront aussi la trouver.`,
     run: "Exécuter",
     copy: "Copier",

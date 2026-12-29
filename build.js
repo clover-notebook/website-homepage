@@ -46,10 +46,6 @@ const pages = {
   },
   "story.html": {
     texts: { title: "story", description: "storyDescription" },
-    script: "page.js",
-  },
-  "contact.html": {
-    texts: { title: "contact", description: "contactDescription" },
     script: "contact.js",
   },
   "academy/index.html": {
@@ -130,14 +126,36 @@ function siteName(language, page) {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
-/** Sends a visitor of an English page on to their language. See the file. */
-function redirect(page, root) {
+/**
+ * The script that sends a visitor on: from an English page to their language,
+ * see the file, or else from an old address to its new one, with `otherwise`.
+ */
+function redirect(language, page, root, otherwise = "") {
+  if (language !== "en")
+    return otherwise && `<script>\n${otherwise}\n</script>`;
   const others = Object.keys(languages).filter((name) => name !== "en");
   return `<script>\n${fill(read("redirect.js"), {
     others: JSON.stringify(others),
     root: JSON.stringify(root),
     page: JSON.stringify(addressOf("en", page)),
+    otherwise,
   })}\n</script>`;
+}
+
+/** The page at the old address of the contact page. */
+function movedContact(language) {
+  const target = "story.html#contact";
+  return fill(read("moved.html"), {
+    ...languages[language],
+    target,
+    address: website + addressOf(language, "story.html"),
+    redirect: redirect(
+      language,
+      "contact.html",
+      "",
+      `location.replace("${target}");`,
+    ),
+  });
 }
 
 function render(language, page) {
@@ -166,7 +184,15 @@ function render(language, page) {
     main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),
-    redirect: language === "en" ? redirect(page, root) : "",
+    // The sponsor area was on the home page first, and links still lead there.
+    redirect: redirect(
+      language,
+      page,
+      root,
+      home
+        ? 'if (location.hash === "#sponsor") location.replace("story.html#sponsor");'
+        : "",
+    ),
     alternates: alternates(page),
     siteName: siteName(language, page),
     languageLinks: languageLinks(language, page, root),
@@ -203,6 +229,16 @@ export function renderPages() {
   return files;
 }
 
+/** Addresses that only lead to another page, so search engines skip them. */
+export function renderMoved() {
+  return Object.fromEntries(
+    Object.keys(languages).map((language) => [
+      `${folderOf(language)}contact.html`,
+      movedContact(language),
+    ]),
+  );
+}
+
 /** What search engines read first: every page, and where that list is. */
 export function searchFiles() {
   const addresses = Object.keys(languages).flatMap((language) =>
@@ -229,7 +265,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // The IDE reads it to recognize the programs of the documentation.
   cpSync(new URL("docs/examples.json", folder), new URL("examples.json", dist));
   const files = renderPages();
-  for (const [path, text] of Object.entries({ ...files, ...searchFiles() })) {
+  for (const [path, text] of Object.entries({
+    ...files,
+    ...renderMoved(),
+    ...searchFiles(),
+  })) {
     const file = fileURLToPath(new URL(path, dist));
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
