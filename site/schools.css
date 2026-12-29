@@ -1,0 +1,152 @@
+/* The form for schools, on the page of the academy. */
+.schools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 96px);
+}
+#schools,
+#schools-ready {
+  scroll-margin-top: 90px;
+}
+.schools-intro {
+  position: sticky;
+  top: 110px;
+}
+.schools form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.schools h3,
+.schools .wide {
+  grid-column: 1 / -1;
+}
+.schools h3 {
+  margin: 20px 0 0;
+}
+.schools form h3:first-child {
+  margin-top: 0;
+}
+.schools label {
+  color: var(--text);
+  font-weight: 600;
+}
+.schools label i,
+.schools label small {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+}
+.schools label small {
+  display: block;
+  margin-top: 6px;
+}
+.schools input,
+.schools select,
+.schools textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  /* Phones zoom in on a field with smaller letters. */
+  font: 16px/1.5 var(--sans);
+}
+.schools textarea {
+  resize: vertical;
+}
+.schools input:focus-visible,
+.schools select:focus-visible,
+.schools textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+#schools-found {
+  margin: -12px 0 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  list-style: none;
+}
+#schools-found[hidden] {
+  display: none;
+}
+#schools-found li {
+  padding: 8px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+#schools-found li:hover,
+#schools-found [aria-selected="true"] {
+  background: var(--quiet);
+}
+#schools-found small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  /* The names of websites go from left to right in every language. */
+  text-align: start;
+}
+.schools-mistake {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.schools-mistake:empty,
+#schools-address:empty {
+  display: none;
+}
+.schools form .actions {
+  margin: 0;
+}
+.schools .button:disabled {
+  opacity: 0.6;
+}
+/* style.css gives plain buttons other colors, which these would get too. */
+.schools .button {
+  text-decoration: none;
+}
+.schools .button:hover {
+  color: var(--on-accent);
+}
+.schools .button.quiet:hover {
+  color: var(--text);
+}
+#schools-ready {
+  margin-top: 48px;
+  outline: 0;
+}
+#schools-ready .button {
+  white-space: normal;
+}
+#schools-address a {
+  white-space: nowrap;
+}
+#schools-letter {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font: 14px/1.7 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 899px) {
+  .schools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .schools-intro {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .schools form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

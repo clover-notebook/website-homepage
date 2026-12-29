@@ -245,6 +245,48 @@ export default {
       "<strong>Certificazioni:</strong> potrai anche ottenere certificazioni di vari livelli. Per sbloccare ciascuna bisognerà pagare.",
   },
 
+  // The contact form for schools, on the page of the academy.
+  schools: {
+    link: "Per le scuole: contattami",
+    title: "Per le scuole",
+    text:
+      "Clover Academy non è ancora aperta, ma le scuole possono già scrivermi. Dimmi cosa vorresti per i tuoi studenti e ti risponderò via email.",
+    school: "La tua scuola",
+    name: "Nome della scuola",
+    nameHint:
+      "Selezionala se compare. Altrimenti scrivi semplicemente il nome.",
+    country: "Paese",
+    choose: "Scegli",
+    town: "Città",
+    web: "Sito web",
+    optional: "facoltativo",
+    you: "Tu",
+    person: "Nome",
+    role: "Ruolo",
+    teacher: "Docente",
+    department: "Responsabile di dipartimento",
+    head: "Direzione della scuola",
+    office: "Amministrazione o acquisti",
+    student: "Studente o genitore",
+    other: "Altro",
+    email: "Email",
+    emailHint:
+      "Usa un indirizzo della scuola, se ne hai uno. Dimostra che sei davvero tu.",
+    wish: "La tua richiesta",
+    students: "Numero di studenti",
+    when: "Da quando",
+    message: "Messaggio",
+    messageHint: "In inglese o in francese, se puoi.",
+    privacy:
+      "Nulla lascia questa pagina finché non sei tu a inviare l’email. Ciò che scrivi serve solo per risponderti.",
+    prepare: "Prepara l’email",
+    ready: "La tua email è pronta",
+    send:
+      "Inviala dall’indirizzo che hai indicato, così la risposta ti arriverà.",
+    open: "Aprila nella mia app di posta",
+    copy: "Copia il testo",
+  },
+
   docs: {
     title: "Documentazione delle librerie",
     text: "Ogni funzione, spiegata con programmi completi. Premi <strong>Prova</strong> per aprirne uno nell’IDE online, poi eseguilo e modificalo.",
@@ -375,6 +417,18 @@ export default {
     copied: "Copiato",
     seeMore: "Scopri di più",
     selected: "Selezionato, ora copialo",
+    schools: {
+      missing: "Da compilare: {field}",
+      wrongEmail: "Questo indirizzo email non è completo.",
+      wrongNumber: "Scrivi un numero intero di studenti, a partire da 1.",
+      ifNothing: "Se non si è aperta nessuna email, copia il testo e invialo a",
+      long:
+        "Il tuo testo è lungo: copialo qui e incollalo nell’email. L’indirizzo è",
+      longCopied:
+        "Il tuo testo è lungo, quindi è stato copiato. Incollalo nell’email. L’indirizzo è",
+      sendTo: "Invialo a",
+      paste: "(Incolla qui il testo copiato.)",
+    },
     scenes: {
       logo: "Il logo",
       clover3d: "Quadrifoglio 3D",
