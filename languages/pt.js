@@ -21,6 +21,9 @@ export default {
     docs: "Documentação das bibliotecas · Clover Notebook",
     docsDescription:
       "Cada função das bibliotecas C e C++ feitas para o Clover Notebook, explicada com exemplos completos para executar no navegador.",
+    contact: "Contato do Clover Notebook",
+    contactDescription:
+      "Patrocine o Clover Notebook, faça uma pergunta ou só diga oi.",
   },
 
   bar: {
@@ -307,6 +310,18 @@ export default {
     read: "Ler a documentação",
   },
 
+  sponsor: {
+    frame: "patrocinador nº 1",
+    custom:
+      "Seu espaço pode ser feito para a sua marca: arte ASCII que mostra quem você é e o que você faz.",
+    title: "Seu nome poderia crescer aqui",
+    text: "O Clover Notebook é gratuito para todos. Os patrocinadores ajudam a pagar o site e tudo o que o faz crescer, e ganham um lugar bem aqui.",
+    first: `Ninguém patrocinou o projeto ainda: é a sua hora de <em class="shine">brilhar</em>.`,
+    try: "Veja como fica o seu nome",
+    name: "Seu nome",
+    button: "Ser o primeiro patrocinador",
+  },
+
   about: {
     hello: "Oi, eu sou o Simon e ensino programação em C.",
     reason:
@@ -382,6 +397,15 @@ export default {
     desktop: "Sobre o aplicativo para desktop",
   },
 
+  contact: {
+    title: "Diga oi",
+    text: "Quer patrocinar o Clover Notebook ou tem uma pergunta? Escreva para mim, em inglês ou em francês.",
+    program: "Execute este código para ver meu endereço de e-mail.",
+    issues: `Para um bug ou uma ideia, <a href="https://github.com/clover-notebook/website-ide/issues">abra uma issue no GitHub</a>, onde outras pessoas também podem encontrá-la.`,
+    run: "Executar",
+    copy: "Copiar",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["simplificado", "aprimorado", "reimaginado", "sem limites"],
@@ -392,6 +416,7 @@ export default {
     copy: "Copiar",
     copied: "Copiado",
     seeMore: "Ver mais",
+    selected: "Selecionado, agora copie",
     schools: {
       missing: "Falta preencher: {field}",
       wrongEmail: "Este endereço de e-mail não está completo.",

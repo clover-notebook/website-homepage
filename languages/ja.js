@@ -20,6 +20,9 @@ export default {
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
       "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザーで実行できる完全なプログラム例で説明します。",
+    contact: "Clover Notebook へのお問い合わせ",
+    contactDescription:
+      "Clover Notebook のスポンサーになる、質問する、あるいは気軽にあいさつを。",
   },
 
   bar: {
@@ -297,6 +300,18 @@ export default {
     read: "ドキュメントを読む",
   },
 
+  sponsor: {
+    frame: "スポンサー #1",
+    custom:
+      "スペースはあなたのブランドに合わせて作れます。あなたらしさや活動を伝える ASCII アートです。",
+    title: "ここにあなたの名前が育つかも",
+    text: "Clover Notebook は誰でも無料で使えます。スポンサーは、サイトの運営と成長に必要な費用を支え、ここに名前を載せることができます。",
+    first: `まだ誰もこのプロジェクトのスポンサーになっていません。<em class="shine">輝く</em>のはあなたです。`,
+    try: "あなたの名前で試す",
+    name: "あなたの名前",
+    button: "最初のスポンサーになる",
+  },
+
   about: {
     hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
     reason:
@@ -372,6 +387,15 @@ export default {
     desktop: "デスクトップアプリについて",
   },
 
+  contact: {
+    title: "お気軽にどうぞ",
+    text: "Clover Notebook のスポンサーになりたい方、質問のある方は、英語かフランス語でご連絡ください。",
+    program: "このコードを実行すると、私のメールアドレスが表示されます。",
+    issues: `不具合やアイデアは、ほかの人も見られるように <a href="https://github.com/clover-notebook/website-ide/issues">GitHub の Issue</a> でお知らせください。`,
+    run: "実行",
+    copy: "コピー",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["シンプルに。", "もっと快適に。", "再構築。", "もっと自由に。"],
@@ -382,6 +406,7 @@ export default {
     copy: "コピー",
     copied: "コピーしました",
     seeMore: "詳しく見る",
+    selected: "選択しました。コピーしてください",
     schools: {
       missing: "入力してください：{field}",
       wrongEmail: "メールアドレスが正しくありません。",

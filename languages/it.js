@@ -20,6 +20,9 @@ export default {
     docs: "Documentazione delle librerie · Clover Notebook",
     docsDescription:
       "Ogni funzione delle librerie C e C++ create per Clover Notebook, spiegata con esempi completi da eseguire nel browser.",
+    contact: "Contattare Clover Notebook",
+    contactDescription:
+      "Sponsorizza Clover Notebook, fai una domanda o semplicemente saluta.",
   },
 
   bar: {
@@ -307,6 +310,18 @@ export default {
     read: "Leggi la documentazione",
   },
 
+  sponsor: {
+    frame: "sponsor n. 1",
+    custom:
+      "Il tuo spazio può essere creato su misura per il tuo marchio: arte ASCII che mostra chi sei e che cosa fai.",
+    title: "Il tuo nome potrebbe crescere qui",
+    text: "Clover Notebook è gratuito per tutti. Gli sponsor aiutano a pagare il sito e tutto ciò che lo fa crescere, e ottengono un posto proprio qui.",
+    first: `Nessuno ha ancora sponsorizzato il progetto: è il tuo momento di <em class="shine">brillare</em>.`,
+    try: "Guarda come sta il tuo nome",
+    name: "Il tuo nome",
+    button: "Diventa il primo sponsor",
+  },
+
   about: {
     hello: "Ciao, sono Simon e insegno programmazione in C.",
     reason:
@@ -382,6 +397,15 @@ export default {
     desktop: "Informazioni sull’app desktop",
   },
 
+  contact: {
+    title: "Fatti sentire",
+    text: "Vuoi sponsorizzare Clover Notebook o hai una domanda? Scrivimi, in inglese o in francese.",
+    program: "Esegui questo codice per ottenere il mio indirizzo e-mail.",
+    issues: `Per un bug o un’idea, <a href="https://github.com/clover-notebook/website-ide/issues">apri una segnalazione su GitHub</a>, dove potranno trovarla anche altri.`,
+    run: "Esegui",
+    copy: "Copia",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["semplificato", "migliorato", "ripensato", "senza limiti"],
@@ -392,6 +416,7 @@ export default {
     copy: "Copia",
     copied: "Copiato",
     seeMore: "Scopri di più",
+    selected: "Selezionato, ora copialo",
     schools: {
       missing: "Da compilare: {field}",
       wrongEmail: "Questo indirizzo email non è completo.",

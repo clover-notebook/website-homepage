@@ -21,6 +21,9 @@ export default {
     docs: "Dokumentation der Bibliotheken · Clover Notebook",
     docsDescription:
       "Jede Funktion der C- und C++-Bibliotheken für Clover Notebook, erklärt mit vollständigen Beispielen, die im Browser laufen.",
+    contact: "Kontakt zu Clover Notebook",
+    contactDescription:
+      "Clover Notebook sponsern, eine Frage stellen oder einfach Hallo sagen.",
   },
 
   bar: {
@@ -309,6 +312,18 @@ export default {
     read: "Dokumentation lesen",
   },
 
+  sponsor: {
+    frame: "Sponsor Nr. 1",
+    custom:
+      "Dein Platz kann für deine Marke gestaltet werden: ASCII-Art, die zeigt, wer du bist und was du machst.",
+    title: "Hier könnte dein Name wachsen",
+    text: "Clover Notebook ist für alle kostenlos. Sponsoren helfen, die Website und alles, was sie wachsen lässt, zu bezahlen, und bekommen genau hier einen Platz.",
+    first: `Noch hat niemand das Projekt gesponsert. Jetzt ist deine Zeit zu <em class="shine">glänzen</em>.`,
+    try: "So sieht dein Name darin aus",
+    name: "Dein Name",
+    button: "Erster Sponsor werden",
+  },
+
   about: {
     hello: "Hey, ich bin Simon und unterrichte Programmieren in C.",
     reason:
@@ -384,6 +399,15 @@ export default {
     desktop: "Über die Desktop-App",
   },
 
+  contact: {
+    title: "Sag Hallo",
+    text: "Möchtest du Clover Notebook sponsern, oder hast du eine Frage? Schreib mir, auf Englisch oder Französisch.",
+    program: "Führe diesen Code aus, um meine E-Mail-Adresse zu bekommen.",
+    issues: `Bei einem Fehler oder einer Idee <a href="https://github.com/clover-notebook/website-ide/issues">eröffne ein Issue auf GitHub</a>, wo auch andere es finden können.`,
+    run: "Ausführen",
+    copy: "Kopieren",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["vereinfacht", "verbessert", "neu gedacht", "entfesselt"],
@@ -394,6 +418,7 @@ export default {
     copy: "Kopieren",
     copied: "Kopiert",
     seeMore: "Mehr ansehen",
+    selected: "Ausgewählt, jetzt kopieren",
     schools: {
       missing: "Bitte ausfüllen: {field}",
       wrongEmail: "Diese E-Mail-Adresse ist nicht vollständig.",

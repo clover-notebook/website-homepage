@@ -22,6 +22,9 @@ export default {
     docs: "توثيق المكتبات · Clover Notebook",
     docsDescription:
       "كل دالة في مكتبات C وC++&lrm; المصنوعة من أجل Clover Notebook، مشروحة بأمثلة كاملة يمكنك تشغيلها في المتصفح.",
+    contact: "التواصل مع Clover Notebook",
+    contactDescription:
+      "ارعَ Clover Notebook أو اطرح سؤالًا أو ألقِ التحية فقط.",
   },
 
   bar: {
@@ -294,6 +297,18 @@ export default {
     read: "اقرأ التوثيق",
   },
 
+  sponsor: {
+    frame: "الراعي رقم 1",
+    custom:
+      "يمكن تصميم مكانك خصيصًا لعلامتك: رسوم ASCII تُظهر من أنت وما الذي تفعله.",
+    title: "قد ينمو اسمك هنا",
+    text: "Clover Notebook مجاني للجميع. يساعد الرعاة في دفع تكاليف الموقع وكل ما يجعله ينمو، ويحصلون على مكان هنا.",
+    first: `لم يرعَ أحد المشروع بعد، حان وقتك <em class="shine">لتتألق</em>.`,
+    try: "شاهد اسمك فيه",
+    name: "اسمك",
+    button: "كن أول راعٍ",
+  },
+
   about: {
     hello: "أهلًا، أنا Simon، وأدرّس البرمجة بلغة C.",
     reason:
@@ -368,6 +383,15 @@ export default {
     desktop: "عن تطبيق سطح المكتب",
   },
 
+  contact: {
+    title: "ألقِ التحية",
+    text: "هل تودّ رعاية Clover Notebook أو لديك سؤال؟ راسلني بالإنجليزية أو الفرنسية.",
+    program: "شغّل هذا الكود لتحصل على بريدي الإلكتروني.",
+    issues: `إن وجدت خللًا أو كانت لديك فكرة، <a href="https://github.com/clover-notebook/website-ide/issues">فافتح تذكرة على GitHub</a> ليجدها الآخرون أيضًا.`,
+    run: "تشغيل",
+    copy: "نسخ",
+  },
+
   script: {
     // They take turns with the last word of `hero.title`.
     words: ["ببساطة أكبر", "بشكل أفضل", "بحرية أكبر", "بلا حدود"],
@@ -378,6 +402,7 @@ export default {
     copy: "نسخ",
     copied: "تم النسخ",
     seeMore: "عرض المزيد",
+    selected: "تم التحديد، انسخه الآن",
     schools: {
       missing: "يرجى ملء: {field}",
       wrongEmail: "عنوان البريد الإلكتروني غير مكتمل.",
