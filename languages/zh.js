@@ -324,27 +324,30 @@ export default {
     title: "对你免费，制作却并不免费",
     text: "Clover Notebook 免费且开源。但维持它仍然需要钱，还有大量时间。来看看这些都花在哪里，以及你可以怎样帮忙。",
     help: "看看如何帮忙",
-    costs: "瓶子里有什么",
+    costs: "一年要花多少钱",
     costsText:
-      "算上牛奶，Clover Notebook 每年大约需要 {{price.total}}。不算牛奶，则是 {{price.project}}。点一下某一层，看看它是什么。",
-    scale:
-      "每一层都按比例绘制。所有金额都是一年的大致数字。Apple 的费用还在计划中，所以没有算进总数。",
+      "让 Clover Notebook 继续成长，每年大约需要 {{price.total}}。点一下某一层或三叶草，看看它是什么。",
+    total: "一年的费用",
+    extra: "另加 {{price.milk}}，因为我对牛奶上瘾",
     milk: "牛奶",
     milkText:
-      "有些开发者靠咖啡运行，而我对牛奶上瘾，它的花费几乎和所有 AI 一样多。没有牛奶，就没有代码。",
+      "有些开发者靠咖啡运行，而我对牛奶上瘾，它的花费比所有 AI 还多。这是我自己的额外开销，所以没有算进总数。",
+    scale:
+      "每一层都按比例绘制。所有金额都是一年的大致数字。Apple 的费用还在计划中，所以没有算进总数。金额由欧元换算而来。",
     domain: "域名和邮箱",
     domainText:
       "clover-notebook.net 每年都要续费。大家在那里找到网站和在线 IDE，你的邮件也会送到那里。",
     apple: "Apple 开发者计划",
-    applePrice: "99 美元，计划中",
+    applePrice: "{{price.apple}}，计划中",
     appleText:
       "应用要在 Mac 上打开而不出现警告，Apple 就要求加入这个计划。我们还没有加入，你的支持能帮我们实现。",
-    ai: "AI 订阅",
-    aiText:
-      "其中 Claude 大约 {{price.claude}}，ChatGPT 大约 {{price.chatgpt}}。正是它们让一个人也能做出完整的 IDE。",
+    claude: "AI（Claude）",
+    claudeText:
+      "它和我一起编写并测试代码，让一个人也能做出完整的 IDE。订阅费用最高可达 {{price.claude}}。",
     time: "时间",
     timePrice: "无价",
-    timeText: "它不在瓶子里，它就是瓶子本身：编写、测试、修复，然后从头再来。",
+    timeText:
+      "它不在花盆里，而是它让三叶草生长：编写、测试、修复，然后从头再来。",
     ways: "三种帮忙的方式",
     donateFrame: "捐款",
     donate: "捐一笔款",

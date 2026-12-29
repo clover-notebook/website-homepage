@@ -350,28 +350,30 @@ export default {
     title: "Free for you, not free to make",
     text: "Clover Notebook is free and open source. Keeping it going still takes money, and a lot of time. Here’s where it goes, and how you can help.",
     help: "See how to help",
-    costs: "What’s in the bottle",
+    costs: "What it costs in a year",
     costsText:
-      "Clover Notebook takes about {{price.total}} a year, milk included. Without the milk, it’s {{price.project}}. Tap a layer to see what it is.",
-    scale:
-      "Every layer is to scale. All amounts are for one year, and approximate. Apple’s fee is planned, so it isn’t in the total.",
+      "It takes about {{price.total}} a year to keep Clover Notebook growing. Tap a layer or the clover to see what it is.",
+    total: "for one year",
+    extra: "plus {{price.milk}} for my milk addiction",
     milk: "Milk",
     milkText:
-      "Some developers run on coffee. I’m addicted to milk, and it costs nearly as much as all the AI. No milk, no code.",
+      "Some developers run on coffee. I’m addicted to milk, and it costs more than all the AI. It’s my own extra, so it isn’t in the total.",
+    scale:
+      "Every layer is to scale. All amounts are for one year, and approximate. Apple’s fee is planned, so it isn’t in the total. The amounts are converted from euros.",
     domain: "Domain and email",
     domainText:
       "clover-notebook.net has to be renewed every year. It’s where people find the website and the online IDE, and where your emails arrive.",
     apple: "Apple’s developer program",
-    applePrice: "US$99, planned",
+    applePrice: "{{price.apple}}, planned",
     appleText:
       "Apple asks for it before an app can open on a Mac without a warning. We haven’t joined yet, and your support would help us get there.",
-    ai: "AI subscriptions",
-    aiText:
-      "Claude is about {{price.claude}} of it and ChatGPT about {{price.chatgpt}}. They’re what lets one person make a whole IDE.",
+    claude: "AI (Claude)",
+    claudeText:
+      "It writes and tests the code with me, so that one person can make a whole IDE. The subscriptions can go up to {{price.claude}}.",
     time: "Time",
     timePrice: "priceless",
     timeText:
-      "It isn’t in the bottle. It is the bottle: writing, testing, fixing, then starting again.",
+      "It isn’t in the pot. It’s what makes the clover grow: writing, testing, fixing, then starting again.",
     ways: "Three ways to help",
     donateFrame: "donate",
     donate: "Make a donation",

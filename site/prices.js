@@ -1,32 +1,44 @@
 // What Clover Notebook costs in a year, in euros and approximately. The support
-// page, its bottle and its calculator all take their numbers from here.
-const claude = 300;
-const chatgpt = 240;
-
+// page, its picture and its calculator all take their numbers from here.
 export const prices = {
-  milk: 528,
-  ai: claude + chatgpt,
+  claude: 350,
   cloudflare: 180,
   domain: 50,
 };
-const sum = (list) => list.reduce((a, b) => a + b);
-const { milk, ...project } = prices;
+// An extra beside them, which is never part of the total.
+const milk = 528;
+// Only planned, and the one price that is in dollars.
+const apple = 99;
 
-/** Every amount that the texts can name. */
-export const amounts = {
-  ...prices,
-  claude,
-  chatgpt,
-  project: sum(Object.values(project)),
-  // All of them are approximate, so their sum is a round number.
-  total: Math.round(sum(Object.values(prices)) / 10) * 10,
-};
+// Dollars for one euro: the reference rate of the ECB on December 28, 2026.
+const rate = 1.0677;
+const withEuros = ["de", "es", "fr", "it"];
+const hasEuros = (locale) => withEuros.includes(locale.split("-")[0]);
+
+/**
+ * Every amount that the texts can name, in the currency of a language.
+ * Converted ones are round numbers, because all of them are approximate.
+ */
+export function amountsFor(locale) {
+  const euros = hasEuros(locale);
+  const convert = (amount) =>
+    euros ? amount : Math.round((amount * rate) / 5) * 5;
+  const costs = Object.fromEntries(
+    Object.entries(prices).map(([name, price]) => [name, convert(price)]),
+  );
+  return {
+    ...costs,
+    total: Object.values(costs).reduce((a, b) => a + b),
+    milk: convert(milk),
+    apple: euros ? Math.round(apple / rate) : apple,
+  };
+}
 
 /** Writes an amount as people do in a language. */
 export const formatPrice = (locale, amount) =>
   new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: "EUR",
+    currency: hasEuros(locale) ? "EUR" : "USD",
     maximumFractionDigits: 0,
     // The texts in Arabic use these digits too.
     numberingSystem: "latn",

@@ -21,7 +21,7 @@ import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
-import { amounts, formatPrice, prices } from "../site/prices.js";
+import { amountsFor, formatPrice } from "../site/prices.js";
 
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
@@ -575,13 +575,13 @@ test("the sponsor's place draws any name, also while it changes", async () => {
   }
 });
 
-test("the milk bottle is filled to scale, and stays valid while people play", async () => {
-  const { createBottle } = await import("../site/ascii/bottle.js");
+test("the pot is filled to scale, and stays valid while people play", async () => {
+  const { createPlanter } = await import("../site/ascii/planter.js");
   const tapped = [];
-  const bottle = createBottle(
+  const planter = createPlanter(
     [
-      { id: "low", tone: "gold", share: 0.2, words: "low " },
-      { id: "high", tone: "violet", share: 0.4, words: "high " },
+      { id: "low", tone: "gold", share: 0.25, words: "low " },
+      { id: "high", tone: "violet", share: 0.75, words: "high " },
     ],
     (id) => tapped.push(id),
   );
@@ -590,17 +590,17 @@ test("the milk bottle is filled to scale, and stays valid while people play", as
     [40, 12],
   ]) {
     const grid = createGrid(columns, rows, 1.9);
-    const draw = bottle.scene.create(grid, randomFrom(3));
+    const draw = planter.scene.create(grid, randomFrom(3));
     for (let time = 0; time < 12; time += 0.05) {
-      if (time > 6) bottle.setMilk(Math.floor(time) % 2);
       Object.assign(grid.pointer, {
-        x: columns / 2,
+        x: columns * (0.5 + 0.45 * Math.sin(time * 2.3)),
         y: grid.height * (0.5 + 0.5 * Math.sin(time)),
         vx: 90 * Math.sin(time * 9),
         over: true,
       });
-      if (Math.floor(time * 20) % 9 === 0)
+      if (Math.floor(time * 20) % 3 === 0)
         grid.pointer.taps.push([grid.pointer.x, grid.pointer.y]);
+      planter.setMilk((Math.floor(time) % 5) / 4);
       grid.clear();
       draw(time);
       for (const value of grid.light)
@@ -609,16 +609,25 @@ test("the milk bottle is filled to scale, and stays valid while people play", as
     if (rows < 50) continue;
     const count = (tone) => grid.tone.filter((one) => one === tone).length;
     const [low, high] = [count(2), count(5)];
-    assert.ok(Math.abs(high / low - 2) < 0.4, `${high} and ${low}`);
+    assert.ok(Math.abs(high / low - 3) < 0.6, `${high} and ${low}`);
   }
-  assert.deepEqual([...new Set(tapped)].sort(), ["high", "low", "milk"]);
+  assert.deepEqual([...new Set(tapped)].sort(), [
+    "high",
+    "low",
+    "milk",
+    "time",
+  ]);
 });
 
 test("the support page names the costs as they are", () => {
-  const { milk, ai, cloudflare, domain } = prices;
-  assert.equal(amounts.project, ai + cloudflare + domain);
-  assert.ok(Math.abs(amounts.total - milk - amounts.project) <= 5);
   for (const [language, { locale }] of Object.entries(languages)) {
+    const amounts = amountsFor(locale);
+    const { claude, cloudflare, domain, total } = amounts;
+    // The milk is an extra, so the total leaves it out.
+    assert.equal(total, claude + cloudflare + domain);
+    const euros = ["de", "es", "fr", "it"].includes(language);
+    assert.equal(formatPrice(locale, 1).includes("€"), euros, language);
+    assert.equal(formatPrice(locale, 1).includes("$"), !euros, language);
     const folder = language === "en" ? "" : `${language}/`;
     const page = pages[`${folder}support.html`];
     for (const amount of Object.values(amounts))
