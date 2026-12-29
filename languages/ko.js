@@ -341,28 +341,30 @@ export default {
     title: "쓰는 건 무료, 만드는 건 무료가 아니에요",
     text: "Clover Notebook은 무료 오픈 소스입니다. 그래도 이어 가려면 돈과 많은 시간이 듭니다. 어디에 쓰이는지, 어떻게 도울 수 있는지 알려 드릴게요.",
     help: "돕는 방법 보기",
-    costs: "병 속에 든 것",
+    costs: "1년에 드는 비용",
     costsText:
-      "Clover Notebook에는 우유를 포함해 1년에 약 {{price.total}}가 듭니다. 우유를 빼면 {{price.project}}입니다. 층을 눌러 무엇인지 확인해 보세요.",
-    scale:
-      "모든 층은 실제 비율입니다. 금액은 모두 1년 기준의 대략적인 값입니다. Apple 비용은 예정이라 합계에 넣지 않았습니다.",
+      "Clover Notebook이 계속 자라려면 1년에 약 {{price.total}}가 필요합니다. 층이나 클로버를 눌러 무엇인지 확인해 보세요.",
+    total: "1년 합계",
+    extra: "그리고 제 우유 중독에 {{price.milk}}",
     milk: "우유",
     milkText:
-      "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 그 비용은 AI 전체와 거의 비슷합니다. 우유가 없으면 코드도 없습니다.",
+      "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 그 비용은 AI 전체보다 많습니다. 제 개인적인 추가 비용이라 합계에는 넣지 않았습니다.",
+    scale:
+      "모든 층은 실제 비율입니다. 금액은 모두 1년 기준의 대략적인 값입니다. Apple 비용은 예정이라 합계에 넣지 않았습니다. 금액은 유로에서 환산했습니다.",
     domain: "도메인과 이메일",
     domainText:
       "clover-notebook.net은 매년 갱신해야 합니다. 웹사이트와 온라인 IDE가 있는 곳이고, 여러분의 이메일이 도착하는 곳입니다.",
     apple: "Apple 개발자 프로그램",
-    applePrice: "99달러(USD), 예정",
+    applePrice: "{{price.apple}}, 예정",
     appleText:
       "Mac에서 앱이 경고 없이 열리려면 Apple에 가입해야 합니다. 아직 가입하지 않았고, 여러분의 후원이 큰 힘이 됩니다.",
-    ai: "AI 구독",
-    aiText:
-      "그중 Claude가 약 {{price.claude}}, ChatGPT가 약 {{price.chatgpt}}입니다. 덕분에 한 사람이 IDE 전체를 만들 수 있습니다.",
+    claude: "AI (Claude)",
+    claudeText:
+      "저와 함께 코드를 쓰고 테스트해서, 한 사람이 IDE 전체를 만들 수 있게 해 줍니다. 구독료는 최대 {{price.claude}}까지 들 수 있습니다.",
     time: "시간",
     timePrice: "값을 매길 수 없음",
     timeText:
-      "병 속에 있지 않습니다. 시간이 바로 그 병입니다. 쓰고, 테스트하고, 고치고, 다시 시작합니다.",
+      "화분 속에 있지 않습니다. 클로버를 자라게 하는 것이 바로 시간입니다. 쓰고, 테스트하고, 고치고, 다시 시작합니다.",
     ways: "돕는 세 가지 방법",
     donateFrame: "기부",
     donate: "기부하기",

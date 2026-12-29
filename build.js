@@ -15,7 +15,7 @@ import {
   summaryOf,
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
-import { amounts, formatPrice, prices } from "./site/prices.js";
+import { amountsFor, formatPrice, prices } from "./site/prices.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
 // in every language. English is at the root, and the others have a folder each,
@@ -291,7 +291,7 @@ function render(language, page) {
     alternates: alternates(page),
     siteName: siteName(language, page),
     price: Object.fromEntries(
-      Object.entries(amounts).map(([name, amount]) => [
+      Object.entries(amountsFor(texts.locale)).map(([name, amount]) => [
         name,
         formatPrice(texts.locale, amount),
       ]),

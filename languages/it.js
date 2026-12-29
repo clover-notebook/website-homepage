@@ -352,28 +352,30 @@ export default {
     title: "Gratis per te, non gratis da creare",
     text: "Clover Notebook è gratuito e open source. Portarlo avanti richiede comunque denaro, e molto tempo. Ecco dove vanno, e come puoi aiutare.",
     help: "Scopri come aiutare",
-    costs: "Che cosa c’è nella bottiglia",
+    costs: "Quanto costa in un anno",
     costsText:
-      "Clover Notebook richiede circa {{price.total}} all’anno, latte compreso. Senza il latte sono {{price.project}}. Tocca uno strato per vedere che cos’è.",
-    scale:
-      "Ogni strato è in scala. Tutti gli importi sono per un anno e approssimativi. La quota di Apple è prevista, quindi non è nel totale.",
+      "Servono circa {{price.total}} all’anno perché Clover Notebook continui a crescere. Tocca uno strato o il trifoglio per vedere che cos’è.",
+    total: "per un anno",
+    extra: "più {{price.milk}} per la mia dipendenza dal latte",
     milk: "Latte",
     milkText:
-      "Alcuni sviluppatori vanno a caffè. Io ho una dipendenza dal latte, che costa quasi quanto tutta l’IA. Niente latte, niente codice.",
+      "Alcuni sviluppatori vanno a caffè. Io ho una dipendenza dal latte, che costa più di tutta l’IA. È un extra mio, quindi non è nel totale.",
+    scale:
+      "Ogni strato è in scala. Tutti gli importi sono per un anno e approssimativi. La quota di Apple è prevista, quindi non è nel totale.",
     domain: "Dominio ed email",
     domainText:
       "clover-notebook.net va rinnovato ogni anno. È lì che si trovano il sito e l’IDE online, e lì arrivano le tue email.",
     apple: "Il programma per sviluppatori di Apple",
-    applePrice: "99 USD, previsto",
+    applePrice: "≈ {{price.apple}}, previsto",
     appleText:
       "Apple lo richiede perché un’app si apra su un Mac senza avvisi. Non siamo ancora iscritti, e il tuo sostegno ci aiuterebbe ad arrivarci.",
-    ai: "Abbonamenti IA",
-    aiText:
-      "Claude è circa {{price.claude}} e ChatGPT circa {{price.chatgpt}}. È grazie a loro che una sola persona può creare un intero IDE.",
+    claude: "IA (Claude)",
+    claudeText:
+      "Scrive e prova il codice con me, così una sola persona può creare un intero IDE. Gli abbonamenti possono arrivare a {{price.claude}}.",
     time: "Tempo",
     timePrice: "inestimabile",
     timeText:
-      "Non è nella bottiglia. È la bottiglia: scrivere, provare, correggere e ricominciare.",
+      "Non è nel vaso. È ciò che fa crescere il trifoglio: scrivere, provare, correggere e ricominciare.",
     ways: "Tre modi per aiutare",
     donateFrame: "dona",
     donate: "Fai una donazione",

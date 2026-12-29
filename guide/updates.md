@@ -38,7 +38,7 @@ Donations and sponsors are on `pages/support.html`. There is no sponsor yet, so 
 
 ## Change what the project costs
 
-The amounts are in `site/prices.js`, in euros for one year. The texts, the bars, the layers of the milk bottle (`site/ascii/bottle.js`) and the calculator for a gift all follow them. Apple's fee is only planned: once it is paid, add it there and to `layers` in `site/costs.js`, and change `support.applePrice` and `support.scale` in each language.
+The amounts are in `site/prices.js`, in euros for one year. French, German, Spanish and Italian show euros, and all others show dollars, converted with the `rate` there, so update it now and then. The texts, the bars, the layers of the pot (`site/ascii/planter.js`) and the calculator for a gift all follow them. The milk is an extra beside them and never in the total. Apple's fee is only planned: once it is paid, add it to `prices` there and to `layers` in `site/costs.js`, and change `support.applePrice` and `support.scale` in each language.
 
 ---
 

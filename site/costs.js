@@ -1,46 +1,47 @@
-import { createBottle } from "./ascii/bottle.js";
+import { createPlanter } from "./ascii/planter.js";
 import { createStage } from "./ascii/stage.js";
-import { formatPrice, prices } from "./prices.js";
+import { amountsFor, formatPrice, prices } from "./prices.js";
 import { texts } from "./texts.js";
 import "./page.js";
 
-// What Clover Notebook costs, as a bottle of milk on the support page. The list
-// beside it says the same without it. Every layer is as large as its price.
+// What Clover Notebook costs in a year, as the layers of a pot that its clover
+// grows from. The list beside it says the same without it. Every layer is as
+// large as its price. The milk is an extra beside them.
 const total = Object.values(prices).reduce((a, b) => a + b);
 const layers = [
   { id: "domain", tone: "gold", words: "clover-notebook.net * " },
   { id: "cloudflare", tone: "rose", words: "Cloudflare * sign in * " },
-  { id: "ai", tone: "violet", words: "Claude + ChatGPT + " },
+  { id: "claude", tone: "violet", words: "Claude * AI * " },
 ].map((layer) => ({ ...layer, share: prices[layer.id] / total }));
-const sips = 4;
 
-const element = document.getElementById("bottle");
 const costs = [...document.querySelectorAll("[data-cost]")];
-const sip = document.getElementById("sip");
-const sipText = document.getElementById("sip-text");
-
-const bottle = createBottle(layers, (id) => {
+const planter = createPlanter(layers, (id) => {
   const cost = costs.find(({ dataset }) => dataset.cost === id);
   if (cost.open && id === "milk") drink();
   cost.open = true;
 });
-const stage = createStage(element, {
-  order: [bottle.scene],
+const stage = createStage(document.getElementById("planter"), {
+  order: [planter.scene],
   cell: (width) => Math.max(3.6, Math.min(6, width / 100)),
 });
 
+const choose = () =>
+  planter.choose(costs.find(({ open }) => open)?.dataset.cost);
 for (const cost of costs)
   cost.addEventListener("toggle", () => {
     // Opening one closes the one before, which tells about itself later.
-    bottle.choose(costs.find(({ open }) => open)?.dataset.cost);
+    choose();
     stage.refresh();
   });
-bottle.choose(costs.find(({ open }) => open)?.dataset.cost);
+choose();
 
+const sips = 4;
+const sip = document.getElementById("sip");
+const sipText = document.getElementById("sip-text");
 let left = sips;
 function drink() {
   left = left ? left - 1 : sips;
-  bottle.setMilk(left / sips);
+  planter.setMilk(left / sips);
   sip.textContent = left ? texts.milk.sip : texts.milk.pour;
   sipText.textContent =
     left === sips ? texts.milk.full : left ? texts.milk.less : texts.milk.empty;
@@ -51,6 +52,7 @@ sip.onclick = drink;
 // How many days of a year a gift would pay for.
 const gift = document.getElementById("gift");
 const { lang } = document.documentElement;
+const amounts = amountsFor(lang);
 const days = new Intl.NumberFormat(lang, {
   style: "unit",
   unit: "day",
@@ -66,7 +68,7 @@ function showGift() {
   );
   for (const row of document.querySelectorAll("[data-gift]"))
     row.querySelector("dd").textContent = days.format(
-      Math.max(1, Math.round((amount / prices[row.dataset.gift]) * 365)),
+      Math.max(1, Math.round((amount / amounts[row.dataset.gift]) * 365)),
     );
 }
 gift.oninput = showGift;

@@ -350,28 +350,30 @@ export default {
     title: "Für dich kostenlos, aber nicht umsonst gemacht",
     text: "Clover Notebook ist kostenlos und Open Source. Es am Laufen zu halten braucht trotzdem Geld, und viel Zeit. Hier siehst du, wohin beides geht und wie du helfen kannst.",
     help: "So kannst du helfen",
-    costs: "Was in der Flasche ist",
+    costs: "Was es im Jahr kostet",
     costsText:
-      "Clover Notebook braucht etwa {{price.total}} im Jahr, Milch inbegriffen. Ohne die Milch sind es {{price.project}}. Tippe auf eine Schicht, um zu sehen, was es ist.",
-    scale:
-      "Jede Schicht ist maßstabsgetreu. Alle Beträge gelten für ein Jahr und sind ungefähr. Apples Gebühr ist geplant und deshalb nicht in der Summe.",
+      "Etwa {{price.total}} im Jahr braucht es, damit Clover Notebook weiter wächst. Tippe auf eine Schicht oder den Klee, um zu sehen, was es ist.",
+    total: "für ein Jahr",
+    extra: "plus {{price.milk}} für meine Milchsucht",
     milk: "Milch",
     milkText:
-      "Manche Entwickler laufen mit Kaffee. Ich bin süchtig nach Milch, und sie kostet fast so viel wie die ganze KI. Ohne Milch kein Code.",
+      "Manche Entwickler laufen mit Kaffee. Ich bin süchtig nach Milch, und sie kostet mehr als die ganze KI. Sie ist mein eigenes Extra und deshalb nicht in der Summe.",
+    scale:
+      "Jede Schicht ist maßstabsgetreu. Alle Beträge gelten für ein Jahr und sind ungefähr. Apples Gebühr ist geplant und deshalb nicht in der Summe.",
     domain: "Domain und E-Mail",
     domainText:
       "clover-notebook.net muss jedes Jahr verlängert werden. Dort finden alle die Website und die Online-IDE, und dort kommen eure E-Mails an.",
     apple: "Apples Entwicklerprogramm",
-    applePrice: "99 US-Dollar, geplant",
+    applePrice: "≈ {{price.apple}}, geplant",
     appleText:
       "Apple verlangt es, damit sich eine App auf dem Mac ohne Warnung öffnet. Wir sind noch nicht dabei, und deine Unterstützung würde uns dorthin bringen.",
-    ai: "KI-Abos",
-    aiText:
-      "Davon sind etwa {{price.claude}} für Claude und etwa {{price.chatgpt}} für ChatGPT. Nur so kann eine einzelne Person eine ganze IDE machen.",
+    claude: "KI (Claude)",
+    claudeText:
+      "Sie schreibt und testet den Code mit mir, sodass eine einzelne Person eine ganze IDE machen kann. Die Abos können bis zu {{price.claude}} kosten.",
     time: "Zeit",
     timePrice: "unbezahlbar",
     timeText:
-      "Sie ist nicht in der Flasche. Sie ist die Flasche: schreiben, testen, reparieren und von vorn beginnen.",
+      "Sie ist nicht im Topf. Sie lässt den Klee wachsen: schreiben, testen, reparieren und von vorn beginnen.",
     ways: "Drei Wege zu helfen",
     donateFrame: "spenden",
     donate: "Etwas spenden",
