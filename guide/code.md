@@ -18,6 +18,7 @@ node --test
 | `pages/story.html`                    | About the project: why it exists, sponsors, contact    |
 | `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
 | `pages/extension.html`                | The page of each extension for another editor          |
+| `pages/github-button.html`            | The GitHub button of both editions, with its stars     |
 | `pages/moved.html`                    | Leads from `contact.html`, an old address, to there    |
 | `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
 | `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |

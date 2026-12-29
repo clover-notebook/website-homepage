@@ -77,7 +77,6 @@ export default {
     desktop: `Desktop-App <span class="tag now">Vorschau</span>`,
     desktopText:
       "Für Windows, macOS und Linux, geschrieben in Rust. Compiler, Debugger und Notebooks sind gleich nach der Installation bereit.",
-    follow: "Auf GitHub verfolgen",
     stars: "Sterne:",
     more: "Mehr dazu",
     website: `Website <span class="tag now">Verfügbar</span>`,

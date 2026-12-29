@@ -77,7 +77,6 @@ export default {
     desktop: `Aplicativo para desktop <span class="tag now">Prévia</span>`,
     desktopText:
       "Para Windows, macOS e Linux, escrito em Rust. O compilador, o depurador e os notebooks ficam prontos assim que você o instala.",
-    follow: "Acompanhar no GitHub",
     stars: "Estrelas:",
     more: "Saiba mais",
     website: `Site <span class="tag now">Disponível</span>`,

@@ -76,7 +76,6 @@ export default {
     desktop: `تطبيق سطح المكتب <span class="tag now">إصدار تجريبي</span>`,
     desktopText:
       "لأنظمة Windows وmacOS وLinux، مكتوب بلغة Rust. المصرّف والمنقّح والدفاتر جاهزة فور التثبيت.",
-    follow: "تابعه على GitHub",
     stars: "النجوم:",
     more: "المزيد عنه",
     website: `الموقع <span class="tag now">جاهز للاستخدام</span>`,

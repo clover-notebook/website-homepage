@@ -232,6 +232,12 @@ function movedContact(language) {
   });
 }
 
+/** The button to a repository, with its stars. `site/stars.js` counts them. */
+const gitHubButton = (name) =>
+  read("github-button.html")
+    .trim()
+    .replaceAll("{{repository}}", `clover-notebook/${name}`);
+
 function render(language, page) {
   const texts = languages[language];
   const {
@@ -285,6 +291,8 @@ function render(language, page) {
     address: website + addressOf(language, page),
     code: language,
     ide: `https://ide.clover-notebook.net/?lang=${language}`,
+    desktopGitHub: gitHubButton("desktop-ide"),
+    websiteGitHub: gitHubButton("website-ide"),
     releaseZip,
     desktopRelease,
     desktopFile,

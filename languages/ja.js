@@ -74,7 +74,6 @@ export default {
     desktop: `デスクトップアプリ <span class="tag now">プレビュー版</span>`,
     desktopText:
       "Windows、macOS、Linux 用の、Rust で書かれたアプリです。コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。",
-    follow: "GitHub で見守る",
     stars: "スター：",
     more: "詳しく見る",
     website: `Web サイト <span class="tag now">利用できます</span>`,
