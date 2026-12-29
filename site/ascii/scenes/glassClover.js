@@ -126,7 +126,7 @@ export const glassClover = {
         roll: Math.sin(time * 0.3) * 0.12,
         time,
       };
-      drawSolid(grid, depths, leaf, view);
+      drawSolid(grid, depths, leaf.value, view);
       // Thin bands of color drift through the glass, brightest at its rim.
       for (let i = 0; i < depths.length; i++) {
         if (depths[i] === -Infinity) continue;

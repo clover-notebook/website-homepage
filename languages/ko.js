@@ -235,6 +235,46 @@ export default {
       "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
   },
 
+  // The contact form for schools, on the page of the academy.
+  schools: {
+    link: "학교 관계자: 문의하기",
+    title: "학교 관계자분께",
+    text:
+      "Clover Academy는 아직 열리지 않았지만, 학교에서는 지금도 연락하실 수 있습니다. 학생들을 위해 무엇이 필요한지 알려 주시면 이메일로 답장해 드리겠습니다.",
+    school: "학교",
+    name: "학교 이름",
+    nameHint: "목록에 나타나면 선택하세요. 없으면 그냥 입력하세요.",
+    country: "국가",
+    choose: "선택",
+    town: "도시",
+    web: "웹사이트",
+    optional: "선택 사항",
+    you: "담당자",
+    person: "이름",
+    role: "직책",
+    teacher: "교사·교수",
+    department: "학과장",
+    head: "학교장",
+    office: "행정·구매",
+    student: "학생·학부모",
+    other: "기타",
+    email: "이메일",
+    emailHint:
+      "학교 이메일 주소가 있으면 사용해 주세요. 본인임을 확인하는 데 도움이 됩니다.",
+    wish: "요청 내용",
+    students: "학생 수",
+    when: "시작 시기",
+    message: "메시지",
+    messageHint: "가능하면 영어나 프랑스어로 써 주세요.",
+    privacy:
+      "직접 이메일을 보내기 전에는 아무것도 이 페이지를 벗어나지 않습니다. 작성한 내용은 답장하는 데에만 사용됩니다.",
+    prepare: "이메일 준비하기",
+    ready: "이메일이 준비되었습니다",
+    send: "답장을 받을 수 있도록 입력한 주소에서 보내 주세요.",
+    open: "이메일 앱에서 열기",
+    copy: "텍스트 복사",
+  },
+
   docs: {
     title: "라이브러리 문서",
     text: "모든 함수를 완전한 프로그램으로 설명합니다. <strong>해 보기</strong>를 누르면 온라인 IDE에서 열립니다. 실행하고 마음껏 바꿔 보세요.",
@@ -348,8 +388,8 @@ export default {
 
   contact: {
     title: "인사를 건네세요",
-    text: "Clover Notebook을 후원하고 싶거나 질문이 있으신가요? 영어나 프랑스어로 편지를 보내 주세요.",
-    program: "이 코드를 실행하면 제 이메일 주소가 나옵니다.",
+    text: "Clover Notebook을 후원하고 싶거나 질문이 있으신가요? 저희에게 메일을 보내 주세요. 가능하면 영어로 써 주세요. 다른 언어도 괜찮습니다.",
+    program: "이 코드를 실행하면 저희 이메일 주소가 나옵니다.",
     issues: `버그나 아이디어는 다른 사람도 볼 수 있도록 <a href="https://github.com/clover-notebook/website-ide/issues">GitHub에 이슈</a>로 남겨 주세요.`,
     run: "실행",
     copy: "복사",
@@ -366,6 +406,17 @@ export default {
     copied: "복사됨",
     seeMore: "자세히 보기",
     selected: "선택했습니다. 이제 복사하세요",
+    schools: {
+      missing: "입력해 주세요: {field}",
+      wrongEmail: "이메일 주소가 완전하지 않습니다.",
+      wrongNumber: "학생 수는 1 이상의 정수로 입력하세요.",
+      ifNothing: "이메일이 열리지 않으면 텍스트를 복사해 다음 주소로 보내세요:",
+      long: "글이 길어서 여기에서 복사해 이메일에 붙여 넣어야 합니다. 주소:",
+      longCopied:
+        "글이 길어서 복사해 두었습니다. 이메일에 붙여 넣으세요. 주소:",
+      sendTo: "받는 주소:",
+      paste: "(복사한 텍스트를 여기에 붙여 넣으세요.)",
+    },
     scenes: {
       logo: "로고",
       clover3d: "3D 클로버",

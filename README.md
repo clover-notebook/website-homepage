@@ -13,41 +13,46 @@ python3 -m http.server --directory dist    # then open http://localhost:8000
 node --test
 ```
 
-| Path                               | What it holds                                          |
-| ---------------------------------- | ------------------------------------------------------ |
-| `pages/index.html`, `site/main.js` | The home page                                          |
-| `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                 | About the project: why it exists, sponsors, contact    |
-| `site/contact.js`                  | Shows how to get in touch, but not to spam bots        |
-| `pages/moved.html`                 | Leads from `contact.html`, an old address, to there    |
-| `pages/academy.html`               | The upcoming Clover Academy, at `/academy/`            |
-| `pages/docs.html`                  | The list of all libraries and functions                |
-| `pages/docs-library.html`          | The documentation of one library                       |
-| `docs/`                            | Makes those pages from the Markdown of the libraries   |
-| `docs/copy/`                       | That Markdown, copied. Never edit it here.             |
-| `site/docs.js`                     | The search and the copy buttons of the documentation   |
-| `pages/layout.html`                | The header, footer and head of all pages               |
-| `pages/redirect.js`                | Opens the visitor’s language on the first visit        |
-| `languages/`                       | Every text of the website, one file for each language  |
-| `site/language.js`                 | The language menu                                      |
-| `site/style.css`                   | The look of all pages                                  |
-| `site/page.js`                     | What all pages share: scenes, theme, speed and buttons |
-| `site/pictures.js`                 | The clips and pictures, in the theme that is shown     |
-| `site/ascii/scenes/`               | The ASCII animations, one module each                  |
-| `site/ascii/forms.js`              | Round shapes for scenes, lit and turned in space       |
-| `site/ascii/stage.js`              | Plays scenes in an element, only while it is on screen |
-| `site/ascii/sponsor.js`            | The sponsor's place, which shows any name              |
-| `site/ascii/led.js`                | The wave behind the words of a button                  |
-| `site/words.js`                    | The last word of the title, edited like code           |
-| `site/slider.js`                   | The endless row of features, which can be dragged      |
-| `site/clips.js`                    | Loads a clip and reads how long it lasts               |
-| `site/news.js`, `site/news.css`    | The updates, on the home page and in both editions     |
-| `site/desktopNews.js`              | The news about the desktop app                         |
-| `site/tabs.js`                     | Tabs, for the editions and the library examples        |
-| `site/theme.js`                    | Light and dark: the system's, or the visitor's choice  |
-| `site/media/`                      | The clips as animated WebP, each with a still picture  |
-| `examples/clover-render/`          | The C project in the clips                             |
-| `examples/libraries/`              | The library examples on the page                       |
+| Path                                  | What it holds                                          |
+| ------------------------------------- | ------------------------------------------------------ |
+| `pages/index.html`, `site/main.js`    | The home page                                          |
+| `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
+| `pages/story.html`                    | About the project: why it exists, sponsors, contact    |
+| `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
+| `pages/moved.html`                    | Leads from `contact.html`, an old address, to there    |
+| `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
+| `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |
+| `site/schoolList.js`                  | Finds a school, and says whose email address it is     |
+| `site/schools.txt`                    | Schools and their addresses, from `update-schools.js`  |
+| `site/address.js`                     | The contact address for that form, put together late   |
+| `pages/docs.html`                     | The list of all libraries and functions                |
+| `pages/docs-library.html`             | The documentation of one library                       |
+| `docs/`                               | Makes those pages from the Markdown of the libraries   |
+| `docs/copy/`                          | That Markdown, copied. Never edit it here.             |
+| `site/docs.js`                        | The search and the copy buttons of the documentation   |
+| `pages/layout.html`                   | The header, footer and head of all pages               |
+| `pages/redirect.js`                   | Opens the visitor’s language on the first visit        |
+| `languages/`                          | Every text of the website, one file for each language  |
+| `site/language.js`                    | The language menu                                      |
+| `site/style.css`                      | The look of all pages                                  |
+| `site/page.js`                        | What all pages share: scenes, theme, speed and buttons |
+| `site/pictures.js`                    | The clips and pictures, in the theme that is shown     |
+| `site/ascii/scenes/`                  | The ASCII animations, one module each                  |
+| `site/ascii/forms.js`                 | Round shapes for scenes, lit and turned in space       |
+| `site/ascii/stage.js`                 | Plays scenes in an element, only while it is on screen |
+| `site/ascii/later.js`                 | Calculates large shapes in small steps, ahead of time  |
+| `site/ascii/sponsor.js`               | The sponsor's place, which shows any name              |
+| `site/ascii/led.js`                   | The wave behind the words of a button                  |
+| `site/words.js`                       | The last word of the title, edited like code           |
+| `site/slider.js`                      | The endless row of features, which can be dragged      |
+| `site/clips.js`                       | Loads a clip and reads how long it lasts               |
+| `site/news.js`, `site/news.css`       | The updates, on the home page and in both editions     |
+| `site/desktopNews.js`                 | The news about the desktop app                         |
+| `site/tabs.js`                        | Tabs, for the editions and the library examples        |
+| `site/theme.js`                       | Light and dark: the system's, or the visitor's choice  |
+| `site/media/`                         | The clips as animated WebP, each with a still picture  |
+| `examples/clover-render/`             | The C project in the clips                             |
+| `examples/libraries/`                 | The library examples on the page                       |
 
 **Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
 
@@ -58,6 +63,8 @@ node --test
 **Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks. `site/words.js` shows the change like code completion in the IDE, and its first lines hold the times.
 
 **Move the academy to its own address:** `academy.clover-notebook.net` is planned. Every link to the academy is `academyLink` in `build.js`, so change it there. Keep a page at `/academy/` that leads to the new address.
+
+**The form for schools:** nothing is sent by the website. The form writes an email, and the visitor sends it from their own app. `site/schools.txt` is JetBrains' open list of schools (MIT), which only helps to fill in the form and to see whether an email address belongs to the school. Many schools aren't in it, so never refuse one. `node update-schools.js` makes the file again: change the commit in it for a newer list.
 
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
@@ -75,7 +82,7 @@ node --test
 
 **Set up sponsoring:** there is no sponsor yet, so the section with the id `sponsor` in `pages/story.html` invites the first one. Its button leads to the contact below it. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id. The home page sends old links to `#sponsor` there.
 
-**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/story.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program.
+**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/story.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program and `site/address.js`, from which the form for schools gets it in the same way.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 

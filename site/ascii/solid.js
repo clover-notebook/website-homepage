@@ -1,4 +1,5 @@
 import { green, plain } from "./grid.js";
+import { later } from "./later.js";
 import { band, clamp } from "./math.js";
 
 // Solid shapes made of points: x, y, z, nx, ny, nz and a color each. A shape
@@ -21,41 +22,48 @@ export function rasterize(width, height, draw) {
     data[(y * width + x) * 4 + 3] > 127;
 }
 
-/** Gives a flat drawing depth. `parts` are pairs of a filled test and a color. */
+/**
+ * Gives a flat drawing depth. `parts` are pairs of a filled test and a color.
+ * The points are only calculated later, see later.js.
+ */
 export function extrude(parts, width, height, thickness) {
-  const values = [];
-  const unit = 2 / Math.hypot(width, height);
-  for (const [filled, tone, depth = thickness] of parts)
-    for (let y = 0; y < height; y++)
-      for (let x = 0; x < width; x++) {
-        if (!filled(x, y)) continue;
-        const px = (x + 0.5 - width / 2) * unit;
-        const py = (y + 0.5 - height / 2) * unit;
-        // How far the edge is, for a rounded rim.
-        let nx = 0;
-        let ny = 0;
-        for (const reach of [1, 2]) {
-          nx += filled(x - reach, y) - filled(x + reach, y);
-          ny += filled(x, y - reach) - filled(x, y + reach);
+  return later(function* () {
+    const values = [];
+    const unit = 2 / Math.hypot(width, height);
+    for (const [filled, tone, depth = thickness] of parts)
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (!filled(x, y)) continue;
+          const px = (x + 0.5 - width / 2) * unit;
+          const py = (y + 0.5 - height / 2) * unit;
+          // How far the edge is, for a rounded rim.
+          let nx = 0;
+          let ny = 0;
+          for (const reach of [1, 2]) {
+            nx += filled(x - reach, y) - filled(x + reach, y);
+            ny += filled(x, y - reach) - filled(x, y + reach);
+          }
+          const rim = Math.hypot(nx, ny);
+          const tilt = rim ? 0.55 / rim : 0;
+          const flat = Math.sqrt(1 - (tilt * rim) ** 2);
+          for (const face of [1, -1])
+            values.push(
+              px,
+              py,
+              depth * face,
+              -nx * tilt,
+              -ny * tilt,
+              flat * face,
+              tone,
+            );
+          if (rim < 1) continue;
+          for (let z = -depth; z < depth; z += unit)
+            values.push(px, py, z, -nx / rim, -ny / rim, 0, tone);
         }
-        const rim = Math.hypot(nx, ny);
-        const tilt = rim ? 0.55 / rim : 0;
-        const flat = Math.sqrt(1 - (tilt * rim) ** 2);
-        for (const face of [1, -1])
-          values.push(
-            px,
-            py,
-            depth * face,
-            -nx * tilt,
-            -ny * tilt,
-            flat * face,
-            tone,
-          );
-        if (rim < 1) continue;
-        for (let z = -depth; z < depth; z += unit)
-          values.push(px, py, z, -nx / rim, -ny / rim, 0, tone);
+        yield;
       }
-  return new Float32Array(values);
+    return new Float32Array(values);
+  });
 }
 
 /** Draws a turned shape. It covers what is behind it, also other shapes. */

@@ -1,4 +1,5 @@
 import { gold, green, plain, rose } from "../grid.js";
+import { later } from "../later.js";
 import { drawGlow } from "../forms.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
 import { createClock } from "../touch.js";
@@ -19,64 +20,68 @@ export const blackHole = {
     const away = 24;
     const [ct, st] = [Math.cos(tilt), Math.sin(tilt)];
     const [cl, sl] = [Math.cos(lean), Math.sin(lean)];
-    // For each cell the places where its light crosses the disk.
-    const cells = [];
-    const dark = new Uint8Array(columns * rows);
-    for (let row = 0, i = 0; row < rows; row++)
-      for (let column = 0; column < columns; column++, i++) {
-        const sx = (column + 0.5 - columns / 2) / unit;
-        const sy = ((row + 0.5) * aspect - height * 0.5) / unit;
-        const x0 = sx * cl + sy * sl;
-        const y0 = sy * cl - sx * sl;
-        if (Math.hypot(x0, y0) > 11.5) continue;
-        // The hole has radius 1. The camera looks along z, slightly from above.
-        let [x, y, z] = [x0, away * st - y0 * ct, -away * ct - y0 * st];
-        let [vx, vy, vz] = [0, -st, ct];
-        const h =
-          (y * vz - z * vy) ** 2 +
-          (z * vx - x * vz) ** 2 +
-          (x * vy - y * vx) ** 2;
-        const hits = [];
-        for (let step = 0; step < 420 && hits.length < 6; step++) {
-          const r2 = x * x + y * y + z * z;
-          const r = Math.sqrt(r2);
-          if (r < 1) {
-            dark[i] = 1;
-            break;
+    const disk = later(function* () {
+      // For each cell the places where its light crosses the disk.
+      const cells = [];
+      const dark = new Uint8Array(columns * rows);
+      for (let row = 0, i = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++, i++) {
+          const sx = (column + 0.5 - columns / 2) / unit;
+          const sy = ((row + 0.5) * aspect - height * 0.5) / unit;
+          const x0 = sx * cl + sy * sl;
+          const y0 = sy * cl - sx * sl;
+          if (Math.hypot(x0, y0) > 11.5) continue;
+          // The hole has radius 1. The camera looks along z, slightly from above.
+          let [x, y, z] = [x0, away * st - y0 * ct, -away * ct - y0 * st];
+          let [vx, vy, vz] = [0, -st, ct];
+          const h =
+            (y * vz - z * vy) ** 2 +
+            (z * vx - x * vz) ** 2 +
+            (x * vy - y * vx) ** 2;
+          const hits = [];
+          for (let step = 0; step < 420 && hits.length < 6; step++) {
+            const r2 = x * x + y * y + z * z;
+            const r = Math.sqrt(r2);
+            if (r < 1) {
+              dark[i] = 1;
+              break;
+            }
+            if (r > away + 6) break;
+            const d = Math.min(0.9, 0.09 * r);
+            const pull = (-1.5 * h) / (r2 * r2 * r);
+            vx += x * pull * d;
+            vy += y * pull * d;
+            vz += z * pull * d;
+            const before = y;
+            const [bx, bz] = [x, z];
+            x += vx * d;
+            y += vy * d;
+            z += vz * d;
+            if (before * y >= 0) continue;
+            const part = before / (before - y);
+            const [hx, hz] = [bx + (x - bx) * part, bz + (z - bz) * part];
+            const far = Math.hypot(hx, hz);
+            if (far > inner && far < outer)
+              hits.push(far, Math.atan2(hz, hx), hits.length ? 1 : 0);
           }
-          if (r > away + 6) break;
-          const d = Math.min(0.9, 0.09 * r);
-          const pull = (-1.5 * h) / (r2 * r2 * r);
-          vx += x * pull * d;
-          vy += y * pull * d;
-          vz += z * pull * d;
-          const before = y;
-          const [bx, bz] = [x, z];
-          x += vx * d;
-          y += vy * d;
-          z += vz * d;
-          if (before * y >= 0) continue;
-          const part = before / (before - y);
-          const [hx, hz] = [bx + (x - bx) * part, bz + (z - bz) * part];
-          const far = Math.hypot(hx, hz);
-          if (far > inner && far < outer)
-            hits.push(far, Math.atan2(hz, hx), hits.length ? 1 : 0);
+          if (hits.length) cells.push({ i, column, row, hits });
         }
-        if (hits.length) cells.push({ i, column, row, hits });
+        yield;
       }
-    // Light that nearly circled the hole leaves a few cells inside it, which
-    // look like dirt. Only groups with many cells stay.
-    const left = new Set(cells.map(({ i }) => i));
-    const kept = new Set();
-    for (const start of left) {
-      const group = [start];
-      left.delete(start);
-      for (const i of group)
-        for (const next of [i - 1, i + 1, i - columns, i + columns])
-          if (left.delete(next)) group.push(next);
-      if (group.length > cells.length / 10) group.forEach((i) => kept.add(i));
-    }
-    const clean = cells.filter(({ i }) => kept.has(i));
+      // Light that nearly circled the hole leaves a few cells inside it, which
+      // look like dirt. Only groups with many cells stay.
+      const left = new Set(cells.map(({ i }) => i));
+      const kept = new Set();
+      for (const start of left) {
+        const group = [start];
+        left.delete(start);
+        for (const i of group)
+          for (const next of [i - 1, i + 1, i - columns, i + columns])
+            if (left.delete(next)) group.push(next);
+        if (group.length > cells.length / 10) group.forEach((i) => kept.add(i));
+      }
+      return { dark, clean: cells.filter(({ i }) => kept.has(i)) };
+    });
     const seed = random() * 900;
     const rings = 34;
     const { pointer } = grid;
@@ -140,6 +145,7 @@ export const blackHole = {
       const seconds = clock(time);
       if (seconds) fall(seconds);
       const shown = smooth(0, 1.8, time);
+      const { dark, clean } = disk.value;
       for (let i = 0; i < dark.length; i++) {
         if (dark[i] || noiseAt(i * 3 + 11) < 0.986) continue;
         const value = 0.36 + 0.3 * Math.sin(time * 1.6 + i);

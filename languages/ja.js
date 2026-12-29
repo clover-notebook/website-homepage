@@ -234,6 +234,47 @@ export default {
       "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
   },
 
+  // The contact form for schools, on the page of the academy.
+  schools: {
+    link: "学校の方へ：お問い合わせ",
+    title: "学校の方へ",
+    text:
+      "Clover Academy はまだ公開前ですが、学校からのご連絡はすでに受け付けています。生徒や学生のためのご希望をお聞かせください。メールでお返事します。",
+    school: "学校について",
+    name: "学校名",
+    nameHint:
+      "候補に表示されたら選んでください。なければそのまま入力してください。",
+    country: "国",
+    choose: "選択",
+    town: "市区町村",
+    web: "ウェブサイト",
+    optional: "任意",
+    you: "あなたについて",
+    person: "お名前",
+    role: "役職",
+    teacher: "教員",
+    department: "学科・部門の責任者",
+    head: "校長・学長",
+    office: "事務・購買",
+    student: "学生・保護者",
+    other: "その他",
+    email: "メールアドレス",
+    emailHint:
+      "学校のアドレスがあれば、そちらをお使いください。ご本人の確認に役立ちます。",
+    wish: "ご希望",
+    students: "人数",
+    when: "開始時期",
+    message: "メッセージ",
+    messageHint: "できれば英語かフランス語でお願いします。",
+    privacy:
+      "ご自身でメールを送るまで、内容がこのページの外に出ることはありません。お返事のためだけに使います。",
+    prepare: "メールを作成",
+    ready: "メールの準備ができました",
+    send: "お返事が届くように、入力したアドレスから送ってください。",
+    open: "メールアプリで開く",
+    copy: "テキストをコピー",
+  },
+
   docs: {
     title: "ライブラリのドキュメント",
     text: "すべての関数を、完全なプログラムで説明します。<strong>試す</strong>を押すとオンライン IDE で開くので、実行して自由に変えてみてください。",
@@ -347,8 +388,8 @@ export default {
 
   contact: {
     title: "お気軽にどうぞ",
-    text: "Clover Notebook のスポンサーになりたい方、質問のある方は、英語かフランス語でご連絡ください。",
-    program: "このコードを実行すると、私のメールアドレスが表示されます。",
+    text: "Clover Notebook のスポンサーになりたい方、質問のある方は、私たちまでご連絡ください。できれば英語でお願いします。ほかの言語でもかまいません。",
+    program: "このコードを実行すると、私たちのメールアドレスが表示されます。",
     issues: `不具合やアイデアは、ほかの人も見られるように <a href="https://github.com/clover-notebook/website-ide/issues">GitHub の Issue</a> でお知らせください。`,
     run: "実行",
     copy: "コピー",
@@ -365,6 +406,19 @@ export default {
     copied: "コピーしました",
     seeMore: "詳しく見る",
     selected: "選択しました。コピーしてください",
+    schools: {
+      missing: "入力してください：{field}",
+      wrongEmail: "メールアドレスが正しくありません。",
+      wrongNumber: "人数は 1 以上の整数で入力してください。",
+      ifNothing:
+        "メールが開かない場合は、テキストをコピーして次の宛先に送ってください：",
+      long:
+        "長い文章なので、ここでコピーしてメールに貼り付けてください。宛先：",
+      longCopied:
+        "長い文章なのでコピーしました。メールに貼り付けてください。宛先：",
+      sendTo: "宛先：",
+      paste: "（コピーしたテキストをここに貼り付けてください）",
+    },
     scenes: {
       logo: "ロゴ",
       clover3d: "3D クローバー",

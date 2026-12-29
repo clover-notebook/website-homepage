@@ -1,4 +1,5 @@
 import { createGrid } from "./grid.js";
+import { plan } from "./later.js";
 import { clamp, noiseAt, randomFrom } from "./math.js";
 import { createPainter } from "./painter.js";
 import { followPointer, isPlaying, rest } from "./touch.js";
@@ -9,6 +10,10 @@ import { scenes } from "./scenes.js";
 
 const frameTime = 1000 / 30;
 const changing = 0.9;
+// How many milliseconds of each picture of the browser go into preparing what
+// comes later, and what someone waits for.
+const background = 3;
+const urgent = 10;
 
 export const motion = {
   allowed: !matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -74,8 +79,11 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
   glow.className = "glow";
   element.append(canvas, glow);
   const seed = (Math.random() * 2 ** 32) >>> 0;
-  let grid, paint, edge, draw, size, scale;
+  let grid, painter, edge, draw, size, scale;
   let turn = 0;
+  // The scene that is being prepared, and whether it should show once it is.
+  let coming;
+  let wanted = false;
   let time = 0;
   // How long a scene stays after its end, because someone plays with it.
   let longer = 0;
@@ -89,19 +97,42 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     draw: motion.allowed ? draw : undefined,
   }));
 
-  const id = () => order[turn % order.length];
-  const scene = () => scenes[id()] ?? id();
+  const id = (which = turn) => order[which % order.length];
+  const scene = (which) => scenes[id(which)] ?? id(which);
   function prepare() {
-    paint = createPainter(canvas, glow, grid, size, scale, theme.look);
+    painter = createPainter(canvas, glow, grid, size, scale, theme.look);
   }
-  function open() {
+  function call(which) {
+    const { result, advance } = plan(() =>
+      scene(which).create(grid, randomFrom(seed + which)),
+    );
+    coming = { turn: which, draw: result, advance };
+  }
+  /** Shows the scene that was called, if it is ready before `end`. */
+  function open(end) {
+    if (!coming.advance(end)) return false;
+    if (coming.turn !== turn) time = 0;
+    ({ turn, draw } = coming);
+    coming = undefined;
+    wanted = false;
     longer = 0;
     grid.pointer.taps.length = 0;
-    draw = scene().create(grid, randomFrom(seed + turn));
     onScene?.(id());
+    return true;
+  }
+  /** Works a little on what comes later. */
+  function prepareMore() {
+    const end = performance.now() + background;
+    // The first moments of a scene move the most.
+    if (time < 1.5) return;
+    if (order.length > 1) {
+      if (!coming) return call(turn + 1);
+      if (!coming.advance(end)) return;
+    }
+    painter.prepare(end);
   }
   function frame() {
-    if (!grid) return;
+    if (!draw) return;
     grid.clear();
     const { still, seconds } = scene();
     draw(motion.allowed ? time : still);
@@ -115,16 +146,19 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
           ? time / changing
           : 9,
     );
-    paint(grid);
+    painter.show(grid);
   }
   function step(now) {
     request = requestAnimationFrame(step);
+    if (wanted) open(performance.now() + urgent);
+    else prepareMore();
     if (now < due - 2) return;
     // After a pause, continue where it was. The first frame can carry a time
     // from just before the stage was ready.
     const passed = clamp((now - last) / 1000, 0, 0.1) * motion.speed;
-    time += passed;
     last = now;
+    if (!draw) return;
+    time += passed;
     rest(grid.pointer, now);
     if (time >= scene().seconds + longer - changing && order.length > 1) {
       // Nobody loses the picture that they play with.
@@ -137,9 +171,11 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     due = now + Math.max(frameTime, (performance.now() - start) * 2.5);
   }
   function next() {
-    turn++;
-    time = 0;
-    open();
+    if (!grid || wanted) return;
+    if (!coming) call(turn + 1);
+    wanted = true;
+    // Without motion there is nothing to disturb.
+    open(motion.allowed ? performance.now() + urgent : Infinity);
     if (!motion.allowed) frame();
   }
   function refresh() {
@@ -149,7 +185,10 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     if (motion.allowed && visible && !document.hidden) {
       last = performance.now();
       request = requestAnimationFrame(step);
-    } else if (visible) frame();
+    } else if (visible) {
+      if (wanted) open(Infinity);
+      frame();
+    }
   }
   new ResizeObserver(([entry]) => {
     const { width, height } = entry.contentRect;
@@ -166,7 +205,10 @@ export function createStage(element, { order, cell, fade = "", onScene }) {
     grid.whole = wholePart(grid, edge);
     size = { width: across, height: down };
     prepare();
-    open();
+    draw = undefined;
+    call(wanted ? turn + 1 : turn);
+    wanted = true;
+    open(motion.allowed ? performance.now() + urgent : Infinity);
     if (!request) refresh();
     else frame();
   }).observe(element);

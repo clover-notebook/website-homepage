@@ -246,6 +246,47 @@ export default {
       "<strong>Certificaciones:</strong> también podrás obtener certificaciones de varios niveles. Para desbloquear cada una habrá que pagar.",
   },
 
+  // The contact form for schools, on the page of the academy.
+  schools: {
+    link: "Para centros educativos: contacto",
+    title: "Para centros educativos",
+    text:
+      "Clover Academy todavía no está abierta, pero los centros ya pueden escribirme. Cuéntame qué te gustaría para tus estudiantes y te responderé por correo.",
+    school: "Tu centro",
+    name: "Nombre del centro",
+    nameHint: "Elígelo si aparece. Si no, simplemente escríbelo.",
+    country: "País",
+    choose: "Elegir",
+    town: "Ciudad",
+    web: "Sitio web",
+    optional: "opcional",
+    you: "Tú",
+    person: "Nombre",
+    role: "Función",
+    teacher: "Docente",
+    department: "Jefatura de departamento",
+    head: "Dirección del centro",
+    office: "Administración o compras",
+    student: "Estudiante, madre o padre",
+    other: "Otra",
+    email: "Correo electrónico",
+    emailHint:
+      "Usa una dirección del centro si la tienes. Demuestra que eres realmente tú.",
+    wish: "Lo que te gustaría",
+    students: "Número de estudiantes",
+    when: "A partir de cuándo",
+    message: "Mensaje",
+    messageHint: "En inglés o en francés, si puedes.",
+    privacy:
+      "Nada sale de esta página hasta que envíes el correo por tu cuenta. Lo que escribas solo se usará para responderte.",
+    prepare: "Preparar el correo",
+    ready: "Tu correo está listo",
+    send:
+      "Envíalo desde la dirección que has indicado para que te llegue la respuesta.",
+    open: "Abrirlo en mi app de correo",
+    copy: "Copiar el texto",
+  },
+
   docs: {
     title: "Documentación de las bibliotecas",
     text: "Cada función, explicada con programas completos. Pulsa <strong>Probar</strong> para abrir uno en el IDE en línea; luego ejecútalo y cámbialo.",
@@ -359,8 +400,8 @@ export default {
 
   contact: {
     title: "Saluda",
-    text: "¿Te gustaría patrocinar Clover Notebook o tienes una pregunta? Escríbeme, en inglés o en francés.",
-    program: "Ejecuta este código para obtener mi correo electrónico.",
+    text: "¿Te gustaría patrocinar Clover Notebook o tienes una pregunta? Escríbenos. Preferiblemente en inglés, pero también sirven otros idiomas.",
+    program: "Ejecuta este código para obtener nuestro correo electrónico.",
     issues: `Si tienes un error o una idea, <a href="https://github.com/clover-notebook/website-ide/issues">abre una incidencia en GitHub</a>, donde otros también podrán encontrarla.`,
     run: "Ejecutar",
     copy: "Copiar",
@@ -377,6 +418,19 @@ export default {
     copied: "Copiado",
     seeMore: "Ver más",
     selected: "Seleccionado, ahora cópialo",
+    schools: {
+      missing: "Falta por rellenar: {field}",
+      wrongEmail: "Esta dirección de correo no está completa.",
+      wrongNumber: "Escribe un número entero de estudiantes, a partir de 1.",
+      ifNothing:
+        "Si no se ha abierto ningún correo, copia el texto y envíalo a",
+      long:
+        "Tu texto es largo: cópialo aquí y pégalo en el correo. La dirección es",
+      longCopied:
+        "Tu texto es largo, así que se ha copiado. Pégalo en el correo. La dirección es",
+      sendTo: "Envíalo a",
+      paste: "(Pega aquí el texto copiado.)",
+    },
     scenes: {
       logo: "El logo",
       clover3d: "Trébol en 3D",
