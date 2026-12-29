@@ -68,6 +68,26 @@ for (const { name } of libraries)
     description: summaryOf(name),
   };
 
+// The page of each extension for another editor. `light` says that there is a
+// second picture for the light theme.
+const extensions = {
+  vscode: {
+    name: "Visual Studio Code",
+    light: true,
+    points: ["typing", "files", "charts"],
+  },
+  clion: { name: "CLion", points: ["stays", "files", "charts"] },
+  codeblocks: { name: "Code::Blocks", points: ["stays", "files", "charts"] },
+};
+for (const extension of Object.keys(extensions))
+  pages[`extensions/${extension}.html`] = {
+    file: "extension.html",
+    title: "{{editors.for}}",
+    description: `{{editors.${extension}}}`,
+    script: "page.js",
+    extension,
+  };
+
 const folderOf = (language) => (language === "en" ? "" : `${language}/`);
 const addressOf = (language, page) =>
   folderOf(language) + page.replace(/(^|\/)index\.html$/, "$1");
@@ -142,6 +162,38 @@ function redirect(language, page, root, otherwise = "") {
   })}\n</script>`;
 }
 
+/** The icons that lead to the pages of the extensions, except `current`. */
+const extensionLinks = (base, root, current) =>
+  Object.entries(extensions)
+    .filter(([id]) => id !== current)
+    .map(
+      ([id, { name }]) =>
+        `<li><a href="${base}extensions/${id}.html"><img draggable="false" src="${root}icons/extension-${id}.svg" width="96" height="96" loading="lazy" alt="" />${name}</a></li>`,
+    )
+    .join("\n");
+
+/** What the page of an extension shows. */
+function extensionTexts(id, base, root) {
+  const { name, light, points } = extensions[id];
+  const picture = `editor-${id}`;
+  return {
+    name,
+    picture,
+    icon: `extension-${id}.svg`,
+    text: `{{editors.${id}}}`,
+    image: `{{editors.${id}Image}}`,
+    needs: `{{editors.${id}Needs}}`,
+    shot: light ? `data-shot="${picture}"` : "",
+    points: points
+      .map(
+        (point) =>
+          `<div><h2>{{editors.${point}}}</h2><p>{{editors.${point}Text}}</p></div>`,
+      )
+      .join("\n"),
+    others: extensionLinks(base, root, id),
+  };
+}
+
 /** The page at the old address of the contact page. */
 function movedContact(language) {
   const target = "story.html#contact";
@@ -160,7 +212,13 @@ function movedContact(language) {
 
 function render(language, page) {
   const texts = languages[language];
-  const { file = page, texts: names, script, documentation } = pages[page];
+  const {
+    file = page,
+    texts: names,
+    script,
+    documentation,
+    extension,
+  } = pages[page];
   // `base` leads to the pages in the same language, `root` to the shared files.
   const base = page.includes("/") ? "../" : "";
   const root = language === "en" ? base : `../${base}`;
@@ -172,7 +230,7 @@ function render(language, page) {
   });
   const title = names
     ? texts.meta[names.title]
-    : `${doc.header} · Clover Notebook`;
+    : (pages[page].title ?? `${doc.header} · Clover Notebook`);
   const description = names
     ? texts.meta[names.description]
     : pages[page].description;
@@ -181,6 +239,8 @@ function render(language, page) {
     root,
     base,
     doc,
+    editor: extension && extensionTexts(extension, base, root),
+    extensionLinks: extensionLinks(base, root),
     main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),

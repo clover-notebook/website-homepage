@@ -19,6 +19,7 @@ node --test
 | `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
 | `pages/story.html`                    | About the project: why it exists, sponsors, contact    |
 | `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
+| `pages/extension.html`                | The page of each extension for another editor          |
 | `pages/moved.html`                    | Leads from `contact.html`, an old address, to there    |
 | `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
 | `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |
@@ -86,7 +87,7 @@ node --test
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
-**The editors on the home page:** the extensions for VS Code, CLion and Code::Blocks are shown as upcoming, without links. Once people can install one, change the texts under `editors` in every language and add its link. The pictures are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
+**The extensions for other editors:** the home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. They are upcoming and have no links yet. Once people can install one, add its link there and change `soon`, `noDate` and `others` under `editors` in every language. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme. The icons in `site/icons/` are ours: [Microsoft](https://code.visualstudio.com/brand) doesn't allow its icon to promote an extension, so don't replace them with the logos of the editors.
 
 **Change a library example:** run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
 

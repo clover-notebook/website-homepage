@@ -994,21 +994,70 @@ pre .n {
   margin-block: 8px 0;
   margin-inline: 0 16px;
 }
-.editors {
+.extensions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(16px, 3vw, 48px);
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.extensions a {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 36px);
-  margin-top: 36px;
+  gap: 14px;
+  width: clamp(98px, 14vw, 200px);
+  color: var(--text);
+  font: 700 clamp(13px, 1.2vw, 18px) / 1.35 var(--mono);
+  text-decoration: none;
 }
-.editors img {
+.extensions img {
+  width: clamp(84px, 8vw, 120px);
+  transition: transform 0.15s;
+}
+.extensions a:hover {
+  color: var(--accent);
+}
+.extensions a:hover img {
+  transform: translateY(-4px);
+}
+.still .extensions img {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .extensions img {
+    transition: none;
+  }
+}
+#editors > p {
+  margin-top: 28px;
+}
+.extension-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+.extension-head img {
+  flex: none;
+  width: clamp(64px, 8vw, 120px);
+}
+.extension-head h1 {
+  font-size: clamp(26px, 3.2vw, 54px);
+}
+.extension-head .tag {
+  display: inline-block;
+  margin-inline-start: 0;
+}
+.extension-text {
+  margin-top: 28px;
+}
+.extension .window {
   width: 100%;
-  border: 1px solid var(--line);
+  max-width: 1200px;
+  margin-top: 32px;
 }
-.editors h3 {
-  margin-top: 14px;
-}
-.editors p {
-  margin-top: 0.4em;
+.extension-others {
+  margin-top: clamp(48px, 5vw, 80px);
+  font-size: clamp(21px, 1.6vw, 28px);
 }
 .know-list {
   display: grid;
@@ -1555,7 +1604,6 @@ footer .stage {
     margin: 0 calc(-1 * var(--side)) 20px;
   }
   .ways,
-  .editors,
   .know-list,
   .main-features,
   .notebooks,
