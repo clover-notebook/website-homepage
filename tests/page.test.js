@@ -21,6 +21,7 @@ import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
+import { amounts, formatPrice, prices } from "../site/prices.js";
 
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
@@ -215,6 +216,7 @@ for (const [language, texts] of Object.entries(languages)) {
       "index.html",
       "get.html",
       "story.html",
+      "support.html",
       "academy/index.html",
       "extensions/vscode.html",
       "extensions/clion.html",
@@ -322,12 +324,16 @@ test("old links to the sponsor area and the contact page still lead there", () =
     const folder = language === "en" ? "" : `${language}/`;
     const home = pages[`${folder}index.html`];
     const story = `${website}${folder}story.html`;
-    assert.equal(visit(home, folder, "#sponsor", ["en"]), `${story}#sponsor`);
+    const support = `${website}${folder}support.html#sponsor`;
+    assert.equal(visit(home, folder, "#sponsor", ["en"]), support);
+    const before = pages[`${folder}story.html`];
+    assert.equal(visit(before, folder, "#sponsor", ["en"]), support);
+    assert.equal(visit(before, folder, "#contact", ["en"]), undefined);
     assert.equal(visit(home, folder, "", ["en"]), undefined);
     const contact = moved[`${folder}contact.html`];
     assert.equal(visit(contact, folder, "", ["en"]), `${story}#contact`);
-    for (const id of ["sponsor", "contact"])
-      assert.ok(pages[`${folder}story.html`].includes(` id="${id}"`));
+    assert.ok(before.includes(' id="contact"'));
+    assert.ok(pages[`${folder}support.html`].includes(' id="sponsor"'));
   }
   // The language comes first, and its own page leads on from there.
   const french = (page, hash) => visit(page, "", hash, ["fr"]);
@@ -356,7 +362,9 @@ test("the home page shows the newest version", () => {
   assert.equal(online, get.match(/<option value="v[^>]*>([\d.]+)/)[1]);
   assert.equal(desktop, get.match(/<option>([\d.]+)/)[1]);
   const installers = [
-    ...get.matchAll(/desktop-ide\/releases\/download\/v([\d.]+)\/[^"]*?-([\d.]+)-/g),
+    ...get.matchAll(
+      /desktop-ide\/releases\/download\/v([\d.]+)\/[^"]*?-([\d.]+)-/g,
+    ),
   ];
   assert.equal(installers.length, 5);
   for (const [, tag, file] of installers)
@@ -564,6 +572,60 @@ test("the sponsor's place draws any name, also while it changes", async () => {
         assert.ok(value >= 0 && value <= 1, `${value} at ${time}`);
     }
     assert.ok(grid.light.some((value) => value > 0.4));
+  }
+});
+
+test("the milk bottle is filled to scale, and stays valid while people play", async () => {
+  const { createBottle } = await import("../site/ascii/bottle.js");
+  const tapped = [];
+  const bottle = createBottle(
+    [
+      { id: "low", tone: "gold", share: 0.2, words: "low " },
+      { id: "high", tone: "violet", share: 0.4, words: "high " },
+    ],
+    (id) => tapped.push(id),
+  );
+  for (const [columns, rows] of [
+    [110, 50],
+    [40, 12],
+  ]) {
+    const grid = createGrid(columns, rows, 1.9);
+    const draw = bottle.scene.create(grid, randomFrom(3));
+    for (let time = 0; time < 12; time += 0.05) {
+      if (time > 6) bottle.setMilk(Math.floor(time) % 2);
+      Object.assign(grid.pointer, {
+        x: columns / 2,
+        y: grid.height * (0.5 + 0.5 * Math.sin(time)),
+        vx: 90 * Math.sin(time * 9),
+        over: true,
+      });
+      if (Math.floor(time * 20) % 9 === 0)
+        grid.pointer.taps.push([grid.pointer.x, grid.pointer.y]);
+      grid.clear();
+      draw(time);
+      for (const value of grid.light)
+        assert.ok(value >= 0 && value <= 1, `${value} at ${time}`);
+    }
+    if (rows < 50) continue;
+    const count = (tone) => grid.tone.filter((one) => one === tone).length;
+    const [low, high] = [count(2), count(5)];
+    assert.ok(Math.abs(high / low - 2) < 0.4, `${high} and ${low}`);
+  }
+  assert.deepEqual([...new Set(tapped)].sort(), ["high", "low", "milk"]);
+});
+
+test("the support page names the costs as they are", () => {
+  const { milk, ai, cloudflare, domain } = prices;
+  assert.equal(amounts.project, ai + cloudflare + domain);
+  assert.ok(Math.abs(amounts.total - milk - amounts.project) <= 5);
+  for (const [language, { locale }] of Object.entries(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    const page = pages[`${folder}support.html`];
+    for (const amount of Object.values(amounts))
+      assert.ok(
+        page.includes(formatPrice(locale, amount)),
+        `${language} ${amount}`,
+      );
   }
 });
 

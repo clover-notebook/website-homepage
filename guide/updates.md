@@ -34,7 +34,11 @@ Each maker has its own rules, so read them before you change one.
 
 ## Set up sponsoring
 
-There is no sponsor yet, so the section with the id `sponsor` in `pages/story.html` invites the first one. Its button leads to the contact below it. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id. The home page sends old links to `#sponsor` there.
+Donations and sponsors are on `pages/support.html`. There is no sponsor yet, so its section with the id `sponsor` invites the first one, and its button leads to the contact on `story.html`. Once GitHub Sponsors is ready, replace the "Soon" and the text of "Make a donation" with its button. `story.html#sponsor`, which the IDE links to, and `#sponsor` on the home page lead to this section, so keep its id.
+
+## Change what the project costs
+
+The amounts are in `site/prices.js`, in euros for one year. The texts, the bars, the layers of the milk bottle (`site/ascii/bottle.js`) and the calculator for a gift all follow them. Apple's fee is only planned: once it is paid, add it there and to `layers` in `site/costs.js`, and change `support.applePrice` and `support.scale` in each language.
 
 ---
 

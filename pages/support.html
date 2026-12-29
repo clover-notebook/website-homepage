@@ -1,0 +1,163 @@
+<main id="main">
+  <section class="hero story-hero" id="top">
+    <div class="stage" data-stage="support"></div>
+    <div class="hero-text">
+      <h1>{{support.page}}</h1>
+      <h2>{{support.title}}</h2>
+      <p>{{support.text}}</p>
+      <p class="actions">
+        <a class="button open" href="#ways"><span>{{support.help}}</span></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="band" id="costs">
+    <h2>{{support.costs}}</h2>
+    <p>{{support.costsText}}</p>
+    <div class="bottle">
+      <div>
+        <div data-frame="milk.c">
+          <div class="stage" id="bottle"></div>
+        </div>
+        <p class="note">{{support.scale}}</p>
+      </div>
+      <!-- In the order of the bottle, from its top. Only one is open. -->
+      <div class="cost-list">
+        <details name="cost" data-cost="milk" open>
+          <summary>
+            <strong>{{support.milk}}</strong>
+            <span>≈ {{price.milk}}</span>
+            <span class="cost-bar" style="--part: {{part.milk}}"></span>
+          </summary>
+          <p>{{support.milkText}}</p>
+          <p class="sip">
+            <button type="button" class="button quiet" id="sip">
+              {{script.milk.sip}}
+            </button>
+            <span id="sip-text" role="status"></span>
+          </p>
+        </details>
+        <details name="cost" data-cost="ai">
+          <summary>
+            <strong>{{support.ai}}</strong>
+            <span>≈ {{price.ai}}</span>
+            <span class="cost-bar" style="--part: {{part.ai}}"></span>
+          </summary>
+          <p>{{support.aiText}}</p>
+        </details>
+        <details name="cost" data-cost="cloudflare">
+          <summary>
+            <strong>{{support.cloudflare}}</strong>
+            <span>≈ {{price.cloudflare}}</span>
+            <span class="cost-bar" style="--part: {{part.cloudflare}}"></span>
+          </summary>
+          <p>{{support.cloudflareText}}</p>
+        </details>
+        <details name="cost" data-cost="domain">
+          <summary>
+            <strong>{{support.domain}}</strong>
+            <span>≈ {{price.domain}}</span>
+            <span class="cost-bar" style="--part: {{part.domain}}"></span>
+          </summary>
+          <p>{{support.domainText}}</p>
+        </details>
+        <details name="cost" data-cost="apple">
+          <summary>
+            <strong>{{support.apple}}</strong>
+            <span>{{support.applePrice}}</span>
+          </summary>
+          <p>{{support.appleText}}</p>
+        </details>
+        <details name="cost" data-cost="time">
+          <summary>
+            <strong>{{support.time}}</strong>
+            <span>{{support.timePrice}}</span>
+          </summary>
+          <p>{{support.timeText}}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ways">
+    <h2>{{support.ways}}</h2>
+    <p>{{support.more}}</p>
+    <p class="optional">
+      <strong>{{support.optional}}</strong> {{support.optionalText}}
+    </p>
+    <div class="ways support-ways">
+      <!-- Once GitHub Sponsors is set up, its button goes here, see guide/updates.md. -->
+      <article data-frame="{{support.donateFrame}}">
+        <h3>{{support.donate}} <span class="tag">{{support.soon}}</span></h3>
+        <p>{{support.donateText}}</p>
+        <p class="gift">
+          <label for="gift">{{support.gift}}</label>
+          <output for="gift" id="gift-amount"></output>
+          <input id="gift" type="range" min="1" max="100" value="10" />
+        </p>
+        <dl class="gift-list">
+          <div data-gift="milk">
+            <dt>{{support.milk}}</dt>
+            <dd></dd>
+          </div>
+          <div data-gift="ai">
+            <dt>{{support.ai}}</dt>
+            <dd></dd>
+          </div>
+          <div data-gift="cloudflare">
+            <dt>{{support.cloudflare}}</dt>
+            <dd></dd>
+          </div>
+          <div data-gift="domain">
+            <dt>{{support.domain}}</dt>
+            <dd></dd>
+          </div>
+        </dl>
+      </article>
+      <article data-frame="{{support.sponsorFrame}}">
+        <h3>{{support.sponsor}}</h3>
+        <p>{{support.sponsorText}}</p>
+        <p>
+          <a class="button quiet" href="#sponsor">{{support.sponsorButton}}</a>
+        </p>
+      </article>
+      <article data-frame="{{support.freeFrame}}">
+        <h3>{{support.free}}</h3>
+        <p>{{support.freeText}}</p>
+        <p>{{websiteGitHub}}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="sponsor">
+    <div class="sponsor">
+      <div>
+        <div data-frame="{{sponsor.frame}}">
+          <div class="stage" id="sponsor-stage"></div>
+        </div>
+        <p class="sponsor-custom">{{sponsor.custom}}</p>
+      </div>
+      <div>
+        <h2>{{sponsor.title}}</h2>
+        <p>{{sponsor.text}}</p>
+        <p class="sponsor-first">{{sponsor.first}}</p>
+        <p class="sponsor-try">
+          <label for="sponsor-name">{{sponsor.try}}</label>
+          <input
+            id="sponsor-name"
+            type="text"
+            maxlength="28"
+            placeholder="{{sponsor.name}}"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </p>
+        <p class="actions">
+          <a class="button quiet" href="story.html#contact"
+            >{{sponsor.button}}</a
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+</main>

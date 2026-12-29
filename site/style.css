@@ -1359,6 +1359,175 @@ select:disabled {
   font-size: clamp(21px, 1.6vw, 28px);
 }
 
+/* The support page. The colors are those of painter.js. */
+:root {
+  --bottle-gold: #ffc64a;
+  --bottle-rose: #ff7f9f;
+  --bottle-violet: #b18cff;
+}
+[data-scheme="light"] {
+  --bottle-gold: #9a6200;
+  --bottle-rose: #c02a56;
+  --bottle-violet: #6d45c9;
+}
+.bottle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  margin-top: 36px;
+}
+.bottle .stage {
+  height: clamp(420px, 42vw, 640px);
+}
+.bottle .note {
+  margin-top: 10px;
+}
+/* As high as with its longest text, so that the bottle beside it stays. */
+.cost-list {
+  min-height: 27em;
+}
+.cost-list details {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 18px;
+}
+.cost-list details[open] {
+  border-color: var(--tone);
+}
+.cost-list summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  padding: 11px 0;
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+}
+.cost-list summary::-webkit-details-marker {
+  display: none;
+}
+.cost-list strong {
+  color: var(--text);
+  font: 700 clamp(19px, 1.5vw, 26px) / 1.3 var(--mono);
+}
+/* The color of its layer in the bottle. */
+.cost-list strong::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-end: 0.55em;
+  background: var(--tone);
+}
+.cost-list summary > span:not(.cost-bar) {
+  margin-inline-start: auto;
+  color: var(--soft);
+  font: 15px var(--mono);
+}
+.cost-bar {
+  flex: 0 0 100%;
+  height: 4px;
+  margin-top: 6px;
+  background: linear-gradient(var(--tone) 0 0) no-repeat 0 / var(--part) 100%;
+  border-radius: 0 4px 4px 0;
+}
+[dir="rtl"] .cost-bar {
+  background-position: 100% 0;
+}
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 16px;
+  color: var(--text);
+}
+.gift label,
+.gift output {
+  font: 700 0.95em var(--mono);
+}
+.gift output {
+  color: var(--accent);
+  font-size: 1.3em;
+}
+.gift input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.gift-list {
+  margin: 0 14px;
+}
+.gift-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  border-top: 1px solid var(--edge);
+}
+.gift-list dd {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.cost-list summary:hover strong {
+  color: var(--accent);
+}
+.cost-list p {
+  margin: 0 0 14px;
+}
+.cost-list .sip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+[data-cost="milk"] {
+  --tone: var(--text);
+}
+[data-cost="domain"] {
+  --tone: var(--bottle-gold);
+}
+[data-cost="cloudflare"] {
+  --tone: var(--bottle-rose);
+}
+/* Planned, so it is not in the bottle. */
+[data-cost="apple"] {
+  --tone: var(--frame);
+}
+[data-cost="ai"] {
+  --tone: var(--bottle-violet);
+}
+[data-cost="time"] {
+  --tone: var(--accent);
+}
+.optional {
+  margin-top: 1.4em;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--accent);
+}
+.optional strong {
+  color: var(--text);
+}
+.support-ways {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 899px) {
+  .bottle,
+  .support-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bottle .stage {
+    height: min(60svh, 460px);
+  }
+  .cost-list {
+    min-height: 0;
+  }
+}
+
 /* The documentation */
 .on-dark,
 [data-scheme="dark"] .on-light {

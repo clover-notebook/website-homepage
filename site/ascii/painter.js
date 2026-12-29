@@ -11,10 +11,10 @@ import { clamp } from "./math.js";
 const levels = 14;
 // Those from the space to the tilde.
 const characters = 95;
-// Gold, rose, sky and violet, in the order of grid.js.
+// Gold, rose, sky, violet and cream, in the order of grid.js.
 const touches = {
-  dark: ["#ffc64a", "#ff7f9f", "#5bb8ff", "#b18cff"],
-  light: ["#9a6200", "#c02a56", "#1267b8", "#6d45c9"],
+  dark: ["#ffc64a", "#ff7f9f", "#5bb8ff", "#b18cff", "#f1f4f8"],
+  light: ["#9a6200", "#c02a56", "#1267b8", "#6d45c9", "#b9c3d0"],
 };
 const font = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 // One cell of the glow covers this many characters.

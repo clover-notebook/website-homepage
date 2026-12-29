@@ -14,6 +14,9 @@ export default {
     story: "프로젝트 소개 · Clover Notebook",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    support: "Clover Notebook 후원하기",
+    supportDescription:
+      "Clover Notebook을 만드는 데 드는 것, 그리고 기부나 후원, 별 하나가 무료로 유지하는 데 어떻게 도움이 되는지 소개합니다.",
     academy: "Clover Academy · Clover Notebook으로 C 배우기",
     academyDescription:
       "출시 예정인 Clover Academy: 모든 장에 설명과 연습 문제, 동영상이 있는 무료 C 강좌와 여러 단계의 인증.",
@@ -33,6 +36,7 @@ export default {
     libraries: "라이브러리",
     docs: "문서",
     project: "프로젝트",
+    support: "후원",
     language: "언어",
     start: "코딩 시작",
   },
@@ -45,8 +49,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">새롭게 태어나다</span>',
-    text:
-      "Clover Notebook은 브라우저와 컴퓨터에서 모두 쓸 수 있는 무료 오픈 소스 C/C++ IDE입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 설치 없이 온라인으로 쓰거나 Windows, macOS, Linux용 앱을 내려받으세요.",
+    text: "Clover Notebook은 브라우저와 컴퓨터에서 모두 쓸 수 있는 무료 오픈 소스 C/C++ IDE입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 설치 없이 온라인으로 쓰거나 Windows, macOS, Linux용 앱을 내려받으세요.",
     download: "다운로드",
     speed: "애니메이션 속도",
     slowest: "가장 느린 애니메이션",
@@ -61,9 +64,11 @@ export default {
     installText:
       "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
     offline: "온라인에서도 오프라인에서도",
-    offlineText: "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
+    offlineText:
+      "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
     where: "브라우저에서도, 앱으로도",
-    whereText: "웹사이트를 열거나 Windows, macOS, Linux용 새 데스크톱 앱을 내려받으세요.",
+    whereText:
+      "웹사이트를 열거나 Windows, macOS, Linux용 새 데스크톱 앱을 내려받으세요.",
     image:
       "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
   },
@@ -90,16 +95,23 @@ export default {
     for: "{{editor.name}}용 Clover Notebook",
     others: "함께 출시 예정",
     noDate: "아직 정해진 날짜는 없습니다.",
-    vscode: "VS Code의 다른 노트북과 똑같이 작동합니다. 가지고 있는 GCC나 Clang을 쓰거나, 없다면 내장 컴파일러를 쓰세요.",
-    vscodeImage: "VS Code에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
-    clion: "CLion에 설정한 툴체인으로 셀을 실행하고, 입력하는 동안 제안과 오류를 보여 줍니다.",
-    clionImage: "CLion에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
-    codeblocks: "익숙한 컴파일러와 버튼으로 노트북을 탭에서 엽니다. Windows와 Linux를 지원합니다.",
-    codeblocksImage: "Code::Blocks에서 연 C 노트북. 코드 셀들과 그 아래에 곡선 네 개가 있는 차트가 있습니다.",
+    vscode:
+      "VS Code의 다른 노트북과 똑같이 작동합니다. 가지고 있는 GCC나 Clang을 쓰거나, 없다면 내장 컴파일러를 쓰세요.",
+    vscodeImage:
+      "VS Code에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
+    clion:
+      "CLion에 설정한 툴체인으로 셀을 실행하고, 입력하는 동안 제안과 오류를 보여 줍니다.",
+    clionImage:
+      "CLion에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
+    codeblocks:
+      "익숙한 컴파일러와 버튼으로 노트북을 탭에서 엽니다. Windows와 Linux를 지원합니다.",
+    codeblocksImage:
+      "Code::Blocks에서 연 C 노트북. 코드 셀들과 그 아래에 곡선 네 개가 있는 차트가 있습니다.",
     typing: "입력하는 동안의 도움",
     typingText: "제안, 매개변수, 오류가 셀 안에 바로 표시됩니다.",
     files: "프로젝트의 파일",
-    filesText: "셀에서 프로젝트의 헤더를 포함하고 데이터 파일을 읽을 수 있습니다.",
+    filesText:
+      "셀에서 프로젝트의 헤더를 포함하고 데이터 파일을 읽을 수 있습니다.",
     charts: "차트, 그림, 소리",
     chartsText: "프로그램이 보여 주는 모든 것이 셀 아래에 나타납니다.",
     stays: "변수는 그대로",
@@ -256,8 +268,7 @@ export default {
     planned: "준비 중인 내용",
     course:
       "<strong>기본 강좌:</strong> 무료로 제공되며, 모든 장에 설명과 연습 문제, 동영상이 있습니다.",
-    path:
-      "<strong>나만의 길:</strong> 각 장은 비디오 게임의 스킬 트리처럼 이어집니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다.",
+    path: "<strong>나만의 길:</strong> 각 장은 비디오 게임의 스킬 트리처럼 이어집니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다.",
     certification:
       "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
   },
@@ -266,8 +277,7 @@ export default {
   schools: {
     link: "학교 관계자: 문의하기",
     title: "학교 관계자분께",
-    text:
-      "Clover Academy는 아직 열리지 않았지만, 학교에서는 지금도 Clover Notebook 팀에 연락하실 수 있습니다. 학생들을 위해 무엇이 필요한지 알려 주시면 저희가 이메일로 답장해 드리겠습니다.",
+    text: "Clover Academy는 아직 열리지 않았지만, 학교에서는 지금도 Clover Notebook 팀에 연락하실 수 있습니다. 학생들을 위해 무엇이 필요한지 알려 주시면 저희가 이메일로 답장해 드리겠습니다.",
     school: "학교",
     name: "학교 이름",
     nameHint: "목록에 나타나면 선택하세요. 없으면 그냥 입력하세요.",
@@ -326,6 +336,57 @@ export default {
     read: "문서 읽기",
   },
 
+  support: {
+    page: "프로젝트 후원하기",
+    title: "쓰는 건 무료, 만드는 건 무료가 아니에요",
+    text: "Clover Notebook은 무료 오픈 소스입니다. 그래도 이어 가려면 돈과 많은 시간이 듭니다. 어디에 쓰이는지, 어떻게 도울 수 있는지 알려 드릴게요.",
+    help: "돕는 방법 보기",
+    costs: "병 속에 든 것",
+    costsText:
+      "Clover Notebook에는 우유를 포함해 1년에 약 {{price.total}}가 듭니다. 우유를 빼면 {{price.project}}입니다. 층을 눌러 무엇인지 확인해 보세요.",
+    scale:
+      "모든 층은 실제 비율입니다. 금액은 모두 1년 기준의 대략적인 값입니다. Apple 비용은 예정이라 합계에 넣지 않았습니다.",
+    milk: "우유",
+    milkText:
+      "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 그 비용은 AI 전체와 거의 비슷합니다. 우유가 없으면 코드도 없습니다.",
+    domain: "도메인과 이메일",
+    domainText:
+      "clover-notebook.net은 매년 갱신해야 합니다. 웹사이트와 온라인 IDE가 있는 곳이고, 여러분의 이메일이 도착하는 곳입니다.",
+    apple: "Apple 개발자 프로그램",
+    applePrice: "99달러(USD), 예정",
+    appleText:
+      "Mac에서 앱이 경고 없이 열리려면 Apple에 가입해야 합니다. 아직 가입하지 않았고, 여러분의 후원이 큰 힘이 됩니다.",
+    ai: "AI 구독",
+    aiText:
+      "그중 Claude가 약 {{price.claude}}, ChatGPT가 약 {{price.chatgpt}}입니다. 덕분에 한 사람이 IDE 전체를 만들 수 있습니다.",
+    time: "시간",
+    timePrice: "값을 매길 수 없음",
+    timeText:
+      "병 속에 있지 않습니다. 시간이 바로 그 병입니다. 쓰고, 테스트하고, 고치고, 다시 시작합니다.",
+    ways: "돕는 세 가지 방법",
+    donateFrame: "기부",
+    donate: "기부하기",
+    soon: "곧 공개",
+    donateText:
+      "한 번 또는 매월, 적은 금액도 좋습니다. 이를 위해 GitHub Sponsors를 준비하고 있으며, 버튼은 바로 여기에 생깁니다.",
+    sponsorFrame: "후원",
+    sponsor: "후원자 되기",
+    sponsorText:
+      "회사, 학교, 그리고 이름을 알리고 싶은 모두를 위한 자리입니다. 당신의 이름이 ASCII 아트로 이 페이지에 실립니다.",
+    sponsorButton: "내 이름으로 보기",
+    freeFrame: "무료",
+    free: "무료로 돕기",
+    freeText:
+      "GitHub에서 별을 눌러 주거나, 버그를 알려 주거나, 친구에게 이야기해 주세요. 돈은 들지 않지만 큰 도움이 됩니다.",
+    cloudflare: "Cloudflare",
+    cloudflareText: "로그인을 위한 작은 서버와 계정용 서버를 운영합니다.",
+    gift: "기부금으로 무엇을 낼 수 있을까요?",
+    more: "여러분의 후원이 있으면 Clover Notebook은 계속해서 더 좋아지고, 모두에게 무료인 서비스를 더 많이 제공할 수 있습니다. 꿈은 가장 큰 회사들과 어깨를 나란히 하면서 누구나 쓸 수 있는 소프트웨어가 되는 것입니다.",
+    optional: "전적으로 선택 사항입니다.",
+    optionalText:
+      "아무도 꼭 기부할 필요는 없습니다. 오픈 소스 프로젝트를 응원하고 싶을 때만 해 주세요. 그리고 형편이 되지 않거나 어려움에 처할 수 있다면 절대 기부하지 마세요.",
+  },
+
   sponsor: {
     frame: "후원자 #1",
     custom:
@@ -363,7 +424,8 @@ export default {
     appText:
       "설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있고, 라이브러리는 버튼 하나로 추가됩니다. 프로그램은 컴퓨터에서 직접, 프로세서의 모든 코어를 써서 실행됩니다. 무료 오픈 소스이며 Rust로 만들었습니다.",
     appVersion: "0.1.0 미리 보기, 2026년 12월 29일",
-    appImage: "C++ 프로젝트를 연 데스크톱 앱. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
+    appImage:
+      "C++ 프로젝트를 연 데스크톱 앱. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
     windowsNeeds: "Windows 10 또는 11, 64비트",
     macNeeds: "macOS 12 이상, Apple 및 Intel",
     linuxNeeds:
@@ -377,15 +439,18 @@ export default {
     startLinux:
       "<strong>Linux:</strong> .deb와 .rpm 패키지는 시스템의 컴파일러와 디버거도 함께 설치합니다.",
     inApp: "앱에 들어 있는 것",
-    appCode: "<strong>C와 C++의 모든 버전</strong>, C90부터 C23까지, C++98부터 C++26까지.",
+    appCode:
+      "<strong>C와 C++의 모든 버전</strong>, C90부터 C23까지, C++98부터 C++26까지.",
     appProjects:
       "<strong>내 프로젝트:</strong> CMake, Make, Meson을 지원하며 빌드 파일이 없어도 됩니다.",
     appDebugger:
       "<strong>완전한 디버거</strong>. 프로그램의 메모리를 그림으로도 보여 주며, 테스트, 커버리지, 프로파일러도 있습니다.",
     appLibraries:
       "<strong>버튼 하나로 라이브러리 추가:</strong> raylib, SQLite, Dear ImGui 등.",
-    appFiles: "<strong>웹사이트와 같은 노트북</strong>. 비공개 GitHub 저장소로 둘을 동기화할 수 있습니다.",
-    appUpdates: "<strong>업데이트:</strong> 새 버전이 나오면 앱이 알려 주고, 설치는 직접 합니다.",
+    appFiles:
+      "<strong>웹사이트와 같은 노트북</strong>. 비공개 GitHub 저장소로 둘을 동기화할 수 있습니다.",
+    appUpdates:
+      "<strong>업데이트:</strong> 새 버전이 나오면 앱이 알려 주고, 설치는 직접 합니다.",
     online: "브라우저에서 쓰는 완전한 IDE",
     latest: "최신, 온라인",
     second: "0.3.0, 2026년 12월 29일",
@@ -431,7 +496,8 @@ export default {
     developerText:
       "지금까지는 저 혼자입니다. Claude와 ChatGPT는 한 사람이 IDE 전체를 만들 수 있게 해 주는 도구이고, 저는 그 결과물을 제 C 챌린지에 씁니다.",
     next: "다음 계획",
-    nextText: "Rust로 만든 데스크톱 앱의 첫 미리 보기 버전이 나왔습니다. 앞으로 새 버전마다 기능이 차근차근 늘어납니다.",
+    nextText:
+      "Rust로 만든 데스크톱 앱의 첫 미리 보기 버전이 나왔습니다. 앞으로 새 버전마다 기능이 차근차근 늘어납니다.",
     desktop: "데스크톱 앱 알아보기",
   },
 
@@ -455,6 +521,13 @@ export default {
     copied: "복사됨",
     seeMore: "자세히 보기",
     selected: "선택했습니다. 이제 복사하세요",
+    milk: {
+      sip: "한 모금 마시기",
+      pour: "새 병 따기",
+      full: "신선한 우유! 다시 일하러 갑시다.",
+      less: "음. 어디까지 했더라? 아, 포인터.",
+      empty: "비었습니다. 이제 비상사태입니다.",
+    },
     schools: {
       missing: "입력해 주세요: {field}",
       wrongEmail: "이메일 주소가 완전하지 않습니다.",
