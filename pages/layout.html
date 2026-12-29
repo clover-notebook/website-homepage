@@ -87,13 +87,19 @@
           </g></svg
         ><span>CLOVER <span>NOTEBOOK</span></span></a
       >
-      <nav aria-label="{{bar.pages}}">
+      <nav id="pages" aria-label="{{bar.pages}}" popover>
         <a href="{{home}}#how">{{bar.about}}</a>
         <a href="{{home}}#features">{{bar.features}}</a>
         <a href="{{home}}#libraries">{{bar.libraries}}</a>
         <a href="{{base}}docs/" {{docsCurrent}}>{{bar.docs}}</a>
         <a href="{{academyLink}}" {{academyCurrent}}>Academy</a>
         <a href="{{base}}story.html" {{storyCurrent}}>{{bar.project}}</a>
+        <a class="contact-link" href="{{base}}story.html#contact"
+          >{{foot.contact}}</a
+        >
+        <a class="button start" href="{{base}}get.html#website"
+          ><span>{{bar.start}}</span></a
+        >
       </nav>
       <details class="languages">
         <summary
@@ -108,8 +114,6 @@
               stroke-width="1.6"
             />
           </svg>
-          <span class="name">{{name}}</span>
-          <span class="code" dir="ltr">({{code}})</span>
         </summary>
         <ul>
           {{languageLinks}}
@@ -131,6 +135,30 @@
       <a class="button open" href="{{base}}get.html#website"
         ><span>{{bar.start}}</span></a
       >
+      <button
+        type="button"
+        id="menu"
+        popovertarget="pages"
+        aria-label="{{bar.menu}}"
+        title="{{bar.menu}}"
+      >
+        <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+          <path
+            class="lines"
+            d="M2 4.5h16M2 10h16M2 15.5h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path
+            class="cross"
+            d="M4 4l12 12M16 4L4 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+        </svg>
+      </button>
     </header>
 
     {{main}}

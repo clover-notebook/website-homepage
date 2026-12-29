@@ -27,6 +27,7 @@ export default {
     toTop: "Clover Notebook, 페이지 맨 위로",
     toHome: "Clover Notebook, 홈페이지",
     pages: "페이지",
+    menu: "메뉴",
     about: "소개",
     features: "기능",
     libraries: "라이브러리",

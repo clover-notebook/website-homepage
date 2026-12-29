@@ -1,4 +1,5 @@
 import "./language.js";
+import "./menu.js";
 import { addWave } from "./ascii/led.js";
 import { lowerScenes } from "./ascii/scenes.js";
 import { createSponsor } from "./ascii/sponsor.js";

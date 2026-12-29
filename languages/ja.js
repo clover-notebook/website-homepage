@@ -27,6 +27,7 @@ export default {
     toTop: "Clover Notebook、ページの先頭へ",
     toHome: "Clover Notebook、ホームページ",
     pages: "ページ",
+    menu: "メニュー",
     about: "概要",
     features: "機能",
     libraries: "ライブラリ",

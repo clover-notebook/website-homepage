@@ -27,6 +27,7 @@ export default {
     toTop: "Clover Notebook，回到页面顶部",
     toHome: "Clover Notebook，首页",
     pages: "页面",
+    menu: "菜单",
     about: "关于",
     features: "功能",
     libraries: "库",

@@ -374,17 +374,28 @@ button:hover {
 .languages a:focus-visible {
   outline-offset: -2px;
 }
-#theme {
+#theme,
+#menu {
   display: grid;
   place-items: center;
   width: 44px;
 }
+/* A popover, which only small screens treat as one: see the end of this file.
+   On large ones it is a part of the bar, without the browser's own styles. */
 .bar nav {
+  position: static;
   display: flex;
   gap: 24px;
+  width: auto;
+  margin: 0;
   margin-inline-start: auto;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  border: 0;
 }
-.bar nav a {
+.bar nav a:not(.button) {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -393,9 +404,15 @@ button:hover {
   text-decoration: none;
   white-space: nowrap;
 }
-.bar nav a:hover,
+.bar nav a:not(.button):hover,
 .bar nav [aria-current] {
   color: var(--accent);
+}
+/* Only small screens have these. */
+.bar nav a:is(.contact-link, .start),
+#menu,
+#menu .cross {
+  display: none;
 }
 
 .stage {
@@ -1618,19 +1635,60 @@ footer .stage {
 }
 
 @media (max-width: 1430px) {
-  .languages summary .name {
-    display: none;
-  }
   .bar nav {
     gap: 15px;
   }
 }
-@media (max-width: 1270px) {
-  .bar nav {
-    display: none;
-  }
+@media (max-width: 1320px) {
   .languages {
     margin-inline-start: auto;
+  }
+  /* The icon, not the area to press, ends where the page does. */
+  #menu {
+    display: grid;
+    margin-inline-end: -11px;
+  }
+  .bar:has(nav:popover-open) #menu {
+    color: var(--accent);
+    .lines {
+      display: none;
+    }
+    .cross {
+      display: block;
+    }
+  }
+  /* The bar stays at the top of the window, so its height is known. */
+  .bar nav {
+    position: fixed;
+    inset: 60px 0 auto auto;
+    display: none;
+    gap: 0;
+    min-width: 260px;
+    max-height: calc(100dvh - 60px);
+    padding: 6px 0;
+    overflow-y: auto;
+    background: var(--page);
+    border: 1px solid var(--line);
+  }
+  [dir="rtl"] .bar nav {
+    inset: 60px auto auto 0;
+  }
+  .bar nav:popover-open {
+    display: grid;
+  }
+  .bar nav a:not(.button) {
+    min-height: 48px;
+    padding: 0 var(--side);
+    font-size: 16px;
+  }
+  .bar nav a:not(.button):hover {
+    background: var(--quiet);
+  }
+  .bar nav a:not(.button):focus-visible {
+    outline-offset: -2px;
+  }
+  .bar nav a.contact-link {
+    display: flex;
   }
 }
 @media (max-width: 899px) {
@@ -1748,16 +1806,30 @@ footer .stage {
     gap: 0;
   }
 }
-@media (max-width: 520px) {
-  .contact pre code {
-    font-size: 10.9px;
-  }
+@media (max-width: 640px) {
   .bar {
     gap: 6px;
   }
-  .bar .button {
-    padding: 0 0.8em;
-    font-size: 14px;
+  /* The menu has this button instead, which leaves room for the icons. */
+  .bar > .button {
+    display: none;
+  }
+  .bar nav {
+    width: 100%;
+    border-width: 0 0 1px;
+  }
+  .bar nav a.start {
+    display: flex;
+    justify-content: center;
+    margin: 10px var(--side) 12px;
+  }
+  /* The list starts from the bar and not from its button, which is too far
+     from the edge for the list to fit beside it. */
+  .languages {
+    position: static;
+  }
+  .languages ul {
+    inset-inline-end: var(--side);
   }
   .brand {
     font-size: 13px;
@@ -1766,14 +1838,16 @@ footer .stage {
   .brand span span {
     display: block;
   }
+}
+@media (max-width: 520px) {
+  .contact pre code {
+    font-size: 10.9px;
+  }
   .slide-names {
     display: none;
   }
 }
 @media (max-width: 360px) {
-  .brand > span {
-    display: none;
-  }
   .library-names {
     grid-template-columns: repeat(2, 1fr);
   }
