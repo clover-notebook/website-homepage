@@ -83,6 +83,17 @@ export default {
     versions: "バージョンと詳細",
   },
 
+  editors: {
+    title: `いつものエディターでも <span class="tag">近日登場</span>`,
+    text: "同じ C と C++ のノートブックを、いまお使いのエディターで使える無料の拡張機能です。エディターの見た目になじみ、一つの <code>.ccnb</code> ファイルをどのエディターでも、Clover Notebook でも開けます。公開日はまだ決まっていません。",
+    vscode: "VS Code のほかのノートブックと同じように使えます。手持ちの GCC や Clang のほか、コンパイラーがなければ内蔵のものを使えます。",
+    vscodeImage: "VS Code で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
+    clion: "CLion で設定したツールチェーンでセルを実行し、入力中に候補やエラーを表示します。",
+    clionImage: "CLion で開いた C のノートブック。二つのコードセルの下に波のグラフがあります。",
+    codeblocks: "使い慣れたコンパイラーとボタンで、ノートブックをタブに開きます。Windows と Linux に対応します。",
+    codeblocksImage: "Code::Blocks で開いた C のノートブック。コードセルの下に四本の曲線のグラフがあります。",
+  },
+
   news: {
     title: "新機能",
     all: "すべての新機能",

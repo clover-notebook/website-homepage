@@ -84,6 +84,17 @@ export default {
     versions: "버전 및 자세한 정보",
   },
 
+  editors: {
+    title: `늘 쓰던 편집기에서도 <span class="tag">출시 예정</span>`,
+    text: "같은 C와 C++ 노트북을 이미 쓰고 있는 편집기에서 무료 확장 기능으로 사용할 수 있습니다. 편집기의 모습에 자연스럽게 어울리고, <code>.ccnb</code> 파일 하나를 모든 편집기와 Clover Notebook에서 열 수 있습니다. 아직 정해진 날짜는 없습니다.",
+    vscode: "VS Code의 다른 노트북과 똑같이 작동합니다. 가지고 있는 GCC나 Clang을 쓰거나, 없다면 내장 컴파일러를 쓰세요.",
+    vscodeImage: "VS Code에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
+    clion: "CLion에 설정한 툴체인으로 셀을 실행하고, 입력하는 동안 제안과 오류를 보여 줍니다.",
+    clionImage: "CLion에서 연 C 노트북. 코드 셀 두 개와 그 아래에 파동 차트가 있습니다.",
+    codeblocks: "익숙한 컴파일러와 버튼으로 노트북을 탭에서 엽니다. Windows와 Linux를 지원합니다.",
+    codeblocksImage: "Code::Blocks에서 연 C 노트북. 코드 셀들과 그 아래에 곡선 네 개가 있는 차트가 있습니다.",
+  },
+
   news: {
     title: "새로운 소식",
     all: "모든 소식",

@@ -832,7 +832,8 @@ figure img {
 .academy strong {
   color: var(--text);
 }
-.academy .tag {
+.academy .tag,
+#editors .tag {
   display: inline-block;
   vertical-align: middle;
 }
@@ -992,6 +993,22 @@ pre .n {
 .ways .button {
   margin-block: 8px 0;
   margin-inline: 0 16px;
+}
+.editors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: 36px;
+}
+.editors img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.editors h3 {
+  margin-top: 14px;
+}
+.editors p {
+  margin-top: 0.4em;
 }
 .know-list {
   display: grid;
@@ -1538,6 +1555,7 @@ footer .stage {
     margin: 0 calc(-1 * var(--side)) 20px;
   }
   .ways,
+  .editors,
   .know-list,
   .main-features,
   .notebooks,

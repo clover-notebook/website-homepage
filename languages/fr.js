@@ -87,6 +87,17 @@ export default {
     versions: "Versions et détails",
   },
 
+  editors: {
+    title: `Aussi dans votre éditeur habituel <span class="tag">À venir</span>`,
+    text: "Les mêmes notebooks C et C++, sous forme d’extensions gratuites pour l’éditeur que vous utilisez déjà. Elles s’intègrent à son apparence, et un même fichier <code>.ccnb</code> s’ouvre dans chacun d’eux comme dans Clover Notebook. La date de sortie n’est pas encore fixée.",
+    vscode: "Fonctionne comme n’importe quel notebook de VS Code. Utilisez votre GCC ou votre Clang, ou le compilateur intégré si vous n’en avez pas.",
+    vscodeImage: "Un notebook C dans VS Code, avec deux cellules de code et le graphique d’une onde en dessous.",
+    clion: "Exécute vos cellules avec les chaînes d’outils configurées dans CLion, et affiche les suggestions et les erreurs pendant que vous tapez.",
+    clionImage: "Un notebook C dans CLion, avec deux cellules de code et le graphique d’une onde en dessous.",
+    codeblocks: "Ouvre les notebooks dans un onglet, avec le compilateur et les boutons que vous connaissez. Pour Windows et Linux.",
+    codeblocksImage: "Un notebook C dans Code::Blocks, avec des cellules de code et un graphique de quatre courbes en dessous.",
+  },
+
   news: {
     title: "Nouveautés",
     all: "Toutes les nouveautés",
