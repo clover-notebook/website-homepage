@@ -1635,6 +1635,9 @@ footer .stage {
 }
 
 @media (max-width: 1430px) {
+  .languages summary .name {
+    display: none;
+  }
   .bar nav {
     gap: 15px;
   }
@@ -1642,6 +1645,9 @@ footer .stage {
 @media (max-width: 1320px) {
   .languages {
     margin-inline-start: auto;
+  }
+  .languages summary .code {
+    display: none;
   }
   /* The icon, not the area to press, ends where the page does. */
   #menu {

@@ -234,6 +234,7 @@ for (const [language, texts] of Object.entries(languages)) {
           text,
           new RegExp(`<a [^>]*data-language="${other}".*>\\(${other}\\)<`),
         );
+      assert.match(text, new RegExp(`\\(${language}\\)</span>\\s*</summary>`));
     }
   });
 }
