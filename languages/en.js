@@ -252,7 +252,7 @@ export default {
     link: "For schools: get in touch",
     title: "For schools",
     text:
-      "Clover Academy isn’t open yet, but schools can already write to me. Tell me what you’d like for your students, and I’ll answer by email.",
+      "Clover Academy isn’t open yet, but schools can already write to the Clover Notebook team. Tell us what you’d like for your students, and we’ll answer by email.",
     school: "Your school",
     name: "Name of the school",
     nameHint: "Pick it if it shows up. If not, just type it.",
@@ -275,9 +275,10 @@ export default {
       "Use an address of the school if you have one. It shows that it’s really you.",
     wish: "What you’d like",
     students: "Number of students",
-    when: "From when",
+    when: "Starting when?",
+    whenHint: "For example: September 2027",
     message: "Message",
-    messageHint: "In English or French, if you can.",
+    messageHint: "Preferably in English, but other languages are fine.",
     privacy:
       "Nothing leaves this page until you send the email yourself. What you write is only used to answer you.",
     prepare: "Prepare the email",
