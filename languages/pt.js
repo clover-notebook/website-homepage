@@ -85,8 +85,8 @@ export default {
   },
 
   editors: {
-    title: "Encontre os notebooks na sua IDE favorita!",
-    text: "Seus notebooks (<code>.ccnb</code>/<code>.cppcnb</code>) também abrem lá e funcionam perfeitamente, como no Clover Notebook.",
+    title: "Encontre os notebooks de C/C++ na sua IDE favorita!",
+    text: "Quer continuar na sua IDE? Instale nossa extensão para executar seus notebooks lá também.",
     soon: "Em breve",
     for: "Clover Notebook para {{editor.name}}",
     others: "Também em breve",

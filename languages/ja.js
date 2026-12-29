@@ -82,8 +82,8 @@ export default {
   },
 
   editors: {
-    title: "お気に入りの IDE でもノートブックを！",
-    text: "ノートブック（<code>.ccnb</code>/<code>.cppcnb</code>）はそこでも開けて、Clover Notebook と同じようにスムーズに動きます。",
+    title: "お気に入りの IDE でも C/C++ ノートブックを！",
+    text: "いつもの IDE を使い続けたいですか？拡張機能をインストールすれば、そこでもノートブックを実行できます。",
     soon: "近日登場",
     for: "{{editor.name}} 用 Clover Notebook",
     others: "こちらも近日登場",
