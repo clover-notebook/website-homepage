@@ -33,16 +33,20 @@
       <div class="edition-main">
         <div>
           <h2>{{editions.app}}</h2>
-          <p>{{editions.appText}}</p>
           <label class="version"
             >{{editions.version}}
-            <select disabled>
-              <option>{{editions.none}}</option>
+            <select>
+              <option>{{editions.appVersion}}</option>
             </select></label
           >
-          <p>{{editions.noDate}}</p>
+          <p>{{editions.appText}}</p>
           <p>
-            <a class="button quiet" href="https://github.com/clover-notebook"
+            <a href="{{desktopRelease}}">{{editions.inside}}</a>
+          </p>
+          <p>
+            <a
+              class="button quiet"
+              href="https://github.com/clover-notebook/desktop-ide"
               ><svg
                 viewBox="0 0 24 24"
                 width="19"
@@ -57,8 +61,58 @@
             >
           </p>
         </div>
-        <div class="stage" data-stage="desktop"></div>
+        <img
+          class="window"
+          draggable="false"
+          src="{{root}}media/desktop.webp"
+          data-shot="desktop"
+          width="1680"
+          height="1050"
+          alt="{{editions.appImage}}"
+        />
       </div>
+      <ul class="downloads">
+        <li>
+          <h3>Windows</h3>
+          <p>{{editions.windowsNeeds}}</p>
+          <p>
+            <a class="button" href="{{desktopFile}}-windows-x64-setup.exe"
+              >{{hero.download}} <small dir="ltr">.exe, 158 MB</small></a
+            >
+          </p>
+        </li>
+        <li>
+          <h3>macOS</h3>
+          <p>{{editions.macNeeds}}</p>
+          <p>
+            <a class="button" href="{{desktopFile}}-macos.dmg"
+              >{{hero.download}} <small dir="ltr">.dmg, 225 MB</small></a
+            >
+          </p>
+        </li>
+        <li>
+          <h3>Linux</h3>
+          <p>{{editions.linuxNeeds}}</p>
+          <p>
+            <a class="button" href="{{desktopFile}}-linux-x64.deb" dir="ltr"
+              >.deb <small>37 MB</small></a
+            >
+            <a class="button" href="{{desktopFile}}-linux-x64.rpm" dir="ltr"
+              >.rpm <small>40 MB</small></a
+            >
+            <a class="button" href="{{desktopFile}}-linux-x64.tar.xz" dir="ltr"
+              >.tar.xz <small>37 MB</small></a
+            >
+          </p>
+        </li>
+      </ul>
+      <h2>{{editions.firstStart}}</h2>
+      <ul class="know-list">
+        <li>{{editions.preview}}</li>
+        <li>{{editions.startWindows}}</li>
+        <li>{{editions.startMac}}</li>
+        <li>{{editions.startLinux}}</li>
+      </ul>
       <section class="news" id="desktop-news" data-news="desktop">
         <h2>{{news.title}}</h2>
         <p class="english">{{news.english}}</p>
@@ -68,8 +122,15 @@
           {{news.older}}
         </button>
       </section>
-      <h2>{{editions.until}}</h2>
-      <p>{{editions.untilText}}</p>
+      <h2>{{editions.inApp}}</h2>
+      <ul class="know-list">
+        <li>{{editions.appCode}}</li>
+        <li>{{editions.appProjects}}</li>
+        <li>{{editions.appDebugger}}</li>
+        <li>{{editions.appLibraries}}</li>
+        <li>{{editions.appFiles}}</li>
+        <li>{{editions.appUpdates}}</li>
+      </ul>
     </div>
 
     <div

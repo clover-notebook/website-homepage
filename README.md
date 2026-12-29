@@ -1,6 +1,6 @@
 # Clover Notebook home page
 
-The page at [clover-notebook.net](https://clover-notebook.net/) that presents Clover Notebook, a C and C++ IDE that runs in the browser. The IDE itself is at [ide.clover-notebook.net](https://ide.clover-notebook.net/), and its code is in [website-ide](https://github.com/clover-notebook/website-ide).
+The page at [clover-notebook.net](https://clover-notebook.net/) that presents Clover Notebook, a C and C++ IDE for the browser and the desktop. The online IDE is at [ide.clover-notebook.net](https://ide.clover-notebook.net/), and its code is in [website-ide](https://github.com/clover-notebook/website-ide). The desktop app is in [desktop-ide](https://github.com/clover-notebook/desktop-ide).
 
 ## Work on it
 
@@ -55,7 +55,9 @@ node --test
 | `examples/clover-render/`             | The C project in the clips                             |
 | `examples/libraries/`                 | The library examples on the page                       |
 
-**Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it. The desktop list has none yet.
+**Add a version:** add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it.
+
+**Add a version of the desktop app:** change `desktopVersion` in `build.js`, from which every download link comes, the number beside the desktop app in `pages/index.html`, `editions.appVersion` in each language and the sizes in `pages/get.html`. Then add its news, see below. A test compares the numbers. The texts about the preview and the warnings of Windows and macOS are `editions.preview`, `startWindows` and `startMac`: remove them once they are no longer true. The picture `desktop.webp` is the released app at 1680 × 1050, in both themes.
 
 **Announce something:** the updates of the online IDE need nothing here. `site/news.js` reads them from `ide.clover-notebook.net/updates.json`, which every build of website-ide writes, so they appear as soon as the IDE is published. For the desktop app, add an entry at the top of `site/desktopNews.js`. Updates are in English in every language, as in the IDE. Their drawings use the classes and colors in `site/news.css`, a copy of `banner.css` in website-ide.
 

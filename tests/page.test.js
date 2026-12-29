@@ -338,9 +338,18 @@ test("a chosen language wins over the one of the browser", () => {
 });
 
 test("the home page shows the newest version", () => {
-  const newest = pages["get.html"].match(/<option value="v[^>]*>([\d.]+)/)[1];
-  const shown = html.match(/class="release"[\s\S]*?v([\d.]+)</)[1];
-  assert.equal(shown, newest);
+  const get = pages["get.html"];
+  const [desktop, online] = html
+    .matchAll(/class="release"[^>]*>v([\d.]+)</g)
+    .map(([, version]) => version);
+  assert.equal(online, get.match(/<option value="v[^>]*>([\d.]+)/)[1]);
+  assert.equal(desktop, get.match(/<option>([\d.]+)/)[1]);
+  const installers = [
+    ...get.matchAll(/desktop-ide\/releases\/download\/v([\d.]+)\/[^"]*?-([\d.]+)-/g),
+  ];
+  assert.equal(installers.length, 5);
+  for (const [, tag, file] of installers)
+    assert.deepEqual([tag, file], [desktop, desktop]);
 });
 
 test("the examples on the page are the ones in the repository", () => {

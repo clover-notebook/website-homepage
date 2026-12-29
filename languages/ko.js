@@ -6,11 +6,11 @@ export default {
   meta: {
     home: "Clover Notebook · 무료 온라인 C/C++ IDE",
     homeDescription:
-      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE입니다. C90부터 C23까지, C++98부터 C++26까지 모든 버전을 지원합니다. 설치할 것이 없습니다.",
-    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE.",
+      "Clover Notebook은 무료 오픈 소스 C/C++ IDE입니다. 설치 없이 브라우저에서 쓰거나 Windows, macOS, Linux용 앱으로 사용하세요. C90부터 C23까지, C++98부터 C++26까지 모든 버전을 지원합니다.",
+    homeShort: "브라우저에서도 앱으로도 쓸 수 있는 무료 오픈 소스 C/C++ IDE.",
     get: "Clover Notebook 받기",
     getDescription:
-      "Clover Notebook을 온라인으로 사용하거나, 브라우저에서 설치하거나, 원하는 버전을 내려받으세요. 데스크톱 앱도 나올 예정입니다.",
+      "Windows, macOS, Linux용 Clover Notebook 앱을 내려받거나, 설치 없이 온라인으로 사용하세요.",
     story: "프로젝트 소개 · Clover Notebook",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
@@ -44,7 +44,8 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">새롭게 태어나다</span>',
-    text: "Clover Notebook은 브라우저에서 바로 쓰는 C/C++ 개발 환경입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 무료 오픈 소스 소프트웨어로, 설치나 회원 가입이 필요 없습니다.",
+    text:
+      "Clover Notebook은 브라우저와 컴퓨터에서 모두 쓸 수 있는 무료 오픈 소스 C/C++ IDE입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 설치 없이 온라인으로 쓰거나 Windows, macOS, Linux용 앱을 내려받으세요.",
     download: "다운로드",
     speed: "애니메이션 속도",
     slowest: "가장 느린 애니메이션",
@@ -60,9 +61,8 @@ export default {
       "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
     offline: "온라인에서도 오프라인에서도",
     offlineText: "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
-    where: "지금은 웹, 다음은 데스크톱",
-    whereText:
-      "지금 바로 브라우저에서 사용하세요. 데스크톱 앱도 출시될 예정입니다.",
+    where: "브라우저에서도, 앱으로도",
+    whereText: "웹사이트를 열거나 Windows, macOS, Linux용 새 데스크톱 앱을 내려받으세요.",
     image:
       "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
   },
@@ -71,9 +71,9 @@ export default {
     title: "Clover Notebook 받기",
     frameDesktop: "데스크톱",
     frameWebsite: "웹사이트",
-    desktop: `데스크톱 앱 <span class="tag">출시 예정</span>`,
+    desktop: `데스크톱 앱 <span class="tag now">미리 보기</span>`,
     desktopText:
-      "브라우저가 할 수 없는 일을 위해 Rust로 만드는 컴퓨터용 독립 앱입니다. 아직 정해진 날짜는 없습니다.",
+      "Rust로 만든 Windows, macOS, Linux용 앱입니다. 설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있습니다.",
     follow: "GitHub에서 지켜보기",
     more: "자세히 보기",
     website: `웹사이트 <span class="tag now">사용 가능</span>`,
@@ -355,18 +355,36 @@ export default {
 
   editions: {
     list: "에디션",
-    desktop: "<strong>데스크톱</strong> 출시 예정",
+    desktop: "<strong>데스크톱</strong> 미리 보기",
     website: "<strong>웹사이트</strong> 사용 가능",
     version: "버전",
     app: "독립된 앱",
     appText:
-      "데스크톱용 Clover Notebook은 Rust로 만드는 별도의 앱이 될 예정입니다. 프로세서의 모든 코어 사용이나 컴퓨터에 대한 직접 접근처럼 브라우저가 할 수 없는 일을 위한 앱입니다.",
-    none: "아직 없음",
-    noDate:
-      "아직 정해진 날짜는 없습니다. 첫 버전이 나오면 여기에서 선택할 수 있습니다.",
-    until: "그때까지는",
-    untilText:
-      "웹사이트를 앱으로 설치할 수 있습니다. Chrome이나 Edge에서 Clover Notebook을 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창과 아이콘이 생깁니다.",
+      "설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있고, 라이브러리는 버튼 하나로 추가됩니다. 프로그램은 컴퓨터에서 직접, 프로세서의 모든 코어를 써서 실행됩니다. 무료 오픈 소스이며 Rust로 만들었습니다.",
+    appVersion: "0.1.0 미리 보기, 2026년 12월 29일",
+    appImage: "C++ 프로젝트를 연 데스크톱 앱. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
+    windowsNeeds: "Windows 10 또는 11, 64비트",
+    macNeeds: "macOS 12 이상, Apple 및 Intel",
+    linuxNeeds:
+      "64비트: Ubuntu와 Debian은 .deb, Fedora와 openSUSE는 .rpm, 그 밖에는 .tar.xz",
+    firstStart: "처음 실행할 때",
+    preview: `<strong>미리 보기 버전입니다.</strong> 자동 테스트는 세 시스템에서 모두 통과했지만, 사람이 직접 써 본 것은 아직 Linux뿐입니다. <a href="https://github.com/clover-notebook/desktop-ide/issues">문제가 있으면 알려 주세요</a>.`,
+    startWindows:
+      "<strong>Windows</strong>에서는 앱이 아직 서명되지 않아 경고가 나옵니다. <b>추가 정보</b>를 누른 다음 <b>실행</b>을 누르세요. 스마트 앱 컨트롤(Smart App Control)이 켜져 있으면 설치가 차단됩니다.",
+    startMac:
+      "<strong>macOS</strong>에서도 경고가 나옵니다. <b>시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 그래도 열기</b>를 선택하세요.",
+    startLinux:
+      "<strong>Linux:</strong> .deb와 .rpm 패키지는 시스템의 컴파일러와 디버거도 함께 설치합니다.",
+    inApp: "앱에 들어 있는 것",
+    appCode: "<strong>C와 C++의 모든 버전</strong>, C90부터 C23까지, C++98부터 C++26까지.",
+    appProjects:
+      "<strong>내 프로젝트:</strong> CMake, Make, Meson을 지원하며 빌드 파일이 없어도 됩니다.",
+    appDebugger:
+      "<strong>완전한 디버거</strong>. 프로그램의 메모리를 그림으로도 보여 주며, 테스트, 커버리지, 프로파일러도 있습니다.",
+    appLibraries:
+      "<strong>버튼 하나로 라이브러리 추가:</strong> raylib, SQLite, Dear ImGui 등.",
+    appFiles: "<strong>웹사이트와 같은 노트북</strong>. 비공개 GitHub 저장소로 둘을 동기화할 수 있습니다.",
+    appUpdates: "<strong>업데이트:</strong> 새 버전이 나오면 앱이 알려 주고, 설치는 직접 합니다.",
     online: "브라우저에서 쓰는 완전한 IDE",
     latest: "최신, 온라인",
     first: "0.2.0, 2026년 12월 23일",
@@ -408,8 +426,7 @@ export default {
     developerText:
       "지금까지는 저 혼자입니다. Claude와 ChatGPT는 한 사람이 IDE 전체를 만들 수 있게 해 주는 도구이고, 저는 그 결과물을 제 C 챌린지에 씁니다.",
     next: "다음 계획",
-    nextText:
-      "Rust로 만든 데스크톱 앱이 웹사이트와 함께할 예정입니다. 브라우저가 할 수 없는 일을 위한 앱입니다.",
+    nextText: "Rust로 만든 데스크톱 앱의 첫 미리 보기 버전이 나왔습니다. 앞으로 새 버전마다 기능이 차근차근 늘어납니다.",
     desktop: "데스크톱 앱 알아보기",
   },
 
