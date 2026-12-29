@@ -4,16 +4,22 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · IDE C/C++ gratuito online",
     homeDescription:
-      "Clover Notebook è un IDE gratuito e open source per il C che funziona nel browser. Scrivi in C, compila con Clang e guarda il programma in azione, senza installare nulla.",
-    homeShort: "Un IDE gratuito e open source per il C, nel tuo browser.",
+      "Clover Notebook è un IDE gratuito e open source per C e C++ che funziona nel browser. Supporta tutte le versioni, da C90 a C23 e da C++98 a C++26, senza installare nulla.",
+    homeShort: "Un IDE gratuito e open source per C e C++, nel tuo browser.",
     get: "Ottieni Clover Notebook",
     getDescription:
       "Usa Clover Notebook online, installalo dal browser o scarica una versione. È in arrivo un’app desktop.",
     story: "La storia di Clover Notebook",
     storyDescription:
       "Perché un insegnante di C crea Clover Notebook: tutti gli strumenti in un solo posto, e notebook per gli esercizi.",
+    academy: "Clover Academy · Impara il C con Clover Notebook",
+    academyDescription:
+      "In arrivo Clover Academy: un corso di C gratuito con spiegazioni, esercizi e un video in ogni capitolo, e certificazioni di vari livelli.",
+    docs: "Documentazione delle librerie · Clover Notebook",
+    docsDescription:
+      "Ogni funzione delle librerie C e C++ create per Clover Notebook, spiegata con esempi completi da eseguire nel browser.",
     contact: "Contattare Clover Notebook",
     contactDescription:
       "Sponsorizza Clover Notebook, fai una domanda o semplicemente saluta.",
@@ -27,6 +33,7 @@ export default {
     introduction: "Introduzione",
     features: "Funzioni",
     libraries: "Librerie",
+    docs: "Documentazione",
     why: "Perché?",
     language: "Lingua",
     start: "Programma",
@@ -39,7 +46,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">reinventato</span>',
-    text: "Clover Notebook è un ambiente di sviluppo C/C++ completo in una pagina web: editor, compilatore Clang, terminale, notebook e più di 20 librerie. È gratuito e open source, senza installazione e senza account.",
+    text: "Clover Notebook è un ambiente di sviluppo per C/C++ che funziona nel browser. Include un editor, il compilatore Clang, un terminale, notebook e più di 20 librerie. È gratuito e open source. Non devi installare nulla né creare un account.",
     download: "Scarica",
     speed: "Velocità delle animazioni",
     slowest: "Animazioni molto lente",
@@ -55,7 +62,7 @@ export default {
       "Un intero compilatore C in 29 MB e più di 20 librerie, già configurati.",
     offline: "Online e offline",
     offlineText:
-      "Dopo la prima compilazione, continua a funzionare senza internet.",
+      "Dopo la prima compilazione puoi ricompilare ed eseguire il progetto anche offline.",
     where: "Oggi sul web, presto su desktop",
     whereText: "Usalo subito nel tuo browser. L’app desktop è in arrivo.",
     image:
@@ -77,11 +84,19 @@ export default {
     versions: "Versioni e dettagli",
   },
 
+  news: {
+    title: "Novità",
+    all: "Tutte le novità",
+    older: "Mostra le precedenti",
+    english: "Le novità sono scritte in inglese.",
+    failed: `Al momento non è possibile caricare le novità. Le trovi anche nell’<a href="{{ide}}">IDE online</a>, nella pagina iniziale.`,
+  },
+
   features: {
     title: "Che cosa sa fare Clover Notebook",
-    notebook: "Notebook, per il C",
+    notebook: "Notebook per C e C++",
     notebookText:
-      "Riunisci testo, C e risultati in un solo documento, ed eseguilo un pezzo alla volta. Cambia un numero, riesegui la cella e il grafico si aggiorna.",
+      "Raccogli appunti, codice e risultati in un unico documento. Esegui il codice una cella alla volta. Modifica un valore ed esegui di nuovo la cella per aggiornare il grafico.",
     notebookCells:
       "<strong>Le celle condividono le variabili,</strong> così prosegui da ciò che è già stato eseguito.",
     notebookCharts:
@@ -122,7 +137,7 @@ export default {
       "Ogni modifica di un file è elencata. Un clic riporta una versione precedente, e quella attuale resta nell’elenco.",
     historyImage:
       "Un colore cambia nel codice. Nel pannello Cronologia, un clic su una riga precedente lo ripristina.",
-    errors: "Errori chiari",
+    errors: "Messaggi di errore chiari",
     errorsText:
       "I messaggi di Clang compaiono sulla riga a cui si riferiscono, spesso con la correzione.",
     errorsImage:
@@ -132,12 +147,12 @@ export default {
       "Guarda quali righe sono state eseguite, quante volte, e quali sono sfuggite ai tuoi test. Nello stesso menu Esegui c’è anche un profiler.",
     coverageImage:
       "Dopo un’esecuzione con copertura, le righe eseguite sono verdi e quelle mai eseguite sono rosse.",
-    rename: "Rinomina ovunque",
+    rename: "Rinomina in più file",
     renameText:
-      "Premi F2 su un nome. Vedi ogni punto che cambierà, in tutti i file collegati, prima che cambi qualcosa.",
+      "Posiziona il cursore su un simbolo e premi F2. Controlla le modifiche in tutti i file interessati prima di confermare.",
     renameImage:
       "Una funzione viene rinominata. Una finestra elenca i suoi sei usi in tre file prima di ogni modifica.",
-    terminal: "Un terminale che si sposta",
+    terminal: "Un terminale che puoi spostare",
     terminalText:
       "Rispondi alle domande del programma, poi aggancia il terminale, lascialo fluttuare o mandalo su un secondo schermo.",
     terminalImage:
@@ -164,17 +179,17 @@ export default {
   },
 
   custom: {
-    title: "Il tuo C, a modo tuo",
+    title: "C e C++ a modo tuo",
     text: "Proprio come in un’app desktop, puoi regolare quasi tutto.",
-    standard: "Qualsiasi C, da C90 a C17",
+    standard: "Scegli lo standard del linguaggio",
     standardText:
-      "Scegli C90, C99, C11 o C17, con o senza le estensioni GNU. Cambialo quando vuoi.",
+      "Scegli C, da C90 a C23, o C++, da C++98 a C++26, con o senza le estensioni GNU. Cambialo quando vuoi.",
     build: "La tua compilazione",
     buildText:
       "Scegli l’ottimizzazione, gli avvisi, gli argomenti del programma e per quanto tempo può girare.",
     workspace: "Il tuo spazio di lavoro",
     workspaceText:
-      "Sposta il terminale, cambia ogni colore e la dimensione del testo, o aggiungi una tua estensione in JavaScript.",
+      "Sposta il terminale e cambia ogni colore e la dimensione del testo.",
   },
 
   private: {
@@ -186,7 +201,7 @@ export default {
 
   libraries: {
     title: "Più di 20 librerie, già incluse",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota su raylib">*</a>, SDL<a class="star" href="#subset" aria-label="Nota su SDL3">*</a>, reti neurali: scrivi l’<code>#include</code> e premi Esegui. Non c’è nulla da installare o collegare, e tutto gira nel browser.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="Nota su raylib">*</a>, SDL3<a class="star" href="#subset" aria-label="Nota su SDL3">*</a>, reti neurali: scrivi l’<code>#include</code> e premi Esegui. Non c’è nulla da installare o collegare, e tutto gira nel browser.`,
     examples: "Esempi di librerie",
     part: "Una parte delle sue funzioni 2D",
     sqlite: "Un database",
@@ -215,7 +230,42 @@ export default {
     own: "Create per Clover Notebook",
     ownText:
       "Piccoli header che mostrano grafici, immagini e suoni, o calcolano statistiche",
-    note: `<span class="star">*</span> raylib e SDL3 sono sottoinsiemi: coprono una parte delle loro funzioni 2D nel browser. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">Leggi la documentazione di ogni libreria</a>`,
+    note: `<span class="star">*</span> Nel browser, Clover Notebook supporta solo alcune delle funzioni 2D di raylib e SDL3. <a href="docs/">Leggi la documentazione di ogni libreria</a>`,
+  },
+
+  academy: {
+    title: `Clover Academy <span class="tag">In arrivo</span>`,
+    text: "Uno spazio per imparare il C con Clover Notebook, anche direttamente nell’IDE, se vuoi. Il C++ arriverà più avanti. È ancora in preparazione e non c’è ancora una data.",
+    planned: "Cosa è previsto",
+    course:
+      "<strong>Il corso principale:</strong> sarà gratuito, con spiegazioni, esercizi e un video in ogni capitolo.",
+    path:
+      "<strong>Il tuo percorso:</strong> i capitoli saranno collegati come l’albero delle abilità di un videogioco. Completane uno per aprire quelli che si basano su di esso.",
+    certification:
+      "<strong>Certificazioni:</strong> potrai anche ottenere certificazioni di vari livelli. Per sbloccare ciascuna bisognerà pagare.",
+  },
+
+  docs: {
+    title: "Documentazione delle librerie",
+    text: "Ogni funzione, spiegata con programmi completi. Premi <strong>Prova</strong> per aprirne uno nell’IDE online, poi eseguilo e modificalo.",
+    search: "Cerca una funzione",
+    none: "Nessuna funzione ha questo nome.",
+    own: "Create per Clover Notebook",
+    ownText:
+      "Piccole librerie C open source. Sono incluse nell’IDE e funzionano allo stesso modo in qualsiasi altro programma C o C++.",
+    browser: "raylib e SDL3 nel browser",
+    browserText:
+      "L’IDE ha le proprie versioni ridotte di queste due librerie. Queste sono le funzioni disponibili oggi.",
+    others: "Altre librerie nell’IDE",
+    othersText:
+      "Le documentano i loro autori. Ogni link apre le pagine ufficiali.",
+    standard: "C standard",
+    list: "Librerie",
+    english: "Il riferimento è scritto in inglese.",
+    source: "Modifica questa pagina su GitHub",
+    try: "Prova",
+    tryTitle: "Apri questo programma in Clover Notebook",
+    read: "Leggi la documentazione",
   },
 
   sponsor: {
@@ -253,7 +303,7 @@ export default {
     version: "Versione",
     app: "Un’app vera e propria",
     appText:
-      "Clover Notebook per desktop sarà un’app separata, scritta in Rust. Servirà per ciò che un browser non può fare, come i thread e l’accesso diretto al computer.",
+      "Clover Notebook per desktop sarà un’app separata, scritta in Rust. Servirà per ciò che un browser non può fare, come usare tutti i core del processore e accedere direttamente al computer.",
     none: "Ancora nessuna",
     noDate:
       "Non c’è ancora una data. Quando ci sarà una prima versione, la sceglierai qui.",
@@ -272,6 +322,8 @@ export default {
     download: "Scarica 0.2.0",
     inside: "Che cosa c’è in questa versione",
     expect: "Che cosa aspettarsi",
+    versions:
+      "<strong>Tutte le versioni di C e C++:</strong> C90, C99, C11, C17 e C23, e da C++98 a C++26. Si cambia con un clic.",
     run: "<strong>Prima esecuzione:</strong> il compilatore si scarica una volta, circa 29 MB. Dopo, si può compilare anche offline.",
     install:
       "<strong>Installa il sito come app:</strong> aprilo in Chrome o Edge e usa il pulsante di installazione nella barra degli indirizzi. Avrà una finestra tutta sua e funzionerà offline dopo la prima compilazione.",
@@ -279,7 +331,7 @@ export default {
     files:
       "<strong>I tuoi file</strong> restano nel browser. Esporta uno ZIP o collega GitHub per tenerne una copia altrove.",
     limits:
-      "<strong>Limiti del browser:</strong> thread, segnali e accesso diretto all’hardware non sono disponibili.",
+      "<strong>Limiti del browser:</strong> i thread si alternano su un solo core del processore e l’accesso diretto all’hardware non è disponibile.",
   },
 
   story: {
@@ -319,7 +371,9 @@ export default {
     useLight: "Usa il tema chiaro",
     pause: "Metti in pausa le animazioni",
     play: "Avvia le animazioni",
+    copy: "Copia",
     copied: "Copiato",
+    seeMore: "Scopri di più",
     selected: "Selezionato, ora copialo",
     scenes: {
       logo: "Il logo",
@@ -343,6 +397,28 @@ export default {
       vines: "Piante",
       falling: "Pioggia di trifogli",
       meadow: "Colline",
+      koi: "Carpe koi",
+      dragonfly: "Libellula",
+      ladybug: "Coccinella",
+      mushrooms: "Funghi",
+      bonsai: "Bonsai",
+      lotus: "Loto",
+      balloon: "Mongolfiera",
+      coffee: "Caffè",
+      donut: "Ciambella rotante",
+      notebook: "Notebook",
+      network: "Rete neurale",
+      search: "Albero di ricerca",
+      aurora: "Aurora boreale",
+      cloverField: "Quadrifoglio d’oro",
+      livingCode: "Codice vivo",
+      blackHole: "Buco nero",
+      glassClover: "Quadrifoglio di vetro",
+      peacock: "Pavone",
+      snowGlobe: "Palla di neve",
+      lanterns: "Lanterne volanti",
+      cap: "Tocco di laurea",
+      skillTree: "Albero delle abilità",
     },
   },
 };

@@ -1,5 +1,6 @@
-import { scenes } from "./ascii/scenes.js";
+import { topScenes } from "./ascii/scenes.js";
 import { loadClip } from "./clips.js";
+import "./news.js";
 import { createHero, shuffle } from "./page.js";
 import { fileOf, setFront, takeTurns } from "./pictures.js";
 import { createSlider } from "./slider.js";
@@ -8,9 +9,9 @@ import { rotateWords } from "./words.js";
 
 // The home page: its first animation, its title and the row of features.
 
-/** All scenes in a random order. It never starts like the last visit. */
+/** Its scenes in a random order. It never starts like the last visit. */
 function heroOrder() {
-  const order = shuffle(Object.keys(scenes));
+  const order = shuffle(topScenes);
   const key = "clover-homepage-scene";
   // Browsers that block storage throw here. Then a repetition is possible.
   try {

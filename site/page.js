@@ -1,5 +1,6 @@
 import "./language.js";
 import { addWave } from "./ascii/led.js";
+import { lowerScenes } from "./ascii/scenes.js";
 import { createSponsor } from "./ascii/sponsor.js";
 import { createStage, motion } from "./ascii/stage.js";
 import { restartClips, showPictures } from "./pictures.js";
@@ -27,7 +28,7 @@ const side = document.documentElement.dir === "rtl" ? "right" : "left";
 const beside = wide.matches ? `${side} bottom` : "bottom";
 const stages = {
   nature: {
-    order: shuffle(["night", "butterfly", "tree", "falling"]),
+    order: shuffle(lowerScenes),
     cell: large,
     fade: wide.matches ? `${side} top bottom` : "top bottom",
   },
@@ -36,8 +37,19 @@ const stages = {
     cell: large,
     fade: beside,
   },
+  docs: {
+    order: shuffle(["search", "notebook", "sorting"]),
+    cell: large,
+    fade: beside,
+  },
   desktop: { order: ["gears"], cell: small },
   website: { order: ["globe"], cell: small },
+  academy: { order: ["cap"], cell: (width) => between(4.5, width / 120, 7) },
+  academyTop: { order: ["cap"], cell: large, fade: beside },
+  skills: {
+    order: ["skillTree"],
+    cell: (width) => between(4.5, width / 110, 7),
+  },
   footer: {
     order: shuffle(["vines", "waves", "meadow"]),
     cell: large,

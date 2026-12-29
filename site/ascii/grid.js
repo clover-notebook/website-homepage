@@ -1,3 +1,5 @@
+import { createPointer } from "./touch.js";
+
 // The characters a scene draws on. Scenes only say how bright a cell is, and
 // optionally which character it shows. src/loading/painter.ts gives it color.
 
@@ -7,6 +9,11 @@ const ramp = " .,:;-~=+*oxX#%@";
 /** The colors of the theme a cell can have. */
 export const green = 0;
 export const plain = 1;
+// Touches of other colors. painter.js has them for light and dark themes.
+export const gold = 2;
+export const rose = 3;
+export const sky = 4;
+export const violet = 5;
 
 /** `aspect` is how much taller than wide one character is. */
 export function createGrid(columns, rows, aspect) {
@@ -24,6 +31,7 @@ export function createGrid(columns, rows, aspect) {
     // The part that stays whole when the stage dissolves its edges. Scenes
     // with text keep to it, so that no letter is missing.
     whole: { left: 0, top: 0, columns, rows },
+    pointer: createPointer(),
     light,
     glyph,
     tone,

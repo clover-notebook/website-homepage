@@ -1,38 +1,99 @@
 import { motion } from "./ascii/stage.js";
 
-const hold = 3200;
+// Milliseconds at normal speed.
+const hold = 5600;
+const selecting = 650;
+const choosing = 750;
+const accepting = 550;
+const perLetter = 55;
+
+const create = (className, ...children) => {
+  const element = document.createElement("span");
+  element.className = className;
+  element.append(...children);
+  return element;
+};
+const wait = (time) =>
+  new Promise((resolve) => setTimeout(resolve, time / motion.speed));
 
 /**
- * Lets `words` take turns with the word already in `place`, which people who
- * use a screen reader always hear.
+ * Lets `words` take turns with the word already in `place`, the way an editor
+ * completes code: the word is selected, a list offers the others, and the
+ * chosen one is typed. People who use a screen reader always hear the first.
  */
 export function rotateWords(place, words) {
-  const first = document.createElement("span");
-  first.append(...place.childNodes);
-  const others = words.map((word) => {
-    const element = document.createElement("span");
-    element.textContent = word;
-    element.className = "next";
+  const first = create("shown", ...place.childNodes);
+  const labels = [first.textContent, ...words];
+  const all = [first, ...words.map((word) => create("", word))];
+  const rows = labels.map((label) => create("", label));
+  const list = create("completions", ...rows);
+  const caret = create("caret");
+  for (const element of [...all.slice(1), list, caret])
     element.ariaHidden = "true";
-    return element;
-  });
-  const all = [first, ...others];
-  place.append(...all);
+  place.append(...all, caret, list);
 
-  let shown = 0;
-  function turn() {
-    if (motion.allowed && !document.hidden) {
-      const next = (shown + 1) % all.length;
-      // The word that left long ago goes below again, where it can come from.
-      for (const element of all)
-        if (element !== all[shown]) element.className = "next";
-      // Without this, a word would come from the place it once left to.
-      place.getBoundingClientRect();
-      all[shown].className = "gone";
-      all[next].className = "";
-      shown = next;
-    }
-    setTimeout(turn, hold / motion.speed);
+  const mark = (row) =>
+    rows.forEach((other) => other.classList.toggle("chosen", other === row));
+
+  const toLeft = getComputedStyle(place).direction === "rtl";
+  /** Where the caret is after a word, in em so that it follows the size. */
+  function endOf(word) {
+    const width =
+      word.offsetWidth / parseFloat(getComputedStyle(place).fontSize);
+    return `${toLeft ? -width : width}em 0`;
   }
-  setTimeout(turn, hold / motion.speed);
+
+  /** Shows a word from its first letter to its last, with the caret ahead. */
+  function type(index) {
+    const letters = [...labels[index]].length;
+    const timing = {
+      duration: (letters * perLetter) / motion.speed,
+      easing: `steps(${letters})`,
+    };
+    // Cutting the picture of the word keeps Arabic letters joined.
+    const hidden = toLeft ? "-1em -1em -1em 100%" : "-1em 100% -1em -1em";
+    const visible = toLeft ? "-1em -1em -1em 0" : "-1em 0 -1em -1em";
+    all[index].animate(
+      { clipPath: [`inset(${hidden})`, `inset(${visible})`] },
+      timing,
+    );
+    caret.style.translate = endOf(all[index]);
+    caret.animate({ translate: ["0 0", caret.style.translate] }, timing);
+    return wait(timing.duration);
+  }
+
+  /** The steps of one change. Any of them can be the last, after a pause. */
+  async function edit(shown, next) {
+    all[shown].classList.add("selected");
+    await wait(selecting);
+    if (!motion.allowed) return;
+    mark(rows[shown]);
+    list.classList.add("open");
+    await wait(choosing);
+    if (!motion.allowed) return;
+    mark(rows[next]);
+    await wait(accepting);
+    if (!motion.allowed) return;
+    list.classList.remove("open");
+    all[shown].className = "";
+    all[next].className = "shown";
+    await type(next);
+  }
+
+  async function run() {
+    let shown = 0;
+    for (;;) {
+      await wait(hold);
+      if (!motion.allowed || document.hidden) continue;
+      const next = (shown + 1) % all.length;
+      await edit(shown, next);
+      list.classList.remove("open");
+      all[shown].classList.remove("selected");
+      if (all[next].className) shown = next;
+    }
+  }
+  document.fonts.ready.then(() => {
+    caret.style.translate = endOf(first);
+  });
+  run();
 }

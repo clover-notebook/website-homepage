@@ -1,6 +1,7 @@
 import { plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import { createHand, createRings, playable, shineOn } from "../play.js";
 
 const code = (character) => character.charCodeAt(0);
 
@@ -65,7 +66,10 @@ export const chip = {
           1 + Math.round((half - Math.abs(i)) * 0.18),
         );
 
-    return (time) => {
+    const hand = createHand(grid);
+    const rings = createRings(grid, { speed: 0.6, wide: 0.05 });
+    const reach = half * 0.42;
+    const draw = (time) => {
       const powered = smooth(0.2, 1.6, time);
       for (const { cells, speed, phase, inward } of wires) {
         const length = cells.length;
@@ -74,7 +78,10 @@ export const chip = {
           const at = inward ? 1 - i / length : i / length;
           if (i / length > powered * 1.1) return;
           const behind = pulse - at;
-          const glow = behind >= 0 ? Math.exp(-behind * 14) : 0;
+          const place = [x + 0.5, (y + 0.5) * aspect];
+          const touched = hand.near(...place, reach) + rings.at(...place);
+          const signal = behind >= 0 ? Math.exp(-behind * 14) : 0;
+          const glow = Math.min(1, signal + touched);
           grid.put(
             x,
             y,
@@ -117,10 +124,14 @@ export const chip = {
             const bit = noiseAt(
               cell + Math.floor(time * 5 + noiseAt(cell) * 9) * 31,
             );
+            const place = [cx + x + 0.5, (cy + y + 0.5) * aspect];
+            const touched = hand.near(...place, reach) + rings.at(...place);
             grid.put(
               cx + x,
               cy + y,
-              bit > 0.5 ? 0.2 : 0.11,
+              clamp(
+                (bit > 0.5 ? 0.2 : 0.11) + touched * (bit > 0.5 ? 0.8 : 0.3),
+              ),
               bit > 0.5 ? 49 : 48,
             );
           } else {
@@ -137,6 +148,11 @@ export const chip = {
             );
           }
         }
+      shineOn(grid, hand, rings, { strong: 0.25 });
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+    });
   },
 };

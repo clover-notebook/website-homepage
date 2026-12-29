@@ -1,4 +1,5 @@
 import { band, clamp, noiseAt, smooth } from "../math.js";
+import { createHand, createRings, playable } from "../play.js";
 
 // A flight over hills in the wind, with curtains of light in the sky.
 export const meadow = {
@@ -16,9 +17,14 @@ export const meadow = {
     const steps = [];
     for (let z = 9; z < 210; z *= 1.04) steps.push(z);
 
-    return (time) => {
+    const hand = createHand(grid);
+    const rings = createRings(grid);
+    // The flight bends toward the hand, and goes faster while it holds on.
+    let steered = 0;
+    let flown = 0;
+    const draw = (time) => {
       const risen = smooth(0, 1.8, time);
-      const ahead = time * 9;
+      const ahead = time * 9 + flown;
       for (let column = 0; column < columns; column++) {
         const across = (column - columns / 2) / columns;
         // Curtains of light: a few slow waves decide where they hang.
@@ -27,7 +33,9 @@ export const meadow = {
           Math.sin(across * 23 - time * 0.5 + offset * 2) * 0.6;
         const lower =
           height * (0.34 + 0.07 * Math.sin(across * 6 + time * 0.3));
-        const strength = clamp(curtain * 0.5 + 0.25) * risen;
+        // A hand in the sky lights the curtains up.
+        const lit = hand.near(column, Math.max(lower, hand.y), height * 0.2);
+        const strength = clamp(curtain * 0.5 + 0.25 + 0.9 * lit) * risen;
         const fold = 0.7 + 0.3 * Math.sin(column * 0.45 + time * 1.4);
         for (let row = 0; row * aspect < horizon; row++) {
           const y = row * aspect;
@@ -55,7 +63,7 @@ export const meadow = {
         let covered = rows;
         for (const z of steps) {
           if (covered <= 0) break;
-          const x = across * z * 1.9 + time * 2 * drift;
+          const x = across * z * 1.9 + time * 2 * drift + steered;
           const far = z + ahead;
           const top = hill(x, far);
           const y = horizon + ((17 - top * risen) * height * 0.62) / z;
@@ -66,10 +74,10 @@ export const meadow = {
           const lit = clamp(0.4 + slopeX * 0.85 * drift - slopeZ * 1.1);
           const fog = clamp(1.12 - z / 215);
           // Gusts of wind bend the grass, and it shines there.
-          const gust = band(
-            Math.sin(x * 0.06 + far * 0.045 - time * 1.6) - 1,
-            0.16,
-          );
+          const gust =
+            band(Math.sin(x * 0.06 + far * 0.045 - time * 1.6) - 1, 0.16) +
+            1.3 * hand.near(column, y, height * 0.13) +
+            1.5 * rings.at(column, y);
           const tuft = noiseAt(
             Math.floor(x * 1.3) * 977 + Math.floor(far * 1.3),
           );
@@ -85,5 +93,11 @@ export const meadow = {
         }
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+      steered += hand.on * (hand.x / columns - 0.5) * seconds * 45;
+      if (grid.pointer.held) flown += seconds * hand.on * 12;
+    });
   },
 };

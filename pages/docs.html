@@ -1,0 +1,44 @@
+<main id="main" class="docs">
+  <section class="hero story-hero" id="top">
+    <div class="stage" data-stage="docs"></div>
+    <div class="hero-text">
+      <h1>{{docs.title}}</h1>
+      <p>{{docs.text}}</p>
+      <p>
+        <input
+          type="search"
+          id="find"
+          placeholder="{{docs.search}}"
+          aria-label="{{docs.search}}"
+          autocomplete="off"
+          spellcheck="false"
+          hidden
+        />
+      </p>
+    </div>
+  </section>
+
+  <section class="band library-list">
+    <h2>{{docs.own}}</h2>
+    <p>{{docs.ownText}}</p>
+    <div lang="en" dir="ltr">{{doc.own}}</div>
+  </section>
+
+  <section class="band library-list">
+    <h2>{{docs.browser}}</h2>
+    <p>{{docs.browserText}}</p>
+    <div lang="en" dir="ltr">{{doc.browser}}</div>
+  </section>
+  <p class="band" id="not-found" role="status" hidden>{{docs.none}}</p>
+
+  <section class="band reference">
+    <h2>{{docs.others}}</h2>
+    <p>{{docs.othersText}}</p>
+    <div lang="en" dir="ltr">{{doc.others}}</div>
+  </section>
+
+  <section class="band reference">
+    <h2>{{docs.standard}}</h2>
+    <div lang="en" dir="ltr">{{doc.standard}}</div>
+  </section>
+</main>

@@ -1,6 +1,13 @@
 import { green, plain } from "./grid.js";
 import { leafLight } from "./leaf.js";
 import { band, clamp, noiseAt, smooth, unfold } from "./math.js";
+import {
+  createHand,
+  createRings,
+  createSparks,
+  playable,
+  shineOn,
+} from "./play.js";
 import { rasterize } from "./solid.js";
 import { motion } from "./stage.js";
 
@@ -100,7 +107,10 @@ export function createSponsor(firstText) {
             turn: random() * 6,
             start: random() * 1.6,
           });
-        return (time) => {
+        const hand = createHand(grid);
+        const rings = createRings(grid);
+        const sparks = createSparks(grid);
+        const draw = (time) => {
           if (drawn !== version) write(time);
           for (let i = 0; i < light.length; i++) {
             const age = (time - changed[i]) / growing - noiseAt(i) * 0.6;
@@ -130,7 +140,10 @@ export function createSponsor(firstText) {
             const grown = unfold((time - clover.start) / 1.2);
             if (time <= clover.start) continue;
             const sway = Math.sin(time * 0.9 + clover.x * 0.12);
-            const x = clover.x + sway * size * 0.18;
+            // Clovers lean away from the hand.
+            const near = hand.near(clover.x, clover.y, size * 2.5);
+            const away = Math.sign(clover.x - hand.x) * near * size * 0.8;
+            const x = clover.x + sway * size * 0.18 + away;
             const y = clover.y;
             for (let at = y; at < height; at += aspect)
               grid.put(
@@ -174,7 +187,15 @@ export function createSponsor(firstText) {
               }
             }
           }
+          shineOn(grid, hand, rings);
+          sparks.draw();
         };
+        return playable(grid, draw, (seconds, taps) => {
+          for (const [x, y] of taps) sparks.burst(x, y);
+          hand.move(seconds);
+          rings.move(seconds, taps);
+          sparks.move(seconds);
+        });
       },
     },
   };

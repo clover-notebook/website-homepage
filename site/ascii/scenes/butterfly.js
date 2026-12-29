@@ -2,6 +2,7 @@ import { green, plain } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { clamp, noiseAt, smooth, unfold } from "../math.js";
 import { drawSolid, stride } from "../solid.js";
+import { createHand, createVisitor, playable } from "../play.js";
 
 /** One wing as points, from the body outward along x. */
 function wing(spacing) {
@@ -55,7 +56,12 @@ export const butterfly = {
     const right = new Float32Array(wing(0.6 / size));
     const points = new Float32Array(right.length * 2);
     const depths = new Float32Array(columns * rows);
-    return (time) => {
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { stiff: 9 });
+    // Its wings beat faster while it flies to the hand.
+    let beats = 0;
+    let home = [columns / 2, height * 0.44];
+    const draw = (time) => {
       depths.fill(-Infinity);
       // The ground passes below, darker toward the back.
       for (let row = Math.ceil(rows * 0.66); row < rows; row++) {
@@ -82,7 +88,8 @@ export const butterfly = {
         }
       }
       // Quick beats, then a glide.
-      const beat = Math.sin(time * 5.2) * (0.6 + 0.4 * Math.sin(time * 0.9));
+      const beat =
+        Math.sin(time * 5.2 + beats) * (0.6 + 0.4 * Math.sin(time * 0.9));
       const fold = 0.32 + 0.62 * beat;
       const [c, s] = [Math.cos(fold), Math.sin(fold)];
       for (let i = 0; i < right.length; i += stride)
@@ -100,10 +107,15 @@ export const butterfly = {
           points[at + 5] = nz;
           points[at + 6] = right[i + 6];
         }
-      const x = columns / 2 + Math.sin(time * 0.8) * columns * 0.05;
-      const y =
-        height * 0.44 + (Math.sin(time * 1.3) - beat * 0.5) * height * 0.03;
-      const roll = Math.sin(time * 0.7) * 0.22;
+      home = [
+        columns / 2 + Math.sin(time * 0.8) * columns * 0.05,
+        height * 0.44 + (Math.sin(time * 1.3) - beat * 0.5) * height * 0.03,
+      ];
+      const x = home[0] + visitor.x;
+      const y = home[1] + visitor.y;
+      const roll =
+        Math.sin(time * 0.7) * 0.22 +
+        clamp((visitor.vx / size) * 0.25, -0.5, 0.5);
       const grown = size * unfold(time / 1.1);
       drawSolid(grid, depths, points, {
         x,
@@ -140,5 +152,18 @@ export const butterfly = {
             plain,
           );
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, ...home);
+      for (const [x, y] of taps) {
+        const side = Math.sign(home[0] + visitor.x - x) || 1;
+        visitor.push(
+          side * columns * 0.6,
+          (y < height / 2 ? 1 : -1) * height * 0.7,
+        );
+      }
+      const speed = Math.hypot(visitor.vx, visitor.vy);
+      beats += seconds * Math.min(16, (speed / size) * 8);
+    });
   },
 };

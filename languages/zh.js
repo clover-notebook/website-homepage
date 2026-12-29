@@ -1,19 +1,25 @@
 export default {
   locale: "zh-CN",
-  name: "中文",
+  name: "简体中文",
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · 免费在线 C/C++ IDE",
     homeDescription:
-      "Clover Notebook 是一款免费、开源的 C 语言 IDE，直接在浏览器中运行。编写 C 代码，用 Clang 编译并查看运行结果，无需安装任何东西。",
-    homeShort: "一款在浏览器中运行的免费开源 C 语言 IDE。",
+      "Clover Notebook 是一款免费、开源的 C 和 C++ IDE，直接在浏览器中运行。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本，无需安装任何东西。",
+    homeShort: "一款在浏览器中运行的免费开源 C 和 C++ IDE。",
     get: "获取 Clover Notebook",
     getDescription:
       "在线使用 Clover Notebook，从浏览器安装，或下载某个版本。桌面应用即将推出。",
     story: "Clover Notebook 的故事",
     storyDescription:
       "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+    academy: "Clover Academy · 用 Clover Notebook 学习 C 语言",
+    academyDescription:
+      "即将推出的 Clover Academy：免费的 C 语言课程，每一章都有讲解、练习和视频，还有多个级别的认证。",
+    docs: "库文档 · Clover Notebook",
+    docsDescription:
+      "为 Clover Notebook 编写的 C 和 C++ 库的每个函数，配有可在浏览器中运行的完整示例。",
     contact: "联系 Clover Notebook",
     contactDescription: "赞助 Clover Notebook、提个问题，或者只是打个招呼。",
   },
@@ -26,6 +32,7 @@ export default {
     introduction: "简介",
     features: "功能",
     libraries: "库",
+    docs: "文档",
     why: "为什么？",
     language: "语言",
     start: "开始编程",
@@ -38,7 +45,7 @@ export default {
 
   hero: {
     title: '<span class="word">重新定义</span> C/C++',
-    text: "Clover Notebook 是一个网页上的完整 C/C++ 开发环境：编辑器、Clang 编译器、终端、笔记本和 20 多个库一应俱全。免费、开源，无需安装，也无需注册账号。",
+    text: "Clover Notebook 是一款在浏览器中运行的 C/C++ 开发环境，内置代码编辑器、Clang 编译器、终端、笔记本和 20 多个库。免费开源，无需安装或注册。",
     download: "下载",
     speed: "动画速度",
     slowest: "最慢的动画",
@@ -52,7 +59,7 @@ export default {
     install: "无需安装",
     installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
     offline: "在线离线都能用",
-    offlineText: "完成首次构建后，没有网络也能继续使用。",
+    offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
     where: "现在用网站，将来有桌面版",
     whereText: "现在就能在浏览器中使用。桌面应用即将推出。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
@@ -73,11 +80,19 @@ export default {
     versions: "版本与详情",
   },
 
+  news: {
+    title: "新功能",
+    all: "所有新功能",
+    older: "显示更早的更新",
+    english: "更新内容以英文撰写。",
+    failed: `目前无法加载更新内容。你也可以在<a href="{{ide}}">在线 IDE</a> 的起始页查看。`,
+  },
+
   features: {
     title: "Clover Notebook 能做什么",
-    notebook: "为 C 准备的笔记本",
+    notebook: "C 和 C++ 笔记本",
     notebookText:
-      "把文字、C 代码和结果写在同一个文档里，一段一段地运行。改一个数字，再运行那个单元格，图表就会随之变化。",
+      "在同一份文档中记录笔记、代码和运行结果。代码可以逐个单元格运行。修改数值后，重新运行该单元格即可更新图表。",
     notebookCells:
       "<strong>单元格共享变量，</strong>因此你可以在已运行的内容上继续。",
     notebookCharts:
@@ -125,12 +140,12 @@ export default {
     coverageText:
       "看看哪些行运行过、运行了多少次，以及测试漏掉了哪些行。同一个“运行”菜单里还有性能分析器。",
     coverageImage: "以覆盖率模式运行后，运行过的行为绿色，从未运行的行为红色。",
-    rename: "处处重命名",
+    rename: "跨文件重命名",
     renameText:
-      "在名称上按 F2。在真正更改之前，你会看到所有相关文件中每一处将要更改的地方。",
+      "将光标放在符号名上，按 F2 即可在确认前预览所有相关文件中的改动。",
     renameImage:
       "正在重命名一个函数。更改之前，一个窗口列出了它在三个文件中的六处使用。",
-    terminal: "可以移动的终端",
+    terminal: "可移动的终端",
     terminalText:
       "回答程序提出的问题，然后把终端停靠在一边、让它浮动，或者移到第二块屏幕上。",
     terminalImage: "程序在终端中询问名字。随后终端移到右侧，并浮在代码上方。",
@@ -153,16 +168,15 @@ export default {
   },
 
   custom: {
-    title: "你的 C，由你做主",
+    title: "按需配置 C 和 C++",
     text: "就像桌面应用一样，几乎一切都可以由你设置。",
-    standard: "从 C90 到 C17，任你选择",
+    standard: "选择语言标准",
     standardText:
-      "选择 C90、C99、C11 或 C17，可带或不带 GNU 扩展，随时都能切换。",
+      "可选 C90 到 C23 的 C，或 C++98 到 C++26 的 C++，可带或不带 GNU 扩展，随时都能切换。",
     build: "你的构建",
     buildText: "选择优化级别、警告、程序参数，以及程序最长可以运行多久。",
     workspace: "你的工作区",
-    workspaceText:
-      "移动终端，更改每种颜色和文字大小，或用 JavaScript 添加你自己的扩展。",
+    workspaceText: "移动终端，更改每种颜色和文字大小。",
   },
 
   private: {
@@ -174,7 +188,7 @@ export default {
 
   libraries: {
     title: "20 多个库，已经就绪",
-    text: `SQLite、raylib<a class="star" href="#subset" aria-label="关于 raylib 的说明">*</a>、SDL<a class="star" href="#subset" aria-label="关于 SDL3 的说明">*</a>、神经网络：写下 <code>#include</code>，点击“运行”即可。无需安装或链接，一切都在浏览器中运行。`,
+    text: `SQLite、raylib<a class="star" href="#subset" aria-label="关于 raylib 的说明">*</a>、SDL3<a class="star" href="#subset" aria-label="关于 SDL3 的说明">*</a>、神经网络：写下 <code>#include</code>，点击“运行”即可。无需安装或链接，一切都在浏览器中运行。`,
     examples: "库的示例",
     part: "其 2D 函数的一部分",
     sqlite: "数据库",
@@ -197,7 +211,40 @@ export default {
     dataText: "cJSON，stb_ds 用于数组和哈希表，Unity 用于单元测试",
     own: "专为 Clover Notebook 编写",
     ownText: "小巧的头文件，用来显示图表、图片和声音，或计算统计数据",
-    note: `<span class="star">*</span> raylib 和 SDL3 是子集：在浏览器中支持它们的一部分 2D 函数。<a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">阅读每个库的文档</a>`,
+    note: `<span class="star">*</span> 在浏览器中，Clover Notebook 支持 raylib 和 SDL3 的部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
+  },
+
+  academy: {
+    title: `Clover Academy <span class="tag">即将推出</span>`,
+    text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
+    planned: "计划内容",
+    course:
+      "<strong>主课程：</strong>免费，每一章都有讲解、练习和视频。",
+    path:
+      "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
+    certification:
+      "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
+  },
+
+  docs: {
+    title: "库文档",
+    text: "每个函数都用完整的程序来讲解。点击<strong>试一试</strong>，即可在在线 IDE 中打开程序，然后运行并修改它。",
+    search: "查找函数",
+    none: "没有这个名称的函数。",
+    own: "专为 Clover Notebook 编写",
+    ownText:
+      "小巧的开源 C 库。它们已内置在 IDE 中，在其他任何 C 或 C++ 程序里也同样可用。",
+    browser: "浏览器中的 raylib 和 SDL3",
+    browserText: "IDE 自带这两个库的精简版本。以下是目前可用的函数。",
+    others: "IDE 中的其他库",
+    othersText: "它们由各自的作者提供文档。每个链接都会打开官方页面。",
+    standard: "标准 C",
+    list: "库",
+    english: "参考内容以英文撰写。",
+    source: "在 GitHub 上编辑此页",
+    try: "试一试",
+    tryTitle: "在 Clover Notebook 中打开此程序",
+    read: "阅读文档",
   },
 
   sponsor: {
@@ -234,7 +281,7 @@ export default {
     version: "版本",
     app: "独立的应用",
     appText:
-      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如线程和直接访问你的电脑。",
+      "Clover Notebook 桌面版将是一个用 Rust 编写的独立应用。它用来完成浏览器做不到的事，例如使用处理器的所有核心和直接访问你的电脑。",
     none: "暂无",
     noDate: "目前还没有发布日期。有了第一个版本之后，你就可以在这里选择。",
     until: "在那之前",
@@ -252,13 +299,16 @@ export default {
     download: "下载 0.2.0",
     inside: "这个版本的内容",
     expect: "使用须知",
+    versions:
+      "<strong>支持 C 和 C++ 的所有版本：</strong>C90、C99、C11、C17 和 C23，以及 C++98 到 C++26，一键即可切换。",
     run: "<strong>首次运行：</strong>编译器只下载一次，约 29 MB。之后离线也能构建。",
     install:
       "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
     copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
     files:
       "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
-    limits: "<strong>浏览器的限制：</strong>不支持线程、信号和直接访问硬件。",
+    limits:
+      "<strong>浏览器的限制：</strong>线程在一个处理器核心上轮流运行，不支持直接访问硬件。",
   },
 
   story: {
@@ -298,7 +348,9 @@ export default {
     useLight: "使用浅色主题",
     pause: "暂停动画",
     play: "播放动画",
+    copy: "复制",
     copied: "已复制",
+    seeMore: "查看详情",
     selected: "已选中，请复制",
     scenes: {
       logo: "标志",
@@ -322,6 +374,28 @@ export default {
       vines: "植物",
       falling: "飘落的三叶草",
       meadow: "山丘",
+      koi: "锦鲤池",
+      dragonfly: "蜻蜓",
+      ladybug: "瓢虫",
+      mushrooms: "蘑菇",
+      bonsai: "盆景",
+      lotus: "莲花",
+      balloon: "热气球",
+      coffee: "咖啡",
+      donut: "旋转甜甜圈",
+      notebook: "笔记本",
+      network: "神经网络",
+      search: "搜索树",
+      aurora: "北极光",
+      cloverField: "金色四叶草",
+      livingCode: "流动的代码",
+      blackHole: "黑洞",
+      glassClover: "玻璃四叶草",
+      peacock: "孔雀",
+      snowGlobe: "雪花球",
+      lanterns: "孔明灯",
+      cap: "学士帽",
+      skillTree: "技能树",
     },
   },
 };

@@ -27,10 +27,14 @@ export function createTabs(list) {
       next.focus();
     };
   });
-  // A link such as get.html#desktop opens that tab.
+  // A link such as get.html#desktop opens that tab. So does one to a part of it.
   const follow = () => {
-    const linked = tabs.find((tab) => location.hash === "#" + panel(tab).id);
-    if (linked) select(linked);
+    const target = document.getElementById(location.hash.slice(1));
+    const linked = target && tabs.find((tab) => panel(tab).contains(target));
+    if (!linked || !panel(linked).hidden) return;
+    select(linked);
+    // The browser could not go to a part that was hidden.
+    if (target !== panel(linked)) target.scrollIntoView();
   };
   addEventListener("hashchange", follow);
   // The address stays the same when it already named that tab.

@@ -1,0 +1,185 @@
+/* The updates. The drawings are made for the IDE, so .news-banner is a copy of
+   banner.css in website-ide, with the colors of its Dark and Light themes. */
+:root {
+  --bg: var(--page);
+  --fg: var(--text);
+  --brand-heart: var(--accent);
+  --brand-ink: var(--text);
+  --brand-mono: var(--mono);
+  --meta: #e993b6;
+  --keyword: #c7a2ff;
+  --type: #85bdff;
+  --fn: #84ceff;
+  --string: #9dddb1;
+  --number: #f7b981;
+  --doc-comment: #72d6cc;
+  --warn: #eeb76e;
+}
+[data-scheme="light"] {
+  --meta: #b52465;
+  --keyword: #7b3fb3;
+  --type: #175cb8;
+  --fn: #005da7;
+  --string: #16804b;
+  --number: #ae5100;
+  --doc-comment: #06726e;
+  --warn: #995700;
+}
+.news-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4;
+  border: 1px solid var(--edge);
+  color: var(--tone);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--tone) 20%, var(--bg)),
+    var(--bg) 75%
+  );
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  & .lines {
+    stroke: currentColor;
+    stroke-width: 0.5;
+    opacity: 0.5;
+  }
+  & .stroke {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  & .thin {
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  & .solid {
+    fill: currentColor;
+  }
+  & .surface {
+    fill: color-mix(in srgb, var(--tone) 14%, var(--bg));
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  & .soft {
+    opacity: 0.45;
+  }
+  & .ink {
+    fill: var(--fg);
+  }
+  & .paper {
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  & text {
+    font: 700 15px var(--brand-mono);
+  }
+  & .brand-mark {
+    fill: var(--brand-ink);
+  }
+  & .brand-hearts {
+    fill: var(--brand-heart);
+  }
+}
+
+.news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+.news-list {
+  margin-top: 32px;
+}
+/* Keeps the place of the updates while they load. */
+.news-list:not(.ready) {
+  min-height: 300px;
+}
+.news-list h3 {
+  font-variant-ligatures: none;
+  margin-top: 0.3em;
+  text-align: start;
+}
+.news-list p {
+  margin-top: 0.4em;
+}
+.news-list time {
+  color: var(--muted);
+  font: 14px var(--mono);
+}
+.news-failed,
+.news .english {
+  color: var(--muted);
+}
+.news [hidden] {
+  display: none;
+}
+
+/* The front page: three beside each other. */
+.news-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(20px, 3vw, 48px);
+}
+.news-cards .news-text {
+  margin-top: 14px;
+}
+
+/* The page of an edition: one below the other, with everything about each. */
+.news-rows {
+  display: grid;
+  gap: 28px;
+}
+.news-rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px clamp(20px, 3vw, 48px);
+  padding-top: 28px;
+  border-top: 1px solid var(--edge);
+}
+.news-rows summary {
+  width: fit-content;
+  margin-top: 0.5em;
+  color: var(--accent);
+  cursor: pointer;
+}
+.news-rows ul {
+  max-width: 62ch;
+  margin: 0.6em 0 0;
+  padding-inline-start: 1.2em;
+}
+.news-rows li + li {
+  margin-top: 0.4em;
+}
+.news-rows li::marker {
+  color: var(--accent);
+}
+.news-rows :is(b, kbd) {
+  color: var(--text);
+}
+.news-rows kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  font: 0.86em var(--mono);
+  white-space: nowrap;
+}
+.news-rows img {
+  width: min(100%, 860px);
+  margin-top: 18px;
+  border: 1px solid var(--line);
+}
+.news-older {
+  margin-top: 28px;
+}
+.edition .news {
+  margin-bottom: clamp(48px, 5vw, 80px);
+}
+
+@media (max-width: 899px) {
+  .news-cards,
+  .news-rows article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

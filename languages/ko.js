@@ -4,16 +4,22 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook",
+    home: "Clover Notebook · 무료 온라인 C/C++ IDE",
     homeDescription:
-      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C IDE입니다. C를 작성하고 Clang으로 컴파일해 바로 실행해 보세요. 설치할 것이 없습니다.",
-    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C IDE.",
+      "Clover Notebook은 브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE입니다. C90부터 C23까지, C++98부터 C++26까지 모든 버전을 지원합니다. 설치할 것이 없습니다.",
+    homeShort: "브라우저에서 실행되는 무료 오픈 소스 C/C++ IDE.",
     get: "Clover Notebook 받기",
     getDescription:
       "Clover Notebook을 온라인으로 사용하거나, 브라우저에서 설치하거나, 원하는 버전을 내려받으세요. 데스크톱 앱도 나올 예정입니다.",
     story: "Clover Notebook 이야기",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    academy: "Clover Academy · Clover Notebook으로 C 배우기",
+    academyDescription:
+      "출시 예정인 Clover Academy: 모든 장에 설명과 연습 문제, 동영상이 있는 무료 C 강좌와 여러 단계의 인증.",
+    docs: "라이브러리 문서 · Clover Notebook",
+    docsDescription:
+      "Clover Notebook을 위해 만든 C/C++ 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
     contact: "Clover Notebook 문의",
     contactDescription:
       "Clover Notebook을 후원하거나, 질문하거나, 가볍게 인사해 보세요.",
@@ -27,6 +33,7 @@ export default {
     introduction: "소개",
     features: "기능",
     libraries: "라이브러리",
+    docs: "문서",
     why: "왜?",
     language: "언어",
     start: "코딩 시작",
@@ -39,7 +46,7 @@ export default {
 
   hero: {
     title: 'C/C++, <span class="word">새롭게 태어나다</span>',
-    text: "Clover Notebook은 웹 페이지에서 쓰는 완전한 C/C++ 개발 환경입니다. 편집기, Clang 컴파일러, 터미널, 노트북, 20개가 넘는 라이브러리를 갖추었습니다. 무료 오픈 소스이며, 설치도 계정도 필요 없습니다.",
+    text: "Clover Notebook은 브라우저에서 바로 쓰는 C/C++ 개발 환경입니다. 코드 편집기, Clang 컴파일러, 터미널, 노트북과 20개가 넘는 라이브러리를 제공합니다. 무료 오픈 소스 소프트웨어로, 설치나 회원 가입이 필요 없습니다.",
     download: "다운로드",
     speed: "애니메이션 속도",
     slowest: "가장 느린 애니메이션",
@@ -54,7 +61,7 @@ export default {
     installText:
       "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
     offline: "온라인에서도 오프라인에서도",
-    offlineText: "한 번 빌드하고 나면 인터넷 없이도 계속 작동합니다.",
+    offlineText: "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
     where: "지금은 웹, 다음은 데스크톱",
     whereText:
       "지금 바로 브라우저에서 사용하세요. 데스크톱 앱도 출시될 예정입니다.",
@@ -77,11 +84,19 @@ export default {
     versions: "버전 및 자세한 정보",
   },
 
+  news: {
+    title: "새로운 소식",
+    all: "모든 소식",
+    older: "이전 소식 보기",
+    english: "소식은 영어로 작성되어 있습니다.",
+    failed: `지금은 소식을 불러올 수 없습니다. <a href="{{ide}}">온라인 IDE</a>의 시작 페이지에서도 볼 수 있습니다.`,
+  },
+
   features: {
     title: "Clover Notebook으로 할 수 있는 일",
-    notebook: "C를 위한 노트북",
+    notebook: "C와 C++ 노트북",
     notebookText:
-      "글, C 코드, 결과를 한 문서에 담고 조금씩 실행하세요. 숫자를 바꾸고 그 셀을 다시 실행하면 차트도 따라 바뀝니다.",
+      "메모와 코드, 실행 결과를 한 문서에 담고 셀 단위로 코드를 실행하세요. 값을 바꾸고 해당 셀을 다시 실행하면 차트가 업데이트됩니다.",
     notebookCells:
       "<strong>셀은 변수를 공유하므로</strong> 이미 실행한 내용에 이어서 작업할 수 있습니다.",
     notebookCharts:
@@ -122,7 +137,7 @@ export default {
       "파일의 모든 변경이 목록에 남습니다. 클릭 한 번으로 이전 버전을 되살릴 수 있고, 현재 버전도 목록에 그대로 남습니다.",
     historyImage:
       "코드의 색을 바꿉니다. 기록 패널에서 이전 줄을 클릭하자 원래대로 돌아옵니다.",
-    errors: "명확한 오류",
+    errors: "명확한 오류 메시지",
     errorsText:
       "Clang의 메시지가 해당하는 줄에 나타나며, 해결 방법도 함께 나올 때가 많습니다.",
     errorsImage:
@@ -132,12 +147,12 @@ export default {
       "어떤 줄이 몇 번 실행되었고 어떤 줄을 테스트가 놓쳤는지 확인하세요. 프로파일러도 같은 실행 메뉴에 있습니다.",
     coverageImage:
       "커버리지와 함께 실행한 뒤, 실행된 줄은 초록색, 한 번도 실행되지 않은 줄은 빨간색입니다.",
-    rename: "모든 곳에서 이름 바꾸기",
+    rename: "여러 파일에서 이름 바꾸기",
     renameText:
-      "이름 위에서 F2를 누르세요. 바뀌기 전에, 연결된 모든 파일에서 바뀔 곳을 전부 볼 수 있습니다.",
+      "심볼 이름에 커서를 놓고 F2를 누르세요. 확정하기 전에 관련 파일의 모든 변경 사항을 미리 볼 수 있습니다.",
     renameImage:
       "함수 이름을 바꿉니다. 바뀌기 전에 창이 파일 세 개에서 쓰인 여섯 곳을 보여 줍니다.",
-    terminal: "움직이는 터미널",
+    terminal: "원하는 위치로 옮기는 터미널",
     terminalText:
       "프로그램의 질문에 답한 다음, 터미널을 고정하거나, 띄우거나, 두 번째 화면으로 보내세요.",
     terminalImage:
@@ -162,16 +177,15 @@ export default {
   },
 
   custom: {
-    title: "나만의 방식으로 쓰는 C",
+    title: "내게 맞는 C와 C++ 개발 환경",
     text: "데스크톱 앱처럼 거의 모든 것을 직접 설정할 수 있습니다.",
-    standard: "C90부터 C17까지 모두",
+    standard: "언어 표준 선택",
     standardText:
-      "C90, C99, C11, C17 중에서 고르고 GNU 확장도 켜거나 끌 수 있습니다. 언제든 바꾸세요.",
+      "C는 C90부터 C23까지, C++는 C++98부터 C++26까지 고르고 GNU 확장도 켜거나 끌 수 있습니다. 언제든 바꾸세요.",
     build: "내 빌드",
     buildText: "최적화, 경고, 프로그램 인수, 최대 실행 시간을 선택하세요.",
     workspace: "내 작업 공간",
-    workspaceText:
-      "터미널을 옮기고, 모든 색과 글자 크기를 바꾸고, JavaScript로 만든 나만의 확장을 추가하세요.",
+    workspaceText: "터미널을 옮기고, 모든 색과 글자 크기를 바꾸세요.",
   },
 
   private: {
@@ -183,7 +197,7 @@ export default {
 
   libraries: {
     title: "20개가 넘는 라이브러리가 이미 준비되어 있습니다",
-    text: `SQLite, raylib<a class="star" href="#subset" aria-label="raylib 관련 참고">*</a>, SDL<a class="star" href="#subset" aria-label="SDL3 관련 참고">*</a>, 신경망까지. <code>#include</code>를 쓰고 실행을 누르세요. 설치하거나 링크할 것이 없고, 모두 브라우저에서 실행됩니다.`,
+    text: `SQLite, raylib<a class="star" href="#subset" aria-label="raylib 관련 참고">*</a>, SDL3<a class="star" href="#subset" aria-label="SDL3 관련 참고">*</a>, 신경망까지. <code>#include</code>를 쓰고 실행을 누르세요. 설치하거나 링크할 것이 없고, 모두 브라우저에서 실행됩니다.`,
     examples: "라이브러리 예제",
     part: "2D 함수의 일부",
     sqlite: "데이터베이스",
@@ -208,7 +222,42 @@ export default {
       "cJSON, 배열과 해시 테이블을 위한 stb_ds, 단위 테스트를 위한 Unity",
     own: "Clover Notebook을 위해 제작",
     ownText: "차트, 그림, 소리를 보여 주거나 통계를 계산하는 작은 헤더",
-    note: `<span class="star">*</span> raylib과 SDL3는 일부만 지원합니다. 브라우저에서 2D 함수의 일부를 쓸 수 있습니다. <a href="https://github.com/clover-notebook/web-ide-libraries/blob/main/docs/README.md">모든 라이브러리의 문서 읽기</a>`,
+    note: `<span class="star">*</span> 브라우저에서는 raylib과 SDL3의 2D 함수 중 일부만 사용할 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
+  },
+
+  academy: {
+    title: `Clover Academy <span class="tag">출시 예정</span>`,
+    text: "Clover Notebook으로 C를 배우는 공간입니다. 원하면 IDE 안에서 바로 배울 수도 있습니다. C++는 나중에 추가됩니다. 아직 준비 중이며, 정해진 날짜는 없습니다.",
+    planned: "준비 중인 내용",
+    course:
+      "<strong>기본 강좌:</strong> 무료로 제공되며, 모든 장에 설명과 연습 문제, 동영상이 있습니다.",
+    path:
+      "<strong>나만의 길:</strong> 각 장은 비디오 게임의 스킬 트리처럼 이어집니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다.",
+    certification:
+      "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
+  },
+
+  docs: {
+    title: "라이브러리 문서",
+    text: "모든 함수를 완전한 프로그램으로 설명합니다. <strong>해 보기</strong>를 누르면 온라인 IDE에서 열립니다. 실행하고 마음껏 바꿔 보세요.",
+    search: "함수 찾기",
+    none: "이 이름의 함수가 없습니다.",
+    own: "Clover Notebook을 위해 제작",
+    ownText:
+      "작은 오픈 소스 C 라이브러리입니다. IDE에 이미 들어 있으며, 다른 C나 C++ 프로그램에서도 똑같이 작동합니다.",
+    browser: "브라우저에서 쓰는 raylib과 SDL3",
+    browserText:
+      "IDE에는 두 라이브러리의 작은 자체 버전이 들어 있습니다. 지금 쓸 수 있는 함수는 다음과 같습니다.",
+    others: "IDE의 다른 라이브러리",
+    othersText:
+      "각 라이브러리의 문서는 만든 사람이 제공합니다. 링크를 누르면 공식 페이지가 열립니다.",
+    standard: "표준 C",
+    list: "라이브러리",
+    english: "레퍼런스는 영어로 작성되어 있습니다.",
+    source: "GitHub에서 이 페이지 편집",
+    try: "해 보기",
+    tryTitle: "이 프로그램을 Clover Notebook에서 열기",
+    read: "문서 읽기",
   },
 
   sponsor: {
@@ -246,7 +295,7 @@ export default {
     version: "버전",
     app: "독립된 앱",
     appText:
-      "데스크톱용 Clover Notebook은 Rust로 만드는 별도의 앱이 될 예정입니다. 스레드나 컴퓨터에 대한 직접 접근처럼 브라우저가 할 수 없는 일을 위한 앱입니다.",
+      "데스크톱용 Clover Notebook은 Rust로 만드는 별도의 앱이 될 예정입니다. 프로세서의 모든 코어 사용이나 컴퓨터에 대한 직접 접근처럼 브라우저가 할 수 없는 일을 위한 앱입니다.",
     none: "아직 없음",
     noDate:
       "아직 정해진 날짜는 없습니다. 첫 버전이 나오면 여기에서 선택할 수 있습니다.",
@@ -265,6 +314,8 @@ export default {
     download: "0.2.0 다운로드",
     inside: "이 버전의 내용",
     expect: "알아 둘 점",
+    versions:
+      "<strong>C와 C++의 모든 버전:</strong> C90, C99, C11, C17, C23과 C++98부터 C++26까지. 클릭 한 번으로 바꿀 수 있습니다.",
     run: "<strong>첫 실행:</strong> 컴파일러를 한 번 내려받습니다(약 29MB). 그 뒤에는 오프라인에서도 빌드할 수 있습니다.",
     install:
       "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
@@ -272,7 +323,7 @@ export default {
     files:
       "<strong>내 파일</strong>은 브라우저 안에 남습니다. 다른 곳에도 사본을 두려면 ZIP으로 내보내거나 GitHub를 연결하세요.",
     limits:
-      "<strong>브라우저의 한계:</strong> 스레드, 시그널, 하드웨어 직접 접근은 사용할 수 없습니다.",
+      "<strong>브라우저의 한계:</strong> 스레드는 프로세서 코어 하나에서 번갈아 실행되며, 하드웨어 직접 접근은 사용할 수 없습니다.",
   },
 
   story: {
@@ -312,7 +363,9 @@ export default {
     useLight: "밝은 테마 사용",
     pause: "애니메이션 멈추기",
     play: "애니메이션 재생",
+    copy: "복사",
     copied: "복사됨",
+    seeMore: "자세히 보기",
     selected: "선택했습니다. 이제 복사하세요",
     scenes: {
       logo: "로고",
@@ -336,6 +389,28 @@ export default {
       vines: "식물",
       falling: "떨어지는 클로버",
       meadow: "언덕",
+      koi: "비단잉어 연못",
+      dragonfly: "잠자리",
+      ladybug: "무당벌레",
+      mushrooms: "버섯",
+      bonsai: "분재",
+      lotus: "연꽃",
+      balloon: "열기구",
+      coffee: "커피",
+      donut: "회전하는 도넛",
+      notebook: "노트북",
+      network: "신경망",
+      search: "탐색 트리",
+      aurora: "오로라",
+      cloverField: "황금 클로버",
+      livingCode: "살아 있는 코드",
+      blackHole: "블랙홀",
+      glassClover: "유리 클로버",
+      peacock: "공작",
+      snowGlobe: "스노 글로브",
+      lanterns: "풍등",
+      cap: "학사모",
+      skillTree: "스킬 트리",
     },
   },
 };

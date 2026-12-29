@@ -1,6 +1,7 @@
 import { green, plain } from "../grid.js";
-import { noiseAt, unfold } from "../math.js";
+import { clamp, noiseAt, unfold } from "../math.js";
 import { drawSolid } from "../solid.js";
+import { createHand, createVisitor, playable } from "../play.js";
 
 /** Fills a folded piece of paper with points that share one normal. */
 function sheet(values, a, b, c, spacing, tone) {
@@ -66,7 +67,11 @@ export const bird = {
         green,
       );
     }
-    return (time) => {
+    const hand = createHand(grid);
+    const visitor = createVisitor(hand, { part: 0.7, stiff: 7 });
+    let beats = 0;
+    let home = [columns / 2, height * 0.54];
+    const draw = (time) => {
       depths.fill(-Infinity);
       // Streaks of wind pass behind it.
       for (let i = 0; i < 16; i++) {
@@ -82,11 +87,13 @@ export const bird = {
             45,
           );
       }
-      const beat = Math.sin(time * 2.6);
+      const beat = Math.sin(time * 2.6 + beats);
+      // It points its beak up or down while it climbs or dives.
+      const climb = clamp((visitor.vy / size) * 0.3, -0.6, 0.6);
       const values = [];
       const lift = 0.12 + 0.6 * beat;
       // The outer half of a wing follows a little later.
-      const bend = 0.12 + 0.6 * Math.sin(time * 2.6 - 0.7);
+      const bend = 0.12 + 0.6 * Math.sin(time * 2.6 + beats - 0.7);
       for (const side of [1, -1]) {
         const front = [0.4, -0.06, 0];
         const rear = [-0.36, -0.05, 0];
@@ -105,17 +112,32 @@ export const bird = {
         sheet(values, b, a, rear, spacing, green);
         sheet(values, a, b, tip, spacing, plain);
       }
+      home = [
+        columns / 2 + Math.sin(time * 0.5) * columns * 0.04,
+        height * (0.54 + 0.03 * Math.sin(time * 0.9) - 0.02 * beat),
+      ];
       const view = {
-        x: columns / 2 + Math.sin(time * 0.5) * columns * 0.04,
-        y: height * (0.54 + 0.03 * Math.sin(time * 0.9) - 0.02 * beat),
+        x: home[0] + visitor.x,
+        y: home[1] + visitor.y,
         size: size * unfold(time / 1.1),
         spin: -0.55 + 0.25 * Math.sin(time * 0.4),
         tilt: 0.95 + 0.1 * Math.sin(time * 0.6),
-        roll: -0.08 + 0.06 * Math.sin(time * 0.7),
+        roll: -0.08 + 0.06 * Math.sin(time * 0.7) + climb,
         time,
       };
       drawSolid(grid, depths, body, view);
       drawSolid(grid, depths, values, view);
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      visitor.move(seconds, ...home);
+      for (const [x] of taps)
+        visitor.push(
+          (Math.sign(home[0] + visitor.x - x) || 1) * columns * 0.4,
+          -height * 0.8,
+        );
+      const speed = Math.hypot(visitor.vx, visitor.vy);
+      beats += seconds * Math.min(8, (speed / size) * 5);
+    });
   },
 };

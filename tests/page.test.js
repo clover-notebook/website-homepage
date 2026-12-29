@@ -5,8 +5,16 @@ import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { contactAddress } from "../site/contactAddress.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
-import { scenes } from "../site/ascii/scenes.js";
-import { renderPages } from "../build.js";
+import {
+  academyScenes,
+  lowerScenes,
+  scenes,
+  topScenes,
+} from "../site/ascii/scenes.js";
+import { documentationPictures, renderPages, searchFiles } from "../build.js";
+import { findChanged, messageFor } from "../announce.js";
+import { documents, hashOf, tryLink } from "../docs/render.js";
+import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -24,6 +32,7 @@ test("every file and place the pages refer to exists", () => {
       const { href, hash } = new URL(link, here);
       if (!href.startsWith(website)) continue;
       const file = href.slice(website.length).replace(/#.*/, "");
+      if (documentationPictures[file]) continue;
       const linked = pages[file.replace(/(^|\/)$/, "$1index.html")];
       if (!linked) files.push(file);
       else if (hash) assert.match(linked, new RegExp(`id="${hash.slice(1)}"`));
@@ -39,6 +48,93 @@ test("every file and place the pages refer to exists", () => {
   assert.ok(pictures > 50);
   for (const file of new Set(files))
     assert.ok(existsSync(new URL(file, site)), file);
+});
+
+test("the news about the desktop app is complete", () => {
+  const style = readFileSync(new URL("news.css", site), "utf8");
+  const dates = desktopNews.map(({ date }) => date);
+  assert.deepEqual(dates, dates.toSorted().reverse());
+  for (const { id, date, title, text, details, banner } of desktopNews) {
+    assert.equal(new Date(date).toISOString().slice(0, 10), date);
+    assert.ok(title && text && details.length, id);
+    const [, tone] = banner.match(/--tone: var\((--[\w-]+)\)/);
+    assert.ok(style.includes(`${tone}:`), tone);
+    for (const [, names] of banner.matchAll(/ class="([^"]*)"/g))
+      for (const name of names.split(" "))
+        assert.match(style, new RegExp(`\\.${name}\\b`));
+  }
+  const ids = desktopNews.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("search engines find every page under one address", () => {
+  const files = searchFiles();
+  assert.match(files["robots.txt"], /^Sitemap: (.*)$/m);
+  const [, sitemap] = files["robots.txt"].match(/^Sitemap: (.*)$/m);
+  assert.equal(sitemap, `${website}sitemap.xml`);
+  const listed = [...files["sitemap.xml"].matchAll(/<loc>(.*?)<\/loc>/g)];
+  const own = Object.values(pages).map(
+    (page) => page.match(/<link rel="canonical" href="([^"]+)"/)[1],
+  );
+  assert.deepEqual(listed.map((found) => found[1]).sort(), own.sort());
+  assert.equal(new Set(own).size, own.length);
+  for (const [path, page] of Object.entries(pages))
+    assert.equal(
+      page.match(/<link rel="canonical" href="([^"]+)"/)[1],
+      website + path.replace(/(^|\/)index\.html$/, "$1"),
+    );
+});
+
+test("Google can still see who owns the website", () => {
+  const name = "googlebc82584e4de55747.html";
+  assert.ok(
+    existsSync(new URL(name, site)),
+    `Don't remove site/${name}: Google checks it again and again, and without it Celeste loses access to Search Console.`,
+  );
+  assert.equal(
+    readFileSync(new URL(name, site), "utf8"),
+    `google-site-verification: ${name}`,
+  );
+});
+
+test("search engines are told only about pages that changed", async () => {
+  const keyFile = Object.keys(searchFiles()).find((name) =>
+    /^[\da-f]{32}\.txt$/.test(name),
+  );
+  const { host, key, urlList } = messageFor([website]);
+  assert.equal(host, "clover-notebook.net");
+  assert.equal(`${key}.txt`, keyFile);
+  assert.equal(searchFiles()[keyFile], key);
+  assert.deepEqual(urlList, [website]);
+
+  const live = { ...pages };
+  assert.deepEqual(await findChanged(async (path) => live[path]), []);
+  live["fr/index.html"] = "older";
+  delete live["get.html"];
+  assert.deepEqual(
+    (await findChanged(async (path) => live[path])).sort(),
+    [`${website}fr/`, `${website}get.html`].sort(),
+  );
+  const all = await findChanged();
+  assert.equal(all.length, Object.keys(pages).length);
+});
+
+test("every page leads to the academy", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
+    const links = [
+      ...page.matchAll(/<a href="([^"]*)"([^>]*)>\s*Academy\s*</g),
+    ];
+    // One is in the menu, and one in the footer for phones, which hide the menu.
+    assert.equal(links.length, 2, path);
+    for (const [, link] of links)
+      assert.equal(
+        new URL(link, website + path).href,
+        `${website}${folder}academy/`,
+      );
+    const current = links[0][2].includes('aria-current="page"');
+    assert.equal(current, path === `${folder}academy/index.html`, path);
+  }
 });
 
 const namesIn = (texts, before = "") =>
@@ -86,6 +182,17 @@ for (const [language, texts] of Object.entries(languages)) {
       assert.ok(text.trim(), name);
     }
   });
+  test(`${language} names the supported notebook languages and browser libraries`, () => {
+    assert.match(texts.features.notebook, /C\+\+/);
+    assert.match(texts.features.notebook, /C(?!\+)/);
+    for (const name of ["raylib", "SDL3"]) {
+      assert.ok(
+        texts.libraries.text.replace(/<[^>]*>/g, "").includes(name),
+        name,
+      );
+      assert.ok(texts.libraries.note.includes(name), name);
+    }
+  });
   test(`${language} has the pages of the English website`, () => {
     const folder = language === "en" ? "" : `${language}/`;
     for (const page of [
@@ -93,6 +200,7 @@ for (const [language, texts] of Object.entries(languages)) {
       "get.html",
       "story.html",
       "contact.html",
+      "academy/index.html",
     ]) {
       const text = pages[folder + page];
       assert.deepEqual(tagsIn(text), tagsIn(pages[page]), page);
@@ -153,6 +261,11 @@ test("the first visit opens in the language of the browser", () => {
   assert.equal(open(["ja"], { blocked: true }), "ja/");
   const get = openEnglish("get.html", { languages: ["it"], hash: "#desktop" });
   assert.equal(get, "it/get.html#desktop");
+  const plot = openEnglish("docs/plot.html", {
+    languages: ["fr"],
+    hash: "#plot",
+  });
+  assert.equal(plot, "../fr/docs/plot.html#plot");
 });
 
 test("a chosen language wins over the one of the browser", () => {
@@ -190,6 +303,94 @@ test("the examples on the page are the ones in the repository", () => {
     );
 });
 
+const unescape = (html) =>
+  html
+    .replace(/<[^>]*>/g, "")
+    .replaceAll("&#123;", "{")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+
+test("every program in the documentation opens in the IDE as it is shown", () => {
+  for (const { name, tokens } of documents) {
+    const page = pages[`docs/${name}.html`];
+    const shown = [
+      ...page.matchAll(
+        /class="button try" href="([^"]*)"[^]*?<code>([^]*?)<\/code>/g,
+      ),
+    ];
+    const written = tokens.filter(
+      (token) => token.type === "code" && /\bmain\(/.test(token.text),
+    );
+    assert.ok(written.length && shown.length >= written.length, name);
+    const names = new Set();
+    for (const [, link, code] of shown) {
+      const { origin, search, hash } = new URL(unescape(link));
+      assert.equal(origin, "https://ide.clover-notebook.net");
+      assert.equal(search, "?lang=en");
+      const [, file, source] = /^#name=(\w+\.c(?:pp)?)&code=([\w-]+)$/.exec(
+        hash,
+      );
+      assert.ok(!names.has(file), file);
+      names.add(file);
+      const opened = Buffer.from(source, "base64url").toString();
+      assert.equal(opened, unescape(code) + "\n", file);
+    }
+  }
+});
+
+test("the IDE can recognize every program of the documentation", () => {
+  // One value that the IDE's tests can be compared with: printf 'a.c\\0x' | sha256sum
+  assert.equal(
+    hashOf("a.c", "x"),
+    "25ae5cdc295fbd530bb15d87fb08ba926b2b88cb5fa544cfbf178a7e60d19c94",
+  );
+  const { version, sha256 } = JSON.parse(
+    readFileSync(new URL("../docs/examples.json", import.meta.url)),
+  );
+  assert.equal(version, 1);
+  let programs = 0;
+  for (const page of Object.values(pages))
+    for (const [, link] of page.matchAll(
+      /class="button try" href="([^"]*)"/g,
+    )) {
+      const parts = new URLSearchParams(new URL(unescape(link)).hash.slice(1));
+      const code = Buffer.from(parts.get("code"), "base64url").toString();
+      const hash = hashOf(parts.get("name"), code);
+      assert.ok(
+        sha256.includes(hash),
+        `${parts.get("name")}: run docs/update.js`,
+      );
+      programs++;
+    }
+  assert.ok(programs > 100);
+});
+
+test("a program can have any characters", () => {
+  const code = 'int a[1][1] = {{0}}; // é "<&>" 四';
+  const link = new URL(tryLink("ja", "a.c", code));
+  const source = new URLSearchParams(link.hash.slice(1)).get("code");
+  assert.equal(Buffer.from(source, "base64url").toString(), code + "\n");
+});
+
+test("the documentation lists every function in every language", () => {
+  for (const language of Object.keys(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    const overview = pages[`${folder}docs/index.html`];
+    assert.doesNotMatch(overview, /\{\{|undefined/);
+    for (const { name, functions } of documents) {
+      assert.ok(functions.length, name);
+      const page = pages[`${folder}docs/${name}.html`];
+      assert.doesNotMatch(page, /\{\{|undefined/);
+      for (const { id } of functions) {
+        assert.ok(overview.includes(`href="${name}.html#${id}"`), id);
+        assert.equal(page.split(`id="${id}"`).length, 2, `${name} ${id}`);
+      }
+    }
+  }
+});
+
 test("the length of a clip is read from its file", () => {
   const bytes = (name) =>
     new Uint8Array(readFileSync(new URL(`media/${name}.webp`, site))).buffer;
@@ -211,6 +412,14 @@ test("every scene is listed and has a name", () => {
     Object.keys(languages.en.script.scenes).sort(),
     Object.keys(scenes).sort(),
   );
+});
+
+test("each scene plays in one of the two large spaces, or for the academy", () => {
+  assert.deepEqual(
+    [...topScenes, ...lowerScenes, ...academyScenes].sort(),
+    Object.keys(scenes).sort(),
+  );
+  assert.ok(Math.abs(topScenes.length - lowerScenes.length) <= 5);
 });
 
 // Node has no canvas. A drawing without any filled cell takes its place, so

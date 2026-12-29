@@ -7,6 +7,11 @@ import { clamp } from "./math.js";
 // A tiny second canvas, stretched over the first, makes bright areas glow.
 
 const levels = 14;
+// Gold, rose, sky and violet, in the order of grid.js.
+const touches = {
+  dark: ["#ffc64a", "#ff7f9f", "#5bb8ff", "#b18cff"],
+  light: ["#9a6200", "#c02a56", "#1267b8", "#6d45c9"],
+};
 const font = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 // One cell of the glow covers this many characters.
 const glowColumns = 4;
@@ -42,13 +47,18 @@ export function createPainter(
   const fg = rgb(look.fg);
   const dark = sum(bg) < sum(fg);
   // The brightest cells turn toward white, or toward the text on light themes.
-  const peak = blend(accent, dark ? [255, 255, 255] : fg, dark ? 0.8 : 0.55);
-  const green = (t) =>
-    t < 0.62
-      ? blend(bg, accent, 0.08 + (t / 0.62) * 0.8)
-      : blend(accent, peak, (t - 0.62) / 0.38);
+  const shiny = (color) => {
+    const peak = blend(color, dark ? [255, 255, 255] : fg, dark ? 0.8 : 0.55);
+    return (t) =>
+      t < 0.62
+        ? blend(bg, color, 0.08 + (t / 0.62) * 0.8)
+        : blend(color, peak, (t - 0.62) / 0.38);
+  };
   const plain = (t) => blend(bg, fg, 0.1 + 0.9 * t);
-  const colors = [green, plain].flatMap((ramp) =>
+  const others = touches[dark ? "dark" : "light"].map(rgb);
+  // White areas glow in green, like before.
+  const hazes = [accent, accent, ...others];
+  const colors = [shiny(accent), plain, ...others.map(shiny)].flatMap((ramp) =>
     Array.from({ length: levels }, (_, i) => css(ramp(i / (levels - 1)))),
   );
 
@@ -61,8 +71,11 @@ export function createPainter(
   letters.font = `600 ${width / 0.6}px ${font}`;
   letters.textAlign = "center";
   letters.textBaseline = "middle";
-  colors.forEach((color, line) => {
-    letters.fillStyle = color;
+  // Most scenes use few colors, so each is only drawn once it is needed.
+  const ready = new Uint8Array(colors.length);
+  const drawLetters = (line) => {
+    ready[line] = 1;
+    letters.fillStyle = colors[line];
     for (let i = 1; i < 95; i++) {
       letters.save();
       letters.beginPath();
@@ -75,7 +88,7 @@ export function createPainter(
       );
       letters.restore();
     }
-  });
+  };
   context.fillStyle = css(bg);
   context.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -85,8 +98,8 @@ export function createPainter(
   glow.style.height = canvas.style.height;
   const glowContext = glow.getContext("2d");
   const haze = glowContext.createImageData(glow.width, glow.height);
-  for (let i = 0; i < haze.data.length; i += 4) haze.data.set(accent, i);
-  const sums = new Float32Array(glow.width * glow.height);
+  // Red, green, blue and how much light there is.
+  const sums = new Float32Array(glow.width * glow.height * 4);
   const strength = dark ? 105 : 45;
   glow.style.mixBlendMode = dark ? "screen" : "multiply";
 
@@ -97,7 +110,13 @@ export function createPainter(
       const glowRow = Math.floor(row / glowRows) * glow.width;
       for (let column = 0; column < columns; column++, i++) {
         const light = grid.light[i];
-        sums[glowRow + ((column / glowColumns) | 0)] += light * light;
+        const at = (glowRow + ((column / glowColumns) | 0)) * 4;
+        const haze = hazes[grid.tone[i]];
+        const bright = light * light;
+        sums[at] += haze[0] * bright;
+        sums[at + 1] += haze[1] * bright;
+        sums[at + 2] += haze[2] * bright;
+        sums[at + 3] += bright;
         const character = characterAt(grid, i) - 32;
         const line = character
           ? grid.tone[i] * levels + Math.round(clamp(light) * (levels - 1))
@@ -105,6 +124,7 @@ export function createPainter(
         const cell = line * 95 + character;
         if (cell === shown[i]) continue;
         shown[i] = cell;
+        if (!ready[line]) drawLetters(line);
         context.drawImage(
           atlas,
           character * width,
@@ -118,8 +138,12 @@ export function createPainter(
         );
       }
     }
-    for (let i = 0; i < sums.length; i++)
-      haze.data[i * 4 + 3] = (sums[i] / (glowColumns * glowRows)) * strength;
+    for (let i = 0; i < sums.length; i += 4) {
+      const bright = sums[i + 3];
+      for (let c = 0; c < 3; c++)
+        haze.data[i + c] = bright ? sums[i + c] / bright : 0;
+      haze.data[i + 3] = (bright / (glowColumns * glowRows)) * strength;
+    }
     glowContext.putImageData(haze, 0, 0);
   };
 }

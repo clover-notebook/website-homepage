@@ -1,5 +1,6 @@
 import { plain } from "../grid.js";
 import { band, clamp, smooth } from "../math.js";
+import { createHand, createRings, playable } from "../play.js";
 
 // The lines of the Clover wallpaper, as a surface that flows.
 export const waves = {
@@ -9,7 +10,9 @@ export const waves = {
     const { columns, rows, aspect, height } = grid;
     const seed = random() * 50;
     const lines = Math.max(14, Math.round(rows * 0.7));
-    return (time) => {
+    const hand = createHand(grid);
+    const rings = createRings(grid, { speed: 0.5, wide: 0.05 });
+    const draw = (time) => {
       const shown = smooth(0, 1.4, time);
       const floor = new Float32Array(columns).fill(Infinity);
       // From near to far, so that a crest hides what is behind it.
@@ -23,12 +26,17 @@ export const waves = {
             0.55 * Math.sin(x * 11 - near * 5 - time * 0.9 + seed * 2) +
             0.3 * Math.sin(x * 21 + near * 9 + time * 1.3);
           const envelope = 0.35 + 0.65 * Math.sin(Math.PI * x) ** 2;
+          // The surface rises to the hand, and rings run over it.
+          const raised =
+            2.8 * hand.near(column, base, height * 0.2) +
+            1.6 * rings.at(column, base);
           const y =
-            base - swell * height * 0.075 * envelope * (0.4 + near) * shown;
+            base -
+            (swell * envelope + raised) * height * 0.075 * (0.4 + near) * shown;
           if (y >= floor[column]) continue;
           floor[column] = y - 0.5;
           const slope = Math.cos(x * 5.2 + near * 3.4 + time * 0.7 + seed);
-          const crest = clamp((swell - 0.2) / 1.5);
+          const crest = clamp((swell + raised - 0.2) / 1.5);
           const glint = band(
             x + near * 0.4 - ((time * 0.28) % 1.8) + 0.2,
             0.05,
@@ -50,5 +58,9 @@ export const waves = {
         }
       }
     };
+    return playable(grid, draw, (seconds, taps) => {
+      hand.move(seconds);
+      rings.move(seconds, taps);
+    });
   },
 };

@@ -1,4 +1,6 @@
 import { band, clamp, smooth } from "../math.js";
+import { createHand, createPulse, playable } from "../play.js";
+import { spring } from "../touch.js";
 
 const steps = 260;
 const pairs = 12;
@@ -32,9 +34,13 @@ export const fern = {
           );
       }
     };
-    return (time) => {
-      const opened = smooth(0, 6.5, time) * 1.35 - 0.12;
-      const wind = Math.sin(time * 1.1) * 0.1;
+    const hand = createHand(grid);
+    const lean = { at: 0, speed: 0 };
+    // A tap rolls it up again.
+    const rolls = createPulse(0.7, 0.2, 2.2);
+    const draw = (time) => {
+      const opened = smooth(0, 6.5, time) * 1.35 * (1 - 0.8 * rolls.at) - 0.12;
+      const wind = Math.sin(time * 1.1) * 0.1 + lean.at;
       const spine = [];
       let x = columns / 2 - way * long * 0.16;
       let y = height;
@@ -79,5 +85,16 @@ export const fern = {
           );
       }
     };
+    return playable(grid, draw, (seconds, taps, time) => {
+      hand.move(seconds);
+      rolls.move(seconds);
+      if (taps.length && time > 3) rolls.start();
+      const { pointer } = grid;
+      const brushed = pointer.over ? pointer.vx / long : 0;
+      lean.speed += way * clamp(brushed, -4, 4) * seconds * 9;
+      const wish = (way * (hand.x - columns / 2) * hand.on) / columns;
+      spring(lean, wish * 2.6, seconds, 26, 0.35);
+      lean.at = clamp(lean.at, -1.3, 1.3);
+    });
   },
 };
