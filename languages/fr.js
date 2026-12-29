@@ -79,6 +79,7 @@ export default {
     desktopText:
       "Pour Windows, macOS et Linux, écrite en Rust. Le compilateur, le débogueur et les notebooks sont prêts dès l’installation.",
     follow: "Suivre sur GitHub",
+    stars: "Étoiles :",
     more: "En savoir plus",
     website: `Site web <span class="tag now">Disponible</span>`,
     websiteText:

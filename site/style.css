@@ -241,6 +241,22 @@ img {
 .button.quiet:hover {
   background: var(--line);
 }
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-inline-start: 0.8em;
+  border-inline-start: 1px solid var(--line);
+}
+.stars[hidden] {
+  display: none;
+}
+.stars svg {
+  color: var(--accent);
+}
+.button:hover .stars {
+  border-color: var(--soft);
+}
 .button:focus-visible {
   outline-offset: -5px;
   outline-color: var(--on-accent);
