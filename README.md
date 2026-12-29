@@ -63,7 +63,7 @@ node --test
 
 **Move the academy to its own address:** `academy.clover-notebook.net` is planned. Every link to the academy is `academyLink` in `build.js`, so change it there. Keep a page at `/academy/` that leads to the new address.
 
-**The form for schools:** nothing is sent by the website. The form writes an email, and the visitor sends it from their own app. `site/schools.txt` is JetBrains' open list of schools (MIT), which only helps to fill in the form and to see whether an email address belongs to the school. Many schools aren't in it, so never refuse one. `node update-schools.js` makes the file again: change the commit in it for a newer list.
+**The form for schools:** nothing is sent by the website. The form writes an email, and the visitor sends it from their own app. `site/schools.txt` is JetBrains' open list of schools (MIT), with towns and websites from [ROR](https://ror.org) (CC0) for about half of them. It only helps to fill in the form and to see whether an email address belongs to the school. Many schools aren't in it, so never refuse one. `node update-schools.js` makes the file again: change the commits in it for newer lists. `school-places.js` decides which place belongs to a school, and leaves it out in doubt.
 
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 

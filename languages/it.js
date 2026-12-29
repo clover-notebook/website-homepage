@@ -247,10 +247,10 @@ export default {
 
   // The contact form for schools, on the page of the academy.
   schools: {
-    link: "Per le scuole: contattami",
+    link: "Per le scuole: contattaci",
     title: "Per le scuole",
     text:
-      "Clover Academy non è ancora aperta, ma le scuole possono già scrivermi. Dimmi cosa vorresti per i tuoi studenti e ti risponderò via email.",
+      "Clover Academy non è ancora aperta, ma le scuole possono già scrivere al team di Clover Notebook. Dicci cosa vorresti per i tuoi studenti e ti risponderemo via email.",
     school: "La tua scuola",
     name: "Nome della scuola",
     nameHint:
@@ -274,9 +274,10 @@ export default {
       "Usa un indirizzo della scuola, se ne hai uno. Dimostra che sei davvero tu.",
     wish: "La tua richiesta",
     students: "Numero di studenti",
-    when: "Da quando",
+    when: "Quando iniziare?",
+    whenHint: "Per esempio: settembre 2027",
     message: "Messaggio",
-    messageHint: "In inglese o in francese, se puoi.",
+    messageHint: "Preferibilmente in inglese, ma vanno bene anche altre lingue.",
     privacy:
       "Nulla lascia questa pagina finché non sei tu a inviare l’email. Ciò che scrivi serve solo per risponderti.",
     prepare: "Prepara l’email",

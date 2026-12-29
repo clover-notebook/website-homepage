@@ -228,10 +228,10 @@ export default {
 
   // The contact form for schools, on the page of the academy.
   schools: {
-    link: "学校请看：联系我",
+    link: "学校请看：联系我们",
     title: "致学校",
     text:
-      "Clover Academy 尚未开放，但学校现在就可以写信给我。告诉我你希望为学生准备什么，我会通过电子邮件回复。",
+      "Clover Academy 尚未开放，但学校现在就可以写信给 Clover Notebook 团队。告诉我们你希望为学生准备什么，我们会通过电子邮件回复。",
     school: "你的学校",
     name: "学校名称",
     nameHint: "如果列表中出现，请直接选择；否则输入名称即可。",
@@ -253,9 +253,10 @@ export default {
     emailHint: "如果有学校邮箱，请使用学校邮箱，这能证明确实是你本人。",
     wish: "你的需求",
     students: "学生人数",
-    when: "开始时间",
+    when: "何时开始？",
+    whenHint: "例如：2027年9月",
     message: "留言",
-    messageHint: "如果可以，请用英语或法语。",
+    messageHint: "最好用英语，其他语言也可以。",
     privacy:
       "在你自己发送邮件之前，任何内容都不会离开此页面。你填写的内容只用于回复你。",
     prepare: "生成邮件",

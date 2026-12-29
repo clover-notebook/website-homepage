@@ -252,7 +252,7 @@ export default {
     link: "Für Schulen: Kontakt aufnehmen",
     title: "Für Schulen",
     text:
-      "Clover Academy ist noch nicht geöffnet, aber Schulen können mir schon schreiben. Sag mir, was du dir für deine Klasse wünschst, und ich antworte per E-Mail.",
+      "Clover Academy ist noch nicht geöffnet, aber Schulen können dem Team von Clover Notebook schon schreiben. Sag uns, was du dir für deine Klasse wünschst, und wir antworten per E-Mail.",
     school: "Deine Schule",
     name: "Name der Schule",
     nameHint:
@@ -276,9 +276,10 @@ export default {
       "Nimm eine Adresse der Schule, wenn du eine hast. Sie zeigt, dass du es wirklich bist.",
     wish: "Deine Wünsche",
     students: "Anzahl der Lernenden",
-    when: "Ab wann",
+    when: "Start wann?",
+    whenHint: "Zum Beispiel: September 2027",
     message: "Nachricht",
-    messageHint: "Auf Englisch oder Französisch, wenn möglich.",
+    messageHint: "Am liebsten auf Englisch, aber andere Sprachen gehen auch.",
     privacy:
       "Nichts verlässt diese Seite, bis du die E-Mail selbst abschickst. Was du schreibst, dient nur der Antwort an dich.",
     prepare: "E-Mail vorbereiten",
