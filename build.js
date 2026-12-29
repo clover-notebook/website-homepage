@@ -177,7 +177,7 @@ function redirect(language, page, root, otherwise = "") {
 }
 
 // Where the icons come from. Their licenses and rules ask for these words, so
-// they are the same in every language. README.md says what each maker allows.
+// they are the same in every language. guide/updates.md says what each maker allows.
 const iconCredits = [
   'Copyright © 2026 JetBrains s.r.o. CLion and the CLion logo are trademarks of <a href="https://www.jetbrains.com/">JetBrains s.r.o.</a>',
   'Extensions symbol, recolored, from <a href="https://github.com/microsoft/vscode-codicons">Codicons</a> by Microsoft, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',

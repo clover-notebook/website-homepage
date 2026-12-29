@@ -7,7 +7,7 @@ import { libraries, overview } from "./pages.js";
 import { webpSize } from "./webp.js";
 
 // Turns the Markdown of the libraries into the documentation pages. What each
-// part must look like is in the README of this repository.
+// part must look like is in guide/documentation.md.
 
 const copy = new URL("copy/", import.meta.url);
 const read = ({ repository, path }) =>

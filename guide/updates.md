@@ -1,0 +1,41 @@
+# Versions, news and pictures
+
+## Add a version
+
+Add an `<option>` to the version list in `pages/get.html` and an element with the matching `data-version`, newest first. Then change the number beside "Ready to use" in `pages/index.html`; a test compares the two. `releaseZip` in `build.js` is the download of the newest one, and `editions.copy` in each language names it.
+
+## Add a version of the desktop app
+
+Change `desktopVersion` in `build.js`, from which every download link comes, the number beside the desktop app in `pages/index.html`, `editions.appVersion` in each language and the sizes in `pages/get.html`. Then add its news, see [Announce something](#announce-something). A test compares the numbers. The texts about the preview and the warnings of Windows and macOS are `editions.preview`, `startWindows` and `startMac`: remove them once they are no longer true. The picture `desktop.webp` is the released app at 1680 × 1050, in both themes.
+
+## Announce something
+
+The updates of the online IDE need nothing here. `site/news.js` reads them from `ide.clover-notebook.net/updates.json`, which every build of website-ide writes, so they appear as soon as the IDE is published. For the desktop app, add an entry at the top of `site/desktopNews.js`. Updates are in English in every language, as in the IDE. Their drawings use the classes and colors in `site/news.css`, a copy of `banner.css` in website-ide.
+
+## Replace a clip
+
+Record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+
+## Change a library example
+
+Run it in Clover Notebook first, then change both `examples/libraries/` and the page. A test compares them. The picture of its result is `library-….webp`, 786 × 524 in both themes.
+
+## The extensions for other editors
+
+The home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. They are upcoming and have no links yet. Once people can install one, add its link there and change `soon`, `noDate` and `others` under `editors` in every language. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
+
+## The icons of the extensions
+
+Each maker has its own rules, so read them before you change one.
+
+- **CLion:** the [brand guidelines of JetBrains](https://www.jetbrains.com/company/brand/) allow the real icon to show that something works with CLion. It must stay as it is, without effects or animation, with a link to jetbrains.com and the words in `iconCredits` in `build.js`.
+- **Visual Studio Code:** [Microsoft](https://code.visualstudio.com/brand) doesn't allow its icon to promote an extension. So ours is the symbol of the Extensions view in VS Code, from [Codicons](https://github.com/microsoft/vscode-codicons) (CC BY 4.0). That package has the logo too, but its license leaves logos out.
+- **Code::Blocks:** the real icon, from its source code (GPL v3). We found no rules about it.
+
+## Set up sponsoring
+
+There is no sponsor yet, so the section with the id `sponsor` in `pages/story.html` invites the first one. Its button leads to the contact below it. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id. The home page sends old links to `#sponsor` there.
+
+---
+
+[All guides](../README.md#work-on-it)
