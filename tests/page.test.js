@@ -160,7 +160,7 @@ const tagsIn = (page) =>
           / (alt|title|aria-label|data-frame|placeholder)="[^"]*"/g,
           " $1",
         )
-        .replace(/="\.\.\//g, '="')
+        .replace(/="(\.\.\/)+/g, '="')
         .replace(/\?lang=\w+/, "")
         .replace(/\s+/g, " "),
     )
@@ -205,6 +205,9 @@ for (const [language, texts] of Object.entries(languages)) {
       "get.html",
       "story.html",
       "academy/index.html",
+      "extensions/vscode.html",
+      "extensions/clion.html",
+      "extensions/codeblocks.html",
     ]) {
       const text = pages[folder + page];
       assert.deepEqual(tagsIn(text), tagsIn(pages[page]), page);

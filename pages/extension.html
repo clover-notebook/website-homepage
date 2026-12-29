@@ -1,0 +1,34 @@
+<main id="main" class="extension">
+  <section class="band" id="top">
+    <div class="extension-head">
+      <img src="{{root}}icons/{{editor.icon}}" width="96" height="96" alt="" />
+      <div>
+        <h1>{{editors.for}}</h1>
+        <p class="tag">{{editors.soon}}</p>
+      </div>
+    </div>
+    <p class="extension-text">{{editor.text}}</p>
+    <img
+      class="window"
+      draggable="false"
+      src="{{root}}media/{{editor.picture}}.webp"
+      {{editor.shot}}
+      width="1200"
+      height="750"
+      alt="{{editor.image}}"
+    />
+  </section>
+
+  <section class="band columns">{{editor.points}}</section>
+
+  <section class="band">
+    <p>{{editor.needs}} {{editors.noDate}}</p>
+    <p>
+      <a class="button open" href="{{ide}}"><span>{{bar.start}}</span></a>
+    </p>
+    <h2 class="extension-others">{{editors.others}}</h2>
+    <ul class="extensions">
+      {{editor.others}}
+    </ul>
+  </section>
+</main>
