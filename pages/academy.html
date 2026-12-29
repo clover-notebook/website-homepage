@@ -16,4 +16,130 @@
     </div>
     <div class="stage" data-stage="skills"></div>
   </section>
+
+  <section class="band schools" id="schools">
+    <div class="schools-intro">
+      <h2>{{schools.title}}</h2>
+      <p>{{schools.text}}</p>
+      <p class="note">{{schools.privacy}}</p>
+    </div>
+    <div>
+      <form id="schools-form" novalidate>
+        <h3>{{schools.school}}</h3>
+        <label class="wide">
+          <span>{{schools.name}}</span>
+          <input
+            name="school"
+            required
+            maxlength="160"
+            autocomplete="off"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="schools-found"
+            aria-autocomplete="list"
+          />
+          <small>{{schools.nameHint}}</small>
+        </label>
+        <ul class="wide" id="schools-found" role="listbox" hidden></ul>
+        <label>
+          <span>{{schools.country}}</span>
+          <select name="country" required>
+            <option value="">{{schools.choose}}</option>
+          </select>
+        </label>
+        <label>
+          <span>{{schools.town}}</span>
+          <input name="town" required maxlength="100" autocomplete="off" />
+        </label>
+        <label class="wide">
+          <span>{{schools.web}}</span> <i>({{schools.optional}})</i>
+          <input
+            name="web"
+            inputmode="url"
+            maxlength="200"
+            autocapitalize="off"
+            autocomplete="off"
+            dir="ltr"
+          />
+        </label>
+
+        <h3>{{schools.you}}</h3>
+        <label>
+          <span>{{schools.person}}</span>
+          <input name="person" required maxlength="100" autocomplete="name" />
+        </label>
+        <label>
+          <span>{{schools.role}}</span>
+          <select name="role" required>
+            <option value="">{{schools.choose}}</option>
+            <option value="teacher">{{schools.teacher}}</option>
+            <option value="head of a department">{{schools.department}}</option>
+            <option value="head of the school">{{schools.head}}</option>
+            <option value="administration">{{schools.office}}</option>
+            <option value="student or parent">{{schools.student}}</option>
+            <option value="other role">{{schools.other}}</option>
+          </select>
+        </label>
+        <label class="wide">
+          <span>{{schools.email}}</span>
+          <input
+            name="email"
+            type="email"
+            required
+            maxlength="200"
+            autocapitalize="off"
+            autocomplete="email"
+            dir="ltr"
+          />
+          <small>{{schools.emailHint}}</small>
+        </label>
+
+        <h3>{{schools.wish}}</h3>
+        <label>
+          <span>{{schools.students}}</span>
+          <input
+            name="students"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="100000"
+            step="1"
+            required
+          />
+        </label>
+        <label>
+          <span>{{schools.when}}</span> <i>({{schools.optional}})</i>
+          <input name="when" maxlength="60" autocomplete="off" />
+        </label>
+        <label class="wide">
+          <span>{{schools.message}}</span>
+          <textarea
+            name="message"
+            rows="5"
+            required
+            maxlength="3000"
+          ></textarea>
+          <small>{{schools.messageHint}}</small>
+        </label>
+        <p class="wide schools-mistake" role="alert"></p>
+        <p class="actions wide">
+          <button class="button" disabled>{{schools.prepare}}</button>
+        </p>
+      </form>
+      <div id="schools-ready" tabindex="-1" hidden>
+        <h3>{{schools.ready}}</h3>
+        <p>{{schools.send}}</p>
+        <p class="actions">
+          <button class="button" type="button" id="schools-open">
+            {{schools.open}}
+          </button>
+          <button class="button quiet" type="button" id="schools-copy">
+            {{schools.copy}}
+          </button>
+        </p>
+        <p id="schools-address" role="status"></p>
+        <pre id="schools-letter" dir="auto"></pre>
+      </div>
+    </div>
+  </section>
 </main>

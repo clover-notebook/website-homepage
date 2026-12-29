@@ -258,6 +258,47 @@ export default {
       "<strong>Certifications:</strong> you’ll be able to get certified too, at several levels. There will be a fee to unlock each one.",
   },
 
+  // The contact form for schools, on the page of the academy.
+  schools: {
+    link: "For schools: get in touch",
+    title: "For schools",
+    text:
+      "Clover Academy isn’t open yet, but schools can already write to me. Tell me what you’d like for your students, and I’ll answer by email.",
+    school: "Your school",
+    name: "Name of the school",
+    nameHint: "Pick it if it shows up. If not, just type it.",
+    country: "Country",
+    choose: "Choose",
+    town: "Town",
+    web: "Website",
+    optional: "optional",
+    you: "You",
+    person: "Name",
+    role: "Role",
+    teacher: "Teacher",
+    department: "Head of a department",
+    head: "Head of the school",
+    office: "Administration or purchasing",
+    student: "Student or parent",
+    other: "Other",
+    email: "Email",
+    emailHint:
+      "Use an address of the school if you have one. It shows that it’s really you.",
+    wish: "What you’d like",
+    students: "Number of students",
+    when: "From when",
+    message: "Message",
+    messageHint: "In English or French, if you can.",
+    privacy:
+      "Nothing leaves this page until you send the email yourself. What you write is only used to answer you.",
+    prepare: "Prepare the email",
+    ready: "Your email is ready",
+    send:
+      "Send it from the address that you gave, so that the answer reaches you.",
+    open: "Open it in my email app",
+    copy: "Copy the text",
+  },
+
   docs: {
     title: "Library documentation",
     text: "Every function, explained with complete programs. Press <strong>Try it</strong> to open one in the online IDE, then run it and change it.",
@@ -389,6 +430,18 @@ export default {
     copied: "Copied",
     seeMore: "See more",
     selected: "Selected, now copy it",
+    schools: {
+      missing: "Please fill in: {field}",
+      wrongEmail: "This email address isn’t complete.",
+      wrongNumber: "Write a whole number of students, from 1.",
+      ifNothing: "If no email opened, copy the text and send it to",
+      long:
+        "Your text is long, so copy it here and paste it into the email. The address is",
+      longCopied:
+        "Your text is long, so it was copied. Paste it into the email. The address is",
+      sendTo: "Send it to",
+      paste: "(Paste the copied text here.)",
+    },
     // The names of the ASCII animations, by the names of their files.
     scenes: {
       logo: "The logo",

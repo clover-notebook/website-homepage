@@ -20,6 +20,10 @@ node --test
 | `pages/story.html`                      | Why Clover Notebook exists, with an exercise to try    |
 | `pages/contact.html`, `site/contact.js` | How to get in touch, without an address for spam bots  |
 | `pages/academy.html`                    | The upcoming Clover Academy, at `/academy/`            |
+| `site/schools.js`, `site/schools.css`   | The form for schools there, which writes an email      |
+| `site/schoolList.js`                    | Finds a school, and says whose email address it is     |
+| `site/schools.txt`                      | Schools and their addresses, from `update-schools.js`  |
+| `site/address.js`                       | The contact address for that form, put together late   |
 | `pages/docs.html`                       | The list of all libraries and functions                |
 | `pages/docs-library.html`               | The documentation of one library                       |
 | `docs/`                                 | Makes those pages from the Markdown of the libraries   |
@@ -35,6 +39,7 @@ node --test
 | `site/ascii/scenes/`                    | The ASCII animations, one module each                  |
 | `site/ascii/forms.js`                   | Round shapes for scenes, lit and turned in space       |
 | `site/ascii/stage.js`                   | Plays scenes in an element, only while it is on screen |
+| `site/ascii/later.js`                   | Calculates large shapes in small steps, ahead of time  |
 | `site/ascii/sponsor.js`                 | The sponsor's place, which shows any name              |
 | `site/ascii/led.js`                     | The wave behind the words of a button                  |
 | `site/words.js`                         | The last word of the title, edited like code           |
@@ -58,6 +63,8 @@ node --test
 
 **Move the academy to its own address:** `academy.clover-notebook.net` is planned. Every link to the academy is `academyLink` in `build.js`, so change it there. Keep a page at `/academy/` that leads to the new address.
 
+**The form for schools:** nothing is sent by the website. The form writes an email, and the visitor sends it from their own app. `site/schools.txt` is JetBrains' open list of schools (MIT), which only helps to fill in the form and to see whether an email address belongs to the school. Many schools aren't in it, so never refuse one. `node update-schools.js` makes the file again: change the commit in it for a newer list.
+
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
 **How the language is chosen:** English is at the root and every other language in its folder, such as `/fr/`. An English address opens in the language chosen in the menu before, or else in the first language of the browser that the website has. An address with a language always shows that language. Links to the IDE carry it on as `?lang=fr`. The clips, the pictures of the app and the exercise are in English.
@@ -74,7 +81,7 @@ node --test
 
 **Set up sponsoring:** there is no sponsor yet, so the section with the id `sponsor` in `pages/index.html` invites the first one. Its button leads to `pages/contact.html`. Once GitHub Sponsors is ready, add a button for it beside that one. The IDE links to this section, so keep its id.
 
-**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/contact.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program.
+**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/contact.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program and `site/address.js`, from which the form for schools gets it in the same way.
 
 **Replace a clip:** record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
