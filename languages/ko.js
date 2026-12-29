@@ -387,6 +387,10 @@ export default {
     appUpdates: "<strong>업데이트:</strong> 새 버전이 나오면 앱이 알려 주고, 설치는 직접 합니다.",
     online: "브라우저에서 쓰는 완전한 IDE",
     latest: "최신, 온라인",
+    second: "0.3.0, 2026년 12월 29일",
+    secondText:
+      "C++, C23, 디버거 등 이날까지의 모든 기능을 담은 40MB ZIP 파일입니다. 절대 바뀌지 않으므로 언제든 다시 쓸 수 있습니다. 압축을 풀고 그 폴더에서 작은 웹 서버를 시작하세요.",
+    downloadSecond: "0.3.0 다운로드",
     first: "0.2.0, 2026년 12월 23일",
     onlineText:
       "항상 최신 버전이며, 설치도 계정도 필요 없습니다. Chrome, Edge, Firefox 최신 버전에서 작동합니다.",
@@ -402,7 +406,7 @@ export default {
     run: "<strong>첫 실행:</strong> 컴파일러를 한 번 내려받습니다(약 29MB). 그 뒤에는 오프라인에서도 빌드할 수 있습니다.",
     install:
       "<strong>웹사이트를 앱으로 설치하기:</strong> Chrome이나 Edge에서 열고 주소 표시줄의 설치 버튼을 누르세요. 별도의 창에서 열리고, 첫 빌드 후에는 오프라인에서도 작동합니다.",
-    copy: `<strong>나만의 사본 보관하기:</strong> <a href="{{releaseZip}}">버전 0.2</a>를 35MB ZIP 파일로 내려받아 직접 호스팅하세요. 웹사이트가 바뀌어도 이 버전은 바뀌지 않습니다.`,
+    copy: `<strong>나만의 사본 보관하기:</strong> <a href="{{releaseZip}}">버전 0.3</a>를 40MB ZIP 파일로 내려받아 직접 호스팅하세요. 웹사이트가 바뀌어도 이 버전은 바뀌지 않습니다.`,
     files:
       "<strong>내 파일</strong>은 브라우저 안에 남습니다. 다른 곳에도 사본을 두려면 ZIP으로 내보내거나 GitHub를 연결하세요.",
     limits:

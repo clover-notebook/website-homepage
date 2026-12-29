@@ -404,6 +404,10 @@ export default {
       "<strong>Updates:</strong> Die App sagt dir, wenn es eine neue Version gibt, und du installierst sie selbst.",
     online: "Die komplette IDE, in deinem Browser",
     latest: "Neueste, online",
+    second: "0.3.0, 29. Dezember 2026",
+    secondText:
+      "Alles bis zu diesem Tag, etwa C++, C23 und der Debugger, als ZIP mit 40 MB. Diese Version ändert sich nie, du kannst also immer zu ihr zurück. Entpack sie und starte in ihrem Ordner einen kleinen Webserver:",
+    downloadSecond: "0.3.0 herunterladen",
     first: "0.2.0, 23. Dezember 2026",
     onlineText:
       "Immer die neueste Version, ohne Installation und ohne Konto. Sie funktioniert in aktuellen Versionen von Chrome, Edge und Firefox.",
@@ -419,7 +423,7 @@ export default {
     run: "<strong>Erster Lauf:</strong> Der Compiler wird einmal heruntergeladen, etwa 29 MB. Danach klappt das Kompilieren auch offline.",
     install:
       "<strong>Website als App installieren:</strong> Öffne sie in Chrome oder Edge und nutze die Installationsschaltfläche in der Adressleiste. Sie bekommt ein eigenes Fenster und funktioniert nach dem ersten Kompilieren auch offline.",
-    copy: `<strong>Eigene Kopie behalten:</strong> Lade <a href="{{releaseZip}}">Version 0.2</a> als ZIP mit 35 MB herunter und hoste sie selbst. Sie ändert sich nie, auch wenn die Website es tut.`,
+    copy: `<strong>Eigene Kopie behalten:</strong> Lade <a href="{{releaseZip}}">Version 0.3</a> als ZIP mit 40 MB herunter und hoste sie selbst. Sie ändert sich nie, auch wenn die Website es tut.`,
     files:
       "<strong>Deine Dateien</strong> bleiben in deinem Browser. Exportier ein ZIP oder verbinde GitHub, um anderswo eine Kopie zu behalten.",
     limits:
