@@ -51,7 +51,7 @@ const pages = {
   "academy/index.html": {
     file: "academy.html",
     texts: { title: "academy", description: "academyDescription" },
-    script: "page.js",
+    script: "schools.js",
   },
   "docs/index.html": {
     file: "docs.html",

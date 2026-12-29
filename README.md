@@ -19,6 +19,10 @@ node --test
 | `pages/get.html`                   | The Desktop and Website tabs, with their versions      |
 | `pages/story.html`                 | Why Clover Notebook exists, with an exercise to try    |
 | `pages/academy.html`               | The upcoming Clover Academy, at `/academy/`            |
+| `site/schools.js`, `schools.css`   | The form for schools there, which writes an email       |
+| `site/schoolList.js`               | Finds a school, and says whose email address it is     |
+| `site/schools.txt`                 | Schools and their addresses, from `update-schools.js`  |
+| `site/address.js`                  | Our email address, hidden from spam bots               |
 | `pages/docs.html`                  | The list of all libraries and functions                |
 | `pages/docs-library.html`          | The documentation of one library                       |
 | `docs/`                            | Makes those pages from the Markdown of the libraries   |
@@ -55,6 +59,8 @@ node --test
 **Change the words of the title:** the first one is in `hero.title` and the others are in `script.words`, as many in each language. Keep them about as long as the first, because the longest one decides where the line breaks. `site/words.js` shows the change like code completion in the IDE, and its first lines hold the times.
 
 **Move the academy to its own address:** `academy.clover-notebook.net` is planned. Every link to the academy is `academyLink` in `build.js`, so change it there. Keep a page at `/academy/` that leads to the new address.
+
+**The form for schools:** nothing is sent by the website. The form writes an email, and the visitor sends it from their own app. `site/schools.txt` is JetBrains' open list of schools (MIT), which only helps to fill in the form and to see whether an email address belongs to the school. Many schools aren't in it, so never refuse one. `node update-schools.js` makes the file again: change the commit in it for a newer list. Never write our email address in full in a page, a script or this repository. `ourAddress` in `site/address.js` puts it together once a visitor presses a button.
 
 **Add a language:** copy `languages/en.js`, translate it and list it in `languages/index.js`. For another alphabet, check the fonts in `site/style.css`. In a language written from right to left, set `direction` to `rtl`. Use `margin-inline-start` and the like in the styles instead of left and right, so that they turn around.
 
