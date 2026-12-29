@@ -1273,6 +1273,18 @@ pre .n {
   color: var(--text);
   font: 700 0.95em var(--mono);
 }
+/* The version is just above the downloads that it changes. */
+.version-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+.version-row .version {
+  margin-top: 0;
+  max-width: 100%;
+}
 select {
   min-height: 44px;
   max-width: 100%;
