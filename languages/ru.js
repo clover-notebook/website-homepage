@@ -76,7 +76,6 @@ export default {
     desktop: `Приложение для компьютера <span class="tag now">Предварительная версия</span>`,
     desktopText:
       "Для Windows, macOS и Linux, написано на Rust. Компилятор, отладчик и блокноты готовы к работе сразу после установки.",
-    follow: "Следить на GitHub",
     stars: "Звёзды:",
     more: "Подробнее",
     website: `Сайт <span class="tag now">Уже работает</span>`,

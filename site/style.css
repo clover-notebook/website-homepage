@@ -53,6 +53,8 @@
   --accent-hover: #2ae9b0;
   --on-accent: #0e111a;
   --led: #ffffff;
+  --star: #ffc83d;
+  --star-edge: #ffc83d;
   --code-include: #e993b6;
   --code-name: #9dddb1;
   --code-comment: #8a96ac;
@@ -115,6 +117,8 @@
   --accent-hover: #007553;
   --on-accent: #ffffff;
   --led: #5df2c2;
+  --star: #ffc21a;
+  --star-edge: #946400;
   --code-include: #b52465;
   --code-name: #16804b;
   --code-comment: #5f6d80;
@@ -251,8 +255,13 @@ img {
 .stars[hidden] {
   display: none;
 }
+/* Yellow alone is hard to see on a light button, so the star has an edge. */
 .stars svg {
-  color: var(--accent);
+  overflow: visible;
+  color: var(--star);
+  stroke: var(--star-edge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
 }
 .button:hover .stars {
   border-color: var(--soft);
@@ -1007,7 +1016,8 @@ pre .n {
   white-space: nowrap;
 }
 .ways .button {
-  margin-block: 8px 0;
+  vertical-align: middle;
+  margin-block: 8px;
   margin-inline: 0 16px;
 }
 .extensions {

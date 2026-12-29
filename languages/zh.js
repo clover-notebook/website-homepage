@@ -71,7 +71,6 @@ export default {
     frameWebsite: "网站",
     desktop: `桌面应用 <span class="tag now">预览版</span>`,
     desktopText: "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
-    follow: "在 GitHub 上关注",
     stars: "星标：",
     more: "了解更多",
     website: `网站 <span class="tag now">现已可用</span>`,
