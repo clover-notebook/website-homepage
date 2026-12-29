@@ -4,6 +4,7 @@ import { lowerScenes } from "./ascii/scenes.js";
 import { createSponsor } from "./ascii/sponsor.js";
 import { createStage, motion } from "./ascii/stage.js";
 import { restartClips, showPictures } from "./pictures.js";
+import "./stars.js";
 import { createTabs } from "./tabs.js";
 import { texts } from "./texts.js";
 import { theme } from "./theme.js";

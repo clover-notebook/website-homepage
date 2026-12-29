@@ -75,6 +75,7 @@ export default {
     desktopText:
       "Rust로 만든 Windows, macOS, Linux용 앱입니다. 설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있습니다.",
     follow: "GitHub에서 지켜보기",
+    stars: "스타:",
     more: "자세히 보기",
     website: `웹사이트 <span class="tag now">사용 가능</span>`,
     websiteText:

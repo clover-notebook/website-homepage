@@ -80,6 +80,7 @@ export default {
     desktopText:
       "For Windows, macOS and Linux, written in Rust. The compiler, the debugger and notebooks are ready as soon as it’s installed.",
     follow: "Follow it on GitHub",
+    stars: "Stars:",
     more: "More about it",
     website: `Website <span class="tag now">Ready to use</span>`,
     websiteText:
