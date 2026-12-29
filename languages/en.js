@@ -41,6 +41,7 @@ export default {
   },
 
   foot: {
+    contact: "Contact",
     license: "MIT license",
     top: "Back to top",
   },

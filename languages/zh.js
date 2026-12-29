@@ -37,6 +37,7 @@ export default {
   },
 
   foot: {
+    contact: "联系我",
     license: "MIT 许可证",
     top: "回到顶部",
   },

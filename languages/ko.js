@@ -37,6 +37,7 @@ export default {
   },
 
   foot: {
+    contact: "문의",
     license: "MIT 라이선스",
     top: "맨 위로",
   },

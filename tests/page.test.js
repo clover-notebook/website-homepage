@@ -272,6 +272,18 @@ test("the first visit opens in the language of the browser", () => {
   assert.equal(plot, "../fr/docs/plot.html#plot");
 });
 
+test("the footer of every page leads to the contact", () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
+    const footer = page.slice(page.indexOf("<footer>"));
+    const [, link] = footer.match(/<a href="([^"]*#contact)">/);
+    assert.equal(
+      new URL(link, website + path).href,
+      `${website}${folder}story.html#contact`,
+    );
+  }
+});
+
 test("old links to the sponsor area and the contact page still lead there", () => {
   const visit = (page, path, hash, languages) => {
     const location = {
