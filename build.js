@@ -25,7 +25,7 @@ export const website = "https://clover-notebook.net/";
 // as a file. It is public by design, not a secret.
 export const indexNowKey = "b8726edb29615621cbdfbe4f15d03c10";
 const releaseZip =
-  "https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip";
+  "https://github.com/clover-notebook/website-ide/releases/download/v0.3.0/clover-0.3.0-website.zip";
 // The newest desktop app. Every installer starts with `desktopFile`.
 const desktopVersion = "0.1.0";
 const desktopRepository = "https://github.com/clover-notebook/desktop-ide";

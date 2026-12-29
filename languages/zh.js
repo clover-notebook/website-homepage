@@ -369,6 +369,10 @@ export default {
     appUpdates: "<strong>更新：</strong>有新版本时应用会提醒你，由你自己安装。",
     online: "完整的 IDE，就在你的浏览器中",
     latest: "最新版，在线",
+    second: "0.3.0，2026 年 12 月 29 日",
+    secondText:
+      "截至当天的全部功能，包括 C++、C23 和调试器，40 MB 的 ZIP 文件。它永远不变，所以你随时可以回来使用。解压后，在它的文件夹中启动一个小型 Web 服务器：",
+    downloadSecond: "下载 0.3.0",
     first: "0.2.0，2026 年 12 月 23 日",
     onlineText:
       "始终是最新版本，无需安装，也无需账号。支持当前版本的 Chrome、Edge 和 Firefox。",
@@ -384,7 +388,7 @@ export default {
     run: "<strong>首次运行：</strong>编译器只下载一次，约 29 MB。之后离线也能构建。",
     install:
       "<strong>把网站安装为应用：</strong>在 Chrome 或 Edge 中打开它，点击地址栏中的安装按钮。它会有自己的窗口，首次构建之后还可以离线使用。",
-    copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.2 版</a>（35 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
+    copy: `<strong>保留自己的副本：</strong>下载 <a href="{{releaseZip}}">0.3 版</a>（40 MB 的 ZIP 文件）并自行托管。即使网站更新，它也永远不变。`,
     files:
       "<strong>你的文件</strong>保存在你的浏览器中。导出 ZIP 或连接 GitHub，即可在别处保留一份副本。",
     limits:

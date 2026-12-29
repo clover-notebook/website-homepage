@@ -146,6 +146,7 @@
             >{{editions.version}}
             <select id="version">
               <option value="online">{{editions.latest}}</option>
+              <option value="v0-3-0">{{editions.second}}</option>
               <option value="v0-2-0">{{editions.first}}</option>
             </select></label
           >
@@ -154,6 +155,20 @@
             <p>
               <a class="button open" href="{{ide}}"
                 ><span>{{bar.start}}</span></a
+              >
+            </p>
+          </div>
+          <div data-version="v0-3-0" hidden>
+            <p>{{editions.secondText}}</p>
+            <pre><code>python3 -m http.server</code></pre>
+            <p>{{editions.firstOpen}}</p>
+            <p>
+              <a class="button" href="{{releaseZip}}"
+                >{{editions.downloadSecond}}</a
+              >
+              <a
+                href="https://github.com/clover-notebook/website-ide/releases/tag/v0.3.0"
+                >{{editions.inside}}</a
               >
             </p>
           </div>
