@@ -23,9 +23,6 @@ export default {
     support: "Clover Notebook 후원하기",
     supportDescription:
       "Clover Notebook을 만드는 데 드는 것, 그리고 기부나 후원, 별 하나가 무료로 유지하는 데 어떻게 도움이 되는지 소개합니다.",
-    academy: "Clover Academy · Clover Notebook으로 C 배우기",
-    academyDescription:
-      "출시 예정인 Clover Academy: 모든 장에 설명과 연습 문제, 동영상이 있는 무료 C 강좌와 여러 단계의 인증.",
     docs: "라이브러리 문서 · Clover Notebook",
     docsDescription:
       "Clover Notebook을 위해 만든 C/C++ 라이브러리의 모든 함수를 브라우저에서 실행할 수 있는 완전한 예제로 설명합니다.",
@@ -271,49 +268,10 @@ export default {
     note: `<span class="star">*</span> 브라우저에서는 raylib과 SDL3의 2D 함수 중 일부만 사용할 수 있습니다. <a href="docs/">모든 라이브러리의 문서 읽기</a>`,
   },
 
-  academy: {
-    title: `Clover Academy <span class="tag">출시 예정</span>`,
-    text: "Clover Notebook으로 C를 배우는 공간입니다. 원하면 IDE 안에서 바로 배울 수도 있습니다. C++는 나중에 추가됩니다. 아직 준비 중이며, 정해진 날짜는 없습니다.",
-    planned: "준비 중인 내용",
-    course:
-      "<strong>기본 강좌:</strong> 무료로 제공되며, 모든 장에 설명과 연습 문제, 동영상이 있습니다.",
-    path: "<strong>나만의 길:</strong> 각 장은 비디오 게임의 스킬 트리처럼 이어집니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다.",
-    certification:
-      "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
-  },
-  tree: {
-    title: "준비 중인 스킬 트리",
-    text: "주요 장의 미리보기입니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다. 아카데미가 열리기 전에 바뀔 수 있습니다.",
-    notice: "출시 예정: 아직 이용할 수 없습니다",
-    beginner: "초급",
-    intermediate: "중급",
-    expert: "전문가",
-    certificate: "인증: 선택 사항, 유료",
-    chapters: {
-      firstPrograms: "첫 프로그램",
-      decisions: "조건과 반복",
-      functions: "함수",
-      arrays: "배열",
-      text: "텍스트",
-      pointers: "포인터",
-      bits: "비트와 숫자",
-      structures: "구조체",
-      options: "옵션이 있는 프로그램",
-      memory: "동적 메모리",
-      dataStructures: "자료 구조",
-      files: "파일",
-      projects: "더 큰 프로젝트",
-      modernC: "모던 C",
-      fastC: "빠른 C",
-      finalProject: "최종 프로젝트",
-    },
-  },
-
-  // The contact form for schools, on the page of the academy.
+  // The contact form for schools, on the contact page.
   schools: {
-    link: "학교 관계자: 문의하기",
     title: "학교 관계자분께",
-    text: "Clover Academy는 아직 열리지 않았지만, 학교에서는 지금도 Clover Notebook 팀에 연락하실 수 있습니다. 학생들을 위해 무엇이 필요한지 알려 주시면 저희가 이메일로 답장해 드리겠습니다.",
+    text: "학생들과 함께 Clover Notebook을 사용하고 싶으신가요? Clover Notebook 팀에 무엇이 필요한지 알려 주시면 저희가 이메일로 답장해 드리겠습니다.",
     school: "학교",
     name: "학교 이름",
     nameHint: "목록에 나타나면 선택하세요. 없으면 그냥 입력하세요.",
@@ -633,8 +591,6 @@ export default {
       snowGlobe: "스노 글로브",
       laptop: "노트북",
       lanterns: "풍등",
-      cap: "학사모",
-      skillTree: "스킬 트리",
     },
   },
 };

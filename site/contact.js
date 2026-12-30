@@ -1,4 +1,5 @@
 import "./page.js";
+import "./schools.js";
 import { contactAddress } from "./contactAddress.js";
 import { texts } from "./texts.js";
 

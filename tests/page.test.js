@@ -5,12 +5,7 @@ import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { contactAddress } from "../site/contactAddress.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
-import {
-  academyScenes,
-  lowerScenes,
-  scenes,
-  topScenes,
-} from "../site/ascii/scenes.js";
+import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import {
   documentationPictures,
   renderOldPages,
@@ -29,7 +24,6 @@ import {
   withoutVersion,
 } from "../versions.js";
 import { amountsFor, formatPrice } from "../site/prices.js";
-import { treeChapters } from "../skill-tree.js";
 
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
@@ -134,44 +128,6 @@ test("search engines are told only about pages that changed", async () => {
   assert.equal(all.length, Object.keys(pages).length);
 });
 
-test("every page leads to the academy", () => {
-  for (const [path, page] of Object.entries(pages)) {
-    const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
-    const links = [
-      ...page.matchAll(/<a href="([^"]*)"([^>]*)>\s*Academy\s*</g),
-    ];
-    // One is in the menu, and one in the footer for whoever reads to the end.
-    assert.equal(links.length, 2, path);
-    for (const [, link] of links)
-      assert.equal(
-        new URL(link, website + path).href,
-        `${website}${folder}academy/`,
-      );
-    const current = links[0][2].includes('aria-current="page"');
-    assert.equal(current, path === `${folder}academy/index.html`, path);
-  }
-});
-
-test("the skill tree shows every planned chapter below what it builds on", () => {
-  const ids = treeChapters.map(({ id }) => id);
-  assert.equal(new Set(ids).size, ids.length);
-  treeChapters.forEach(({ id, row, needs }, index) => {
-    // The page lights them in this order.
-    for (const need of needs) {
-      const place = ids.indexOf(need);
-      assert.ok(place >= 0 && place < index, `${id} ${need}`);
-      assert.ok(treeChapters[place].row < row, `${id} ${need}`);
-    }
-  });
-  for (const [language, { tree }] of Object.entries(languages)) {
-    assert.deepEqual(Object.keys(tree.chapters), ids, language);
-    const folder = language === "en" ? "" : `${language}/`;
-    const page = pages[`${folder}academy/index.html`];
-    assert.equal(page.split('class="skill"').length - 1, ids.length);
-    assert.ok(page.includes(tree.notice), language);
-  }
-});
-
 test("small screens have a button that opens the links of the bar", () => {
   for (const [path, page] of Object.entries(pages)) {
     const [, button] = page.match(/<button[^>]*popovertarget="([^"]*)"/);
@@ -253,7 +209,6 @@ for (const [language, texts] of Object.entries(languages)) {
       "story.html",
       "contact.html",
       "support.html",
-      "academy/index.html",
       "extensions/vscode.html",
       "extensions/clion.html",
       "extensions/codeblocks.html",
@@ -415,6 +370,19 @@ test("old links to both editions and to parts of the home page still work", () =
         visit(oldPages[`${folder}get.html`], `${folder}get.html`, hash),
         website + folder + target,
       );
+    // The form for schools was on the page of the planned academy.
+    for (const [hash, target] of [
+      ["", ""],
+      ["#tree", ""],
+      ["#schools", "contact.html#schools"],
+    ]) {
+      const path = `${folder}academy/index.html`;
+      assert.equal(
+        visit(oldPages[path], path, hash),
+        website + folder + target,
+      );
+    }
+    assert.ok(pages[`${folder}contact.html`].includes(' id="schools"'));
     for (const [hash, page] of [
       ["#about", "story.html"],
       ["#libraries", "web-ide.html"],
@@ -590,9 +558,9 @@ test("every scene is listed and has a name", () => {
   );
 });
 
-test("each scene plays in one of the two large spaces, or for the academy", () => {
+test("each scene plays in one of the two large spaces", () => {
   assert.deepEqual(
-    [...topScenes, ...lowerScenes, ...academyScenes].sort(),
+    [...topScenes, ...lowerScenes].sort(),
     Object.keys(scenes).sort(),
   );
   assert.ok(Math.abs(topScenes.length - lowerScenes.length) <= 5);

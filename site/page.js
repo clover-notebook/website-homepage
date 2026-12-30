@@ -56,12 +56,6 @@ const stages = {
     cell: (width) => between(4.5, width / 112, 6),
   },
   website: { order: ["globe"], cell: small },
-  academy: { order: ["cap"], cell: (width) => between(4.5, width / 120, 7) },
-  academyTop: { order: ["cap"], cell: large, fade: beside },
-  skills: {
-    order: ["skillTree"],
-    cell: (width) => between(4.5, width / 110, 7),
-  },
   footer: {
     order: shuffle(["vines", "waves", "meadow"]),
     cell: large,

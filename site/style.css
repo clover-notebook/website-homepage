@@ -880,17 +880,6 @@ figure img {
   align-items: center;
   gap: clamp(32px, 5vw, 96px);
 }
-.academy.split .stage,
-.academy .split .stage {
-  height: clamp(260px, 26vw, 420px);
-}
-.academy strong {
-  color: var(--text);
-}
-.academy .tag {
-  display: inline-block;
-  vertical-align: middle;
-}
 .libraries {
   display: grid;
   grid-template-columns: minmax(240px, 1fr) minmax(0, 3.2fr);

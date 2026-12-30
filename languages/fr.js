@@ -25,9 +25,6 @@ export default {
     support: "Soutenir Clover Notebook",
     supportDescription:
       "Ce que coûte Clover Notebook, et comment un don, un sponsor ou une étoile aide à le garder gratuit.",
-    academy: "Clover Academy · Apprendre le C avec Clover Notebook",
-    academyDescription:
-      "Bientôt, la Clover Academy : un cours de C gratuit avec des explications, des exercices et une vidéo dans chaque chapitre, et des certifications sur plusieurs niveaux.",
     docs: "Documentation des bibliothèques · Clover Notebook",
     docsDescription:
       "Chaque fonction des bibliothèques C et C++ créées pour Clover Notebook, expliquée avec des exemples complets à exécuter dans votre navigateur.",
@@ -283,49 +280,10 @@ export default {
     note: `<span class="star">*</span> Dans le navigateur, Clover Notebook prend en charge une partie des fonctions 2D de raylib et de SDL3. <a href="docs/">Lire la documentation de chaque bibliothèque</a>`,
   },
 
-  academy: {
-    title: `Clover Academy <span class="tag">À venir</span>`,
-    text: "Un espace pour apprendre le C avec Clover Notebook, y compris directement dans l’IDE si vous le souhaitez. Le C++ viendra plus tard. Il est encore en préparation, et il n’y a pas encore de date.",
-    planned: "Ce qui est prévu",
-    course:
-      "<strong>Le cours principal :</strong> il sera gratuit, avec des explications, des exercices et une vidéo dans chaque chapitre.",
-    path: "<strong>Votre propre parcours :</strong> les chapitres seront reliés comme l’arbre de compétences d’un jeu vidéo. Terminez-en un pour ouvrir ceux qui s’appuient sur lui.",
-    certification:
-      "<strong>Certifications :</strong> vous pourrez aussi obtenir des certifications, sur plusieurs niveaux. Il faudra payer pour débloquer chacune d’elles.",
-  },
-  tree: {
-    title: "L’arbre de compétences que nous préparons",
-    text: "Voici un aperçu des chapitres principaux. Chacun ouvre ceux qui s’appuient sur lui. Ils peuvent encore changer avant l’ouverture de l’académie.",
-    notice: "À venir : pas encore disponible",
-    beginner: "Débutant",
-    intermediate: "Intermédiaire",
-    expert: "Expert",
-    certificate: "Certification facultative et payante",
-    chapters: {
-      firstPrograms: "Premiers programmes",
-      decisions: "Conditions et boucles",
-      functions: "Fonctions",
-      arrays: "Tableaux",
-      text: "Texte",
-      pointers: "Pointeurs",
-      bits: "Bits et nombres",
-      structures: "Structures",
-      options: "Programmes avec options",
-      memory: "Mémoire dynamique",
-      dataStructures: "Structures de données",
-      files: "Fichiers",
-      projects: "Grands projets",
-      modernC: "C moderne",
-      fastC: "C rapide",
-      finalProject: "Projet final",
-    },
-  },
-
-  // The contact form for schools, on the page of the academy.
+  // The contact form for schools, on the contact page.
   schools: {
-    link: "Pour les écoles : nous contacter",
     title: "Pour les écoles",
-    text: "Clover Academy n’est pas encore ouverte, mais les écoles peuvent déjà écrire à l’équipe de Clover Notebook. Dites-nous ce que vous aimeriez pour vos élèves, et nous vous répondrons par e-mail.",
+    text: "Vous aimeriez utiliser Clover Notebook avec vos élèves ? Écrivez à l’équipe de Clover Notebook. Dites-nous ce que vous aimeriez, et nous vous répondrons par e-mail.",
     school: "Votre école",
     name: "Nom de l’école",
     nameHint:
@@ -650,8 +608,6 @@ export default {
       snowGlobe: "Boule à neige",
       laptop: "Ordinateur portable",
       lanterns: "Lanternes volantes",
-      cap: "Chapeau de diplômé",
-      skillTree: "Arbre de compétences",
     },
   },
 };

@@ -24,9 +24,6 @@ export default {
     support: "Clover Notebook を支援する",
     supportDescription:
       "Clover Notebook を作るのにかかるもの、そして寄付やスポンサー、スターが無料での提供をどう支えるか。",
-    academy: "Clover Academy · Clover Notebook で C 言語を学ぶ",
-    academyDescription:
-      "近日登場の Clover Academy。どの章にも解説、練習問題、動画が付いた無料の C 言語コースと、複数のレベルの認定。",
     docs: "ライブラリのドキュメント · Clover Notebook",
     docsDescription:
       "Clover Notebook のために作られた C/C++ ライブラリのすべての関数を、ブラウザーで実行できる完全なプログラム例で説明します。",
@@ -273,49 +270,10 @@ export default {
     note: `<span class="star">*</span> ブラウザー版の Clover Notebook では、raylib と SDL3 の 2D 関数の一部を利用できます。<a href="docs/">すべてのライブラリのドキュメントを読む</a>`,
   },
 
-  academy: {
-    title: `Clover Academy <span class="tag">近日登場</span>`,
-    text: "Clover Notebook で C 言語を学べる場所です。IDE の中でそのまま学ぶこともできます。C++ は後で加わります。まだ準備中で、公開日は決まっていません。",
-    planned: "予定している内容",
-    course:
-      "<strong>メインコース：</strong>無料になります。どの章にも解説、練習問題、動画が付きます。",
-    path: "<strong>自分の道：</strong>章は、ゲームのスキルツリーのようにつながります。一つの章を終えると、その先の章が開きます。",
-    certification:
-      "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
-  },
-  tree: {
-    title: "計画中のスキルツリー",
-    text: "主な章のプレビューです。一つの章を終えると、その先の章が開きます。公開までに内容が変わることがあります。",
-    notice: "近日登場：まだ利用できません",
-    beginner: "初級",
-    intermediate: "中級",
-    expert: "エキスパート",
-    certificate: "認定：任意、有料",
-    chapters: {
-      firstPrograms: "最初のプログラム",
-      decisions: "条件分岐とループ",
-      functions: "関数",
-      arrays: "配列",
-      text: "文字列",
-      pointers: "ポインタ",
-      bits: "ビットと数値",
-      structures: "構造体",
-      options: "オプション付きプログラム",
-      memory: "動的メモリ",
-      dataStructures: "データ構造",
-      files: "ファイル",
-      projects: "大きなプロジェクト",
-      modernC: "モダン C",
-      fastC: "高速な C",
-      finalProject: "最終プロジェクト",
-    },
-  },
-
-  // The contact form for schools, on the page of the academy.
+  // The contact form for schools, on the contact page.
   schools: {
-    link: "学校の方へ：お問い合わせ",
     title: "学校の方へ",
-    text: "Clover Academy はまだ公開前ですが、学校からのご連絡は Clover Notebook チームがすでに受け付けています。生徒や学生のためのご希望をお聞かせください。チームからメールでお返事します。",
+    text: "生徒や学生と Clover Notebook を使ってみませんか。Clover Notebook チームにご希望をお聞かせください。チームからメールでお返事します。",
     school: "学校について",
     name: "学校名",
     nameHint:
@@ -637,8 +595,6 @@ export default {
       snowGlobe: "スノードーム",
       laptop: "ノートパソコン",
       lanterns: "スカイランタン",
-      cap: "卒業式の帽子",
-      skillTree: "スキルツリー",
     },
   },
 };

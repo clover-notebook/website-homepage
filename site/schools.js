@@ -236,7 +236,7 @@ const longest = 1900;
 document.getElementById("schools-open").onclick = async (event) => {
   // A script that clicks on everything gets nothing.
   if (!event.isTrusted) return;
-  const subject = `Clover Academy for schools: ${valueOf("school")}`;
+  const subject = `Clover Notebook for schools: ${valueOf("school")}`;
   const linkWith = (body) =>
     `mailto:${ourAddress()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replaceAll("\n", "\r\n"))}`;
   const full = linkWith(letter.textContent);

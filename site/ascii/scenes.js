@@ -4,7 +4,6 @@ import { bird } from "./scenes/bird.js";
 import { blackHole } from "./scenes/blackHole.js";
 import { bonsai } from "./scenes/bonsai.js";
 import { butterfly } from "./scenes/butterfly.js";
-import { cap } from "./scenes/cap.js";
 import { chip } from "./scenes/chip.js";
 import { clover3d } from "./scenes/clover3d.js";
 import { cloverField } from "./scenes/cloverField.js";
@@ -33,7 +32,6 @@ import { notebook } from "./scenes/notebook.js";
 import { peacock } from "./scenes/peacock.js";
 import { rain } from "./scenes/rain.js";
 import { search } from "./scenes/search.js";
-import { skillTree } from "./scenes/skillTree.js";
 import { snowGlobe } from "./scenes/snowGlobe.js";
 import { sorting } from "./scenes/sorting.js";
 import { terminal } from "./scenes/terminal.js";
@@ -91,8 +89,6 @@ export const scenes = {
   snowGlobe,
   lanterns,
   laptop,
-  cap,
-  skillTree,
 };
 
 // The home page and the page of the web IDE have a large animation each, and
@@ -120,9 +116,6 @@ export const lowerScenes = [
   "lanterns",
 ];
 
-// They belong to the academy, so neither of the two plays them.
-export const academyScenes = ["cap", "skillTree"];
-
 export const topScenes = Object.keys(scenes).filter(
-  (id) => !lowerScenes.includes(id) && !academyScenes.includes(id),
+  (id) => !lowerScenes.includes(id),
 );
