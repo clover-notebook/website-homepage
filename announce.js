@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { indexNowKey, renderPages, website } from "./build.js";
+import { withoutVersion } from "./versions.js";
 
 // Tells search engines which pages changed, through https://www.indexnow.org.
 // Bing, Yandex, Naver and others share what one of them receives. The website
@@ -38,7 +39,8 @@ async function published(path) {
   const response = await fetch(website + path);
   if (response.status === 404) return undefined;
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.text();
+  // Another version of the scripts is no change of the page.
+  return withoutVersion(await response.text());
 }
 
 async function send(addresses) {

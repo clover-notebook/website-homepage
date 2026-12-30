@@ -16,6 +16,12 @@ import {
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
 import { amountsFor, formatPrice, prices } from "./site/prices.js";
+import {
+  versionOf,
+  versionPage,
+  versionScript,
+  versionedFiles,
+} from "./versions.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
 // in every language. English is at the root, and the others have a folder each,
@@ -372,7 +378,15 @@ export function searchFiles() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL("dist/", folder);
   rmSync(dist, { recursive: true, force: true });
-  cpSync(new URL("site/", folder), dist, { recursive: true });
+  const site = new URL("site/", folder);
+  cpSync(site, dist, { recursive: true });
+  const version = versionOf(site);
+  for (const path of versionedFiles(site))
+    if (path.endsWith(".js"))
+      writeFileSync(
+        new URL(path, dist),
+        versionScript(readFileSync(new URL(path, site), "utf8"), version),
+      );
   for (const [path, file] of Object.entries(documentationPictures))
     cpSync(file, new URL(path, dist));
   // The IDE reads it to recognize the programs of the documentation.
@@ -385,7 +399,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   })) {
     const file = fileURLToPath(new URL(path, dist));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
+    writeFileSync(
+      file,
+      path.endsWith(".html") ? versionPage(text, version) : text,
+    );
   }
   console.log(`Wrote ${Object.keys(files).length} pages into dist/`);
 }
