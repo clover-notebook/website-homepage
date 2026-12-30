@@ -1,0 +1,126 @@
+<main id="main">
+  <section class="band edition" id="top">
+    <nav class="editions" aria-label="{{editions.list}}">
+      <a href="desktop.html" aria-current="page">{{bar.desktop}}</a>
+      <a href="web-ide.html">{{bar.web}}</a>
+    </nav>
+    <div class="edition-main">
+      <div>
+        <h1>{{editions.app}}</h1>
+        <p>{{editions.appText}}</p>
+        <p>{{desktopGitHub}}</p>
+      </div>
+      <img
+        class="window"
+        draggable="false"
+        src="{{root}}media/desktop.webp"
+        data-shot="desktop"
+        width="1680"
+        height="1050"
+        alt="{{editions.appImage}}"
+      />
+    </div>
+    <div class="version-row">
+      <label class="version"
+        >{{editions.version}}
+        <select>
+          <option>{{editions.appVersion}}</option>
+        </select></label
+      >
+      <a href="{{desktopRelease}}">{{editions.inside}}</a>
+    </div>
+    <ul class="downloads">
+      <li>
+        <h3>Windows</h3>
+        <p>{{editions.windowsNeeds}}</p>
+        <p>
+          <a class="button" href="{{desktopFile}}-windows-x64-setup.exe"
+            >{{hero.download}} <small dir="ltr">.exe, 158 MB</small></a
+          >
+        </p>
+      </li>
+      <li>
+        <h3>macOS</h3>
+        <p>{{editions.macNeeds}}</p>
+        <p>
+          <a class="button" href="{{desktopFile}}-macos.dmg"
+            >{{hero.download}} <small dir="ltr">.dmg, 225 MB</small></a
+          >
+        </p>
+      </li>
+      <li>
+        <h3>Linux</h3>
+        <p>{{editions.linuxNeeds}}</p>
+        <p>
+          <a class="button" href="{{desktopFile}}-linux-x64.deb" dir="ltr"
+            >.deb <small>37 MB</small></a
+          >
+          <a class="button" href="{{desktopFile}}-linux-x64.rpm" dir="ltr"
+            >.rpm <small>40 MB</small></a
+          >
+          <a class="button" href="{{desktopFile}}-linux-x64.tar.xz" dir="ltr"
+            >.tar.xz <small>37 MB</small></a
+          >
+        </p>
+      </li>
+    </ul>
+    <h2>{{editions.firstStart}}</h2>
+    <ul class="know-list">
+      <li>{{editions.startWindows}}</li>
+      <li>{{editions.startMac}}</li>
+      <li>{{editions.startLinux}}</li>
+      <li>{{editions.problem}}</li>
+    </ul>
+    <section class="news" id="desktop-news" data-news="desktop">
+      <h2>{{news.title}}</h2>
+      <p class="english">{{news.english}}</p>
+      <div class="news-list news-rows"></div>
+      <p class="news-failed" hidden>{{news.failed}}</p>
+      <button type="button" class="button quiet news-older" hidden>
+        {{news.older}}
+      </button>
+    </section>
+  </section>
+
+  <section class="band" id="features">
+    <h2>{{editions.inApp}}</h2>
+    <div class="main-features">
+      <article>
+        <figure data-clip="desktop-memory">
+          <img
+            draggable="false"
+            src="{{root}}media/desktop-memory-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{editions.memoryImage}}"
+          />
+        </figure>
+        <h3>{{editions.memory}}</h3>
+        <p>{{editions.memoryText}}</p>
+      </article>
+      <article>
+        <figure data-clip="desktop-notebook">
+          <img
+            draggable="false"
+            src="{{root}}media/desktop-notebook-still.webp"
+            width="1120"
+            height="700"
+            loading="lazy"
+            alt="{{editions.cellsImage}}"
+          />
+        </figure>
+        <h3>{{editions.cells}}</h3>
+        <p>{{editions.cellsText}}</p>
+      </article>
+    </div>
+    <ul class="know-list">
+      <li>{{editions.appCode}}</li>
+      <li>{{editions.appProjects}}</li>
+      <li>{{editions.appDebugger}}</li>
+      <li>{{editions.appLibraries}}</li>
+      <li>{{editions.appFiles}}</li>
+      <li>{{editions.appUpdates}}</li>
+    </ul>
+  </section>
+</main>

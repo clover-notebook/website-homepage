@@ -11,7 +11,12 @@ import {
   scenes,
   topScenes,
 } from "../site/ascii/scenes.js";
-import { documentationPictures, renderPages, searchFiles } from "../build.js";
+import {
+  documentationPictures,
+  renderOldPages,
+  renderPages,
+  searchFiles,
+} from "../build.js";
 import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
@@ -28,6 +33,7 @@ import { amountsFor, formatPrice } from "../site/prices.js";
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
 const pages = renderPages();
+const oldPages = renderOldPages();
 const html = pages["index.html"];
 const css = readFileSync(new URL("style.css", site), "utf8");
 
@@ -118,10 +124,10 @@ test("search engines are told only about pages that changed", async () => {
   const live = { ...pages };
   assert.deepEqual(await findChanged(async (path) => live[path]), []);
   live["fr/index.html"] = "older";
-  delete live["get.html"];
+  delete live["desktop.html"];
   assert.deepEqual(
     (await findChanged(async (path) => live[path])).sort(),
-    [`${website}fr/`, `${website}get.html`].sort(),
+    [`${website}fr/`, `${website}desktop.html`].sort(),
   );
   const all = await findChanged();
   assert.equal(all.length, Object.keys(pages).length);
@@ -151,7 +157,12 @@ test("small screens have a button that opens the links of the bar", () => {
     const [, menu] = page.match(
       new RegExp(`<nav id="${button}"[^>]* popover>([^]*?)</nav>`),
     );
-    for (const link of ["#features", "docs/", "contact.html", "get.html"])
+    for (const link of [
+      "desktop.html",
+      "web-ide.html",
+      "docs/",
+      "contact.html",
+    ])
       assert.ok(menu.includes(link), `${path} ${link}`);
   }
 });
@@ -216,7 +227,8 @@ for (const [language, texts] of Object.entries(languages)) {
     const folder = language === "en" ? "" : `${language}/`;
     for (const page of [
       "index.html",
-      "get.html",
+      "desktop.html",
+      "web-ide.html",
       "story.html",
       "contact.html",
       "support.html",
@@ -246,7 +258,7 @@ for (const [language, texts] of Object.entries(languages)) {
 
 /** Where the script of an English page sends a visitor. */
 function openEnglish(page, visitor) {
-  const [, script] = pages[page].match(
+  const [, script] = (pages[page] ?? oldPages[page]).match(
     /<script>([^<]*navigator\.languages[^<]*)<\/script>/,
   );
   let target;
@@ -348,6 +360,53 @@ test("old links to the sponsor area and the contact still lead there", () => {
   );
 });
 
+test("old links to both editions and to parts of the home page still work", () => {
+  const visit = (page, path, hash) => {
+    const location = {
+      origin: "https://clover-notebook.net",
+      search: "",
+      hash,
+      replace: (address) => (location.target = address),
+    };
+    const [, script] = page.match(
+      /<script>([^<]*location\.replace[^<]*)<\/script>/,
+    );
+    new Function("document", "navigator", "localStorage", "location", script)(
+      { referrer: "" },
+      { languages: ["en"] },
+      { getItem: () => null },
+      location,
+    );
+    return new URL(location.target, website + path).href;
+  };
+  for (const language of Object.keys(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    for (const [hash, target] of [
+      ["", "#get"],
+      ["#desktop", "desktop.html"],
+      ["#desktop-news", "desktop.html#desktop-news"],
+      [`#news-${desktopNews[0].id}`, `desktop.html#news-${desktopNews[0].id}`],
+      ["#website", "web-ide.html"],
+      ["#website-news", "web-ide.html#website-news"],
+      ["#news-tour", "web-ide.html#news-tour"],
+    ])
+      assert.equal(
+        visit(oldPages[`${folder}get.html`], `${folder}get.html`, hash),
+        website + folder + target,
+      );
+    for (const [hash, page] of [
+      ["#about", "story.html"],
+      ["#libraries", "web-ide.html"],
+      ["#private", "web-ide.html"],
+      ["#custom", "web-ide.html"],
+    ]) {
+      const home = pages[`${folder}index.html`];
+      assert.equal(visit(home, folder, hash), website + folder + page + hash);
+      assert.ok(pages[folder + page].includes(` id="${hash.slice(1)}"`));
+    }
+  }
+});
+
 test("a chosen language wins over the one of the browser", () => {
   const open = (visitor) => openEnglish("index.html", visitor);
   assert.equal(open({ languages: ["fr"], choice: "en" }), undefined);
@@ -359,14 +418,17 @@ test("a chosen language wins over the one of the browser", () => {
 });
 
 test("the home page shows the newest version", () => {
-  const get = pages["get.html"];
   const [desktop, online] = html
     .matchAll(/class="release"[^>]*>v([\d.]+)</g)
     .map(([, version]) => version);
-  assert.equal(online, get.match(/<option value="v[^>]*>([\d.]+)/)[1]);
-  assert.equal(desktop, get.match(/<option>([\d.]+)/)[1]);
+  assert.equal(
+    online,
+    pages["web-ide.html"].match(/<option value="v[^>]*>([\d.]+)/)[1],
+  );
+  const app = pages["desktop.html"];
+  assert.equal(desktop, app.match(/<option>([\d.]+)/)[1]);
   const installers = [
-    ...get.matchAll(
+    ...app.matchAll(
       /desktop-ide\/releases\/download\/v([\d.]+)\/[^"]*?-([\d.]+)-/g,
     ),
   ];
@@ -376,7 +438,9 @@ test("the home page shows the newest version", () => {
 });
 
 test("the examples on the page are the ones in the repository", () => {
-  const panels = html.matchAll(/id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g);
+  const panels = pages["web-ide.html"].matchAll(
+    /id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g,
+  );
   const shown = [...panels].map(([, name, code]) => [
     name,
     code

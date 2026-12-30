@@ -28,19 +28,55 @@
     </div>
   </section>
 
-  <section class="band columns">
+  <section class="band split" id="about">
     <div>
-      <h2>{{story.learning}}</h2>
-      <p>{{story.learningText}}</p>
+      <h2 lang="la">Post scriptum</h2>
+      <p>{{about.hello}}</p>
+      <p>{{about.reason}}</p>
+      <p>{{about.ai}}</p>
+      <p>{{about.free}}</p>
+      <p class="signature">
+        <a href="https://github.com/S-L-A-K-E-R"
+          >Simon Céleste VANDAMME (S-L-A-K-E-R)</a
+        >
+      </p>
     </div>
     <div>
-      <h2>{{story.developer}}</h2>
-      <p>{{story.developerText}}</p>
-    </div>
-    <div>
-      <h2>{{story.next}}</h2>
-      <p>{{story.nextText}}</p>
-      <p><a href="get.html#desktop">{{story.desktop}}</a></p>
+      <div class="code" data-frame="github.com/clover-notebook">
+        <ul class="repos">
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide"
+              >website-ide</a
+            >
+            {{about.ide}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/desktop-ide"
+              >desktop-ide</a
+            >
+            {{about.app}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/web-ide-libraries"
+              >web-ide-libraries</a
+            >
+            {{about.libraries}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-homepage"
+              >website-homepage</a
+            >
+            {{about.page}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide/issues"
+              >{{about.issues}}</a
+            >
+            {{about.issuesText}}
+          </li>
+        </ul>
+      </div>
+      <p class="note">{{about.credits}}</p>
     </div>
   </section>
 </main>

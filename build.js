@@ -15,6 +15,7 @@ import {
   summaryOf,
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
+import desktopNews from "./site/desktopNews.js";
 import { amountsFor, formatPrice, prices } from "./site/prices.js";
 import {
   versionOf,
@@ -52,8 +53,12 @@ const pages = {
     },
     script: "main.js",
   },
-  "get.html": {
-    texts: { title: "get", description: "getDescription" },
+  "desktop.html": {
+    texts: { title: "desktop", description: "desktopDescription" },
+    script: "news.js",
+  },
+  "web-ide.html": {
+    texts: { title: "web", description: "webDescription" },
     script: "news.js",
   },
   "story.html": {
@@ -233,7 +238,13 @@ function extensionTexts(id, base, root) {
 
 /** Parts that have a page of their own now. Old links still lead to them. */
 const movedParts = {
-  "index.html": { "#sponsor": "support.html#sponsor" },
+  "index.html": {
+    "#sponsor": "support.html#sponsor",
+    "#about": "story.html#about",
+    "#private": "web-ide.html#private",
+    "#libraries": "web-ide.html#libraries",
+    "#custom": "web-ide.html#custom",
+  },
   "story.html": {
     "#sponsor": "support.html#sponsor",
     "#contact": "contact.html",
@@ -246,6 +257,21 @@ const leadOn = (page) =>
         `if (location.hash === "${part}") location.replace("${target}");`,
     )
     .join("\n");
+
+/**
+ * get.html had both editions, and links from the apps, GitHub and elsewhere
+ * still name it. It leads to the page of the edition that a link was about.
+ */
+const leadToEdition = `{
+  const { hash } = location;
+  const news = hash.replace(/^#news-/, "");
+  const desktop = ${JSON.stringify(desktopNews.map(({ id }) => id))};
+  if (hash === "#desktop" || hash === "#desktop-news" || desktop.includes(news))
+    location.replace("desktop.html" + (hash === "#desktop" ? "" : hash));
+  else if (hash.startsWith("#website") || news !== hash)
+    location.replace("web-ide.html" + (hash === "#website" ? "" : hash));
+  else location.replace("./#get");
+}`;
 
 /** The button to a repository, with its stars. `site/stars.js` counts them. */
 const gitHubButton = (name) =>
@@ -287,7 +313,10 @@ function render(language, page) {
     iconCredits,
     main: read(file),
     scriptFile: script,
-    scriptTexts: JSON.stringify(texts.script),
+    scriptTexts: JSON.stringify({
+      ...texts.script,
+      editions: { desktop: texts.bar.desktop, website: texts.bar.web },
+    }),
     redirect: redirect(language, page, root, leadOn(page)),
     alternates: alternates(page),
     siteName: siteName(language, page),
@@ -319,6 +348,10 @@ function render(language, page) {
     home: home ? "" : `${base}index.html`,
     brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
+    desktopCurrent: page === "desktop.html" ? ' aria-current="page"' : "",
+    webCurrent: page === "web-ide.html" ? ' aria-current="page"' : "",
+    // On the page about the web IDE, the button opens the web IDE itself.
+    startLink: page === "web-ide.html" ? "{{ide}}" : `${base}web-ide.html`,
     docsCurrent: documentation ? ' aria-current="page"' : "",
     // The only place to change once the academy has an address of its own.
     academyLink: `${base}academy/`,
@@ -342,6 +375,21 @@ export function renderPages() {
     for (const page of Object.keys(pages))
       files[folderOf(language) + page] = render(language, page) + "\n";
   return files;
+}
+
+/** Old addresses, which only lead on. No menu or search engine lists them. */
+export function renderOldPages() {
+  return Object.fromEntries(
+    Object.entries(languages).map(([language, texts]) => {
+      const root = language === "en" ? "" : "../";
+      const page = "get.html";
+      const lead = redirect(language, page, root, leadToEdition);
+      return [
+        folderOf(language) + page,
+        fill(read(page), { ...texts, redirect: lead }) + "\n",
+      ];
+    }),
+  );
 }
 
 /** What search engines read first: every page, and where that list is. */
@@ -380,6 +428,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const files = renderPages();
   for (const [path, text] of Object.entries({
     ...files,
+    ...renderOldPages(),
     ...searchFiles(),
   })) {
     const file = fileURLToPath(new URL(path, dist));

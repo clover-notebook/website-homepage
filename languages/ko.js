@@ -4,16 +4,19 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook · 무료 온라인 C/C++ IDE",
+    home: "Clover Notebook · 무료 C/C++ IDE, 온라인과 데스크톱",
     homeDescription:
       "Clover Notebook은 무료 오픈 소스 C/C++ IDE입니다. 설치 없이 브라우저에서 쓰거나 Windows, macOS, Linux용 앱으로 사용하세요. C90부터 C23까지, C++98부터 C++26까지 모든 버전을 지원합니다.",
     homeShort: "브라우저에서도 앱으로도 쓸 수 있는 무료 오픈 소스 C/C++ IDE.",
-    get: "Clover Notebook 받기",
-    getDescription:
-      "Windows, macOS, Linux용 Clover Notebook 앱을 내려받거나, 설치 없이 온라인으로 사용하세요.",
+    desktop: "Windows, macOS, Linux용 Clover Notebook",
+    desktopDescription:
+      "Clover Notebook 앱을 내려받으세요. Windows, macOS, Linux에서 쓰는 무료 오픈 소스 C/C++ IDE로, 컴파일러와 디버거, 노트북이 들어 있습니다.",
+    web: "Clover Notebook 온라인 · 브라우저에서 쓰는 C/C++ IDE",
+    webDescription:
+      "브라우저에서 C와 C++를 작성하고, 컴파일하고, 실행하세요. 노트북, 디버거와 20개가 넘는 라이브러리가 있습니다. 무료이며 설치도 계정도 필요 없습니다.",
     story: "프로젝트 소개 · Clover Notebook",
     storyDescription:
-      "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+      "Clover Notebook이 만들어진 이유: C와 C++에 필요한 모든 것을 한곳에, 어떤 컴퓨터에서든. 연습을 위한 노트북도 있습니다.",
     contact: "문의 · Clover Notebook",
     contactDescription:
       "Clover Notebook 팀에 연락하는 방법: 질문하기, 버그 알리기, 학교나 후원자로서 문의하기.",
@@ -35,8 +38,8 @@ export default {
     pages: "페이지",
     menu: "메뉴",
     about: "소개",
-    features: "기능",
-    libraries: "라이브러리",
+    desktop: "데스크톱",
+    web: "웹 IDE",
     docs: "문서",
     project: "프로젝트",
     support: "후원",
@@ -63,15 +66,15 @@ export default {
 
   how: {
     title: "모든 준비가 끝났습니다",
-    install: "설치가 필요 없습니다",
-    installText:
-      "29MB에 담긴 완전한 C 컴파일러와 20개가 넘는 라이브러리가 이미 준비되어 있습니다.",
-    offline: "온라인에서도 오프라인에서도",
-    offlineText:
-      "한 번 빌드한 프로젝트는 오프라인에서도 다시 빌드하고 실행할 수 있습니다.",
+    tools: "도구가 모두 들어 있습니다",
+    toolsText:
+      "컴파일러, 디버거, 터미널, 노트북을 처음부터 쓸 수 있고, 20개가 넘는 라이브러리를 클릭 한 번으로 추가할 수 있습니다.",
+    yours: "코드는 여러분의 것입니다",
+    yoursText:
+      "프로그램은 내 컴퓨터에서 컴파일되고 실행되며, 오프라인에서도 작동합니다. 직접 동기화하거나 푸시할 때만 코드가 컴퓨터를 떠납니다.",
     where: "브라우저에서도, 앱으로도",
     whereText:
-      "웹사이트를 열거나 Windows, macOS, Linux용 새 데스크톱 앱을 내려받으세요.",
+      "둘 다 같은 노트북과 프로젝트를 엽니다. 비공개 GitHub 저장소로 동기화할 수 있습니다.",
     image:
       "코드 옆에 나타난 프로그램 결과. 세 잎 클로버 무늬 속에 밝은 네 잎 클로버가 하나 있습니다.",
   },
@@ -80,12 +83,12 @@ export default {
     title: "Clover Notebook 받기",
     frameDesktop: "데스크톱",
     frameWebsite: "웹사이트",
-    desktop: `데스크톱 앱 <span class="tag now">미리 보기</span>`,
+    desktop: '데스크톱 앱 <span class="tag now">사용 가능</span>',
     desktopText:
       "Rust로 만든 Windows, macOS, Linux용 앱입니다. 설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있습니다.",
     stars: "스타:",
     more: "자세히 보기",
-    website: `웹사이트 <span class="tag now">사용 가능</span>`,
+    website: `웹 IDE <span class="tag now">사용 가능</span>`,
     websiteText:
       "Chrome, Edge, Firefox 최신 버전에서 쓰는 완전한 IDE입니다. 항상 최신 상태이며 설치할 것이 없습니다.",
     versions: "버전 및 자세한 정보",
@@ -169,7 +172,7 @@ export default {
     filesName: "파일",
     themesName: "테마",
     githubText:
-      "페이지를 떠나지 않고 저장소를 열고, 편집하고, 커밋하세요. 변경 사항을 가져오고 충돌을 해결할 수도 있습니다.",
+      "Clover Notebook을 떠나지 않고 저장소를 열고, 편집하고, 커밋하세요. 변경 사항을 가져오고 충돌을 해결할 수도 있습니다.",
     githubImage:
       "GitHub 저장소가 열립니다. 편집한 뒤 커밋 메시지를 쓰고 파일을 main에 커밋합니다.",
     history: "기록",
@@ -194,12 +197,12 @@ export default {
       "함수 이름을 바꿉니다. 바뀌기 전에 창이 파일 세 개에서 쓰인 여섯 곳을 보여 줍니다.",
     terminal: "원하는 위치로 옮기는 터미널",
     terminalText:
-      "프로그램의 질문에 답한 다음, 터미널을 고정하거나, 띄우거나, 두 번째 화면으로 보내세요.",
+      "프로그램의 질문에 바로 답하고, 공간이 필요하면 터미널을 두 번째 화면으로 보내세요.",
     terminalImage:
       "프로그램이 터미널에서 이름을 묻습니다. 그다음 터미널이 오른쪽으로 옮겨 가 코드 위에 뜹니다.",
     libraries: "클릭 한 번으로 라이브러리 추가",
     librariesText:
-      "목록을 검색해 include를 추가하세요. 라이브러리마다 예제와 문서가 있습니다.",
+      "라이브러리를 찾아 클릭 한 번으로 추가하세요. 라이브러리마다 예제가 있습니다.",
     librariesImage:
       "라이브러리 패널에서 SQLite를 검색합니다. 클릭하면 파일에 include가 추가됩니다.",
     markdown: "GitHub와 똑같은 Markdown",
@@ -210,7 +213,7 @@ export default {
       "CSV는 표로, JSON은 트리로 열립니다. PDF와 이미지도 열리고, 그 밖의 파일은 바이트를 보여 줍니다.",
     filesImage:
       "CSV 표, JSON 트리, 그림, 이진 파일의 바이트가 차례로 나옵니다.",
-    themes: "아홉 가지 테마",
+    themes: "다양한 테마",
     themesText:
       "테마는 시작점일 뿐입니다. 모든 색을 바꿀 수 있으니 Clover Notebook을 원하는 모습 그대로 꾸며 보세요.",
     themesImage: "같은 프로젝트를 아홉 가지 테마로 차례로 보여 줍니다.",
@@ -408,11 +411,10 @@ export default {
     hello: "안녕하세요, C 프로그래밍을 가르치는 Simon입니다.",
     reason:
       "매일 C를 가르치다 보면, 성능이 좋든 나쁘든 어떤 컴퓨터에서나 모두에게 맞는 환경을 찾기가 꽤 힘듭니다. 그래서 Clover Notebook을 만들게 됐어요.",
-    ai: "미리 말씀드리면, 이 프로젝트 전체를 AI 도구(Claude와 ChatGPT)를 써서 만들었습니다. 이렇게 큰 프로젝트는 혼자 개발하는 사람에게 정말 엄청난 일이거든요. 그래도 그 때문에 사용을 망설이지는 않으셨으면 좋겠습니다.",
-    use: "공부에도, 개인 프로젝트에도, 챌린지에도, 무엇에든 정말 유용할 수 있어요. 공부용만은 아닙니다. 여느 IDE처럼 쓰면 됩니다. 저도 제 C 프로젝트에 그렇게 쓰고 있어요.",
+    ai: "AI 도구인 Claude와 ChatGPT로 만들고 있습니다. 덕분에 한 사람이 IDE 전체를 만들 수 있습니다.",
     free: "완전히 무료이고 MIT 라이선스의 오픈 소스이니 마음껏 활용하세요. 도와주고 싶으시다면 대환영입니다!",
-    more: "만든 이유 더 보기",
     ide: "온라인 IDE",
+    app: "데스크톱 앱",
     libraries: "C 라이브러리와 문서",
     page: "이 페이지와 ASCII 애니메이션",
     issues: "Issues",
@@ -422,13 +424,11 @@ export default {
 
   editions: {
     list: "에디션",
-    desktop: "<strong>데스크톱</strong> 미리 보기",
-    website: "<strong>웹사이트</strong> 사용 가능",
     version: "버전",
     app: "독립된 앱",
     appText:
       "설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있고, 라이브러리는 버튼 하나로 추가됩니다. 프로그램은 컴퓨터에서 직접, 프로세서의 모든 코어를 써서 실행됩니다. 무료 오픈 소스이며 Rust로 만들었습니다.",
-    appVersion: "0.1.0 미리 보기, 2026년 12월 29일",
+    appVersion: "0.1.0, 2026년 12월 29일",
     appImage:
       "C++ 프로젝트를 연 데스크톱 앱. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
     windowsNeeds: "Windows 10 또는 11, 64비트",
@@ -436,14 +436,25 @@ export default {
     linuxNeeds:
       "64비트: Ubuntu와 Debian은 .deb, Fedora와 openSUSE는 .rpm, 그 밖에는 .tar.xz",
     firstStart: "처음 실행할 때",
-    preview: `<strong>미리 보기 버전입니다.</strong> 자동 테스트는 세 시스템에서 모두 통과했지만, 사람이 직접 써 본 것은 아직 Linux뿐입니다. <a href="https://github.com/clover-notebook/desktop-ide/issues">문제가 있으면 알려 주세요</a>.`,
     startWindows:
       "<strong>Windows</strong>에서는 앱이 아직 서명되지 않아 경고가 나옵니다. <b>추가 정보</b>를 누른 다음 <b>실행</b>을 누르세요. 스마트 앱 컨트롤(Smart App Control)이 켜져 있으면 설치가 차단됩니다.",
     startMac:
       "<strong>macOS</strong>에서도 경고가 나옵니다. <b>시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 그래도 열기</b>를 선택하세요.",
     startLinux:
       "<strong>Linux:</strong> .deb와 .rpm 패키지는 시스템의 컴파일러와 디버거도 함께 설치합니다.",
+    problem:
+      '<strong>문제가 있나요?</strong> <a href="https://github.com/clover-notebook/desktop-ide/issues">GitHub에서 알려 주세요</a>.',
     inApp: "앱에 들어 있는 것",
+    memory: "드디어 눈에 보이는 포인터",
+    memoryText:
+      "실행을 기록하고 프로그램의 메모리가 그려지는 모습을 한 단계씩 지켜보세요. 놓친 것이 있으면 되돌아가세요.",
+    memoryImage:
+      "데스크톱 앱에서 C 프로그램을 한 단계씩 재생합니다. 코드 옆에서 화살표로 이어진 배들의 연결 리스트가 메모리에 나타났다가 다시 해제됩니다.",
+    cells: "프로젝트 안의 노트북",
+    cellsText:
+      "셀에서 프로젝트의 코드와 라이브러리를 쓸 수 있습니다. 값을 바꾸고 셀을 다시 실행해 어떻게 되는지 보세요.",
+    cellsImage:
+      "데스크톱 앱의 C++ 노트북이 프랙털을 그립니다. 숫자 하나를 바꾸고 셀을 다시 실행하면 프랙털이 다른 모양이 됩니다.",
     appCode:
       "<strong>C와 C++의 모든 버전</strong>, C90부터 C23까지, C++98부터 C++26까지.",
     appProjects:
@@ -486,24 +497,14 @@ export default {
 
   story: {
     page: "프로젝트 소개",
-    title: "Clover Notebook을 만든 이유",
-    text: "저는 C 프로그래밍을 가르치고, 그 때문에 매일 많은 소프트웨어를 씁니다. 어느 날 이런 생각이 들었어요. 어떤 컴퓨터에서든 모든 것이 한곳에 있으면 정말 좋겠다고요.",
+    title: "Clover Notebook이 만들어진 이유",
+    text: "C와 C++ 코딩은 성능과 상관없이 어떤 컴퓨터에서든 쉽게 시작할 수 있어야 합니다. 그래서 필요한 모든 것을 한곳에 모았습니다.",
     notebook: "노트북이 있는 이유",
     notebookText:
-      "노트북 하나에 문제, 완성할 코드, 확인 과정을 모두 담을 수 있습니다. 그래서 만들었어요. 다른 사람을 위해 연습 문제를 쓸 수도 있고, 혼자 공부할 수도 있습니다.",
+      "노트북 하나에 문제, 완성할 코드, 테스트를 모두 담을 수 있습니다. 다른 사람을 위한 연습 문제를 쓰거나 혼자 연습해 보세요.",
     exercise: `이 노트북은 바로 해 볼 수 있습니다. <a href="{{root}}exercise.ccnb" download>연습 문제를 내려받아</a> Clover Notebook에서 여세요.`,
     exerciseImage:
       "연습 문제가 있는 노트북. 함수를 완성하고 모두 실행을 누르자 아래의 세 가지 확인이 모두 정답으로 나옵니다.",
-    learning: "여전히 배울 가치가 있습니다",
-    learningText:
-      "요즘은 큰 프로젝트를 손으로 직접 쓸 일이 별로 없습니다. 그래도 저는 프로그래밍을 배우는 일이 여전히 무척 재미있다고 생각하고, 작은 노트북은 시작하기 좋은 곳입니다.",
-    developer: "개발자 한 명, 그리고 AI",
-    developerText:
-      "지금까지는 저 혼자입니다. Claude와 ChatGPT는 한 사람이 IDE 전체를 만들 수 있게 해 주는 도구이고, 저는 그 결과물을 제 C 챌린지에 씁니다.",
-    next: "다음 계획",
-    nextText:
-      "Rust로 만든 데스크톱 앱의 첫 미리 보기 버전이 나왔습니다. 앞으로 새 버전마다 기능이 차근차근 늘어납니다.",
-    desktop: "데스크톱 앱 알아보기",
   },
 
   contact: {

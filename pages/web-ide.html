@@ -1,0 +1,446 @@
+<main id="main">
+  <section class="band edition" id="top">
+    <nav class="editions" aria-label="{{editions.list}}">
+      <a href="desktop.html">{{bar.desktop}}</a>
+      <a href="web-ide.html" aria-current="page">{{bar.web}}</a>
+    </nav>
+    <div class="edition-main">
+      <div>
+        <h1>{{editions.online}}</h1>
+        <label class="version"
+          >{{editions.version}}
+          <select id="version">
+            <option value="online">{{editions.latest}}</option>
+            <option value="v0-3-0">{{editions.second}}</option>
+            <option value="v0-2-0">{{editions.first}}</option>
+          </select></label
+        >
+        <div data-version="online">
+          <p>{{editions.onlineText}}</p>
+          <p>
+            <a class="button open" href="{{ide}}"><span>{{bar.start}}</span></a>
+          </p>
+        </div>
+        <div data-version="v0-3-0" hidden>
+          <p>{{editions.secondText}}</p>
+          <pre><code>python3 -m http.server</code></pre>
+          <p>{{editions.firstOpen}}</p>
+          <p>
+            <a class="button" href="{{releaseZip}}"
+              >{{editions.downloadSecond}}</a
+            >
+            <a
+              href="https://github.com/clover-notebook/website-ide/releases/tag/v0.3.0"
+              >{{editions.inside}}</a
+            >
+          </p>
+        </div>
+        <div data-version="v0-2-0" hidden>
+          <p>{{editions.firstText}}</p>
+          <pre><code>python3 -m http.server</code></pre>
+          <p>{{editions.firstOpen}}</p>
+          <p>
+            <a
+              class="button"
+              href="https://github.com/clover-notebook/website-ide/releases/download/v0.2.0/clover-0.2.0-website.zip"
+              >{{editions.download}}</a
+            >
+            <a
+              href="https://github.com/clover-notebook/website-ide/releases/tag/v0.2.0"
+              >{{editions.inside}}</a
+            >
+          </p>
+        </div>
+        <p>{{websiteGitHub}}</p>
+      </div>
+      <div class="stage" data-stage="website"></div>
+    </div>
+    <section class="news" id="website-news" data-news="website">
+      <h2>{{news.title}}</h2>
+      <p class="english">{{news.english}}</p>
+      <div class="news-list news-rows"></div>
+      <p class="news-failed" hidden>{{news.failed}}</p>
+      <button type="button" class="button quiet news-older" hidden>
+        {{news.older}}
+      </button>
+    </section>
+  </section>
+
+  <section class="over" id="private">
+    <div class="stage" data-stage="nature"></div>
+    <div class="over-text">
+      <h2>{{private.title}}</h2>
+      <p>{{private.text}}</p>
+      <p>{{private.github}}</p>
+    </div>
+  </section>
+
+  <section class="band" id="libraries">
+    <h2>{{libraries.title}}</h2>
+    <p>{{libraries.text}}</p>
+    <div class="libraries">
+      <div
+        class="library-names"
+        role="tablist"
+        aria-label="{{libraries.examples}}"
+        aria-orientation="vertical"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-sqlite"
+          aria-controls="library-sqlite"
+          aria-selected="true"
+        >
+          <strong>SQLite</strong> {{libraries.sqlite}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-describedby="subset"
+          id="tab-raylib"
+          aria-controls="library-raylib"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong
+            >raylib<span class="star" title="{{libraries.part}}"
+              >*</span
+            ></strong
+          >
+          {{libraries.raylib}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-describedby="subset"
+          id="tab-sdl"
+          aria-controls="library-sdl"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong
+            >SDL3<span class="star" title="{{libraries.part}}">*</span></strong
+          >
+          {{libraries.sdl}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-kann"
+          aria-controls="library-kann"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>KANN</strong> {{libraries.kann}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-miniaudio"
+          aria-controls="library-miniaudio"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>miniaudio</strong> {{libraries.miniaudio}}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-stb_image"
+          aria-controls="library-stb_image"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <strong>stb_image</strong> {{libraries.stb}}
+        </button>
+      </div>
+      <div class="library-examples" data-frame="example.c">
+        <div role="tabpanel" id="library-sqlite" aria-labelledby="tab-sqlite">
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="s">"sqlite3.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    sqlite3 *db;
+    sqlite3_open(<i class="s">":memory:"</i>, &amp;db);
+    sqlite3_exec(db,
+        <i class="s">"CREATE TABLE plant(name TEXT, leaves INTEGER);"</i>
+        <i class="s">"INSERT INTO plant VALUES ('Oak', 200000), ('Clover', 4), ('Fern', 30);"</i>,
+        <i class="k">NULL</i>, <i class="k">NULL</i>, <i class="k">NULL</i>);
+
+    sqlite3_stmt *plants;
+    sqlite3_prepare_v2(db, <i class="s">"SELECT name, leaves FROM plant ORDER BY leaves"</i>,
+                       -<i class="n">1</i>, &amp;plants, <i class="k">NULL</i>);
+    <i class="k">while</i> (sqlite3_step(plants) == SQLITE_ROW)
+        printf(<i class="s">"%-8s %6d\n"</i>, sqlite3_column_text(plants, <i class="n">0</i>),
+               sqlite3_column_int(plants, <i class="n">1</i>));
+
+    sqlite3_finalize(plants);
+    sqlite3_close(db);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-sqlite.webp"
+            data-shot="library-sqlite"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.sqliteImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-raylib"
+          aria-labelledby="tab-raylib"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">"raylib.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const</i> <i class="k">float</i> degree = <i class="n">3.14159f</i> / <i class="n">180</i>;
+    InitWindow(<i class="n">640</i>, <i class="n">360</i>, <i class="s">"Clover"</i>);
+    SetTargetFPS(<i class="n">60</i>);
+    <i class="k">while</i> (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground((Color){<i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>});
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">360</i>; i++) {
+            <i class="k">float</i> turn = i * degree + GetTime() / <i class="n">4</i>;
+            <i class="k">float</i> r = <i class="n">150</i> * cosf(<i class="n">2</i> * i * degree);
+            DrawCircle(<i class="n">320</i> + r * cosf(turn), <i class="n">180</i> + r * sinf(turn), <i class="n">7</i>,
+                       (Color){<i class="n">10</i>, <i class="n">226</i> - i / <i class="n">3</i>, <i class="n">162</i>, <i class="n">255</i>});
+        }
+        EndDrawing();
+    }
+    CloseWindow();
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-raylib.webp"
+            data-shot="library-raylib"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.raylibImage}}"
+          />
+        </div>
+        <div role="tabpanel" id="library-sdl" aria-labelledby="tab-sdl" hidden>
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;SDL3/SDL.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    SDL_Window *window;
+    SDL_Renderer *renderer;
+    SDL_Init(SDL_INIT_VIDEO);
+    SDL_CreateWindowAndRenderer(<i class="s">"Stairs"</i>, <i class="n">640</i>, <i class="n">360</i>, <i class="n">0</i>, &amp;window, &amp;renderer);
+    <i class="k">for</i> (<i class="k">bool</i> open = <i class="k">true</i>; open;) {
+        SDL_Event event;
+        <i class="k">while</i> (SDL_PollEvent(&amp;event)) open = event.type != SDL_EVENT_QUIT;
+
+        SDL_SetRenderDrawColor(renderer, <i class="n">14</i>, <i class="n">17</i>, <i class="n">26</i>, <i class="n">255</i>);
+        SDL_RenderClear(renderer);
+        <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">20</i>; i++) {
+            <i class="k">float</i> high = <i class="n">170</i> + <i class="n">130</i> * sinf(i * <i class="n">0.4f</i> + SDL_GetTicks() / <i class="n">600.0f</i>);
+            SDL_FRect bar = {<i class="n">10</i> + i * <i class="n">31</i>, <i class="n">360</i> - high, <i class="n">27</i>, high};
+            SDL_SetRenderDrawColor(renderer, <i class="n">10</i>, <i class="n">110</i> + i * <i class="n">6</i>, <i class="n">162</i>, <i class="n">255</i>);
+            SDL_RenderFillRect(renderer, &amp;bar);
+        }
+        SDL_RenderPresent(renderer);
+    }
+    SDL_Quit();
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-sdl.webp"
+            data-shot="library-sdl"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.sdlImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-kann"
+          aria-labelledby="tab-kann"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">&lt;math.h&gt;</i>
+<i class="p">#include</i> <i class="s">&lt;stdlib.h&gt;</i>
+<i class="p">#include</i> <i class="s">"kann.h"</i>
+<i class="p">#include</i> <i class="s">"plot.h"</i>
+
+<i class="c">// Learns the shape of a heart from 3000 points.</i>
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> *point[<i class="n">3000</i>], *inside[<i class="n">3000</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3000</i>; i++) {
+        point[i] = malloc(<i class="n">2</i> * <i class="k">sizeof</i>(<i class="k">float</i>));
+        inside[i] = malloc(<i class="k">sizeof</i>(<i class="k">float</i>));
+        <i class="k">float</i> x = point[i][<i class="n">0</i>] = <i class="n">4</i> * kann_drand() - <i class="n">2</i>;
+        <i class="k">float</i> y = point[i][<i class="n">1</i>] = <i class="n">2.8</i> * kann_drand() - <i class="n">1.4</i>;
+        <i class="k">float</i> a = <i class="n">1.2f</i> * y - sqrtf(fabsf(x)) + <i class="n">0.2f</i>;
+        inside[i][<i class="n">0</i>] = x * x + a * a &lt; <i class="n">1</i>;
+    }
+    kad_node_t *layer = kad_tanh(kann_layer_dense(kann_layer_input(<i class="n">2</i>), <i class="n">32</i>));
+    layer = kad_tanh(kann_layer_dense(layer, <i class="n">32</i>));
+    kann_t *net = kann_new(kann_layer_cost(layer, <i class="n">1</i>, KANN_C_CEB), <i class="n">0</i>);
+    kann_train_fnn1(net, <i class="n">0.005f</i>, <i class="n">32</i>, <i class="n">150</i>, <i class="n">150</i>, <i class="n">0.1f</i>, <i class="n">3000</i>, point, inside);
+
+    <i class="k">static</i> <i class="k">double</i> answer[<i class="n">28</i> * <i class="n">40</i>];
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">28</i> * <i class="n">40</i>; i++) {
+        <i class="k">float</i> at[] = {i % <i class="n">40</i> / <i class="n">10.0f</i> - <i class="n">2</i>, <i class="n">1.4f</i> - i / <i class="n">40</i> / <i class="n">10.0f</i>};
+        answer[i] = *kann_apply1(net, at);
+    }
+    plot_heatmap(<i class="s">"Is it a heart?"</i>, answer, <i class="n">28</i>, <i class="n">40</i>);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-kann.webp"
+            data-shot="library-kann"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.kannImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-miniaudio"
+          aria-labelledby="tab-miniaudio"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">"miniaudio.h"</i>
+<i class="p">#include</i> <i class="s">"sound.h"</i>
+
+<i class="p">#define</i> RATE <i class="n">44100</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">static</i> <i class="k">float</i> notes[<i class="n">2</i> * RATE], room[<i class="n">2</i> * RATE];
+    ma_waveform wave;
+    ma_waveform_config tone = ma_waveform_config_init(
+        ma_format_f32, <i class="n">1</i>, RATE, ma_waveform_type_triangle, <i class="n">0.5</i>, <i class="n">220</i>);
+    ma_waveform_init(&amp;tone, &amp;wave);
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">4</i>; i++) {
+        ma_waveform_set_frequency(&amp;wave, <i class="n">220</i> + <i class="n">55</i> * i);
+        ma_waveform_read_pcm_frames(&amp;wave, notes + i * RATE / <i class="n">4</i>, RATE / <i class="n">8</i>, <i class="k">NULL</i>);
+    }
+
+    ma_delay echo;
+    ma_delay_config config = ma_delay_config_init(<i class="n">1</i>, RATE, RATE / <i class="n">5</i>, <i class="n">0.5f</i>);
+    ma_delay_init(&amp;config, <i class="k">NULL</i>, &amp;echo);
+    ma_delay_process_pcm_frames(&amp;echo, room, notes, <i class="n">2</i> * RATE);
+    play_sound(<i class="s">"Four notes with an echo"</i>, room, <i class="n">2</i> * RATE, <i class="n">1</i>, RATE);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-miniaudio.webp"
+            data-shot="library-miniaudio"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.miniaudioImage}}"
+          />
+        </div>
+        <div
+          role="tabpanel"
+          id="library-stb_image"
+          aria-labelledby="tab-stb_image"
+          hidden
+        >
+          <pre
+            tabindex="0"
+          ><code><i class="p">#include</i> <i class="s">"stb_image.h"</i>
+<i class="p">#include</i> <i class="s">"picture.h"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> width, height;
+    <i class="k">unsigned</i> <i class="k">char</i> *photo = stbi_load(<i class="s">"clover.png"</i>, &amp;width, &amp;height, <i class="k">NULL</i>, <i class="n">3</i>);
+    <i class="k">if</i> (!photo) <i class="k">return</i> <i class="n">1</i>;
+
+    <i class="c">// Turn the right half into a print with only four shades.</i>
+    <i class="k">for</i> (<i class="k">int</i> y = <i class="n">0</i>; y &lt; height; y++)
+        <i class="k">for</i> (<i class="k">int</i> x = width / <i class="n">2</i>; x &lt; width; x++) {
+            <i class="k">unsigned</i> <i class="k">char</i> *p = photo + (y * width + x) * <i class="n">3</i>;
+            <i class="k">int</i> light = (p[<i class="n">0</i>] + p[<i class="n">1</i>] + p[<i class="n">2</i>]) / <i class="n">3</i>;
+            p[<i class="n">0</i>] = p[<i class="n">1</i>] = p[<i class="n">2</i>] = light / <i class="n">32</i> * <i class="n">80</i> &gt; <i class="n">255</i> ? <i class="n">255</i> : light / <i class="n">32</i> * <i class="n">80</i>;
+        }
+    show_picture(<i class="s">"Clover"</i>, photo, width, height, <i class="n">3</i>);
+    stbi_image_free(photo);
+}</code></pre>
+          <img
+            draggable="false"
+            src="{{root}}media/library-stb_image.webp"
+            data-shot="library-stb_image"
+            width="786"
+            height="524"
+            loading="lazy"
+            alt="{{libraries.stbImage}}"
+          />
+        </div>
+      </div>
+    </div>
+    <dl class="more-libraries">
+      <div>
+        <dt>{{libraries.games}}</dt>
+        <dd>{{libraries.gamesText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.signals}}</dt>
+        <dd>{{libraries.signalsText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.data}}</dt>
+        <dd>{{libraries.dataText}}</dd>
+      </div>
+      <div>
+        <dt>{{libraries.own}}</dt>
+        <dd>{{libraries.ownText}}</dd>
+      </div>
+    </dl>
+    <p class="actions">
+      <a class="button quiet" href="docs/">{{docs.read}}</a>
+    </p>
+    <p class="note" id="subset">{{libraries.note}}</p>
+  </section>
+
+  <section class="band" id="custom">
+    <h2>{{custom.title}}</h2>
+    <p>{{custom.text}}</p>
+    <div class="columns">
+      <div>
+        <h3>{{custom.standard}}</h3>
+        <p>{{custom.standardText}}</p>
+      </div>
+      <div>
+        <h3>{{custom.build}}</h3>
+        <p>{{custom.buildText}}</p>
+      </div>
+      <div>
+        <h3>{{custom.workspace}}</h3>
+        <p>{{custom.workspaceText}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="expect">
+    <h2>{{editions.expect}}</h2>
+    <ul class="know-list">
+      <li>{{editions.versions}}</li>
+      <li>{{editions.run}}</li>
+      <li>{{editions.files}}</li>
+      <li>{{editions.install}}</li>
+      <li>{{editions.copy}}</li>
+      <li>{{editions.limits}}</li>
+    </ul>
+  </section>
+</main>

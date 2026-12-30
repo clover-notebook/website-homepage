@@ -13,9 +13,11 @@ node --test
 
 | Path                                  | What it holds                                          |
 | ------------------------------------- | ------------------------------------------------------ |
-| `pages/index.html`, `site/main.js`    | The home page                                          |
-| `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                    | About the project: why it exists                       |
+| `pages/index.html`, `site/main.js`    | The home page, about Clover Notebook as a whole        |
+| `pages/desktop.html`                  | The desktop app: downloads, news and what is in it     |
+| `pages/web-ide.html`                  | The web IDE: versions, news, privacy and libraries     |
+| `pages/get.html`                      | Leads old links to one of these two pages              |
+| `pages/story.html`                    | About the project: why it exists, and the P.S.         |
 | `pages/contact.html`                  | The contact page: email, bugs, schools and sponsors    |
 | `pages/support.html`, `site/costs.js` | What the project costs, donations and sponsors         |
 | `site/prices.js`                      | Those costs, for the page, its picture and calculator  |
@@ -54,7 +56,7 @@ node --test
 | `site/news.js`, `site/news.css`       | The updates, on the home page and in both editions     |
 | `site/desktopNews.js`                 | The news about the desktop app                         |
 | `site/stars.js`                       | The stars of a repository, asked from GitHub           |
-| `site/tabs.js`                        | Tabs, for the editions and the library examples        |
+| `site/tabs.js`                        | Tabs, for the library examples                         |
 | `site/theme.js`                       | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                         | The clips as animated WebP, each with a still picture  |
 | `examples/clover-render/`             | The C project in the clips                             |

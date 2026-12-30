@@ -4,17 +4,20 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook · IDE de C/C++ on-line e gratuita",
+    home: "Clover Notebook · IDE de C/C++ gratuita, on-line e desktop",
     homeDescription:
       "Clover Notebook é uma IDE gratuita e de código aberto para C e C++. Use no navegador sem instalar nada, ou como aplicativo para Windows, macOS e Linux. Ela aceita todas as versões, do C90 ao C23 e do C++98 ao C++26.",
     homeShort:
       "Uma IDE gratuita e de código aberto para C e C++, no navegador ou como aplicativo.",
-    get: "Obter o Clover Notebook",
-    getDescription:
-      "Baixe o aplicativo Clover Notebook para Windows, macOS e Linux, ou use o Clover Notebook on-line sem instalar nada.",
+    desktop: "Clover Notebook para Windows, macOS e Linux",
+    desktopDescription:
+      "Baixe o aplicativo Clover Notebook, uma IDE gratuita e de código aberto para C e C++ no Windows, macOS e Linux. O compilador, um depurador e os notebooks estão incluídos.",
+    web: "Clover Notebook on-line · IDE de C/C++ no navegador",
+    webDescription:
+      "Escreva, compile e execute C e C++ no navegador, com notebooks, um depurador e mais de 20 bibliotecas. É grátis, sem instalar nada e sem conta.",
     story: "Sobre o projeto · Clover Notebook",
     storyDescription:
-      "Por que um professor de C cria o Clover Notebook: todas as ferramentas em um só lugar, e notebooks para exercícios.",
+      "Por que o Clover Notebook existe: tudo para C e C++ em um só lugar, em qualquer computador, com notebooks para exercícios.",
     contact: "Contato · Clover Notebook",
     contactDescription:
       "Como falar com a equipe do Clover Notebook: faça uma pergunta, relate um bug ou escreva para nós como escola ou patrocinador.",
@@ -36,8 +39,8 @@ export default {
     pages: "Páginas",
     menu: "Menu",
     about: "Sobre",
-    features: "Recursos",
-    libraries: "Bibliotecas",
+    desktop: "Desktop",
+    web: "IDE web",
     docs: "Documentação",
     project: "O projeto",
     support: "Apoiar",
@@ -64,15 +67,15 @@ export default {
 
   how: {
     title: "Está tudo pronto",
-    install: "Nada para instalar",
-    installText:
-      "Um compilador C inteiro em 29 MB e mais de 20 bibliotecas, já configurados.",
-    offline: "On-line e off-line",
-    offlineText:
-      "Após a primeira compilação, você pode recompilar e executar o projeto sem conexão.",
+    tools: "As ferramentas estão incluídas",
+    toolsText:
+      "O compilador, um depurador, um terminal e os notebooks estão lá desde o início, e mais de 20 bibliotecas ficam a um clique.",
+    yours: "Seu código é seu",
+    yoursText:
+      "Os programas são compilados e executados no seu próprio computador, também off-line. Seu código só sai dele se você escolher sincronizá-lo ou enviá-lo.",
     where: "No navegador ou como aplicativo",
     whereText:
-      "Abra o site ou baixe o novo aplicativo para desktop, para Windows, macOS e Linux.",
+      "Os dois abrem os mesmos notebooks e projetos. Um repositório privado no GitHub pode mantê-los sincronizados.",
     image:
       "O resultado do programa ao lado do código: um padrão de trevos de três folhas com um trevo de quatro folhas brilhante.",
   },
@@ -81,12 +84,12 @@ export default {
     title: "Obter o Clover Notebook",
     frameDesktop: "desktop",
     frameWebsite: "site",
-    desktop: `Aplicativo para desktop <span class="tag now">Prévia</span>`,
+    desktop: 'Aplicativo para desktop <span class="tag now">Disponível</span>',
     desktopText:
       "Para Windows, macOS e Linux, escrito em Rust. O compilador, o depurador e os notebooks ficam prontos assim que você o instala.",
     stars: "Estrelas:",
     more: "Saiba mais",
-    website: `Site <span class="tag now">Disponível</span>`,
+    website: `IDE web <span class="tag now">Disponível</span>`,
     websiteText:
       "A IDE completa nas versões atuais do Chrome, Edge e Firefox. Está sempre atualizada, sem nada para instalar.",
     versions: "Versões e detalhes",
@@ -170,7 +173,7 @@ export default {
     filesName: "Arquivos",
     themesName: "Temas",
     githubText:
-      "Abra um repositório, edite e faça commits sem sair da página. Você também pode receber alterações e resolver conflitos.",
+      "Abra um repositório, edite e faça commits sem sair do Clover Notebook. Você também pode receber alterações e resolver conflitos.",
     githubImage:
       "Um repositório do GitHub é aberto. Depois de uma edição, uma mensagem de commit é escrita e o arquivo vai para a main.",
     history: "Histórico",
@@ -195,12 +198,12 @@ export default {
       "Uma função é renomeada. Uma janela lista seus seis usos em três arquivos antes de qualquer mudança.",
     terminal: "Um terminal que você pode mover",
     terminalText:
-      "Responda às perguntas do programa e depois encaixe o terminal, deixe-o flutuar ou envie-o para uma segunda tela.",
+      "Responda ali mesmo às perguntas do programa e envie o terminal para uma segunda tela quando precisar de espaço.",
     terminalImage:
       "Um programa pede um nome no terminal. Depois, o terminal vai para a direita e flutua sobre o código.",
     libraries: "Bibliotecas com um clique",
     librariesText:
-      "Procure na lista e adicione um include. Cada biblioteca tem um exemplo e sua documentação.",
+      "Encontre uma biblioteca e adicione-a com um clique. Cada uma vem com um exemplo.",
     librariesImage:
       "Uma busca por SQLite no painel Bibliotecas. Um clique adiciona o include ao arquivo.",
     markdown: "Markdown como no GitHub",
@@ -213,7 +216,7 @@ export default {
       "CSV abre como tabela e JSON como árvore. PDFs e imagens também abrem, e qualquer outro arquivo mostra seus bytes.",
     filesImage:
       "Uma tabela CSV, uma árvore JSON, uma imagem e os bytes de um arquivo binário, um após o outro.",
-    themes: "Nove temas",
+    themes: "Muitos temas",
     themesText:
       "Eles são só pontos de partida. Você pode mudar todas as cores, então deixe o Clover Notebook exatamente como quiser.",
     themesImage: "O mesmo projeto em nove temas, um após o outro.",
@@ -416,11 +419,10 @@ export default {
     hello: "Oi, eu sou o Simon e ensino programação em C.",
     reason:
       "Quando você ensina C todos os dias, dá um certo trabalho achar uma configuração que funcione para todo mundo, em qualquer computador, potente ou não. Foi isso que me levou a criar o Clover Notebook.",
-    ai: "Já aviso: usei ferramentas de IA (Claude e ChatGPT) para construir este projeto inteiro. Um projeto desse tamanho é uma loucura para um desenvolvedor sozinho. Mas espero que isso não impeça você de usá-lo.",
-    use: "Ele pode ser muito bom para aprender, para seus próprios projetos, para desafios, para tudo. Não serve só para aprender: você pode usá-lo como qualquer IDE. Eu também uso, nos meus próprios projetos em C.",
+    ai: "Eu o construo com ferramentas de IA, Claude e ChatGPT. Elas permitem que uma única pessoa crie uma IDE inteira.",
     free: "É totalmente gratuito e de código aberto, sob a licença MIT, então faça com ele o que quiser. E se quiser ajudar, será muito bem-vindo!",
-    more: "Mais sobre por que eu o criei",
     ide: "A IDE on-line",
+    app: "O aplicativo para desktop",
     libraries: "As bibliotecas C e sua documentação",
     page: "Esta página e suas animações ASCII",
     issues: "Issues",
@@ -430,13 +432,11 @@ export default {
 
   editions: {
     list: "Edições",
-    desktop: "<strong>Desktop</strong> Prévia",
-    website: "<strong>Site</strong> Disponível",
     version: "Versão",
     app: "Um aplicativo próprio",
     appText:
       "O compilador, o depurador e os notebooks ficam prontos assim que você o instala, e as bibliotecas são adicionadas com um só botão. Seus programas rodam diretamente no computador, em todos os núcleos do processador. É gratuito, de código aberto e escrito em Rust.",
-    appVersion: "0.1.0, prévia, 29 de dezembro de 2026",
+    appVersion: "0.1.0, 29 de dezembro de 2026",
     appImage:
       "O aplicativo para desktop com um projeto C++. O programa foi executado no terminal abaixo do código.",
     windowsNeeds: "Windows 10 ou 11, 64 bits",
@@ -444,14 +444,25 @@ export default {
     linuxNeeds:
       "64 bits: .deb para Ubuntu e Debian, .rpm para Fedora e openSUSE, .tar.xz para os demais",
     firstStart: "A primeira abertura",
-    preview: `<strong>Esta é uma prévia.</strong> Os testes automáticos passam nos três sistemas, mas até agora ela só foi testada à mão no Linux. <a href="https://github.com/clover-notebook/desktop-ide/issues">Conte para a gente o que der errado</a>.`,
     startWindows:
       "O <strong>Windows</strong> mostra um aviso porque o aplicativo ainda não é assinado. Escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>. Se o Smart App Control estiver ativado, ele bloqueia o instalador.",
     startMac:
       "O <strong>macOS</strong> também mostra um aviso. Escolha <b>Ajustes do Sistema &gt; Privacidade e Segurança &gt; Abrir Mesmo Assim</b>.",
     startLinux:
       "<strong>Linux:</strong> os pacotes .deb e .rpm também instalam o compilador e o depurador do seu sistema.",
+    problem:
+      '<strong>Algo não funciona?</strong> <a href="https://github.com/clover-notebook/desktop-ide/issues">Conte para a gente no GitHub</a>.',
     inApp: "O que há no aplicativo",
+    memory: "Ponteiros, enfim visíveis",
+    memoryText:
+      "Grave uma execução e veja a memória do seu programa ser desenhada, passo a passo. Volte se perdeu alguma coisa.",
+    memoryImage:
+      "Um programa em C é reproduzido passo a passo no aplicativo para desktop. Ao lado do código, uma lista encadeada de barcos aparece na memória, ligada por setas, e depois é liberada.",
+    cells: "Notebooks dentro do seu projeto",
+    cellsText:
+      "As células podem usar o código e as bibliotecas do seu projeto. Mude um valor, execute a célula de novo e veja o que acontece.",
+    cellsImage:
+      "Um notebook de C++ no aplicativo para desktop desenha um fractal. Um número é alterado, a célula é executada de novo e o fractal toma outra forma.",
     appCode:
       "<strong>Todas as versões de C e C++</strong>, do C90 ao C23 e do C++98 ao C++26.",
     appProjects:
@@ -494,24 +505,14 @@ export default {
 
   story: {
     page: "Sobre o projeto",
-    title: "Por que eu criei o Clover Notebook",
-    text: "Eu ensino programação em C, e uso muitos programas para isso todos os dias. Um dia pensei: seria ótimo ter tudo em um só lugar, em qualquer computador.",
+    title: "Por que o Clover Notebook existe",
+    text: "Começar a programar em C e C++ deveria ser fácil, em qualquer computador, potente ou não. Por isso, tudo o que é preciso está em um só lugar.",
     notebook: "Por que existe um notebook",
     notebookText:
-      "Um notebook pode ter a pergunta, o código para completar e a verificação, tudo em um só arquivo. Foi por isso que eu o criei: você pode escrever exercícios para outras pessoas ou aprender por conta própria.",
+      "Um notebook reúne a pergunta, o código para completar e os testes em um só arquivo. Escreva exercícios para outras pessoas ou pratique por conta própria.",
     exercise: `Este está pronto para experimentar: <a href="{{root}}exercise.ccnb" download>baixe o exercício</a> e abra-o no Clover Notebook.`,
     exerciseImage:
       "Um notebook com um exercício. Uma função é completada e, depois de Executar tudo, as três verificações abaixo dizem que está correta.",
-    learning: "Ainda vale a pena aprender",
-    learningText:
-      "Hoje em dia, não precisamos mais escrever grandes projetos à mão. Eu ainda acho muito interessante aprender a programar, e um pequeno notebook é um bom lugar para começar.",
-    developer: "Um desenvolvedor, com IA",
-    developerText:
-      "Por enquanto, sou só eu. Claude e ChatGPT são as ferramentas que permitem a uma única pessoa criar uma IDE inteira, e eu uso o resultado nos meus próprios desafios em C.",
-    next: "O que vem depois",
-    nextText:
-      "O aplicativo para desktop, escrito em Rust, já tem sua primeira prévia. As próximas versões vão ampliá-lo passo a passo.",
-    desktop: "Sobre o aplicativo para desktop",
   },
 
   contact: {
