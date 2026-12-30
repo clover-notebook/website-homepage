@@ -642,6 +642,7 @@ export default {
       glassClover: "Стеклянный клевер",
       peacock: "Павлин",
       snowGlobe: "Снежный шар",
+      laptop: "Ноутбук",
       lanterns: "Небесные фонарики",
       cap: "Шапочка выпускника",
       skillTree: "Дерево навыков",

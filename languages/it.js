@@ -643,6 +643,7 @@ export default {
       glassClover: "Quadrifoglio di vetro",
       peacock: "Pavone",
       snowGlobe: "Palla di neve",
+      laptop: "Portatile",
       lanterns: "Lanterne volanti",
       cap: "Tocco di laurea",
       skillTree: "Albero delle abilità",

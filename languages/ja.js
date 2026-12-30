@@ -635,6 +635,7 @@ export default {
       glassClover: "ガラスのクローバー",
       peacock: "クジャク",
       snowGlobe: "スノードーム",
+      laptop: "ノートパソコン",
       lanterns: "スカイランタン",
       cap: "卒業式の帽子",
       skillTree: "スキルツリー",
