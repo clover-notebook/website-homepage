@@ -619,9 +619,9 @@ test("the pot is filled to scale, and stays valid while people play", async () =
 test("the support page names the costs as they are", () => {
   for (const [language, { locale }] of Object.entries(languages)) {
     const amounts = amountsFor(locale);
-    const { claude, cloudflare, domain, total } = amounts;
+    const { ai, cloudflare, domain, total } = amounts;
     // The milk is an extra, so the total leaves it out.
-    assert.equal(total, claude + cloudflare + domain);
+    assert.equal(total, ai + cloudflare + domain);
     const euros = ["de", "es", "fr", "it"].includes(language);
     assert.equal(formatPrice(locale, 1).includes("€"), euros, language);
     assert.equal(formatPrice(locale, 1).includes("$"), !euros, language);

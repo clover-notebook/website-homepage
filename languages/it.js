@@ -372,9 +372,9 @@ export default {
     applePrice: "≈ {{price.apple}}, previsto",
     appleText:
       "Apple lo richiede perché un’app si apra su un Mac senza avvisi. Non siamo ancora iscritti, e il tuo sostegno ci aiuterebbe ad arrivarci.",
-    claude: "IA (Claude)",
-    claudeText:
-      "Scrive e prova il codice con me, così una sola persona può creare un intero IDE. Gli abbonamenti possono arrivare a {{price.claude}}.",
+    ai: "IA (Claude, ChatGPT, Gemini)",
+    aiText:
+      "Scrivono e provano il codice con me, così una sola persona può creare un intero IDE. Gli abbonamenti possono arrivare a {{price.ai}} in tutto.",
     time: "Tempo",
     timePrice: "inestimabile",
     timeText:

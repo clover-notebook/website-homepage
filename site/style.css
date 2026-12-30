@@ -1521,7 +1521,7 @@ select:disabled {
 [data-cost="apple"] {
   --tone: var(--frame);
 }
-[data-cost="claude"] {
+[data-cost="ai"] {
   --tone: var(--planter-violet);
 }
 [data-cost="time"] {
