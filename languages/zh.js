@@ -326,7 +326,7 @@ export default {
       "让 Clover Notebook 继续成长，每年大约需要 {{price.total}}。点一下某一层或三叶草，看看它是什么。",
     total: "一年的费用",
     extra: "另外还有我的牛奶瘾、猫粮等等",
-    milk: "牛奶",
+    milk: "牛奶和猫粮",
     milkText:
       "有些开发者靠咖啡运行，而我对牛奶上瘾，我的猫也得吃饭。这是我自己的额外开销，所以没有算进总数。",
     scale:
@@ -340,7 +340,7 @@ export default {
       "应用要在 Mac 上打开而不出现警告，Apple 就要求加入这个计划。我们还没有加入，你的支持能帮我们实现。",
     ai: "AI（Claude、ChatGPT、Gemini）",
     aiText:
-      "它们和我一起编写并测试代码，让一个人也能做出完整的 IDE。订阅费用合计约 {{price.ai}}。",
+      "它们和我一起编写并测试代码，让一个人也能做出完整的 IDE。它们也用于其他项目，Clover Notebook 的部分约为 {{price.ai}}。",
     time: "时间",
     timePrice: "无价",
     timeText:

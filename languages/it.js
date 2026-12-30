@@ -351,7 +351,7 @@ export default {
       "Servono circa {{price.total}} all’anno perché Clover Notebook continui a crescere. Tocca uno strato o il trifoglio per vedere che cos’è.",
     total: "per un anno",
     extra: "più la mia dipendenza dal latte, il cibo del mio gatto e così via",
-    milk: "Latte",
+    milk: "Latte e cibo per il gatto",
     milkText:
       "Alcuni sviluppatori vanno a caffè. Io ho una dipendenza dal latte, e anche il mio gatto deve mangiare. È un extra mio, quindi non è nel totale.",
     scale:
@@ -365,7 +365,7 @@ export default {
       "Apple lo richiede perché un’app si apra su un Mac senza avvisi. Non siamo ancora iscritti, e il tuo sostegno ci aiuterebbe ad arrivarci.",
     ai: "IA (Claude, ChatGPT, Gemini)",
     aiText:
-      "Scrivono e provano il codice con me, così una sola persona può creare un intero IDE. Gli abbonamenti costano circa {{price.ai}} in tutto.",
+      "Scrivono e provano il codice con me, così una sola persona può creare un intero IDE. Aiutano anche in altri progetti, e la parte di Clover Notebook è di circa {{price.ai}}.",
     time: "Tempo",
     timePrice: "inestimabile",
     timeText:
