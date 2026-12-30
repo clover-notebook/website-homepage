@@ -602,6 +602,7 @@ export default {
       glassClover: "Trébol de cristal",
       peacock: "Pavo real",
       snowGlobe: "Bola de nieve",
+      laptop: "Portátil",
       lanterns: "Farolillos voladores",
     },
   },

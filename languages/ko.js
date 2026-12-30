@@ -589,6 +589,7 @@ export default {
       glassClover: "유리 클로버",
       peacock: "공작",
       snowGlobe: "스노 글로브",
+      laptop: "노트북",
       lanterns: "풍등",
     },
   },

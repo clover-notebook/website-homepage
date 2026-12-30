@@ -569,6 +569,7 @@ export default {
       glassClover: "玻璃四叶草",
       peacock: "孔雀",
       snowGlobe: "雪花球",
+      laptop: "笔记本电脑",
       lanterns: "孔明灯",
     },
   },

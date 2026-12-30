@@ -600,6 +600,7 @@ export default {
       glassClover: "Kleeblatt aus Glas",
       peacock: "Pfau",
       snowGlobe: "Schneekugel",
+      laptop: "Laptop",
       lanterns: "Himmelslaternen",
     },
   },

@@ -593,6 +593,7 @@ export default {
       glassClover: "ガラスのクローバー",
       peacock: "クジャク",
       snowGlobe: "スノードーム",
+      laptop: "ノートパソコン",
       lanterns: "スカイランタン",
     },
   },

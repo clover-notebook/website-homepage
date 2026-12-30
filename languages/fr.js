@@ -606,6 +606,7 @@ export default {
       glassClover: "Trèfle de verre",
       peacock: "Paon",
       snowGlobe: "Boule à neige",
+      laptop: "Ordinateur portable",
       lanterns: "Lanternes volantes",
     },
   },

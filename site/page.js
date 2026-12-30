@@ -50,7 +50,11 @@ const stages = {
     cell: large,
     fade: beside,
   },
-  desktop: { order: ["gears"], cell: small },
+  desktop: {
+    order: ["laptop"],
+    // Finer than the globe, so that the program on the screen can be read.
+    cell: (width) => between(4.5, width / 112, 6),
+  },
   website: { order: ["globe"], cell: small },
   footer: {
     order: shuffle(["vines", "waves", "meadow"]),

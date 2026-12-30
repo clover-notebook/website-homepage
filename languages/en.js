@@ -601,6 +601,7 @@ export default {
       glassClover: "Glass clover",
       peacock: "Peacock",
       snowGlobe: "Snow globe",
+      laptop: "Laptop",
       lanterns: "Sky lanterns",
     },
   },
