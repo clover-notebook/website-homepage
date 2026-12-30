@@ -57,6 +57,7 @@ node --test
 | `site/news.js`, `site/news.css`       | The updates, on the home page and in both editions     |
 | `site/desktopNews.js`                 | The news about the desktop app                         |
 | `site/stars.js`                       | The stars of a repository, asked from GitHub           |
+| `site/status/index.html`              | What works and today's use of Cloudflare, not linked   |
 | `site/tabs.js`                        | Tabs, for the library examples                         |
 | `site/theme.js`                       | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                         | The clips as animated WebP, each with a still picture  |
