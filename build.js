@@ -17,7 +17,6 @@ import {
 import { languages } from "./languages/index.js";
 import desktopNews from "./site/desktopNews.js";
 import { amountsFor, formatPrice, prices } from "./site/prices.js";
-import { treeMap } from "./skill-tree.js";
 import {
   versionOf,
   versionPage,
@@ -78,11 +77,6 @@ const pages = {
   "support.html": {
     texts: { title: "support", description: "supportDescription" },
     script: "costs.js",
-  },
-  "academy/index.html": {
-    file: "academy.html",
-    texts: { title: "academy", description: "academyDescription" },
-    script: "academy.js",
   },
   "docs/index.html": {
     file: "docs.html",
@@ -296,6 +290,16 @@ const leadToEdition = `{
   else location.replace("./#get");
 }`;
 
+/** The page of the planned academy is gone. The form for schools was on it. */
+const leadToSchools = `location.replace(
+  location.hash === "#schools" ? "../contact.html#schools" : "../",
+);`;
+
+const oldPages = {
+  "get.html": { file: "get.html", lead: leadToEdition },
+  "academy/index.html": { file: "academy.html", lead: leadToSchools },
+};
+
 /** The button to a repository, with its stars. `site/stars.js` counts them. */
 const gitHubButton = (name) =>
   read("github-button.html")
@@ -335,7 +339,6 @@ function render(language, page) {
     extensionLinks: extensionLinks(base, root),
     iconCredits,
     main: read(file),
-    skillTree: treeMap(),
     scriptFile: script,
     scriptTexts: JSON.stringify({
       ...texts.script,
@@ -378,9 +381,6 @@ function render(language, page) {
     // On the page about the web IDE, the button opens the web IDE itself.
     startLink: page === "web-ide.html" ? "{{ide}}" : `${base}web-ide.html`,
     docsCurrent: documentation ? ' aria-current="page"' : "",
-    // The only place to change once the academy has an address of its own.
-    academyLink: `${base}academy/`,
-    academyCurrent: page === "academy/index.html" ? ' aria-current="page"' : "",
     supportCurrent: page === "support.html" ? ' aria-current="page"' : "",
     contactCurrent: page === "contact.html" ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
@@ -404,17 +404,18 @@ export function renderPages() {
 
 /** Old addresses, which only lead on. No menu or search engine lists them. */
 export function renderOldPages() {
-  return Object.fromEntries(
-    Object.entries(languages).map(([language, texts]) => {
-      const root = language === "en" ? "" : "../";
-      const page = "get.html";
-      const lead = redirect(language, page, root, leadToEdition);
-      return [
-        folderOf(language) + page,
-        fill(read(page), { ...texts, redirect: lead }) + "\n",
-      ];
-    }),
-  );
+  const files = {};
+  for (const [language, texts] of Object.entries(languages))
+    for (const [page, { file, lead }] of Object.entries(oldPages)) {
+      const base = page.includes("/") ? "../" : "";
+      const root = language === "en" ? base : `../${base}`;
+      files[folderOf(language) + page] =
+        fill(read(file), {
+          ...texts,
+          redirect: redirect(language, page, root, lead),
+        }) + "\n";
+    }
+  return files;
 }
 
 /** What search engines read first: every page, and where that list is. */

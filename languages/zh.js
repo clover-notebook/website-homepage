@@ -23,9 +23,6 @@ export default {
     support: "支持 Clover Notebook",
     supportDescription:
       "制作 Clover Notebook 需要哪些花费，以及一笔捐款、一份赞助或一颗星如何帮助它保持免费。",
-    academy: "Clover Academy · 用 Clover Notebook 学习 C 语言",
-    academyDescription:
-      "即将推出的 Clover Academy：免费的 C 语言课程，每一章都有讲解、练习和视频，还有多个级别的认证。",
     docs: "库文档 · Clover Notebook",
     docsDescription:
       "为 Clover Notebook 编写的 C 和 C++ 库的每个函数，配有可在浏览器中运行的完整示例。",
@@ -260,48 +257,10 @@ export default {
     note: `<span class="star">*</span> 在浏览器中，Clover Notebook 支持 raylib 和 SDL3 的部分 2D 函数。<a href="docs/">阅读每个库的文档</a>`,
   },
 
-  academy: {
-    title: `Clover Academy <span class="tag">即将推出</span>`,
-    text: "用 Clover Notebook 学习 C 语言的地方，你也可以直接在 IDE 中学习。之后会加入 C++。目前仍在筹备中，还没有上线日期。",
-    planned: "计划内容",
-    course: "<strong>主课程：</strong>免费，每一章都有讲解、练习和视频。",
-    path: "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
-    certification:
-      "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
-  },
-  tree: {
-    title: "我们计划中的技能树",
-    text: "这是主要章节的预览。学完一章，就会解锁以它为基础的章节。在学院开放之前，内容仍可能调整。",
-    notice: "即将推出：目前尚未开放",
-    beginner: "初级",
-    intermediate: "中级",
-    expert: "专家",
-    certificate: "认证：可选，需付费",
-    chapters: {
-      firstPrograms: "第一批程序",
-      decisions: "判断与循环",
-      functions: "函数",
-      arrays: "数组",
-      text: "文本",
-      pointers: "指针",
-      bits: "位与数字",
-      structures: "结构体",
-      options: "带选项的程序",
-      memory: "动态内存",
-      dataStructures: "数据结构",
-      files: "文件",
-      projects: "更大的项目",
-      modernC: "现代 C",
-      fastC: "高速 C",
-      finalProject: "最终项目",
-    },
-  },
-
-  // The contact form for schools, on the page of the academy.
+  // The contact form for schools, on the contact page.
   schools: {
-    link: "学校请看：联系我们",
     title: "致学校",
-    text: "Clover Academy 尚未开放，但学校现在就可以写信给 Clover Notebook 团队。告诉我们你希望为学生准备什么，我们会通过电子邮件回复。",
+    text: "想和学生一起使用 Clover Notebook 吗？写信给 Clover Notebook 团队，告诉我们你的需求，我们会通过电子邮件回复。",
     school: "你的学校",
     name: "学校名称",
     nameHint: "如果列表中出现，请直接选择；否则输入名称即可。",
@@ -611,8 +570,6 @@ export default {
       peacock: "孔雀",
       snowGlobe: "雪花球",
       lanterns: "孔明灯",
-      cap: "学士帽",
-      skillTree: "技能树",
     },
   },
 };

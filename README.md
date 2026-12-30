@@ -43,14 +43,14 @@ python3 -m http.server --directory dist    # then open http://localhost:8000
 node --test
 ```
 
-| I want to…                               | Read                                                             |
-| ---------------------------------------- | ---------------------------------------------------------------- |
-| Find a file, or publish                  | [How the website is made](guide/code.md)                         |
-| Add a version, news, a clip or a sponsor | [Versions, news and pictures](guide/updates.md)                  |
-| Change a text or add a language          | [Texts, languages and search engines](guide/texts.md)            |
-| Draw an animation                        | [ASCII animations](guide/animations.md)                          |
-| Update the documentation                 | [The documentation of the libraries](guide/documentation.md)     |
-| Change the academy or the contact        | [The academy, schools and contact](guide/academy-and-contact.md) |
+| I want to…                                 | Read                                                         |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| Find a file, or publish                    | [How the website is made](guide/code.md)                     |
+| Add a version, news, a clip or a sponsor   | [Versions, news and pictures](guide/updates.md)              |
+| Change a text or add a language            | [Texts, languages and search engines](guide/texts.md)        |
+| Draw an animation                          | [ASCII animations](guide/animations.md)                      |
+| Update the documentation                   | [The documentation of the libraries](guide/documentation.md) |
+| Change the contact or the form for schools | [The contact and schools](guide/contact-and-schools.md)      |
 
 ---
 

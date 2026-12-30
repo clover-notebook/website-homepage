@@ -1,4 +1,4 @@
-/* The form for schools, on the page of the academy. */
+/* The form for schools, on the contact page. */
 .schools {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);

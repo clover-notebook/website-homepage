@@ -25,9 +25,6 @@ export default {
     support: "ادعم Clover Notebook",
     supportDescription:
       "ما الذي يكلّفه إنشاء Clover Notebook، وكيف يساعد التبرع أو الرعاية أو نجمة واحدة على إبقائه مجانيًا.",
-    academy: "Clover Academy · تعلّم لغة C مع Clover Notebook",
-    academyDescription:
-      "قريبًا Clover Academy: دورة مجانية في لغة C مع شروحات وتمارين وفيديو في كل فصل، وشهادات بعدة مستويات.",
     docs: "توثيق المكتبات · Clover Notebook",
     docsDescription:
       "كل دالة في مكتبات C وC++&lrm; المصنوعة من أجل Clover Notebook، مشروحة بأمثلة كاملة يمكنك تشغيلها في المتصفح.",
@@ -268,49 +265,10 @@ export default {
     note: `<span class="star">*</span> يدعم Clover Notebook في المتصفح بعض دوال الرسوميات ثنائية الأبعاد في مكتبتي raylib وSDL3. <a href="docs/">اقرأ توثيق كل المكتبات</a>`,
   },
 
-  academy: {
-    title: `Clover Academy <span class="tag">قريبًا</span>`,
-    text: "مكان لتعلّم لغة C مع Clover Notebook، وداخل بيئة التطوير مباشرةً إن أردت. وستأتي لغة C++&lrm; لاحقًا. ما زال قيد الإعداد، ولا يوجد موعد بعد.",
-    planned: "ما نخطط له",
-    course:
-      "<strong>الدورة الأساسية:</strong> ستكون مجانية، مع شروحات وتمارين وفيديو في كل فصل.",
-    path: "<strong>مسارك الخاص:</strong> ستكون الفصول مترابطة مثل شجرة المهارات في ألعاب الفيديو. أكمل فصلًا لتفتح الفصول التي تُبنى عليه.",
-    certification:
-      "<strong>الشهادات:</strong> ستتمكن أيضًا من الحصول على شهادات بعدة مستويات. وسيكون فتح كل منها مقابل رسوم.",
-  },
-  tree: {
-    title: "شجرة المهارات التي نخطط لها",
-    text: "هذه معاينة للفصول الأساسية. كل فصل يفتح الفصول التي تُبنى عليه. وقد تتغير قبل افتتاح الأكاديمية.",
-    notice: "قريبًا: غير متاحة بعد",
-    beginner: "مبتدئ",
-    intermediate: "متوسط",
-    expert: "خبير",
-    certificate: "شهادة اختيارية مقابل رسوم",
-    chapters: {
-      firstPrograms: "البرامج الأولى",
-      decisions: "الشروط والحلقات",
-      functions: "الدوال",
-      arrays: "المصفوفات",
-      text: "النصوص",
-      pointers: "المؤشرات",
-      bits: "البتات والأعداد",
-      structures: "البُنى",
-      options: "برامج بخيارات",
-      memory: "الذاكرة الديناميكية",
-      dataStructures: "هياكل البيانات",
-      files: "الملفات",
-      projects: "مشاريع أكبر",
-      modernC: "لغة C الحديثة",
-      fastC: "لغة C السريعة",
-      finalProject: "المشروع النهائي",
-    },
-  },
-
-  // The contact form for schools, on the page of the academy.
+  // The contact form for schools, on the contact page.
   schools: {
-    link: "للمدارس: تواصل معنا",
     title: "للمدارس",
-    text: "لم تُفتتح Clover Academy بعد، لكن يمكن للمدارس مراسلة فريق Clover Notebook من الآن. أخبرنا بما تودّه لطلابك، وسنجيبك عبر البريد الإلكتروني.",
+    text: "هل تودّ استخدام Clover Notebook مع طلابك؟ راسل فريق Clover Notebook وأخبرنا بما تودّه، وسنجيبك عبر البريد الإلكتروني.",
     school: "مدرستك",
     name: "اسم المدرسة",
     nameHint: "اخترها إن ظهرت. وإلا فاكتب اسمها فحسب.",
@@ -625,8 +583,6 @@ export default {
       peacock: "طاووس",
       snowGlobe: "كرة الثلج",
       lanterns: "فوانيس السماء",
-      cap: "قبعة التخرج",
-      skillTree: "شجرة المهارات",
     },
   },
 };
