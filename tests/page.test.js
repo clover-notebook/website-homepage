@@ -708,6 +708,7 @@ test("the pot is filled to scale, and stays valid while people play", async () =
     assert.ok(Math.abs(high / low - 3) < 0.6, `${high} and ${low}`);
   }
   assert.deepEqual([...new Set(tapped)].sort(), [
+    "cat",
     "high",
     "low",
     "milk",

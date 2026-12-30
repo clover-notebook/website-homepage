@@ -340,7 +340,7 @@ export default {
       "Clover Notebook이 계속 자라려면 1년에 약 {{price.total}}가 필요합니다. 층이나 클로버를 눌러 무엇인지 확인해 보세요.",
     total: "1년 합계",
     extra: "그리고 제 우유 중독, 고양이 사료 등등",
-    milk: "우유",
+    milk: "우유와 고양이 사료",
     milkText:
       "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 제 고양이도 먹어야 합니다. 제 개인적인 추가 비용이라 합계에는 넣지 않았습니다.",
     scale:
@@ -354,7 +354,7 @@ export default {
       "Mac에서 앱이 경고 없이 열리려면 Apple에 가입해야 합니다. 아직 가입하지 않았고, 여러분의 후원이 큰 힘이 됩니다.",
     ai: "AI (Claude, ChatGPT, Gemini)",
     aiText:
-      "저와 함께 코드를 쓰고 테스트해서, 한 사람이 IDE 전체를 만들 수 있게 해 줍니다. 구독료는 모두 합쳐 약 {{price.ai}}입니다.",
+      "저와 함께 코드를 쓰고 테스트해서, 한 사람이 IDE 전체를 만들 수 있게 해 줍니다. 다른 프로젝트에도 쓰고 있으며, Clover Notebook의 몫은 약 {{price.ai}}입니다.",
     time: "시간",
     timePrice: "값을 매길 수 없음",
     timeText:

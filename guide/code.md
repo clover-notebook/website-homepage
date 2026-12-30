@@ -48,6 +48,7 @@ node --test
 | `site/ascii/later.js`                 | Calculates large shapes in small steps, ahead of time  |
 | `site/ascii/planter.js`               | The pot filled with the costs, and its clover          |
 | `site/ascii/milk.js`                  | The bottle of milk beside it                           |
+| `site/ascii/catFood.js`               | The box of cat food between them                       |
 | `site/ascii/sponsor.js`               | The sponsor's place, which shows any name              |
 | `site/ascii/led.js`                   | The wave behind the words of a button                  |
 | `site/words.js`                       | The last word of the title, edited like code           |

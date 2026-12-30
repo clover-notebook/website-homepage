@@ -6,7 +6,8 @@ import "./page.js";
 
 // What Clover Notebook costs in a year, as the layers of a pot that its clover
 // grows from. The list beside it says the same without it. Every layer is as
-// large as its price. The milk is an extra beside them.
+// large as its price. The milk and the cat food are an extra beside them,
+// and share a line of the list.
 const total = Object.values(prices).reduce((a, b) => a + b);
 const layers = [
   { id: "domain", tone: "gold", words: "clover-notebook.net * " },
@@ -16,7 +17,8 @@ const layers = [
 
 const costs = [...document.querySelectorAll("[data-cost]")];
 const planter = createPlanter(layers, (id) => {
-  const cost = costs.find(({ dataset }) => dataset.cost === id);
+  const line = id === "cat" ? "milk" : id;
+  const cost = costs.find(({ dataset }) => dataset.cost === line);
   if (cost.open && id === "milk") drink();
   cost.open = true;
 });

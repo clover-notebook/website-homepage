@@ -1,3 +1,4 @@
+import { createCatFood } from "./catFood.js";
 import { drawLeaf } from "./forms.js";
 import { gold, green, plain, rose, sky, violet } from "./grid.js";
 import { band, clamp, noiseAt, smooth, unfold } from "./math.js";
@@ -7,8 +8,9 @@ import { motion } from "./stage.js";
 import { spring } from "./touch.js";
 
 // A glass pot filled with what Clover Notebook costs, and the clover that grows
-// from it. A bottle of milk stands beside it, as an extra. Like sponsor.js, it is not one of the animations at the top of the
-// pages, because the page around it decides what is in it.
+// from it. A box of cat food and a bottle of milk stand beside it, as an extra.
+// Like sponsor.js, it is not one of the animations at the top of the pages,
+// because the page around it decides what is in it.
 
 const tones = { gold, green, rose, sky, violet };
 // The parts of the pot from its top, 0, to its bottom, 1.
@@ -44,7 +46,8 @@ const clovers = [
  * `layers` lie on each other from the bottom, each with its `id`, its `tone`,
  * the `words` that run around it and its `share` of the pot. All shares are 1
  * together. `onTap` gets the id of the layer that someone taps, or "time" for
- * the clover, which lights up like a layer and grows with every tap, or "milk".
+ * the clover, which lights up like a layer and grows with every tap,
+ * or "milk" or "cat". Choosing "milk" lights up both of these.
  */
 export function createPlanter(layers, onTap) {
   let chosen;
@@ -90,9 +93,16 @@ export function createPlanter(layers, onTap) {
         const table = Math.floor((top + tall) / aspect);
         const milk = createMilk(
           grid,
-          cx + wide * 1.44,
+          cx + wide * 1.5,
           table * aspect,
           wide * 0.24,
+        );
+        // The pot is narrower at its bottom, which leaves room for the box.
+        const cat = createCatFood(
+          grid,
+          cx + wide * 1.01,
+          table * aspect,
+          wide * 0.2,
         );
         const place = (y) => (y - top) / tall;
         const soil = top + brim * tall;
@@ -220,11 +230,13 @@ export function createPlanter(layers, onTap) {
           drawPlants(time);
           drawPot(time);
           milk.draw(time, milkLeft, glow.get("milk") ?? 0);
+          cat.draw(time, glow.get("cat") ?? 0);
           sparks.draw();
         };
-        /** What is at a place: a layer, the clover, the milk or nothing. */
+        /** What is at a place: a layer, the clover, the milk, the box or nothing. */
         const idAt = (x, y) => {
           if (milk.holds(x, y)) return "milk";
+          if (cat.holds(x, y)) return "cat";
           const t = place(y);
           if (t < brim)
             return Math.abs(x - cx) < wide * 1.3 ? "time" : undefined;
@@ -237,6 +249,7 @@ export function createPlanter(layers, onTap) {
           hand.move(seconds);
           sparks.move(seconds);
           milk.move(seconds, milkLeft);
+          cat.move(seconds);
           for (const [x, y] of taps) {
             const id = idAt(x, y);
             if (!id) continue;
@@ -247,6 +260,10 @@ export function createPlanter(layers, onTap) {
                 bend.speed += Math.sign(cx + at * wide - x) * biggest * 3;
             }
             if (id === "milk") milk.push(2.4);
+            if (id === "cat") {
+              cat.pet();
+              sparks.burst(x, y);
+            }
             onTap?.(id);
           }
           for (const { bend, x, high: up, radius } of plants) {
@@ -257,8 +274,11 @@ export function createPlanter(layers, onTap) {
             bend.at = clamp(bend.at, -radius, radius);
           }
           const over = hand.on > 0.4 ? idAt(hand.x, hand.y) : undefined;
-          for (const id of [...parts.map(({ id }) => id), "time", "milk"]) {
-            const goal = id === chosen ? 1 : id === over ? 0.6 : 0;
+          const extras = ["milk", "cat"];
+          for (const id of [...parts.map(({ id }) => id), "time", ...extras]) {
+            const isChosen =
+              id === chosen || (id === "cat" && chosen === "milk");
+            const goal = isChosen ? 1 : id === over ? 0.6 : 0;
             const now = glow.get(id) ?? 0;
             glow.set(id, now + (goal - now) * Math.min(1, seconds * 8));
           }
