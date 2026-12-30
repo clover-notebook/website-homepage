@@ -64,7 +64,7 @@ node --test
 
 ## Publish
 
-Every push to `main` runs the tests, builds the website and publishes `dist/` with GitHub Pages. This needs **Settings → Pages → Source → GitHub Actions** once. The custom domain is set on the same page.
+Every push to `main` runs the tests, builds the website and publishes `dist/` with GitHub Pages. Browsers keep files for ten minutes, so `versions.js` adds a version to the address of every script and style in `dist/`. Otherwise a new page could run with older scripts. This needs **Settings → Pages → Source → GitHub Actions** once. The custom domain is set on the same page.
 
 ---
 

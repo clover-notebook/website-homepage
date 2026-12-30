@@ -40,7 +40,8 @@
     --label: 92px;
   }
   .skill {
-    --text: 12px;
+    --letters: 12px;
+    --beside: 0;
   }
 }
 #magic-tree {
@@ -85,7 +86,7 @@
   width: min(var(--step), var(--label));
   translate: -50%;
   color: var(--soft);
-  font-size: var(--text, 13px);
+  font-size: var(--letters, 14px);
   line-height: 1.25;
   text-align: center;
 }
@@ -107,7 +108,7 @@
 }
 .skill span {
   max-width: 100%;
-  padding: 0 3px;
+  padding: 0 var(--beside, 3px);
   border-radius: 6px;
   background: color-mix(in srgb, var(--page) 82%, transparent);
   overflow-wrap: break-word;
