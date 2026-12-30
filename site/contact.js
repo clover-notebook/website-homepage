@@ -2,7 +2,7 @@ import "./page.js";
 import { contactAddress } from "./contactAddress.js";
 import { texts } from "./texts.js";
 
-// The contact part of the page about the project. The address appears once a visitor presses Run.
+// The contact page. The address appears once a visitor presses Run.
 
 const program = document.getElementById("contact-code");
 const answer = document.getElementById("contact-answer");

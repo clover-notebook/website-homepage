@@ -15,6 +15,9 @@ export default {
     story: "プロジェクトについて · Clover Notebook",
     storyDescription:
       "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+    contact: "お問い合わせ · Clover Notebook",
+    contactDescription:
+      "Clover Notebook チームへの連絡方法。質問、不具合の報告、学校やスポンサーの方からのご連絡はこちらから。",
     support: "Clover Notebook を支援する",
     supportDescription:
       "Clover Notebook を作るのにかかるもの、そして寄付やスポンサー、スターが無料での提供をどう支えるか。",
@@ -509,11 +512,20 @@ export default {
 
   contact: {
     title: "お気軽にどうぞ",
-    text: "Clover Notebook のスポンサーになりたい方、質問のある方は、私たちまでご連絡ください。できれば英語でお願いします。ほかの言語でもかまいません。",
+    text: "質問や伝えたいことはありますか？Clover Notebook チームまでご連絡ください。できれば英語でお願いします。ほかの言語でもかまいません。",
+    email: "メールで",
     program: "このコードを実行すると、私たちのメールアドレスが表示されます。",
-    issues: `不具合やアイデアは、ほかの人も見られるように <a href="https://github.com/clover-notebook/website-ide/issues">GitHub の Issue</a> でお知らせください。`,
     run: "実行",
     copy: "コピー",
+    bug: "不具合やアイデア",
+    bugText: "ほかの人も見られるように、GitHub の Issue でお知らせください。",
+    online: "オンライン IDE について",
+    desktop: "デスクトップアプリについて",
+    schoolText:
+      "生徒や学生のためのご希望をお聞かせください。短いフォームに記入すると、メールの文面ができあがります。",
+    schoolForm: "フォームを開く",
+    sponsorText:
+      "ウェブサイトに載るあなたの場所がどう見えるかを確かめてから、メールをお送りください。",
   },
 
   script: {
