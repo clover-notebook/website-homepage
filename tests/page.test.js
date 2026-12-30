@@ -785,3 +785,15 @@ test("the contact address is never written where spam bots can read it", () => {
   for (const [page, text] of Object.entries(pages))
     assert.ok(!text.includes(address), page);
 });
+
+test("the status page is only for those who know its address", () => {
+  const status = readFileSync(
+    new URL("../site/status/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(status, /<meta name="robots" content="noindex" \/>/);
+  // Nothing that it shows may come from anywhere as HTML.
+  assert.doesNotMatch(status, /innerHTML/);
+  for (const [name, text] of Object.entries({ ...pages, ...searchFiles() }))
+    assert.doesNotMatch(text, /["/]status\//, name);
+});
