@@ -72,7 +72,7 @@ export default {
       "The compiler, a debugger, a terminal and notebooks are there from the start, and more than 20 libraries are one click away.",
     yours: "Your code stays yours",
     yoursText:
-      "Programs are compiled and run on your own computer, and that also works offline. Your code only leaves it if you choose to sync or push it.",
+      "Programs are compiled and run on your own computer, and that also works offline. Your code only leaves it if you choose to sync, push or share it.",
     where: "In your browser or as an app",
     whereText:
       "Both open the same notebooks and projects. A private GitHub repository can keep them in sync.",
@@ -242,7 +242,7 @@ export default {
     title: "Your code stays with you",
     text: "Programs are compiled and run in your browser, and your files are saved there as you type. Once Clover Notebook has built a program, it also works offline.",
     github:
-      "Your code only leaves your computer if you connect your own GitHub account, to sync workspaces through a private repository or to commit to your projects.",
+      "Your code only leaves your computer if you connect your own GitHub account, to sync workspaces through a private repository or to commit to your projects, or if you code together with people you let in. Then only their browsers can read it.",
   },
 
   libraries: {
