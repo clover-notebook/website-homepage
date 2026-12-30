@@ -624,6 +624,7 @@ export default {
       glassClover: "برسيم زجاجي",
       peacock: "طاووس",
       snowGlobe: "كرة الثلج",
+      laptop: "حاسوب محمول",
       lanterns: "فوانيس السماء",
       cap: "قبعة التخرج",
       skillTree: "شجرة المهارات",

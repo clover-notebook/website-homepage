@@ -21,6 +21,7 @@ import { globe } from "./scenes/globe.js";
 import { koi } from "./scenes/koi.js";
 import { ladybug } from "./scenes/ladybug.js";
 import { lanterns } from "./scenes/lanterns.js";
+import { laptop } from "./scenes/laptop.js";
 import { livingCode } from "./scenes/livingCode.js";
 import { logo } from "./scenes/logo.js";
 import { lotus } from "./scenes/lotus.js";
@@ -89,6 +90,7 @@ export const scenes = {
   peacock,
   snowGlobe,
   lanterns,
+  laptop,
   cap,
   skillTree,
 };
