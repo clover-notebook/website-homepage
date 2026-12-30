@@ -25,6 +25,8 @@ node --test
 | `pages/extension.html`                | The page of each extension for another editor          |
 | `pages/github-button.html`            | The GitHub button of both editions, with its stars     |
 | `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
+| `skill-tree.js`                       | The planned chapters in the preview of its skill tree  |
+| `site/magicTree.js`                   | Draws that tree, and lights its chapters               |
 | `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |
 | `site/schoolList.js`                  | Finds a school, and says whose email address it is     |
 | `site/schools.txt`                    | Schools and their addresses, from `update-schools.js`  |

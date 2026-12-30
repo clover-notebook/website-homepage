@@ -280,6 +280,33 @@ export default {
     certification:
       "<strong>認定：</strong>複数のレベルの認定を取得することもできるようになります。認定の利用は、レベルごとに有料です。",
   },
+  tree: {
+    title: "計画中のスキルツリー",
+    text: "主な章のプレビューです。一つの章を終えると、その先の章が開きます。公開までに内容が変わることがあります。",
+    notice: "近日登場：まだ利用できません",
+    beginner: "初級",
+    intermediate: "中級",
+    expert: "エキスパート",
+    certificate: "認定：任意、有料",
+    chapters: {
+      firstPrograms: "最初のプログラム",
+      decisions: "条件分岐とループ",
+      functions: "関数",
+      arrays: "配列",
+      text: "文字列",
+      pointers: "ポインタ",
+      bits: "ビットと数値",
+      structures: "構造体",
+      options: "オプション付きプログラム",
+      memory: "動的メモリ",
+      dataStructures: "データ構造",
+      files: "ファイル",
+      projects: "大きなプロジェクト",
+      modernC: "モダン C",
+      fastC: "高速な C",
+      finalProject: "最終プロジェクト",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

@@ -266,6 +266,33 @@ export default {
     certification:
       "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
   },
+  tree: {
+    title: "我们计划中的技能树",
+    text: "这是主要章节的预览。学完一章，就会解锁以它为基础的章节。在学院开放之前，内容仍可能调整。",
+    notice: "即将推出：目前尚未开放",
+    beginner: "初级",
+    intermediate: "中级",
+    expert: "专家",
+    certificate: "认证：可选，需付费",
+    chapters: {
+      firstPrograms: "第一批程序",
+      decisions: "判断与循环",
+      functions: "函数",
+      arrays: "数组",
+      text: "文本",
+      pointers: "指针",
+      bits: "位与数字",
+      structures: "结构体",
+      options: "带选项的程序",
+      memory: "动态内存",
+      dataStructures: "数据结构",
+      files: "文件",
+      projects: "更大的项目",
+      modernC: "现代 C",
+      fastC: "高速 C",
+      finalProject: "最终项目",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

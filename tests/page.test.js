@@ -29,6 +29,7 @@ import {
   withoutVersion,
 } from "../versions.js";
 import { amountsFor, formatPrice } from "../site/prices.js";
+import { treeChapters } from "../skill-tree.js";
 
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
@@ -148,6 +149,26 @@ test("every page leads to the academy", () => {
       );
     const current = links[0][2].includes('aria-current="page"');
     assert.equal(current, path === `${folder}academy/index.html`, path);
+  }
+});
+
+test("the skill tree shows every planned chapter below what it builds on", () => {
+  const ids = treeChapters.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+  treeChapters.forEach(({ id, row, needs }, index) => {
+    // The page lights them in this order.
+    for (const need of needs) {
+      const place = ids.indexOf(need);
+      assert.ok(place >= 0 && place < index, `${id} ${need}`);
+      assert.ok(treeChapters[place].row < row, `${id} ${need}`);
+    }
+  });
+  for (const [language, { tree }] of Object.entries(languages)) {
+    assert.deepEqual(Object.keys(tree.chapters), ids, language);
+    const folder = language === "en" ? "" : `${language}/`;
+    const page = pages[`${folder}academy/index.html`];
+    assert.equal(page.split('class="skill"').length - 1, ids.length);
+    assert.ok(page.includes(tree.notice), language);
   }
 });
 
