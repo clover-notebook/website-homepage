@@ -529,6 +529,11 @@ export default {
     copied: "تم النسخ",
     seeMore: "عرض المزيد",
     selected: "تم التحديد، انسخه الآن",
+    gift: {
+      ai: "ستغطي <b>تكاليف الذكاء الاصطناعي</b>: <b>{days}</b>.",
+      cloudflare: "ستغطي <b>تكاليف Cloudflare</b>: <b>{days}</b>.",
+      domain: "ستغطي <b>تكاليف النطاق والبريد</b>: <b>{days}</b>.",
+    },
     milk: {
       sip: "خذ رشفة",
       pour: "افتح زجاجة جديدة",

@@ -535,6 +535,12 @@ export default {
     copied: "복사됨",
     seeMore: "자세히 보기",
     selected: "선택했습니다. 이제 복사하세요",
+    gift: {
+      ai: "<b>AI 비용</b>을 <b>{days}</b> 동안 낼 수 있습니다.",
+      cloudflare: "<b>Cloudflare 비용</b>을 <b>{days}</b> 동안 낼 수 있습니다.",
+      domain:
+        "<b>도메인과 이메일 비용</b>을 <b>{days}</b> 동안 낼 수 있습니다.",
+    },
     milk: {
       sip: "한 모금 마시기",
       pour: "새 병 따기",

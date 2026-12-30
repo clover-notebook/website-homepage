@@ -551,6 +551,12 @@ export default {
     copied: "Copié",
     seeMore: "En savoir plus",
     selected: "Sélectionné, il reste à copier",
+    gift: {
+      ai: "Vous financeriez <b>l’IA</b> pendant <b>{days}</b>.",
+      cloudflare: "Vous financeriez <b>Cloudflare</b> pendant <b>{days}</b>.",
+      domain:
+        "Vous financeriez <b>le domaine et l’e-mail</b> pendant <b>{days}</b>.",
+    },
     milk: {
       sip: "Boire une gorgée",
       pour: "Ouvrir une nouvelle bouteille",

@@ -624,8 +624,12 @@ test("the pot is filled to scale, and stays valid while people play", async () =
 });
 
 test("the support page names the costs as they are", () => {
-  for (const [language, { locale }] of Object.entries(languages)) {
+  for (const [language, { locale, script }] of Object.entries(languages)) {
     const amounts = amountsFor(locale);
+    // What a gift would pay for is one of the costs, and never the milk.
+    assert.deepEqual(Object.keys(script.gift), ["ai", "cloudflare", "domain"]);
+    for (const text of Object.values(script.gift))
+      assert.match(text, /<b>\{days\}<\/b>/, language);
     const { ai, cloudflare, domain, total } = amounts;
     // The milk is an extra, so the total leaves it out.
     assert.equal(total, ai + cloudflare + domain);
