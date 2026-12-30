@@ -177,7 +177,7 @@ export default {
     githubText:
       "Open a repository, edit files and commit changes without leaving Clover Notebook. You can also pull changes and resolve conflicts.",
     githubImage:
-      "A GitHub repository opens. After an edit, a commit message is written and the file is committed to main.",
+      "In the GitHub panel, a repository is chosen. A drawing fills up while its 74 files download. Then they are all in the Explorer, and one is opened.",
     history: "History",
     historyText:
       "Review the changes to each file. Restore an earlier version with one click and keep the current version in your history.",
@@ -187,7 +187,7 @@ export default {
     errorsText:
       "Clang shows each message next to the relevant line of code, often with a suggested fix.",
     errorsImage:
-      "An error message appears beside a line with a misspelled name. The name is corrected and the program runs.",
+      "A name is misspelled in a line of code, and an error message appears beside it. One click on the suggestion corrects it, and the program runs.",
     coverage: "Code coverage",
     coverageText:
       "See which lines ran, how often, and which ones your tests missed. A profiler is in the same Run menu.",
@@ -197,7 +197,7 @@ export default {
     renameText:
       "Place the cursor on a symbol and press F2. Preview every change across the affected files before you confirm.",
     renameImage:
-      "A function is renamed. A window lists its six uses in three files before anything changes.",
+      "A type is renamed. A window lists its four uses in three files before anything changes.",
     terminal: "A movable terminal",
     terminalText:
       "Answer your program’s questions right there, and send the terminal to a second screen when you need the room.",

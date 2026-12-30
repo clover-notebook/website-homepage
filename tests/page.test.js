@@ -4,6 +4,8 @@ import { test } from "node:test";
 import { createGrid } from "../site/ascii/grid.js";
 import { randomFrom } from "../site/ascii/math.js";
 import { contactAddress } from "../site/contactAddress.js";
+import { movement } from "../site/camera.js";
+import { cameras } from "../site/cameras.js";
 import { webpAtSpeed, webpLength } from "../site/clips.js";
 import { lowerScenes, scenes, topScenes } from "../site/ascii/scenes.js";
 import {
@@ -544,6 +546,43 @@ test("the length of a clip is read from its file", () => {
   const slow = webpAtSpeed(bytes("themes"), 0.5);
   assert.equal(webpLength(slow), themes * 2);
   assert.equal(slow.byteLength, bytes("themes").byteLength);
+});
+
+test("the camera moves calmly and never leaves a clip", () => {
+  for (const [name, path] of Object.entries(cameras)) {
+    for (const [index, [at, zoom, x, y]] of path.entries()) {
+      assert.ok(zoom >= 1 && zoom <= 1.5, `${name} comes too close`);
+      for (const middle of [x, y])
+        assert.ok(Math.abs(middle - 0.5) <= 0.5 - 0.5 / zoom + 0.001, name);
+      const last = path[index - 1];
+      if (last && last.slice(1).join() !== [zoom, x, y].join())
+        assert.ok(at - last[0] >= 1800, `${name} moves too quickly`);
+    }
+    for (const light of ["", "-light"]) {
+      const file = readFileSync(new URL(`media/${name}${light}.webp`, site));
+      const length = webpLength(new Uint8Array(file).buffer);
+      assert.ok(path.at(-1)[0] <= length, `${name}${light} ends too early`);
+      // Without the mark for transparency, browsers draw later pictures wrong.
+      assert.equal(file.toString("latin1", 12, 16), "VP8X");
+      assert.equal(file[20], 0x12, name);
+    }
+  }
+});
+
+test("the camera follows the speed of a clip", () => {
+  const path = [
+    [0, 1, 0.5, 0.5],
+    [1000, 1, 0.5, 0.5],
+    [3000, 1.5, 0.3333, 0.6667],
+  ];
+  const frames = movement(path, 8000, 0.5);
+  assert.deepEqual(
+    frames.map(({ offset }) => offset),
+    [0, 0.25, 0.75, 1],
+  );
+  assert.equal(frames[0].transform, "translate(0%, 0%) scale(1)");
+  assert.equal(frames[2].transform, "translate(0%, -50%) scale(1.5)");
+  assert.equal(frames[3].transform, frames[2].transform);
 });
 
 test("every scene is listed and has a name", () => {

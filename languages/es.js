@@ -175,7 +175,7 @@ export default {
     githubText:
       "Abre un repositorio, edítalo y haz un commit sin salir de Clover Notebook. También puedes traer cambios y resolver conflictos.",
     githubImage:
-      "Se abre un repositorio de GitHub. Tras una edición, se escribe un mensaje de commit y el archivo se guarda en main.",
+      "En el panel de GitHub se elige un repositorio. Un dibujo se llena mientras se descargan sus 74 archivos. Después están todos en el explorador y se abre uno.",
     history: "Historial",
     historyText:
       "Cada cambio de un archivo aparece en la lista. Un clic recupera una versión anterior, y la actual sigue en la lista.",
@@ -185,7 +185,7 @@ export default {
     errorsText:
       "Los mensajes de Clang aparecen en la línea a la que se refieren, a menudo con la solución.",
     errorsImage:
-      "Aparece un mensaje de error junto a una línea con un nombre mal escrito. Se corrige el nombre y el programa se ejecuta.",
+      "Un nombre está mal escrito en una línea de código y aparece un mensaje de error al lado. Un clic en la sugerencia lo corrige y el programa se ejecuta.",
     coverage: "Cobertura del código",
     coverageText:
       "Mira qué líneas se ejecutaron, cuántas veces y cuáles se saltaron tus pruebas. En el mismo menú Ejecutar hay un analizador de rendimiento.",
@@ -195,7 +195,7 @@ export default {
     renameText:
       "Coloca el cursor sobre un símbolo y pulsa F2. Revisa los cambios en todos los archivos afectados antes de confirmar.",
     renameImage:
-      "Se renombra una función. Una ventana muestra sus seis usos en tres archivos antes de cambiar nada.",
+      "Se renombra un tipo. Una ventana muestra sus cuatro usos en tres archivos antes de cambiar nada.",
     terminal: "Un terminal que puedes mover",
     terminalText:
       "Responde ahí mismo a las preguntas de tu programa y envía el terminal a una segunda pantalla cuando necesites espacio.",

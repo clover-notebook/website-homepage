@@ -174,7 +174,7 @@ export default {
     githubText:
       "Öffne ein Repository, bearbeite Dateien und erstelle einen Commit, ohne Clover Notebook zu verlassen. Du kannst auch Änderungen abrufen und Konflikte lösen.",
     githubImage:
-      "Ein GitHub-Repository öffnet sich. Nach einer Änderung wird eine Commit-Nachricht geschrieben und die Datei auf main committet.",
+      "Im GitHub-Bereich wird ein Repository ausgewählt. Eine Zeichnung füllt sich, während seine 74 Dateien heruntergeladen werden. Dann sind alle im Explorer, und eine wird geöffnet.",
     history: "Verlauf",
     historyText:
       "Jede Änderung einer Datei steht in der Liste. Ein Klick holt eine frühere Version zurück, und die jetzige bleibt in der Liste.",
@@ -184,7 +184,7 @@ export default {
     errorsText:
       "Die Meldungen von Clang erscheinen in der Zeile, um die es geht, oft gleich mit der Lösung.",
     errorsImage:
-      "Eine Fehlermeldung erscheint neben einer Zeile mit einem falsch geschriebenen Namen. Der Name wird korrigiert und das Programm läuft.",
+      "In einer Codezeile ist ein Name falsch geschrieben, und daneben erscheint eine Fehlermeldung. Ein Klick auf den Vorschlag korrigiert ihn, und das Programm läuft.",
     coverage: "Codeabdeckung",
     coverageText:
       "Sieh, welche Zeilen liefen, wie oft, und welche deine Tests ausgelassen haben. Ein Profiler steckt im selben Menü Ausführen.",
@@ -194,7 +194,7 @@ export default {
     renameText:
       "Setze den Cursor auf ein Symbol und drücke F2. Prüfe die Änderungen in allen betroffenen Dateien, bevor du sie bestätigst.",
     renameImage:
-      "Eine Funktion wird umbenannt. Ein Fenster listet ihre sechs Verwendungen in drei Dateien auf, bevor sich etwas ändert.",
+      "Ein Typ wird umbenannt. Ein Fenster listet seine vier Verwendungen in drei Dateien auf, bevor sich etwas ändert.",
     terminal: "Ein bewegliches Terminal",
     terminalText:
       "Beantworte die Fragen deines Programms direkt dort, und schick das Terminal auf einen zweiten Bildschirm, wenn du Platz brauchst.",

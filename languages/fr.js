@@ -177,7 +177,7 @@ export default {
     githubText:
       "Ouvrez un dépôt, modifiez-le et faites un commit sans quitter Clover Notebook. Vous pouvez aussi récupérer les modifications et résoudre les conflits.",
     githubImage:
-      "Un dépôt GitHub s’ouvre. Après une modification, un message de commit est écrit et le fichier est envoyé sur main.",
+      "Dans le panneau GitHub, un dépôt est choisi. Un dessin se remplit pendant le téléchargement de ses 74 fichiers. Ils sont ensuite tous dans l’explorateur, et l’un d’eux est ouvert.",
     history: "Historique",
     historyText:
       "Chaque modification d’un fichier est gardée dans une liste. Un clic suffit pour revenir à une version précédente, sans perdre la version actuelle.",
@@ -187,7 +187,7 @@ export default {
     errorsText:
       "Clang affiche ses messages à côté de la ligne concernée, souvent avec une suggestion de correction.",
     errorsImage:
-      "Un message d’erreur apparaît à côté d’une ligne où un nom est mal écrit. Le nom est corrigé et le programme s’exécute.",
+      "Un nom est mal écrit dans une ligne de code, et un message d’erreur apparaît à côté. Un clic sur la suggestion le corrige, et le programme s’exécute.",
     coverage: "Couverture du code",
     coverageText:
       "Voyez quelles lignes ont été exécutées, combien de fois, et lesquelles vos tests ont oubliées. Le menu Exécuter propose aussi un profileur.",
@@ -197,7 +197,7 @@ export default {
     renameText:
       "Placez le curseur sur un symbole et appuyez sur F2. Vérifiez les modifications dans tous les fichiers concernés avant de confirmer.",
     renameImage:
-      "Une fonction est renommée. Une fenêtre liste ses six utilisations dans trois fichiers avant tout changement.",
+      "Un type est renommé. Une fenêtre liste ses quatre utilisations dans trois fichiers avant tout changement.",
     terminal: "Un terminal où vous voulez",
     terminalText:
       "Répondez sur place aux questions de votre programme, et envoyez le terminal sur un deuxième écran quand il vous faut de la place.",
