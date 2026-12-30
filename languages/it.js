@@ -200,7 +200,7 @@ export default {
     terminalText:
       "Rispondi lì alle domande del programma, e manda il terminale su un secondo schermo quando ti serve spazio.",
     terminalImage:
-      "Un programma chiede un nome nel terminale. Poi il terminale si sposta a destra e fluttua sopra il codice.",
+      "Un programma chiede un nome nel terminale. Poi il terminale fluttua sopra il codice.",
     libraries: "Librerie con un clic",
     librariesText:
       "Trova una libreria e aggiungila con un clic. Ognuna ha un esempio.",

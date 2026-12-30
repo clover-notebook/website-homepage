@@ -16,6 +16,11 @@ from PIL import Image, ImageChops, ImageDraw, _webp
 media = Path(__file__).parent.parent / "site" / "media"
 cameras = media.parent / "cameras.js"
 still_size = (1120, 700)
+# The jade of the brand, which shows on dark and on light.
+ring_color = (0, 178, 127)
+ring_time = 480
+# How long a picture has to stay almost the same before it is drawn as a whole.
+rest_time = 280
 
 
 def pointer(scale):
@@ -31,6 +36,24 @@ def pointer(scale):
     return image.resize(size, Image.Resampling.LANCZOS)
 
 
+def ring(image, click, passed, scale):
+    """A circle that spreads from a click and fades, so that nobody misses it."""
+    part = passed / ring_time
+    if not 0 <= part < 1:
+        return
+    fine = 4
+    radius = (5 + 13 * (1 - (1 - part) ** 2)) * scale
+    side = round(2 * radius + 4 * scale)
+    layer = Image.new("L", (side * fine, side * fine))
+    edge = 2 * scale * fine
+    strength = round(255 * (1 - part) * 0.9)
+    draw = ImageDraw.Draw(layer)
+    draw.ellipse((edge, edge, side * fine - edge, side * fine - edge), fill=strength // 4, outline=strength, width=round(edge))
+    mask = layer.resize((side, side), Image.Resampling.LANCZOS)
+    place = [round(click[axis] * scale - side / 2) for axis in "xy"]
+    image.paste(ring_color, (*place, place[0] + side, place[1] + side), mask)
+
+
 def view_at(camera, time):
     """What the camera shows at the end of the clip, or at a moment it rests."""
     return [view for view in camera if view["at"] <= time][-1]
@@ -40,17 +63,21 @@ def animation(frames, durations):
     """An animated WebP.
 
     A picture may be rough while a large part of the window moves. WebP then
-    only draws what changes, so the traces of rough pictures would stay. A whole
-    picture after each movement removes them. Pillow can't do this in one file,
+    only draws what changes enough, so traces of the pictures before would stay,
+    which shows once the camera is close. A whole picture after each movement
+    removes them, also after a small one such as a list that fades. Pillow can't do this in one file,
     so each part is a file of its own, and their pictures are put together.
     """
-    parts, moved = [], True
+    parts, moved, stirred, calm = [], True, False, 0
     for index, (frame, duration) in enumerate(zip(frames, durations)):
         moves = duration < 100 and changed(frames, index) and changed(frames, index + 1)
-        if moved and not moves:
+        stirs = duration < 100 and changed(frames, index, 0.008)
+        calm = 0 if stirs else calm + duration
+        if not moves and (moved or stirred and calm >= rest_time):
             parts.append([])
+            stirred = stirs
         parts[-1].append((frame, duration, 8 if moves else 78))
-        moved = moves
+        moved, stirred = moves, stirred or stirs
     pictures = [picture for part in parts for picture in encoded(part)]
     width, height = [(side - 1).to_bytes(3, "little") for side in frames[0].size]
     # Animated, and with transparency: a picture leaves out what stays the same.
@@ -61,11 +88,9 @@ def animation(frames, durations):
 
 def encoded(part):
     """The pictures of one part, the first one whole."""
-    count = len(part)
-    if count == 1:
-        # One picture alone would not become an animation.
-        frame, duration, quality = part[0]
-        part = [(frame, duration, quality), (ImageChops.invert(frame), 1, quality)]
+    # One picture alone would not become an animation, and WebP joins pictures that
+    # look the same. So another one follows, which is left out afterwards.
+    part = [*part, (ImageChops.invert(part[-1][0]), 1, 8)]
     size = part[0][0].size
     # The two large numbers prevent more whole pictures.
     encoder = _webp.WebPAnimEncoder(size, 0, 0, False, 10**6, 10**6 + 1, False, False)
@@ -82,7 +107,7 @@ def encoded(part):
         if file[place : place + 4] == b"ANMF":
             pictures.append(file[place:end])
         place = end
-    return pictures[:count]
+    return pictures[:-1]
 
 
 def chunk(name, content):
@@ -90,22 +115,24 @@ def chunk(name, content):
     return name + len(content).to_bytes(4, "little") + content + b"\0" * (len(content) % 2)
 
 
-def changed(frames, index):
+def changed(frames, index, part=0.04):
     """Whether a large part of the window differs from the picture before."""
     if not 0 < index < len(frames):
         return False
     difference = ImageChops.difference(frames[index - 1], frames[index]).convert("L")
     small = difference.point(lambda value: 255 if value > 8 else 0).reduce(8)
-    return sum(small.histogram()[8:]) > small.width * small.height * 0.04
+    return sum(small.histogram()[8:]) > small.width * small.height * part
 
 
 def join(folder):
     clip = json.loads((folder / "clip.json").read_text())
     name = folder.name.removesuffix("-dark")
     frames, durations = [], []
-    for frame in clip["frames"]:
+    for index, frame in enumerate(clip["frames"]):
         image = Image.open(folder / frame["name"]).convert("RGB")
         scale = image.width / clip["size"]["width"]
+        for click in clip["clicks"]:
+            ring(image, click, index * clip["step"] - click["at"], scale)
         arrow = pointer(scale)
         place = [round((frame[side] - 2) * scale) for side in "xy"]
         image.paste(arrow, place, arrow)

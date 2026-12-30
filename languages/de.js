@@ -199,7 +199,7 @@ export default {
     terminalText:
       "Beantworte die Fragen deines Programms direkt dort, und schick das Terminal auf einen zweiten Bildschirm, wenn du Platz brauchst.",
     terminalImage:
-      "Ein Programm fragt im Terminal nach einem Namen. Dann wandert das Terminal nach rechts und schwebt über dem Code.",
+      "Ein Programm fragt im Terminal nach einem Namen. Dann schwebt das Terminal über dem Code.",
     libraries: "Bibliotheken mit einem Klick",
     librariesText:
       "Such eine Bibliothek und füg sie mit einem Klick hinzu. Zu jeder gibt es ein Beispiel.",

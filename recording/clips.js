@@ -127,6 +127,7 @@ export const clips = {
         });
       });
       return {
+        ...single("hello.c", "files/hello.c"),
         records: { "github-keys": ["key"] },
         name: "My workspace",
         help: { arrive: () => waiting.shift()?.() },
@@ -135,22 +136,28 @@ export const clips = {
     async play(stage, page, { arrive }) {
       const panel = page.locator(".github-panel");
       const engine = panel.getByRole("button", { name: /^clover-libraries/ });
-      await stage.hold(500);
-      stage.look({ zoom: 1.5, x: 0, y: 0 }, 2000);
-      await stage.click(rail(page, "GitHub"), { time: 1000 });
-      await stage.hold(200);
+      // Someone works, with the whole window in view.
+      await stage.hold(300);
+      await stage.click(await word(page, "Hello, Clover", ";"), { time: 700 });
+      await stage.press("End", 80);
+      await stage.press("Enter", 120);
+      await stage.type('printf("Now a bigger project.");', 45);
+      await stage.hold(400);
+      // The camera comes along with the pointer.
+      const button = rail(page, "GitHub");
+      await stage.go(button, { around: { x: 270, y: 300 }, zoom: 2.1 });
       await stage.until(() => engine.isVisible());
-      await stage.hold(1000);
+      await stage.hold(900);
       await stage.click(engine, { time: 900 });
       const bar = page.getByRole("progressbar", { name: "Files downloaded" });
       await stage.until(
         async () => (await bar.getAttribute("aria-valuemax")) > 0,
       );
       const total = Number(await bar.getAttribute("aria-valuemax"));
-      // Away from the drawing that fills up.
-      await stage.move({ x: 560, y: 345 }, 900);
-      const length = 105;
+      await stage.focus(bar, { zoom: 2.7 });
+      const length = 100;
       let done = 0;
+      const leave = stage.leave(bar, 700);
       for (let i = 1; i <= length && done < total; i++) {
         const goal = Math.round((total * i) / length);
         while (done < goal && done < total) {
@@ -162,17 +169,16 @@ export const clips = {
                 Number(await bar.getAttribute("aria-valuenow")) > before,
             );
         }
-        if (done < total) await stage.hold(40);
+        if (done < total) await leave();
       }
       await stage.until(() => panel.isHidden());
       await stage.until(() => file(page, "plot").isVisible());
-      await stage.hold(1100);
+      stage.look({ zoom: 1.4, x: 0, y: 0 });
+      await stage.hold(1900);
       await stage.click(file(page, "plot"), { time: 900 });
-      await stage.hold(500);
+      await stage.hold(400);
       await stage.click(file(page, "example.c"), { time: 700 });
-      await stage.hold(500);
-      stage.look({ zoom: 1.1, x: 0, y: 0 }, 2200);
-      await stage.hold(3800);
+      await stage.hold(3000);
     },
   },
 
@@ -180,93 +186,98 @@ export const clips = {
     prepare: () => ({ files: project, open: ["src/scene.c", "src/main.c"] }),
     ready: unfold,
     async play(stage, page) {
-      await stage.hold(600);
-      stage.look({ zoom: 1.3, x: 0, y: 0 }, 2000);
-      await stage.click(
-        await word(page, "static const int ground", "0x0ae2a2"),
-        {
-          time: 1100,
-        },
-      );
+      const color = await word(page, "static const int ground", "0x0ae2a2");
+      await stage.hold(500);
+      const left = { x: color.x - 250, y: color.y };
+      await stage.go(color, { around: left, zoom: 2 });
       await stage.press("End", 300);
       for (let i = 0; i < 9; i++) await stage.press("Backspace", 40);
       await stage.type("0xe2405a;", 70);
       await stage.hold(900);
-      await stage.click(rail(page, "History"), { time: 1000 });
-      await stage.hold(1000);
+      const button = rail(page, "History");
+      await stage.go(button, { around: { x: 280, y: 90 } });
+      await stage.hold(900);
       const before = page
         .locator(".history-step button.history-main")
         .filter({ hasText: "Before changes" });
-      await stage.click(before, { time: 800 });
-      await stage.hold(3000);
+      await stage.move(before, 800);
+      await stage.hold(200);
+      await stage.focus([before, color], { zoom: 1.5, room: 50 });
+      await stage.click();
+      await stage.hold(3400);
     },
   },
   errors: {
     prepare: () => single("main.c", "files/leaves.c"),
     ready: (page) => rail(page, "Explorer").click(),
     async play(stage, page) {
-      await stage.hold(400);
-      stage.look({ zoom: 1.2, x: 0, y: 0 }, 1800);
       // The empty line below the number of leaves.
       const { x, y } = await word(page, "int leaves", "int");
       const { height } = await line(page, "int leaves").boundingBox();
-      await stage.click({ x: x + 160, y: y + 2 * height }, { time: 900 });
-      await stage.type("for (int leaf = 0; leaf < leave; leaf++)", 60);
+      const empty = { x: x + 160, y: y + 2 * height };
+      await stage.hold(300);
+      // With room for what Clang says about it.
+      const around = { x: x + 420, y: empty.y };
+      await stage.go(empty, { around, zoom: 1.75 });
+      await stage.type("for (int leaf = 0; leaf < leave; leaf++)", 55);
       const wrong = page.locator(".cm-lintRange-error");
       await stage.until(() => wrong.first().isVisible());
-      await stage.hold(1400);
+      await stage.hold(1100);
       await stage.move(await word(page, "leaf < leave", "leave"));
       const fix = page.getByRole("button", { name: /leaves/ }).first();
       await stage.until(() => fix.isVisible());
       await stage.hold(1300);
       await stage.click(fix, { time: 600 });
-      await stage.hold(800);
-      stage.look({ zoom: 1.1, x: 0, y: Infinity }, 1800);
-      await stage.press("F8", 400);
+      await stage.hold(700);
+      const run = page.getByTitle("Run (F8)");
+      await stage.go(run, { zoom: 2 });
       await stage.until(() => page.getByText("Process exited").isVisible());
-      await stage.hold(3200);
+      stage.look({ zoom: 1.5, x: 0, y: Infinity });
+      await stage.hold(4200);
     },
   },
   coverage: {
     prepare: () => single("grade.c", "files/grade.c"),
     ready: (page) => rail(page, "Explorer").click(),
     async play(stage, page) {
+      const options = page.getByLabel("Run options");
+      const choice = page.getByRole("menuitem", { name: "Run with coverage" });
       await stage.hold(400);
-      stage.look({ zoom: 1.25, x: Infinity, y: 0 }, 1800);
-      await stage.click(page.getByLabel("Run options"), { time: 1300 });
-      await stage.hold(500);
-      await stage.click(
-        page.getByRole("menuitem", { name: "Run with coverage" }),
-      );
-      stage.look({ zoom: 1.15, x: 0, y: Infinity }, 2200);
-      await stage.hold(500);
-      await stage.until(() => page.locator(".coverage-report").isVisible());
+      await stage.go(options, { around: { x: 760, y: 280 }, zoom: 2 });
+      await stage.hold(600);
+      await stage.click(choice);
+      await stage.hold(200);
+      const report = page.locator(".coverage-report");
+      await stage.until(() => report.isVisible());
+      stage.look({ zoom: 1.4, x: 0, y: 385 });
       await stage.move({ x: 620, y: 330 }, 1200);
-      await stage.hold(4200);
+      await stage.hold(5000);
     },
   },
   rename: {
     prepare: () => ({ files: project, open: ["src/main.c"] }),
     ready: unfold,
     async play(stage, page) {
+      const name = await word(page, "Image image", "Image");
+      await stage.hold(500);
+      await stage.go(name);
       await stage.hold(600);
-      stage.look({ zoom: 1.35, x: 504, y: 300 }, 2200);
-      await stage.click(await word(page, "Image image", "Image"), {
-        time: 1200,
-      });
+      // On its way to the middle, where the window opens.
+      stage.look({ zoom: 1.5, x: 504, y: 315 });
       await stage.hold(700);
       await stage.press("F2", 80);
       const dialog = page.getByRole("dialog");
       const field = dialog.getByRole("textbox");
       await stage.until(() => field.isVisible());
-      await stage.hold(1400);
+      await stage.arrive(300);
       await stage.type("Canvas", 110);
-      await stage.hold(1200);
+      await stage.hold(900);
       await stage.click(
         dialog.getByRole("button", { name: "Rename", exact: true }),
       );
       await stage.until(() => field.isHidden());
-      await stage.hold(3200);
+      await stage.focus(name, { zoom: 1.8 });
+      await stage.hold(4200);
     },
   },
   terminal: {
@@ -274,45 +285,47 @@ export const clips = {
     ready: (page) => rail(page, "Explorer").click(),
     async play(stage, page) {
       const input = page.getByLabel("Program input");
-      const choose = async (name) => {
-        await stage.click(page.getByLabel("Terminal position"), { time: 900 });
-        await stage.hold(500);
-        await stage.click(page.getByRole("button", { name, exact: true }), {
-          time: 600,
-        });
-        await stage.hold(1300);
-      };
+      const run = page.getByTitle("Run (F8)");
+      const position = page.getByLabel("Terminal position");
       await stage.hold(300);
-      await stage.press("F8", 300);
+      await stage.go(run, { zoom: 1.8 });
       await stage.until(() => input.isVisible());
-      stage.look({ zoom: 1.35, x: 0, y: Infinity }, 2000);
-      await stage.click(input, { time: 1000 });
-      await stage.hold(500);
+      const { y } = await input.boundingBox();
+      await stage.focus({ x: 0, y: y + 30 });
+      await stage.click(input, { time: 1700 });
       await stage.type("Ada", 170);
       await stage.press("Enter", 40);
       await stage.until(() => page.getByText("Process exited").isVisible());
-      await stage.hold(1500);
-      stage.look({ zoom: 1, x: 0, y: 0 }, 2200);
-      await choose("Right");
-      await choose("Floating");
-      await stage.hold(1800);
+      await stage.hold(1600);
+      const { y: top } = await position.boundingBox();
+      await stage.go(position, { around: { x: 900, y: top - 190 }, zoom: 1.9 });
+      await stage.hold(500);
+      const choose = (name) => page.getByRole("button", { name, exact: true });
+      await stage.move(choose("Floating"), 600);
+      await stage.hold(200);
+      stage.look({ zoom: 1.15, x: Infinity, y: Infinity });
+      await stage.click();
+      await stage.hold(3400);
     },
   },
   libraries: {
     prepare: () => single("main.c", "files/hello.c"),
     async play(stage, page) {
-      await stage.hold(500);
-      stage.look({ zoom: 1.45, x: 0, y: 0 }, 2000);
-      await stage.click(rail(page, "Libraries"), { time: 1000 });
-      await stage.hold(900);
+      const button = rail(page, "Libraries");
+      await stage.hold(400);
+      await stage.go(button, { around: { x: 270, y: 60 } });
+      await stage.hold(700);
       await stage.click(page.getByLabel("Search libraries"));
       await stage.type("sqlite", 110);
-      await stage.hold(500);
+      await stage.hold(400);
       const entry = page.getByRole("button", { name: /^SQLite/ }).first();
       await stage.click(entry);
-      await stage.hold(1100);
-      await stage.click(page.getByRole("button", { name: "Add include" }));
-      await stage.hold(3200);
+      await stage.hold(900);
+      const add = page.getByRole("button", { name: "Add include" });
+      await stage.go(add);
+      await stage.hold(400);
+      stage.look({ zoom: 1.6, x: 0, y: 0 });
+      await stage.hold(4300);
     },
   },
   markdown: {
@@ -323,14 +336,17 @@ export const clips = {
       await page.getByRole("img").first().waitFor();
     },
     async play(stage, page) {
-      await stage.hold(900);
-      await stage.hold(1600);
-      await stage.scroll(520, 2200);
-      await stage.hold(2200);
-      await stage.click(
-        page.getByRole("button", { name: "Text", exact: true }),
-      );
-      await stage.hold(2800);
+      await stage.hold(1100);
+      await stage.focus(page.locator(".katex-html").first(), { zoom: 1.7 });
+      await stage.arrive(1400);
+      stage.look({ zoom: 1, x: 504, y: 315 });
+      await stage.scroll(270, 1900);
+      await stage.hold(2400);
+      const source = page.getByRole("button", { name: "Text", exact: true });
+      await stage.go(source, { zoom: 1.7 });
+      await stage.hold(500);
+      stage.look({ zoom: 1.15, x: 0, y: 0 });
+      await stage.hold(3600);
     },
   },
   files: {
@@ -344,15 +360,14 @@ export const clips = {
       open: ["planets.csv"],
     }),
     async play(stage, page) {
-      await stage.hold(600);
-      stage.look({ zoom: 1.25, x: 0, y: 0 }, 2000);
-      await stage.hold(2000);
+      await stage.hold(700);
+      stage.look({ zoom: 1.6, x: 0, y: 0 });
+      await stage.hold(2200);
       for (const name of ["settings.json", "leaf.bin", "clover.png"]) {
         await stage.click(file(page, name), { time: 700 });
-        await stage.hold(1900);
+        if (name === "clover.png") stage.look({ zoom: 1.15, x: 0, y: 0 });
+        await stage.hold(name === "clover.png" ? 3600 : 1900);
       }
-      stage.look({ zoom: 1, x: 0, y: 0 }, 2000);
-      await stage.hold(2800);
     },
   },
   notebook: {
@@ -377,46 +392,46 @@ export const clips = {
       await page.mouse.wheel(0, 165);
     },
     async play(stage, page) {
-      await stage.hold(1300);
-      await stage.click(await word(page, "int first = 1", "1"));
+      const number = await word(page, "int first = 1", "1");
+      await stage.hold(900);
+      await stage.go(number, { zoom: 2 });
       await stage.press("End", 160);
       await stage.press("ArrowLeft", 160);
       await stage.press("Backspace", 300);
       await stage.type("3", 500);
-      await stage.press("Control+Enter", 400);
+      await stage.press("Control+Enter", 100);
       await stage.until(() => page.getByText("k = 8").first().isVisible());
-      await stage.hold(1700);
+      stage.look({ zoom: 1.08, x: 504, y: Infinity });
       // Not over the chart, which would tell its values.
-      await stage.move({ x: 994, y: 340 }, 900);
+      await stage.move({ x: 994, y: 340 }, 1100);
+      await stage.hold(1900);
       await stage.scroll(340, 1600);
       const run = page.getByRole("button", { name: /^Run cell/ }).last();
-      await stage.click(run, { time: 900 });
+      const result = page.getByText("k = 8 has 16 leaves");
+      await stage.go(run, { around: { x: 480, y: 420 }, zoom: 1.8 });
       await stage.hold(200);
-      await stage.until(() =>
-        page.getByText("k = 8 has 16 leaves").isVisible(),
-      );
-      await stage.hold(2400);
+      await stage.until(() => result.isVisible());
+      await stage.hold(3200);
     },
   },
   visualize: {
     prepare: () => single("factorial.c", "files/factorial.c"),
     ready: (page) => rail(page, "Explorer").click(),
     async play(stage, page) {
+      const options = page.getByLabel("Run options");
       await stage.hold(400);
-      stage.look({ zoom: 1.25, x: Infinity, y: 0 }, 1800);
-      await stage.click(page.getByLabel("Run options"), { time: 1300 });
-      await stage.hold(400);
+      await stage.go(options, { around: { x: 760, y: 260 }, zoom: 2.1 });
+      await stage.hold(500);
       await stage.click(
         page.getByRole("menuitem", { name: "Visualize execution" }),
       );
-      stage.look({ zoom: 1.1, x: 0, y: Infinity }, 2200);
-      await stage.hold(500);
       const play = page.getByRole("button", { name: "Play execution" });
       await stage.until(() => play.isVisible());
-      await stage.hold(400);
-      await stage.click(play, { time: 1100 });
-      await stage.move({ x: 640, y: 300 }, 900);
-      await stage.hold(21500);
+      await stage.go(play, { zoom: 2 });
+      await stage.hold(500);
+      stage.look({ zoom: 1.2, x: 0, y: Infinity });
+      await stage.move({ x: 640, y: 300 }, 1200);
+      await stage.hold(21000);
     },
   },
   run: {
@@ -427,17 +442,19 @@ export const clips = {
     }),
     ready: unfold,
     async play(stage, page) {
-      await stage.hold(500);
-      stage.look({ zoom: 1.3, x: 0, y: 0 }, 2000);
-      await stage.click(file(page, "scene.c"), { time: 1300 });
+      await stage.hold(400);
+      await stage.go(file(page, "scene.c"), { around: { x: 440, y: 230 } });
       await stage.hold(1300);
       await stage.click(file(page, "main.c"), { time: 600 });
-      await stage.hold(400);
-      stage.look({ zoom: 1.3, x: Infinity, y: 0 }, 2200);
-      await stage.click(page.getByTitle("Run (F8)"), { time: 1600 });
       await stage.hold(700);
-      await stage.until(() => page.locator(".media").first().isVisible());
-      await stage.hold(3800);
+      const run = page.getByTitle("Run (F8)");
+      await stage.go(run, { zoom: 2 });
+      const picture = page.locator(".media").first();
+      await stage.hold(400);
+      await stage.until(() => picture.isVisible());
+      await stage.hold(200);
+      await stage.focus(picture, { zoom: 1.6 });
+      await stage.hold(4800);
     },
   },
   exercise: {
@@ -457,22 +474,29 @@ export const clips = {
       await rail(page, "Explorer").click();
       await page.getByRole("button", { name: "Run All", exact: true }).click();
       await page.getByText("not yet").last().waitFor();
-      await page.waitForTimeout(500);
+      // The compiler has been downloaded, and nothing runs anymore.
+      await page
+        .getByRole("button", { name: "Run All", exact: true })
+        .waitFor();
+      await page.waitForTimeout(2500);
       await page.mouse.move(700, 300);
       await page.mouse.wheel(0, -2000);
     },
     async play(stage, page) {
-      await stage.hold(900);
-      await stage.click(await word(page, "return 0;", "0"), { time: 1300 });
+      const answer = await word(page, "return 0;", "0");
+      await stage.hold(1000);
+      await stage.go(answer, { zoom: 1.9 });
       await stage.press("End", 160);
       await stage.press("ArrowLeft", 160);
       await stage.press("Backspace", 200);
       await stage.type("3 * clovers + lucky", 75);
-      await stage.press("Escape", 700);
-      await stage.scroll(260, 1400);
-      await stage.press("F8", 400);
+      await stage.press("Escape", 500);
+      stage.look({ zoom: 1.2, x: 0, y: Infinity });
+      await stage.scroll(260, 1700);
+      await stage.press("F8", 300);
       await stage.until(() => page.getByText(/20 +correct/).isVisible());
-      await stage.hold(3200);
+      stage.look({ zoom: 1.6, x: 0, y: Infinity });
+      await stage.hold(4400);
     },
   },
 };

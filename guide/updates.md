@@ -24,11 +24,11 @@ python3 recording/join.py /tmp/pictures github                 # writes the file
 
 Leave out the names to make all clips. `CHROMIUM_PATH` can name a Chromium, and `THEMES=dark` films only one theme to try something.
 
-- **Show one thing, and show it large.** The window is small on purpose, and the camera (`stage.look`) comes closer to what matters. The page moves it, not the file: `join.py` writes its path to `site/cameras.js`, and `site/camera.js` follows it.
-- **Keep it calm.** At most two or three camera movements, each about two seconds long, never closer than 1.5 times. Leave time to read after each step.
-- **Keep it light.** Aim for less than 800 KB. Scrolling costs the most, so scroll little.
+- **Follow what happens.** Start with the whole window, so that people know where they are. Come close just before something happens, stay for the click and what follows, such as a download, then go back a little to show the result. `stage.go` brings the camera and the pointer to a place and clicks, `stage.focus` comes close to a place without a click, and `stage.look` names an exact view. Each click gets a ring, which `join.py` draws. The page moves it, not the file: `join.py` writes its path to `site/cameras.js`, and `site/camera.js` follows it.
+- **Keep it calm.** A movement takes about one and a half to two seconds, longer for a longer way, and never comes closer than 2.8 times. The camera only moves when the action does, and leaves time to read after each step.
+- **Keep it light.** Aim for about 1 MB. Scrolling costs the most, so scroll little.
 
-A clip needs four files, which `join.py` writes: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. Look at a new clip in a browser too, because Pillow shows some mistakes in a file differently. Change its description in every language when it shows something else. The clip about the themes shows the whole window and is not made by these scripts. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The clips `desktop-memory` and `desktop-notebook` come from the README of desktop-ide, in `docs/pictures/readme/`. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+A clip needs four files, which `join.py` writes: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. Look at a new clip in a browser too, because Pillow shows some mistakes in a file differently. Change its description in every language when it shows something else. The clip about the themes shows the whole window and is not made by these scripts. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The clips `desktop-memory` and `desktop-notebook` come from the README of desktop-ide, in `docs/pictures/readme/`. The slider moves on when a clip ends, so clips in it should last about 6 to 20 seconds, up to 30 for one that shows something step by step.
 
 ## Change a library example
 

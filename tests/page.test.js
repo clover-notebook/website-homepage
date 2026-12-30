@@ -551,12 +551,12 @@ test("the length of a clip is read from its file", () => {
 test("the camera moves calmly and never leaves a clip", () => {
   for (const [name, path] of Object.entries(cameras)) {
     for (const [index, [at, zoom, x, y]] of path.entries()) {
-      assert.ok(zoom >= 1 && zoom <= 1.5, `${name} comes too close`);
+      assert.ok(zoom >= 1 && zoom <= 2.8, `${name} comes too close`);
       for (const middle of [x, y])
         assert.ok(Math.abs(middle - 0.5) <= 0.5 - 0.5 / zoom + 0.001, name);
       const last = path[index - 1];
       if (last && last.slice(1).join() !== [zoom, x, y].join())
-        assert.ok(at - last[0] >= 1800, `${name} moves too quickly`);
+        assert.ok(at - last[0] >= 1400, `${name} moves too quickly`);
     }
     for (const light of ["", "-light"]) {
       const file = readFileSync(new URL(`media/${name}${light}.webp`, site));

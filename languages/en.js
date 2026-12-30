@@ -202,7 +202,7 @@ export default {
     terminalText:
       "Answer your program’s questions right there, and send the terminal to a second screen when you need the room.",
     terminalImage:
-      "A program asks for a name in the terminal. Then the terminal moves to the right and floats over the code.",
+      "A program asks for a name in the terminal. Then the terminal floats over the code.",
     libraries: "Libraries in one click",
     librariesText:
       "Find a library and add it with one click. Each one comes with an example.",

@@ -191,7 +191,7 @@ export default {
     terminal: "可移动的终端",
     terminalText:
       "直接在终端中回答程序的问题。需要更多空间时，把终端移到第二块屏幕上。",
-    terminalImage: "程序在终端中询问名字。随后终端移到右侧，并浮在代码上方。",
+    terminalImage: "程序在终端中询问名字。随后终端浮在代码上方。",
     libraries: "一键添加库",
     librariesText: "找到一个库，点击一下即可添加。每个库都附有示例。",
     librariesImage:
