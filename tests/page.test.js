@@ -723,7 +723,8 @@ test("the support page names the costs as they are", () => {
     for (const text of Object.values(script.gift))
       assert.match(text, /<b>\{days\}<\/b>/, language);
     const { ai, cloudflare, domain, total } = amounts;
-    // The milk is an extra, so the total leaves it out.
+    // The milk is an extra without a price.
+    assert.ok(!("milk" in amounts));
     assert.equal(total, ai + cloudflare + domain);
     const euros = ["de", "es", "fr", "it"].includes(language);
     assert.equal(formatPrice(locale, 1).includes("€"), euros, language);

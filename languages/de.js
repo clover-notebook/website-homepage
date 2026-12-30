@@ -36,7 +36,7 @@ export default {
     pages: "Seiten",
     menu: "Menü",
     about: "Überblick",
-    desktop: "Desktop",
+    desktop: "Desktop-IDE",
     web: "Web-IDE",
     docs: "Dokumentation",
     project: "Das Projekt",
@@ -81,7 +81,7 @@ export default {
     title: "Clover Notebook holen",
     frameDesktop: "desktop",
     frameWebsite: "website",
-    desktop: 'Desktop-App <span class="tag now">Verfügbar</span>',
+    desktop: 'Desktop-IDE <span class="tag now">Verfügbar</span>',
     desktopText:
       "Für Windows, macOS und Linux, geschrieben in Rust. Compiler, Debugger und Notebooks sind gleich nach der Installation bereit.",
     stars: "Sterne:",
@@ -348,10 +348,10 @@ export default {
     costsText:
       "Etwa {{price.total}} im Jahr braucht es, damit Clover Notebook weiter wächst. Tippe auf eine Schicht oder den Klee, um zu sehen, was es ist.",
     total: "für ein Jahr",
-    extra: "plus {{price.milk}} für meine Milchsucht",
+    extra: "plus meine Milchsucht, das Futter für meine Katze und so weiter",
     milk: "Milch",
     milkText:
-      "Manche Entwickler laufen mit Kaffee. Ich bin süchtig nach Milch, und sie kostet mehr als die ganze KI. Sie ist mein eigenes Extra und deshalb nicht in der Summe.",
+      "Manche Entwickler laufen mit Kaffee. Ich bin süchtig nach Milch, und meine Katze will auch fressen. Das ist mein eigenes Extra und deshalb nicht in der Summe.",
     scale:
       "Jede Schicht ist maßstabsgetreu. Alle Beträge gelten für ein Jahr und sind ungefähr. Apples Gebühr ist geplant und deshalb nicht in der Summe.",
     domain: "Domain und E-Mail",
@@ -412,7 +412,7 @@ export default {
     ai: "Ich baue es mit KI-Werkzeugen, Claude und ChatGPT. Mit ihnen kann eine einzelne Person eine ganze IDE entwickeln.",
     free: "Es ist komplett kostenlos und Open Source, unter der MIT-Lizenz, also mach damit, was du willst. Und wenn du helfen möchtest, bist du herzlich willkommen!",
     ide: "Die Online-IDE",
-    app: "Die Desktop-App",
+    app: "Die Desktop-IDE",
     libraries: "Die C-Bibliotheken und ihre Dokumentation",
     page: "Diese Seite und ihre ASCII-Animationen",
     issues: "Issues",
@@ -426,9 +426,9 @@ export default {
     app: "Eine eigene App",
     appText:
       "Compiler, Debugger und Notebooks sind gleich nach der Installation bereit, und Bibliotheken kommen mit einem Klick dazu. Deine Programme laufen direkt auf deinem Computer, auf allen Prozessorkernen. Die App ist kostenlos, quelloffen und in Rust geschrieben.",
-    appVersion: "0.1.0, 29. Dezember 2026",
+    appVersion: "0.2.0, 30. Dezember 2026",
     appImage:
-      "Die Desktop-App mit einem C++-Projekt. Das Programm lief im Terminal unter dem Code.",
+      "Die Desktop-IDE mit einem C++-Projekt. Das Programm lief im Terminal unter dem Code.",
     windowsNeeds: "Windows 10 oder 11, 64 Bit",
     macNeeds: "macOS 12 oder neuer, Apple und Intel",
     linuxNeeds:
@@ -447,12 +447,12 @@ export default {
     memoryText:
       "Zeichne einen Lauf auf und sieh Schritt für Schritt, wie der Speicher deines Programms gezeichnet wird. Geh zurück, wenn du etwas verpasst hast.",
     memoryImage:
-      "Ein C-Programm wird in der Desktop-App Schritt für Schritt abgespielt. Neben dem Code erscheint im Speicher eine verkettete Liste von Booten, mit Pfeilen verbunden, und wird wieder freigegeben.",
+      "Ein C-Programm wird in der Desktop-IDE Schritt für Schritt abgespielt. Neben dem Code erscheint im Speicher eine verkettete Liste von Booten, mit Pfeilen verbunden, und wird wieder freigegeben.",
     cells: "Notebooks in deinem Projekt",
     cellsText:
       "Zellen können den Code und die Bibliotheken deines Projekts nutzen. Ändere einen Wert, starte die Zelle noch einmal und sieh, was passiert.",
     cellsImage:
-      "Ein C++-Notebook in der Desktop-App zeichnet ein Fraktal. Eine Zahl wird geändert, die Zelle läuft noch einmal, und das Fraktal nimmt eine andere Form an.",
+      "Ein C++-Notebook in der Desktop-IDE zeichnet ein Fraktal. Eine Zahl wird geändert, die Zelle läuft noch einmal, und das Fraktal nimmt eine andere Form an.",
     appCode:
       "<strong>Jede Version von C und C++</strong>, von C90 bis C23 und von C++98 bis C++26.",
     appProjects:
@@ -515,7 +515,7 @@ export default {
     bug: "Ein Fehler oder eine Idee",
     bugText: "Eröffne ein Issue auf GitHub, wo auch andere es finden können.",
     online: "Für die Online-IDE",
-    desktop: "Für die Desktop-App",
+    desktop: "Für die Desktop-IDE",
     schoolText:
       "Sag uns, was du dir für deine Klasse wünschst. Ein kurzes Formular bereitet die E-Mail für dich vor.",
     schoolForm: "Formular öffnen",

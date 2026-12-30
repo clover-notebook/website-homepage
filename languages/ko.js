@@ -35,7 +35,7 @@ export default {
     pages: "페이지",
     menu: "메뉴",
     about: "소개",
-    desktop: "데스크톱",
+    desktop: "데스크톱 IDE",
     web: "웹 IDE",
     docs: "문서",
     project: "프로젝트",
@@ -80,7 +80,7 @@ export default {
     title: "Clover Notebook 받기",
     frameDesktop: "데스크톱",
     frameWebsite: "웹사이트",
-    desktop: '데스크톱 앱 <span class="tag now">사용 가능</span>',
+    desktop: '데스크톱 IDE <span class="tag now">사용 가능</span>',
     desktopText:
       "Rust로 만든 Windows, macOS, Linux용 앱입니다. 설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있습니다.",
     stars: "스타:",
@@ -339,10 +339,10 @@ export default {
     costsText:
       "Clover Notebook이 계속 자라려면 1년에 약 {{price.total}}가 필요합니다. 층이나 클로버를 눌러 무엇인지 확인해 보세요.",
     total: "1년 합계",
-    extra: "그리고 제 우유 중독에 {{price.milk}}",
+    extra: "그리고 제 우유 중독, 고양이 사료 등등",
     milk: "우유",
     milkText:
-      "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 그 비용은 AI 전체보다 많습니다. 제 개인적인 추가 비용이라 합계에는 넣지 않았습니다.",
+      "어떤 개발자는 커피로 움직이지만, 저는 우유 중독이고 제 고양이도 먹어야 합니다. 제 개인적인 추가 비용이라 합계에는 넣지 않았습니다.",
     scale:
       "모든 층은 실제 비율입니다. 금액은 모두 1년 기준의 대략적인 값입니다. Apple 비용은 예정이라 합계에 넣지 않았습니다. 금액은 유로에서 환산했습니다.",
     domain: "도메인과 이메일",
@@ -402,7 +402,7 @@ export default {
     ai: "AI 도구인 Claude와 ChatGPT로 만들고 있습니다. 덕분에 한 사람이 IDE 전체를 만들 수 있습니다.",
     free: "완전히 무료이고 MIT 라이선스의 오픈 소스이니 마음껏 활용하세요. 도와주고 싶으시다면 대환영입니다!",
     ide: "온라인 IDE",
-    app: "데스크톱 앱",
+    app: "데스크톱 IDE",
     libraries: "C 라이브러리와 문서",
     page: "이 페이지와 ASCII 애니메이션",
     issues: "Issues",
@@ -416,9 +416,9 @@ export default {
     app: "독립된 앱",
     appText:
       "설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있고, 라이브러리는 버튼 하나로 추가됩니다. 프로그램은 컴퓨터에서 직접, 프로세서의 모든 코어를 써서 실행됩니다. 무료 오픈 소스이며 Rust로 만들었습니다.",
-    appVersion: "0.1.0, 2026년 12월 29일",
+    appVersion: "0.2.0, 2026년 12월 30일",
     appImage:
-      "C++ 프로젝트를 연 데스크톱 앱. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
+      "C++ 프로젝트를 연 데스크톱 IDE. 코드 아래 터미널에서 프로그램이 실행되었습니다.",
     windowsNeeds: "Windows 10 또는 11, 64비트",
     macNeeds: "macOS 12 이상, Apple 및 Intel",
     linuxNeeds:
@@ -437,12 +437,12 @@ export default {
     memoryText:
       "실행을 기록하고 프로그램의 메모리가 그려지는 모습을 한 단계씩 지켜보세요. 놓친 것이 있으면 되돌아가세요.",
     memoryImage:
-      "데스크톱 앱에서 C 프로그램을 한 단계씩 재생합니다. 코드 옆에서 화살표로 이어진 배들의 연결 리스트가 메모리에 나타났다가 다시 해제됩니다.",
+      "데스크톱 IDE에서 C 프로그램을 한 단계씩 재생합니다. 코드 옆에서 화살표로 이어진 배들의 연결 리스트가 메모리에 나타났다가 다시 해제됩니다.",
     cells: "프로젝트 안의 노트북",
     cellsText:
       "셀에서 프로젝트의 코드와 라이브러리를 쓸 수 있습니다. 값을 바꾸고 셀을 다시 실행해 어떻게 되는지 보세요.",
     cellsImage:
-      "데스크톱 앱의 C++ 노트북이 프랙털을 그립니다. 숫자 하나를 바꾸고 셀을 다시 실행하면 프랙털이 다른 모양이 됩니다.",
+      "데스크톱 IDE의 C++ 노트북이 프랙털을 그립니다. 숫자 하나를 바꾸고 셀을 다시 실행하면 프랙털이 다른 모양이 됩니다.",
     appCode:
       "<strong>C와 C++의 모든 버전</strong>, C90부터 C23까지, C++98부터 C++26까지.",
     appProjects:
@@ -505,7 +505,7 @@ export default {
     bug: "버그나 아이디어",
     bugText: "다른 사람도 볼 수 있도록 GitHub에 이슈로 남겨 주세요.",
     online: "온라인 IDE",
-    desktop: "데스크톱 앱",
+    desktop: "데스크톱 IDE",
     schoolText:
       "학생들을 위해 무엇이 필요한지 알려 주세요. 짧은 양식을 작성하면 이메일이 준비됩니다.",
     schoolForm: "양식 열기",

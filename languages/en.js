@@ -39,7 +39,7 @@ export default {
     pages: "Pages",
     menu: "Menu",
     about: "About",
-    desktop: "Desktop",
+    desktop: "Desktop IDE",
     web: "Web IDE",
     docs: "Docs",
     project: "The project",
@@ -84,7 +84,7 @@ export default {
     title: "Get Clover Notebook",
     frameDesktop: "desktop",
     frameWebsite: "website",
-    desktop: 'Desktop app <span class="tag now">Ready to use</span>',
+    desktop: 'Desktop IDE <span class="tag now">Ready to use</span>',
     desktopText:
       "For Windows, macOS and Linux, written in Rust. The compiler, the debugger and notebooks are ready as soon as it’s installed.",
     stars: "Stars:",
@@ -349,10 +349,10 @@ export default {
     costsText:
       "It takes about {{price.total}} a year to keep Clover Notebook growing. Tap a layer or the clover to see what it is.",
     total: "for one year",
-    extra: "plus {{price.milk}} for my milk addiction",
+    extra: "plus my milk addiction, my cat’s food, and so on",
     milk: "Milk",
     milkText:
-      "Some developers run on coffee. I’m addicted to milk, and it costs more than all the AI. It’s my own extra, so it isn’t in the total.",
+      "Some developers run on coffee. I’m addicted to milk, and my cat has to eat too. That’s my own extra, so it isn’t in the total.",
     scale:
       "Every layer is to scale. All amounts are for one year, and approximate. Apple’s fee is planned, so it isn’t in the total. The amounts are converted from euros.",
     domain: "Domain and email",
@@ -413,7 +413,7 @@ export default {
     ai: "I build it with AI tools, Claude and ChatGPT. They let one person make a whole IDE.",
     free: "It’s entirely free and open source, under the MIT license, so do what you like with it. And if you want to help, you’re very welcome!",
     ide: "The online IDE",
-    app: "The desktop app",
+    app: "The desktop IDE",
     libraries: "The C libraries and their documentation",
     page: "This page and its ASCII animations",
     issues: "Issues",
@@ -427,9 +427,9 @@ export default {
     app: "An app of its own",
     appText:
       "The compiler, the debugger and notebooks are ready as soon as it’s installed, and libraries are one button away. Your programs run directly on your computer, on all its processor cores. It’s free, open source and written in Rust.",
-    appVersion: "0.1.0, December 29, 2026",
+    appVersion: "0.2.0, December 30, 2026",
     appImage:
-      "The desktop app with a C++ project. The program has run in the terminal below the code.",
+      "The desktop IDE with a C++ project. The program has run in the terminal below the code.",
     windowsNeeds: "Windows 10 or 11, 64-bit",
     macNeeds: "macOS 12 or later, Apple and Intel",
     linuxNeeds:
@@ -448,12 +448,12 @@ export default {
     memoryText:
       "Record a run and watch the memory of your program being drawn, step by step. Go back when you missed something.",
     memoryImage:
-      "A C program is played step by step in the desktop app. Beside the code, a linked list of boats appears in memory, joined by arrows, and is freed again.",
+      "A C program is played step by step in the desktop IDE. Beside the code, a linked list of boats appears in memory, joined by arrows, and is freed again.",
     cells: "Notebooks inside your project",
     cellsText:
       "Cells can use the code and the libraries of your project. Change a value, run the cell again and see what happens.",
     cellsImage:
-      "A C++ notebook in the desktop app draws a fractal. One number is changed, the cell runs again, and the fractal takes another shape.",
+      "A C++ notebook in the desktop IDE draws a fractal. One number is changed, the cell runs again, and the fractal takes another shape.",
     appCode:
       "<strong>Every version of C and C++</strong>, from C90 to C23 and from C++98 to C++26.",
     appProjects:
@@ -516,7 +516,7 @@ export default {
     bug: "A bug or an idea",
     bugText: "Open an issue on GitHub, where others can find it too.",
     online: "For the online IDE",
-    desktop: "For the desktop app",
+    desktop: "For the desktop IDE",
     schoolText:
       "Tell us what you’d like for your students. A short form prepares the email for you.",
     schoolForm: "Open the form",

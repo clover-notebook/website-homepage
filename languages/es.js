@@ -36,7 +36,7 @@ export default {
     pages: "Páginas",
     menu: "Menú",
     about: "Acerca de",
-    desktop: "Escritorio",
+    desktop: "IDE de escritorio",
     web: "IDE web",
     docs: "Documentación",
     project: "El proyecto",
@@ -81,7 +81,7 @@ export default {
     title: "Obtener Clover Notebook",
     frameDesktop: "escritorio",
     frameWebsite: "sitio web",
-    desktop: 'Aplicación de escritorio <span class="tag now">Disponible</span>',
+    desktop: 'IDE de escritorio <span class="tag now">Disponible</span>',
     desktopText:
       "Para Windows, macOS y Linux, escrita en Rust. El compilador, el depurador y los notebooks están listos en cuanto la instalas.",
     stars: "Estrellas:",
@@ -350,10 +350,10 @@ export default {
     costsText:
       "Hacen falta unos {{price.total}} al año para que Clover Notebook siga creciendo. Toca una capa o el trébol para ver qué es.",
     total: "por un año",
-    extra: "más {{price.milk}} por mi adicción a la leche",
+    extra: "más mi adicción a la leche, la comida de mi gato, etc.",
     milk: "Leche",
     milkText:
-      "Algunos desarrolladores funcionan con café. Yo soy adicto a la leche, y cuesta más que toda la IA. Es un extra mío, así que no cuenta en el total.",
+      "Algunos desarrolladores funcionan con café. Yo tengo adicción a la leche, y mi gato también tiene que comer. Es un extra mío, así que no cuenta en el total.",
     scale:
       "Cada capa está a escala. Todos los importes son por un año y aproximados. La cuota de Apple está prevista, así que no cuenta en el total.",
     domain: "Dominio y correo",
@@ -414,7 +414,7 @@ export default {
     ai: "Lo construyo con herramientas de IA, Claude y ChatGPT. Permiten que una sola persona cree todo un IDE.",
     free: "Es totalmente gratuito y de código abierto, con la licencia MIT, así que haz con él lo que quieras. Y si quieres ayudar, ¡eres más que bienvenido!",
     ide: "El IDE en línea",
-    app: "La aplicación de escritorio",
+    app: "El IDE de escritorio",
     libraries: "Las bibliotecas de C y su documentación",
     page: "Esta página y sus animaciones ASCII",
     issues: "Incidencias",
@@ -428,9 +428,9 @@ export default {
     app: "Una aplicación propia",
     appText:
       "El compilador, el depurador y los notebooks están listos en cuanto la instalas, y las bibliotecas se añaden con un solo botón. Tus programas se ejecutan directamente en tu ordenador, con todos los núcleos del procesador. Es gratuita, de código abierto y está escrita en Rust.",
-    appVersion: "0.1.0, 29 de diciembre de 2026",
+    appVersion: "0.2.0, 30 de diciembre de 2026",
     appImage:
-      "La aplicación de escritorio con un proyecto de C++. El programa se ha ejecutado en el terminal, debajo del código.",
+      "El IDE de escritorio con un proyecto de C++. El programa se ha ejecutado en el terminal, debajo del código.",
     windowsNeeds: "Windows 10 u 11, 64 bits",
     macNeeds: "macOS 12 o posterior, Apple e Intel",
     linuxNeeds:
@@ -449,12 +449,12 @@ export default {
     memoryText:
       "Graba una ejecución y mira cómo se dibuja la memoria de tu programa, paso a paso. Vuelve atrás si se te escapó algo.",
     memoryImage:
-      "Un programa en C se reproduce paso a paso en la aplicación de escritorio. Junto al código, una lista enlazada de barcos aparece en la memoria, unida por flechas, y luego se libera.",
+      "Un programa en C se reproduce paso a paso en el IDE de escritorio. Junto al código, una lista enlazada de barcos aparece en la memoria, unida por flechas, y luego se libera.",
     cells: "Notebooks dentro de tu proyecto",
     cellsText:
       "Las celdas pueden usar el código y las bibliotecas de tu proyecto. Cambia un valor, vuelve a ejecutar la celda y mira qué pasa.",
     cellsImage:
-      "Un notebook de C++ en la aplicación de escritorio dibuja un fractal. Se cambia un número, la celda se ejecuta de nuevo y el fractal toma otra forma.",
+      "Un notebook de C++ en el IDE de escritorio dibuja un fractal. Se cambia un número, la celda se ejecuta de nuevo y el fractal toma otra forma.",
     appCode:
       "<strong>Todas las versiones de C y C++</strong>, de C90 a C23 y de C++98 a C++26.",
     appProjects:
@@ -518,7 +518,7 @@ export default {
     bugText:
       "Abre una incidencia en GitHub, donde otros también podrán encontrarla.",
     online: "Para el IDE en línea",
-    desktop: "Para la aplicación de escritorio",
+    desktop: "Para el IDE de escritorio",
     schoolText:
       "Cuéntanos qué te gustaría para tus estudiantes. Un breve formulario te prepara el correo.",
     schoolForm: "Abrir el formulario",
