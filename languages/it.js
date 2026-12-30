@@ -175,7 +175,7 @@ export default {
     githubText:
       "Apri un repository, modificalo e fai un commit senza lasciare Clover Notebook. Puoi anche ricevere le modifiche e risolvere i conflitti.",
     githubImage:
-      "Si apre un repository GitHub. Dopo una modifica, si scrive un messaggio di commit e il file viene salvato su main.",
+      "Nel pannello GitHub si sceglie un repository. Un disegno si riempie mentre i suoi 74 file vengono scaricati. Poi sono tutti nell’Explorer e se ne apre uno.",
     history: "Cronologia",
     historyText:
       "Ogni modifica di un file è elencata. Un clic riporta una versione precedente, e quella attuale resta nell’elenco.",
@@ -185,7 +185,7 @@ export default {
     errorsText:
       "I messaggi di Clang compaiono sulla riga a cui si riferiscono, spesso con la correzione.",
     errorsImage:
-      "Un messaggio di errore compare accanto a una riga con un nome scritto male. Il nome viene corretto e il programma parte.",
+      "Un nome è scritto male in una riga di codice e accanto compare un messaggio di errore. Un clic sul suggerimento lo corregge e il programma parte.",
     coverage: "Copertura del codice",
     coverageText:
       "Guarda quali righe sono state eseguite, quante volte, e quali sono sfuggite ai tuoi test. Nello stesso menu Esegui c’è anche un profiler.",
@@ -195,7 +195,7 @@ export default {
     renameText:
       "Posiziona il cursore su un simbolo e premi F2. Controlla le modifiche in tutti i file interessati prima di confermare.",
     renameImage:
-      "Una funzione viene rinominata. Una finestra elenca i suoi sei usi in tre file prima di ogni modifica.",
+      "Un tipo viene rinominato. Una finestra elenca i suoi quattro usi in tre file prima di ogni modifica.",
     terminal: "Un terminale che puoi spostare",
     terminalText:
       "Rispondi lì alle domande del programma, e manda il terminale su un secondo schermo quando ti serve spazio.",

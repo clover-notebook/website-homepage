@@ -14,7 +14,21 @@ The updates of the online IDE need nothing here. `site/news.js` reads them from 
 
 ## Replace a clip
 
-Record the real app at 1120 × 700 pixels in the Dark and Light themes, and keep each below about 400 KB. A clip needs four files: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The clips `desktop-memory` and `desktop-notebook` come from the README of desktop-ide, in `docs/pictures/readme/`. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
+The clips are filmed from the real app, by the scripts in `recording/`. What happens in each one is in `recording/clips.js`. You need a clone of website-ide that is built (`npm ci`, `npm run build`), one of clover-libraries, whose files the GitHub clip opens, and Python with Pillow:
+
+```sh
+export CLOVER_LIBRARIES=../clover-libraries
+node recording/record.js ../website-ide /tmp/pictures github   # films both themes
+python3 recording/join.py /tmp/pictures github                 # writes the files
+```
+
+Leave out the names to make all clips. `CHROMIUM_PATH` can name a Chromium, and `THEMES=dark` films only one theme to try something.
+
+- **Show one thing, and show it large.** The window is small on purpose, and the camera (`stage.look`) comes closer to what matters. The page moves it, not the file: `join.py` writes its path to `site/cameras.js`, and `site/camera.js` follows it.
+- **Keep it calm.** At most two or three camera movements, each about two seconds long, never closer than 1.5 times. Leave time to read after each step.
+- **Keep it light.** Aim for less than 800 KB. Scrolling costs the most, so scroll little.
+
+A clip needs four files, which `join.py` writes: `name.webp`, `name-light.webp`, and `name-still.webp` and `name-light-still.webp` for people who avoid motion. Look at a new clip in a browser too, because Pillow shows some mistakes in a file differently. Change its description in every language when it shows something else. The clip about the themes shows the whole window and is not made by these scripts. The picture of the whole window (`window`) is 1680 × 1050 and needs no still. The clips `desktop-memory` and `desktop-notebook` come from the README of desktop-ide, in `docs/pictures/readme/`. The slider moves on when a clip ends, so clips in it should last about 6 to 15 seconds.
 
 ## Change a library example
 

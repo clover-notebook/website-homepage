@@ -53,12 +53,14 @@ node --test
 | `site/words.js`                       | The last word of the title, edited like code           |
 | `site/slider.js`                      | The endless row of features, which can be dragged      |
 | `site/clips.js`                       | Loads a clip and reads how long it lasts               |
+| `site/camera.js`, `site/cameras.js`   | Comes closer in a clip, and where to in each one       |
 | `site/news.js`, `site/news.css`       | The updates, on the home page and in both editions     |
 | `site/desktopNews.js`                 | The news about the desktop app                         |
 | `site/stars.js`                       | The stars of a repository, asked from GitHub           |
 | `site/tabs.js`                        | Tabs, for the library examples                         |
 | `site/theme.js`                       | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                         | The clips as animated WebP, each with a still picture  |
+| `recording/`                          | Films the clips in the real app, see updates.md        |
 | `examples/clover-render/`             | The C project in the clips                             |
 | `examples/libraries/`                 | The library examples on the page                       |
 

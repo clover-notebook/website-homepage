@@ -1,4 +1,5 @@
 import { motion } from "./ascii/stage.js";
+import { startCamera, stopCamera } from "./camera.js";
 import { loadClip, startClip } from "./clips.js";
 import { theme } from "./theme.js";
 
@@ -52,7 +53,16 @@ async function play(clip, file) {
     if (source !== file) URL.revokeObjectURL(source);
     return;
   }
+  stopCamera(image);
   show(image, source);
+  // The camera and the clip have to start together.
+  await image.decode().catch(() => {});
+  if (playing.get(clip) !== turn) return;
+  startCamera(image, clip.dataset.clip, {
+    length,
+    speed: motion.speed,
+    repeats: !row?.list.contains(clip),
+  });
   if (inFront) row.onPlay(length);
 }
 export function showPictures() {
@@ -65,7 +75,9 @@ export function showPictures() {
       continue;
     }
     if (playing.delete(clip) && isFront(clip)) row.onStop();
-    show(clip.querySelector("img"), fileOf(name, "-still"));
+    const image = clip.querySelector("img");
+    stopCamera(image);
+    show(image, fileOf(name, "-still"));
   }
 }
 /** Clips carry their speed inside, so the ones that play start again. */
@@ -84,3 +96,7 @@ const watcher = new IntersectionObserver(
   { threshold: [0, 0.5] },
 );
 clips.forEach((clip) => watcher.observe(clip));
+// A browser may stop pictures while nobody looks, but not the camera.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) restartClips();
+});

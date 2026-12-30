@@ -1,0 +1,8 @@
+{
+  "image": { "width": 660, "height": 440, "samples": 4 },
+  "lucky": { "leaves": 4, "color": "#0ae2a2" },
+  "others": {
+    "leaves": 3,
+    "colors": ["#1c5a49", "#226b55", "#1a5044", "#2a7a5f"]
+  }
+}
