@@ -284,6 +284,33 @@ export default {
     certification:
       "<strong>Certificazioni:</strong> potrai anche ottenere certificazioni di vari livelli. Per sbloccare ciascuna bisognerà pagare.",
   },
+  tree: {
+    title: "L’albero delle abilità che stiamo preparando",
+    text: "Ecco un’anteprima dei capitoli principali. Ognuno apre quelli che si basano su di esso. Possono ancora cambiare prima dell’apertura dell’academy.",
+    notice: "In arrivo: non ancora disponibile",
+    beginner: "Principiante",
+    intermediate: "Intermedio",
+    expert: "Esperto",
+    certificate: "Certificazione facoltativa e a pagamento",
+    chapters: {
+      firstPrograms: "Primi programmi",
+      decisions: "Decisioni e cicli",
+      functions: "Funzioni",
+      arrays: "Array",
+      text: "Testo",
+      pointers: "Puntatori",
+      bits: "Bit e numeri",
+      structures: "Strutture",
+      options: "Programmi con opzioni",
+      memory: "Memoria dinamica",
+      dataStructures: "Strutture dati",
+      files: "File",
+      projects: "Progetti più grandi",
+      modernC: "C moderno",
+      fastC: "C veloce",
+      finalProject: "Progetto finale",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

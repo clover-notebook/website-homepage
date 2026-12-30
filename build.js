@@ -16,6 +16,7 @@ import {
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
 import { amountsFor, formatPrice, prices } from "./site/prices.js";
+import { treeMap } from "./skill-tree.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
 // in every language. English is at the root, and the others have a folder each,
@@ -65,7 +66,7 @@ const pages = {
   "academy/index.html": {
     file: "academy.html",
     texts: { title: "academy", description: "academyDescription" },
-    script: "schools.js",
+    script: "academy.js",
   },
   "docs/index.html": {
     file: "docs.html",
@@ -280,6 +281,7 @@ function render(language, page) {
     extensionLinks: extensionLinks(base, root),
     iconCredits,
     main: read(file),
+    skillTree: treeMap(),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),
     redirect: redirect(language, page, root, leadOn(page)),

@@ -283,6 +283,33 @@ export default {
     certification:
       "<strong>Zertifikate:</strong> Du kannst dann auch Zertifikate auf mehreren Stufen erwerben. Das Freischalten ist für jedes kostenpflichtig.",
   },
+  tree: {
+    title: "Der Talentbaum, den wir planen",
+    text: "Das ist eine Vorschau auf die Hauptkapitel. Jedes öffnet die, die darauf aufbauen. Bis zum Start der Academy können sie sich noch ändern.",
+    notice: "Geplant: noch nicht verfügbar",
+    beginner: "Anfänger",
+    intermediate: "Fortgeschrittene",
+    expert: "Experten",
+    certificate: "Zertifikat, freiwillig und kostenpflichtig",
+    chapters: {
+      firstPrograms: "Erste Programme",
+      decisions: "Bedin&shy;gungen und Schleifen",
+      functions: "Funktionen",
+      arrays: "Arrays",
+      text: "Text",
+      pointers: "Zeiger",
+      bits: "Bits und Zahlen",
+      structures: "Strukturen",
+      options: "Programme mit Optionen",
+      memory: "Dynami&shy;scher Speicher",
+      dataStructures: "Daten&shy;strukturen",
+      files: "Dateien",
+      projects: "Größere Projekte",
+      modernC: "Modernes C",
+      fastC: "Schnelles C",
+      finalProject: "Abschluss&shy;projekt",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

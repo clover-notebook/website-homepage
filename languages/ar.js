@@ -271,6 +271,33 @@ export default {
     certification:
       "<strong>الشهادات:</strong> ستتمكن أيضًا من الحصول على شهادات بعدة مستويات. وسيكون فتح كل منها مقابل رسوم.",
   },
+  tree: {
+    title: "شجرة المهارات التي نخطط لها",
+    text: "هذه معاينة للفصول الأساسية. كل فصل يفتح الفصول التي تُبنى عليه. وقد تتغير قبل افتتاح الأكاديمية.",
+    notice: "قريبًا: غير متاحة بعد",
+    beginner: "مبتدئ",
+    intermediate: "متوسط",
+    expert: "خبير",
+    certificate: "شهادة اختيارية مقابل رسوم",
+    chapters: {
+      firstPrograms: "البرامج الأولى",
+      decisions: "الشروط والحلقات",
+      functions: "الدوال",
+      arrays: "المصفوفات",
+      text: "النصوص",
+      pointers: "المؤشرات",
+      bits: "البتات والأعداد",
+      structures: "البُنى",
+      options: "برامج بخيارات",
+      memory: "الذاكرة الديناميكية",
+      dataStructures: "هياكل البيانات",
+      files: "الملفات",
+      projects: "مشاريع أكبر",
+      modernC: "لغة C الحديثة",
+      fastC: "لغة C السريعة",
+      finalProject: "المشروع النهائي",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

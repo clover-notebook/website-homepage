@@ -283,6 +283,33 @@ export default {
     certification:
       "<strong>Сертификация:</strong> можно будет получить и сертификаты нескольких уровней. Доступ к каждому уровню будет платным.",
   },
+  tree: {
+    title: "Дерево навыков, которое мы готовим",
+    text: "Это предварительный вид основных глав. Каждая открывает те, что на неё опираются. До открытия академии они ещё могут измениться.",
+    notice: "Скоро: пока недоступно",
+    beginner: "Начальный уровень",
+    intermediate: "Средний уровень",
+    expert: "Экспертный уровень",
+    certificate: "Сертификат: по желанию, платно",
+    chapters: {
+      firstPrograms: "Первые программы",
+      decisions: "Условия и циклы",
+      functions: "Функции",
+      arrays: "Массивы",
+      text: "Текст",
+      pointers: "Указатели",
+      bits: "Биты и числа",
+      structures: "Структуры",
+      options: "Программы с&nbsp;опциями",
+      memory: "Динами&shy;ческая память",
+      dataStructures: "Структуры данных",
+      files: "Файлы",
+      projects: "Большие проекты",
+      modernC: "Современный C",
+      fastC: "Быстрый C",
+      finalProject: "Итоговый проект",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

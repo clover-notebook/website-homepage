@@ -284,6 +284,33 @@ export default {
     certification:
       "<strong>Certifications:</strong> you’ll be able to get certified too, at several levels. There will be a fee to unlock each one.",
   },
+  tree: {
+    title: "The skill tree we’re planning",
+    text: "This is a preview of the main chapters. Each one opens those that build on it. They may still change before the academy opens.",
+    notice: "Upcoming: not available yet",
+    beginner: "Beginner",
+    intermediate: "Intermediate",
+    expert: "Expert",
+    certificate: "Certification, optional and for a fee",
+    chapters: {
+      firstPrograms: "First programs",
+      decisions: "Decisions and loops",
+      functions: "Functions",
+      arrays: "Arrays",
+      text: "Text",
+      pointers: "Pointers",
+      bits: "Bits and numbers",
+      structures: "Structures",
+      options: "Programs with options",
+      memory: "Dynamic memory",
+      dataStructures: "Data structures",
+      files: "Files",
+      projects: "Larger projects",
+      modernC: "Modern C",
+      fastC: "Fast C",
+      finalProject: "Final project",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {

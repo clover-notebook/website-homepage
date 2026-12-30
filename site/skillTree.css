@@ -1,0 +1,152 @@
+/* The preview of the academy's skill tree. site/magicTree.js draws its crown and
+   vines on the canvas behind it. */
+.skill-tree {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(56px, 7vw, 120px);
+}
+.skill-intro {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--side);
+  text-align: center;
+}
+/* It stays in sight along the whole tree. */
+.skill-notice {
+  position: sticky;
+  z-index: 3;
+  top: 72px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 20px auto 0;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  color: var(--text);
+  background: var(--page);
+  font: 700 14px / 1.4 var(--mono);
+  text-align: center;
+}
+.skill-map {
+  --label: 132px;
+  --step: min((100% - var(--label) - 8px) / 3, 200px);
+  position: relative;
+  max-width: 760px;
+  margin: 16px auto 0;
+}
+@media (max-width: 560px) {
+  .skill-map {
+    --label: 92px;
+  }
+  .skill {
+    --text: 12px;
+  }
+}
+#magic-tree {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.skill-level {
+  --top: 48px;
+  position: relative;
+  height: calc(var(--rows) * 128px + var(--top));
+}
+.skill-level.beginner {
+  /* Room for the crown. */
+  --top: 348px;
+}
+.skill-level h3 {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 10px;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--soft);
+  background: color-mix(in srgb, var(--page) 82%, transparent);
+  font-size: 15px;
+}
+.skill-level ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill {
+  --size: 58px;
+  position: absolute;
+  left: calc(50% + (var(--x) - 1.5) * var(--step));
+  top: calc(var(--top) + var(--row) * 128px);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(var(--step), var(--label));
+  translate: -50%;
+  color: var(--soft);
+  font-size: var(--text, 13px);
+  line-height: 1.25;
+  text-align: center;
+}
+.skill b {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 2.5px solid var(--frame);
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--page);
+  font: 700 14px var(--mono);
+  font-variant-ligatures: none;
+  transition:
+    color 0.3s,
+    background 0.3s,
+    border-color 0.3s;
+}
+.skill span {
+  max-width: 100%;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--page) 82%, transparent);
+  overflow-wrap: break-word;
+}
+.skill[data-id="finalProject"] {
+  --size: 76px;
+}
+.skill[data-id="finalProject"] b {
+  border-width: 4px;
+  font-size: 30px;
+}
+.skill[data-state="open"] b {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.skill[data-state="done"] b {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.skill-exam {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 14px;
+  align-items: center;
+  max-width: none;
+  margin: 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+  font-size: 15px;
+}
+.skill-exam svg {
+  grid-row: span 2;
+  width: 36px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}

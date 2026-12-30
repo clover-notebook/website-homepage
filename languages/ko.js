@@ -275,6 +275,33 @@ export default {
     certification:
       "<strong>인증:</strong> 여러 단계의 인증도 받을 수 있게 됩니다. 인증을 이용하려면 단계마다 비용을 내야 합니다.",
   },
+  tree: {
+    title: "준비 중인 스킬 트리",
+    text: "주요 장의 미리보기입니다. 한 장을 마치면 그 내용을 바탕으로 하는 장들이 열립니다. 아카데미가 열리기 전에 바뀔 수 있습니다.",
+    notice: "출시 예정: 아직 이용할 수 없습니다",
+    beginner: "초급",
+    intermediate: "중급",
+    expert: "전문가",
+    certificate: "인증: 선택 사항, 유료",
+    chapters: {
+      firstPrograms: "첫 프로그램",
+      decisions: "조건과 반복",
+      functions: "함수",
+      arrays: "배열",
+      text: "텍스트",
+      pointers: "포인터",
+      bits: "비트와 숫자",
+      structures: "구조체",
+      options: "옵션이 있는 프로그램",
+      memory: "동적 메모리",
+      dataStructures: "자료 구조",
+      files: "파일",
+      projects: "더 큰 프로젝트",
+      modernC: "모던 C",
+      fastC: "빠른 C",
+      finalProject: "최종 프로젝트",
+    },
+  },
 
   // The contact form for schools, on the page of the academy.
   schools: {
