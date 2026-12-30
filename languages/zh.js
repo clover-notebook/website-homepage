@@ -517,6 +517,11 @@ export default {
     copied: "已复制",
     seeMore: "查看详情",
     selected: "已选中，请复制",
+    gift: {
+      ai: "你将支付 <b>{days}</b>的 <b>AI 费用</b>。",
+      cloudflare: "你将支付 <b>{days}</b>的 <b>Cloudflare 费用</b>。",
+      domain: "你将支付 <b>{days}</b>的<b>域名和邮箱费用</b>。",
+    },
     milk: {
       sip: "喝一口",
       pour: "开一瓶新的",

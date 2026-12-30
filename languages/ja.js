@@ -540,6 +540,11 @@ export default {
     copied: "コピーしました",
     seeMore: "詳しく見る",
     selected: "選択しました。コピーしてください",
+    gift: {
+      ai: "<b>AI の費用</b>を <b>{days}</b>分まかなえます。",
+      cloudflare: "<b>Cloudflare の費用</b>を <b>{days}</b>分まかなえます。",
+      domain: "<b>ドメインとメールの費用</b>を <b>{days}</b>分まかなえます。",
+    },
     milk: {
       sip: "ひと口飲む",
       pour: "新しい瓶を開ける",

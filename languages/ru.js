@@ -547,6 +547,11 @@ export default {
     copied: "Скопировано",
     seeMore: "Подробнее",
     selected: "Выделено, теперь скопируйте",
+    gift: {
+      ai: "Вы оплатили бы <b>ИИ</b> на <b>{days}</b>.",
+      cloudflare: "Вы оплатили бы <b>Cloudflare</b> на <b>{days}</b>.",
+      domain: "Вы оплатили бы <b>домен и почту</b> на <b>{days}</b>.",
+    },
     milk: {
       sip: "Сделать глоток",
       pour: "Открыть новую бутылку",

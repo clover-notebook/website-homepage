@@ -549,6 +549,11 @@ export default {
     copied: "Copiado",
     seeMore: "Ver más",
     selected: "Seleccionado, ahora cópialo",
+    gift: {
+      ai: "Pagarías <b>la IA</b> durante <b>{days}</b>.",
+      cloudflare: "Pagarías <b>Cloudflare</b> durante <b>{days}</b>.",
+      domain: "Pagarías <b>el dominio y el correo</b> durante <b>{days}</b>.",
+    },
     milk: {
       sip: "Tomar un trago",
       pour: "Abrir otra botella",

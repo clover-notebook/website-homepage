@@ -546,6 +546,12 @@ export default {
     copied: "Kopiert",
     seeMore: "Mehr ansehen",
     selected: "Ausgewählt, jetzt kopieren",
+    gift: {
+      ai: "Du würdest <b>die KI</b> für <b>{days}</b> bezahlen.",
+      cloudflare: "Du würdest <b>Cloudflare</b> für <b>{days}</b> bezahlen.",
+      domain:
+        "Du würdest <b>die Domain und die E-Mail</b> für <b>{days}</b> bezahlen.",
+    },
     milk: {
       sip: "Einen Schluck nehmen",
       pour: "Neue Flasche öffnen",

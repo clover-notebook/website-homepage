@@ -1479,19 +1479,16 @@ select:disabled {
   accent-color: var(--accent);
   cursor: pointer;
 }
-.gift-list {
-  margin: 0 14px;
-}
-.gift-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 5px 0;
-  border-top: 1px solid var(--edge);
-}
-.gift-list dd {
-  margin: 0;
+/* Two lines high from the start, so that nothing below moves. */
+.gift-days {
+  min-height: 3.2em;
+  margin: 6px 14px 0;
   color: var(--text);
+}
+.gift-days b {
+  /* Keeps a number after a Latin name in its place in Arabic. */
+  unicode-bidi: isolate;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .cost-list summary:hover strong {

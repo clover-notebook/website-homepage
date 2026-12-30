@@ -548,6 +548,11 @@ export default {
     copied: "Copied",
     seeMore: "See more",
     selected: "Selected, now copy it",
+    gift: {
+      ai: "You’d fund <b>the AI costs</b> for <b>{days}</b>.",
+      cloudflare: "You’d fund <b>Cloudflare</b> for <b>{days}</b>.",
+      domain: "You’d fund <b>the domain and email</b> for <b>{days}</b>.",
+    },
     milk: {
       sip: "Take a sip",
       pour: "Open a new bottle",
