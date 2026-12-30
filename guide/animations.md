@@ -2,7 +2,7 @@
 
 ## Add an animation
 
-Write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play on the page of the web IDE instead, add it to `lowerScenes` in the same file. No animation plays in both. Scenes only say how bright each character is and which color it has, so they need no canvas code. Most of a scene is green. `grid.js` has touches of gold, rose, sky and violet for the rest, and `effects.js` has water, stars and the light that runs over a picture.
+Write a module in `site/ascii/scenes/` like the others, list it in `site/ascii/scenes.js` and name it under `scenes` in each language. The top of the home page then plays it. To have it play on the page of the web IDE instead, add it to `lowerScenes` in the same file. No animation plays in both. Scenes only say how bright each character is and which color it has, so they need no canvas code. Most of a scene is green. `grid.js` has touches of gold, rose, sky and violet for the rest, and `effects.js` has water, stars and the light that runs over a picture. `strokes.js` has lines that follow their direction, shiny balls, ropes and a steady pace for anything with springs.
 
 ## Let people play with an animation
 
