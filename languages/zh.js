@@ -7,7 +7,7 @@ export default {
     home: "Clover Notebook · 免费 C/C++ IDE，在线版与桌面版",
     homeDescription:
       "Clover Notebook 是一款免费、开源的 C 和 C++ IDE。可以在浏览器中直接使用，无需安装，也可以作为应用在 Windows、macOS 和 Linux 上使用。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本。",
-    homeShort: "一款免费开源的 C 和 C++ IDE，可在浏览器中使用，也有桌面应用。",
+    homeShort: "一款免费开源的 C 和 C++ IDE，可在浏览器中使用，也有桌面版。",
     desktop: "适用于 Windows、macOS 和 Linux 的 Clover Notebook",
     desktopDescription:
       "下载 Clover Notebook 应用：适用于 Windows、macOS 和 Linux 的免费开源 C 和 C++ IDE，内含编译器、调试器和笔记本。",
@@ -79,7 +79,7 @@ export default {
     title: "获取 Clover Notebook",
     frameDesktop: "桌面",
     frameWebsite: "网站",
-    desktop: '桌面应用 <span class="tag now">现已可用</span>',
+    desktop: '桌面版 <span class="tag now">现已可用</span>',
     desktopText:
       "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
     stars: "星标：",
@@ -387,7 +387,7 @@ export default {
     ai: "我借助 AI 工具 Claude 和 ChatGPT 来开发它。有了它们，一个人也能做出完整的 IDE。",
     free: "它完全免费、开源，采用 MIT 许可证，所以你想怎么用都可以。如果你想帮忙，非常欢迎！",
     ide: "在线 IDE",
-    app: "桌面应用",
+    app: "桌面版",
     libraries: "C 语言库及其文档",
     page: "本页面及其 ASCII 动画",
     issues: "Issues",
@@ -402,7 +402,7 @@ export default {
     appText:
       "安装后，编译器、调试器和笔记本即可使用，添加库只需点一下按钮。程序直接在你的电脑上运行，可以使用处理器的所有核心。它免费、开源，用 Rust 编写。",
     appVersion: "0.1.0，2026 年 12 月 29 日",
-    appImage: "打开了一个 C++ 项目的桌面应用。程序已在代码下方的终端中运行。",
+    appImage: "打开了一个 C++ 项目的桌面版。程序已在代码下方的终端中运行。",
     windowsNeeds: "Windows 10 或 11，64 位",
     macNeeds: "macOS 12 或更高版本，Apple 芯片和 Intel",
     linuxNeeds:
@@ -421,12 +421,12 @@ export default {
     memoryText:
       "录制一次运行，一步一步地看程序的内存被画出来。错过了什么，就退回去再看。",
     memoryImage:
-      "桌面应用中逐步播放一个 C 程序。代码旁边，内存中出现由箭头连接的小船链表，随后又被释放。",
+      "桌面版中逐步播放一个 C 程序。代码旁边，内存中出现由箭头连接的小船链表，随后又被释放。",
     cells: "项目中的笔记本",
     cellsText:
       "单元格可以使用项目中的代码和库。改一个值，重新运行单元格，看看会发生什么。",
     cellsImage:
-      "桌面应用中的 C++ 笔记本画出一个分形。改动一个数字并重新运行单元格后，分形变成了另一种形状。",
+      "桌面版中的 C++ 笔记本画出一个分形。改动一个数字并重新运行单元格后，分形变成了另一种形状。",
     appCode:
       "<strong>支持 C 和 C++ 的所有版本</strong>，从 C90 到 C23，从 C++98 到 C++26。",
     appProjects:
@@ -488,7 +488,7 @@ export default {
     bug: "错误或想法",
     bugText: "请在 GitHub 上提交 issue，这样其他人也能看到。",
     online: "在线 IDE",
-    desktop: "桌面应用",
+    desktop: "桌面版",
     schoolText:
       "告诉我们你希望为学生准备什么。填写一份简短的表单，即可生成邮件。",
     schoolForm: "打开表单",

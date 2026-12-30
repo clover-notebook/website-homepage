@@ -36,7 +36,7 @@ export default {
     pages: "Páginas",
     menu: "Menu",
     about: "Sobre",
-    desktop: "Desktop",
+    desktop: "IDE para desktop",
     web: "IDE web",
     docs: "Documentação",
     project: "O projeto",
@@ -81,7 +81,7 @@ export default {
     title: "Obter o Clover Notebook",
     frameDesktop: "desktop",
     frameWebsite: "site",
-    desktop: 'Aplicativo para desktop <span class="tag now">Disponível</span>',
+    desktop: 'IDE para desktop <span class="tag now">Disponível</span>',
     desktopText:
       "Para Windows, macOS e Linux, escrito em Rust. O compilador, o depurador e os notebooks ficam prontos assim que você o instala.",
     stars: "Estrelas:",
@@ -410,7 +410,7 @@ export default {
     ai: "Eu o construo com ferramentas de IA, Claude e ChatGPT. Elas permitem que uma única pessoa crie uma IDE inteira.",
     free: "É totalmente gratuito e de código aberto, sob a licença MIT, então faça com ele o que quiser. E se quiser ajudar, será muito bem-vindo!",
     ide: "A IDE on-line",
-    app: "O aplicativo para desktop",
+    app: "A IDE para desktop",
     libraries: "As bibliotecas C e sua documentação",
     page: "Esta página e suas animações ASCII",
     issues: "Issues",
@@ -426,7 +426,7 @@ export default {
       "O compilador, o depurador e os notebooks ficam prontos assim que você o instala, e as bibliotecas são adicionadas com um só botão. Seus programas rodam diretamente no computador, em todos os núcleos do processador. É gratuito, de código aberto e escrito em Rust.",
     appVersion: "0.1.0, 29 de dezembro de 2026",
     appImage:
-      "O aplicativo para desktop com um projeto C++. O programa foi executado no terminal abaixo do código.",
+      "A IDE para desktop com um projeto C++. O programa foi executado no terminal abaixo do código.",
     windowsNeeds: "Windows 10 ou 11, 64 bits",
     macNeeds: "macOS 12 ou mais recente, Apple e Intel",
     linuxNeeds:
@@ -445,12 +445,12 @@ export default {
     memoryText:
       "Grave uma execução e veja a memória do seu programa ser desenhada, passo a passo. Volte se perdeu alguma coisa.",
     memoryImage:
-      "Um programa em C é reproduzido passo a passo no aplicativo para desktop. Ao lado do código, uma lista encadeada de barcos aparece na memória, ligada por setas, e depois é liberada.",
+      "Um programa em C é reproduzido passo a passo na IDE para desktop. Ao lado do código, uma lista encadeada de barcos aparece na memória, ligada por setas, e depois é liberada.",
     cells: "Notebooks dentro do seu projeto",
     cellsText:
       "As células podem usar o código e as bibliotecas do seu projeto. Mude um valor, execute a célula de novo e veja o que acontece.",
     cellsImage:
-      "Um notebook de C++ no aplicativo para desktop desenha um fractal. Um número é alterado, a célula é executada de novo e o fractal toma outra forma.",
+      "Um notebook de C++ na IDE para desktop desenha um fractal. Um número é alterado, a célula é executada de novo e o fractal toma outra forma.",
     appCode:
       "<strong>Todas as versões de C e C++</strong>, do C90 ao C23 e do C++98 ao C++26.",
     appProjects:
@@ -514,7 +514,7 @@ export default {
     bugText:
       "Abra uma issue no GitHub, onde outras pessoas também podem encontrá-la.",
     online: "Para a IDE online",
-    desktop: "Para o aplicativo de desktop",
+    desktop: "Para a IDE para desktop",
     schoolText:
       "Conte para nós o que você gostaria para seus alunos. Um formulário curto prepara o e-mail para você.",
     schoolForm: "Abrir o formulário",
