@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- A technical view for the owner. No menu, search engine or list of pages
+     names it, but it isn't secret: it only shows what anyone may know. The
+     answers come from helper/status in website-ide. -->
+<html lang="en" data-scheme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Status · Clover Notebook</title>
+    <script>
+      {
+        let choice;
+        try {
+          choice = localStorage.getItem("clover-homepage-theme");
+        } catch {}
+        const light = matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.dataset.scheme =
+          choice ?? (light ? "light" : "dark");
+      }
+    </script>
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      #status {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+        font-family: var(--mono);
+      }
+      #status > a {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #status h1 {
+        margin: 28px 0 8px;
+        font-size: clamp(26px, 6vw, 38px);
+        line-height: 1.2;
+      }
+      #status h2 {
+        margin: 44px 0 6px;
+        font-size: 18px;
+      }
+      #status p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      #status dl {
+        margin: 14px 0 0;
+      }
+      #status dl > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 16px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      #status dt,
+      #status dd {
+        margin: 0;
+        font-size: 16px;
+      }
+      #status dd {
+        color: var(--muted);
+      }
+      #status dd[data-state="good"] {
+        color: var(--accent);
+      }
+      #status dd[data-state="bad"] {
+        color: var(--problem);
+        font-weight: 700;
+      }
+      #status .share {
+        flex-basis: 100%;
+        height: 10px;
+        background: var(--quiet);
+      }
+      #status .share i {
+        display: block;
+        min-width: 2px;
+        height: 100%;
+        background: var(--accent);
+      }
+      #status .share[data-state="bad"] i {
+        background: var(--problem);
+      }
+      #status {
+        --problem: #ff8f8f;
+      }
+      [data-scheme="light"] #status {
+        --problem: #b3261e;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="status">
+      <a href="../">Clover Notebook</a>
+      <h1 id="summary" role="status">Looking…</h1>
+      <p id="checked"></p>
+      <noscript><p>This page needs JavaScript.</p></noscript>
+
+      <div id="details" hidden>
+        <h2>What works</h2>
+        <dl id="works"></dl>
+
+        <h2>Used of today’s free limits at Cloudflare</h2>
+        <p id="reset"></p>
+        <dl id="used"></dl>
+      </div>
+    </main>
+    <script type="module">
+      const source = "https://clover-status.slaker.workers.dev/";
+      const parts = {
+        ide: "Web IDE",
+        together: "Code together",
+        signIn: "Sign in with GitHub",
+      };
+      const limits = {
+        messages: "Messages of Code together",
+        time: "Working time of Code together",
+        requests: "Connections and sign-ins",
+      };
+      const $ = (id) => document.getElementById(id);
+      const make = (tag, text, state) => {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        if (state) element.dataset.state = state;
+        return element;
+      };
+      const line = (...content) => {
+        const element = document.createElement("div");
+        element.append(...content);
+        return element;
+      };
+      const time = (date) =>
+        date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      function showReset() {
+        const midnight = new Date();
+        midnight.setUTCHours(24, 0, 0, 0);
+        $("reset").textContent =
+          `They start again at ${time(midnight)} your time. At 100%, that part pauses until then. Nothing is billed on the free plan.`;
+      }
+
+      function show({ checked, works, used }) {
+        const broken = Object.keys(parts).filter((name) => !works[name]);
+        const full = Object.values(used ?? {}).some((share) => share >= 100);
+        $("summary").textContent = broken.length
+          ? `Not working: ${broken.map((name) => parts[name]).join(", ")}`
+          : full
+            ? "A limit for today is reached"
+            : "Everything works";
+        $("checked").textContent =
+          `Checked at ${time(new Date(checked))}. A new check runs every 5 minutes at most.`;
+        $("works").replaceChildren(
+          ...Object.entries(parts).map(([name, label]) =>
+            line(
+              make("dt", label),
+              works[name]
+                ? make("dd", "works", "good")
+                : make("dd", "doesn’t work", "bad"),
+            ),
+          ),
+        );
+        $("used").replaceChildren(
+          ...Object.entries(limits).map(([name, label]) => {
+            if (!used) return line(make("dt", label), make("dd", "not known"));
+            const share = used[name];
+            const bar = make("div", "", share >= 80 ? "bad" : "good");
+            bar.className = "share";
+            const fill = document.createElement("i");
+            fill.style.width = `${Math.min(share, 100)}%`;
+            bar.append(fill);
+            return line(
+              make("dt", label),
+              make("dd", share < 0.1 ? "less than 0.1%" : `${share}%`),
+              bar,
+            );
+          }),
+        );
+      }
+
+      async function look() {
+        showReset();
+        try {
+          const response = await fetch(source, {
+            signal: AbortSignal.timeout(20000),
+          });
+          if (!response.ok) throw new Error(`Answer ${response.status}`);
+          show(await response.json());
+          $("details").hidden = false;
+        } catch {
+          $("summary").textContent = "The check itself doesn’t answer";
+          $("checked").textContent =
+            "Cloudflare may have a problem, today’s limit may be used up, or you may be offline. The web IDE is hosted elsewhere and should still work.";
+          $("details").hidden = true;
+        }
+      }
+      await look();
+      setInterval(() => {
+        if (!document.hidden) look();
+      }, 5 * 60_000);
+    </script>
+  </body>
+</html>
