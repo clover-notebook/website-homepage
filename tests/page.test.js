@@ -21,6 +21,13 @@ import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
+import {
+  versionOf,
+  versionPage,
+  versionScript,
+  versionedFiles,
+  withoutVersion,
+} from "../versions.js";
 import { amountsFor, formatPrice } from "../site/prices.js";
 
 const site = new URL("../site/", import.meta.url);
@@ -696,6 +703,35 @@ test("the support page names the costs as they are", () => {
         page.includes(formatPrice(locale, amount)),
         `${language} ${amount}`,
       );
+  }
+});
+
+test("a new page never runs with scripts or styles from before", () => {
+  const version = versionOf(site);
+  assert.match(version, /^[\da-f]{10}$/);
+  for (const [name, page] of Object.entries(pages)) {
+    const versioned = versionPage(page, version);
+    const loaded = [
+      ...versioned.matchAll(
+        /<(?:script[^>]* src|link rel="stylesheet" href)="([^"]+)"/g,
+      ),
+    ].map(([, address]) => address);
+    assert.ok(loaded.length >= 4, name);
+    for (const address of loaded)
+      assert.ok(address.endsWith(`?v=${version}`), `${name} ${address}`);
+    // Search engines are told about changed pages, not about new scripts.
+    assert.equal(withoutVersion(versioned), page, name);
+  }
+  // One without it would even run twice, as another script.
+  for (const path of versionedFiles(site).filter((path) => /js$/.test(path))) {
+    const code = readFileSync(new URL(path, site), "utf8");
+    const count = (text, what) => text.split(what).length - 1;
+    const imports = code.match(/["'`]\.\.?\/[^"'`]*\.js["'`]/g) ?? [];
+    assert.equal(
+      count(versionScript(code, version), `.js?v=${version}"`),
+      imports.length,
+      path,
+    );
   }
 });
 
