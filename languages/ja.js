@@ -92,10 +92,10 @@ export default {
   editors: {
     title: "お気に入りの IDE でも C/C++ ノートブックを！",
     text: "いつもの IDE を使い続けたいですか？拡張機能をインストールすれば、そこでもノートブックを実行できます。",
-    soon: "近日登場",
     for: "{{editor.name}} 用 Clover Notebook",
-    others: "こちらも近日登場",
-    noDate: "公開日はまだ決まっていません。",
+    others: "ほかのエディター用",
+    first: `これは最初のバージョンです。<a href="{{extensionsRelease}}">テストした内容</a>をご覧ください。<a href="https://github.com/clover-notebook/website-ide/issues">うまく動かないことがあれば教えてください</a>。`,
+    install: "インストール方法",
     vscode:
       "VS Code のほかのノートブックと同じように使えます。手持ちの GCC や Clang のほか、コンパイラーがなければ内蔵のものを使えます。",
     vscodeImage:
@@ -121,6 +121,9 @@ export default {
       "パソコンの VS Code 用です。ブラウザー版には対応していません。",
     clionNeeds: "CLion 2026.3 以降に対応します。",
     codeblocksNeeds: "Windows と Linux の Code::Blocks 25.03 に対応します。",
+    vscodeInstall: `VS Code で <b lang="en" dir="ltr">Extensions</b> を開き、<b lang="en" dir="ltr">…</b> をクリックして <b lang="en" dir="ltr">Install from VSIX…</b> を選び、ファイルを指定します。`,
+    clionInstall: `CLion で <b lang="en" dir="ltr">Settings</b>、<b lang="en" dir="ltr">Plugins</b> の順に開きます。歯車をクリックして <b lang="en" dir="ltr">Install Plugin from Disk…</b> を選び、ZIP ファイルを展開せずに指定します。`,
+    codeblocksInstall: `Code::Blocks で <b lang="en" dir="ltr">Plugins</b>、<b lang="en" dir="ltr">Manage plugins…</b> の順に開きます。<b lang="en" dir="ltr">Install new</b> を選び、ファイルを指定します。Linux の場合や管理者権限がない場合は、先に <b lang="en" dir="ltr">Install system-wide</b> のチェックを外してください。`,
   },
 
   news: {

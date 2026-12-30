@@ -91,10 +91,10 @@ export default {
   editors: {
     title: "좋아하는 IDE에서 C/C++ 노트북을 만나 보세요!",
     text: "쓰던 IDE를 계속 쓰고 싶으신가요? 확장 기능을 설치하면 그곳에서도 노트북을 실행할 수 있습니다.",
-    soon: "출시 예정",
     for: "{{editor.name}}용 Clover Notebook",
-    others: "함께 출시 예정",
-    noDate: "아직 정해진 날짜는 없습니다.",
+    others: "다른 편집기용",
+    first: `첫 번째 버전입니다. <a href="{{extensionsRelease}}">무엇을 테스트했는지</a> 확인하고, <a href="https://github.com/clover-notebook/website-ide/issues">문제가 있으면 알려 주세요</a>.`,
+    install: "설치 방법",
     vscode:
       "VS Code의 다른 노트북과 똑같이 작동합니다. 가지고 있는 GCC나 Clang을 쓰거나, 없다면 내장 컴파일러를 쓰세요.",
     vscodeImage:
@@ -119,6 +119,9 @@ export default {
     vscodeNeeds: "컴퓨터의 VS Code용이며, 브라우저에서는 지원하지 않습니다.",
     clionNeeds: "CLion 2026.3 이상을 지원합니다.",
     codeblocksNeeds: "Windows와 Linux의 Code::Blocks 25.03을 지원합니다.",
+    vscodeInstall: `VS Code에서 <b lang="en" dir="ltr">Extensions</b>를 열고 <b lang="en" dir="ltr">…</b>를 클릭한 다음 <b lang="en" dir="ltr">Install from VSIX…</b>를 선택하고 파일을 고르세요.`,
+    clionInstall: `CLion에서 <b lang="en" dir="ltr">Settings</b>, <b lang="en" dir="ltr">Plugins</b>를 차례로 여세요. 톱니바퀴를 클릭하고 <b lang="en" dir="ltr">Install Plugin from Disk…</b>를 선택한 다음, 압축을 풀지 않은 ZIP 파일을 고르세요.`,
+    codeblocksInstall: `Code::Blocks에서 <b lang="en" dir="ltr">Plugins</b>, <b lang="en" dir="ltr">Manage plugins…</b>를 차례로 여세요. <b lang="en" dir="ltr">Install new</b>를 선택하고 파일을 고르세요. Linux를 쓰거나 관리자 권한이 없다면 먼저 <b lang="en" dir="ltr">Install system-wide</b>의 선택을 해제하세요.`,
   },
 
   news: {

@@ -32,6 +32,11 @@ const desktopVersion = "0.1.0";
 const desktopRepository = "https://github.com/clover-notebook/desktop-ide";
 const desktopRelease = `${desktopRepository}/releases/tag/v${desktopVersion}`;
 const desktopFile = `${desktopRepository}/releases/download/v${desktopVersion}/clover-notebook-${desktopVersion}`;
+// The newest extensions for other editors. All of them have the same version.
+const extensionsVersion = "0.1.0";
+const extensionsReleases =
+  "https://github.com/clover-notebook/website-ide/releases";
+const extensionsRelease = `${extensionsReleases}/tag/extensions-v${extensionsVersion}`;
 const folder = new URL("./", import.meta.url);
 const read = (file) =>
   readFileSync(new URL(`pages/${file}`, folder), "utf8").trim();
@@ -79,23 +84,32 @@ for (const { name } of libraries)
   };
 
 // The page of each extension for another editor. `light` says that there is a
-// second picture for the light theme.
+// second picture for the light theme. `files` are the downloads, by what their
+// button adds to the word "Download".
 const extensions = {
   vscode: {
     name: "Visual Studio Code",
     icon: "extension-vscode.svg",
     light: true,
     points: ["typing", "files", "charts"],
+    files: {
+      ".vsix, 34 MB": `clover-notebook-vscode-${extensionsVersion}.vsix`,
+    },
   },
   clion: {
     name: "CLion",
     icon: "extension-clion.svg",
     points: ["stays", "files", "charts"],
+    files: { ".zip, 0.3 MB": `clover-notebook-clion-${extensionsVersion}.zip` },
   },
   codeblocks: {
     name: "Code::Blocks",
     icon: "extension-codeblocks.webp",
     points: ["stays", "files", "charts"],
+    files: {
+      "Windows, 1 MB": `notebooks-${extensionsVersion}-codeblocks-25.03-windows.cbplugin`,
+      "Linux, 0.6 MB": `notebooks-${extensionsVersion}-codeblocks-25.03-linux.cbplugin`,
+    },
   },
 };
 for (const extension of Object.keys(extensions))
@@ -201,7 +215,7 @@ const extensionLinks = (base, root, current) =>
 
 /** What the page of an extension shows. */
 function extensionTexts(id, base, root) {
-  const { name, icon, light, points } = extensions[id];
+  const { name, icon, light, points, files } = extensions[id];
   const picture = `editor-${id}`;
   return {
     name,
@@ -210,6 +224,14 @@ function extensionTexts(id, base, root) {
     text: `{{editors.${id}}}`,
     image: `{{editors.${id}Image}}`,
     needs: `{{editors.${id}Needs}}`,
+    install: `{{editors.${id}Install}}`,
+    version: `v${extensionsVersion}`,
+    downloads: Object.entries(files)
+      .map(
+        ([label, file]) =>
+          `<a class="button" href="${extensionsReleases}/download/extensions-v${extensionsVersion}/${file}">{{hero.download}} <small dir="ltr">${label}</small></a>`,
+      )
+      .join("\n"),
     shot: light ? `data-shot="${picture}"` : "",
     points: points
       .map(
@@ -315,6 +337,7 @@ function render(language, page) {
     releaseZip,
     desktopRelease,
     desktopFile,
+    extensionsRelease,
     home: home ? "" : `${base}index.html`,
     brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,

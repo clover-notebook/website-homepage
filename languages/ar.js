@@ -92,10 +92,10 @@ export default {
   editors: {
     title: "اعثر على دفاتر C/C++ في بيئة التطوير المفضّلة لديك!",
     text: "تريد البقاء في بيئة التطوير التي تستخدمها؟ ثبّت إضافتنا لتشغيل دفاترك هناك أيضًا.",
-    soon: "قريبًا",
     for: "Clover Notebook لـ {{editor.name}}",
-    others: "قريبًا أيضًا",
-    noDate: "لا يوجد موعد بعد.",
+    others: "لمحررات أخرى",
+    first: `هذا هو الإصدار الأول. اطّلع على <a href="{{extensionsRelease}}">ما اختُبر</a>، و<a href="https://github.com/clover-notebook/website-ide/issues">أخبرنا بما لا يعمل</a>.`,
+    install: "طريقة التثبيت",
     vscode:
       "تعمل كأي دفتر آخر في VS Code. استخدم GCC أو Clang المثبّت لديك، أو المصرّف المدمج إن لم يكن لديك مصرّف.",
     vscodeImage: "دفتر C في VS Code، فيه خليتان من الشيفرة وتحتهما مخطط لموجة.",
@@ -117,6 +117,9 @@ export default {
     vscodeNeeds: "لبرنامج VS Code على حاسوبك، وليس في المتصفح.",
     clionNeeds: "لإصدار CLion 2026.3 وما بعده.",
     codeblocksNeeds: "لإصدار Code::Blocks 25.03 على Windows وLinux.",
+    vscodeInstall: `في VS Code، افتح <b lang="en" dir="ltr">Extensions</b> وانقر على <b lang="en" dir="ltr">…</b>، ثم اختر <b lang="en" dir="ltr">Install from VSIX…</b> وحدّد الملف.`,
+    clionInstall: `في CLion، افتح <b lang="en" dir="ltr">Settings</b> ثم <b lang="en" dir="ltr">Plugins</b>. انقر على رمز الترس واختر <b lang="en" dir="ltr">Install Plugin from Disk…</b>، ثم حدّد ملف ZIP دون فك ضغطه.`,
+    codeblocksInstall: `في Code::Blocks، افتح <b lang="en" dir="ltr">Plugins</b> ثم <b lang="en" dir="ltr">Manage plugins…</b>. اختر <b lang="en" dir="ltr">Install new</b> وحدّد الملف. على Linux، أو دون صلاحيات المسؤول، ألغِ أولًا تحديد <b lang="en" dir="ltr">Install system-wide</b>.`,
   },
 
   news: {

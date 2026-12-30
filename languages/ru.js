@@ -92,10 +92,10 @@ export default {
   editors: {
     title: "Блокноты C/C++ в вашей любимой IDE!",
     text: "Хотите остаться в своей IDE? Установите наше расширение и запускайте блокноты и там.",
-    soon: "Скоро",
     for: "Clover Notebook для {{editor.name}}",
-    others: "Тоже скоро",
-    noDate: "Даты пока нет.",
+    others: "Для других редакторов",
+    first: `Это первая версия. Посмотрите, <a href="{{extensionsRelease}}">что было проверено</a>, и <a href="https://github.com/clover-notebook/website-ide/issues">сообщите нам, если что-то не работает</a>.`,
+    install: "Как установить",
     vscode:
       "Работает как любой другой блокнот в VS Code. Используйте свой GCC или Clang, а если их нет, встроенный компилятор.",
     vscodeImage:
@@ -121,6 +121,9 @@ export default {
     vscodeNeeds: "Для VS Code на компьютере, не в браузере.",
     clionNeeds: "Для CLion 2026.3 и новее.",
     codeblocksNeeds: "Для Code::Blocks 25.03 в Windows и Linux.",
+    vscodeInstall: `В VS Code откройте <b lang="en" dir="ltr">Extensions</b>, нажмите <b lang="en" dir="ltr">…</b>, выберите <b lang="en" dir="ltr">Install from VSIX…</b> и укажите файл.`,
+    clionInstall: `В CLion откройте <b lang="en" dir="ltr">Settings</b>, затем <b lang="en" dir="ltr">Plugins</b>. Нажмите на шестерёнку, выберите <b lang="en" dir="ltr">Install Plugin from Disk…</b> и укажите ZIP-файл, не распаковывая его.`,
+    codeblocksInstall: `В Code::Blocks откройте <b lang="en" dir="ltr">Plugins</b>, затем <b lang="en" dir="ltr">Manage plugins…</b>. Выберите <b lang="en" dir="ltr">Install new</b> и укажите файл. В Linux или без прав администратора сначала снимите флажок <b lang="en" dir="ltr">Install system-wide</b>.`,
   },
 
   news: {

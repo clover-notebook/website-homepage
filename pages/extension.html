@@ -4,10 +4,12 @@
       <img src="{{root}}icons/{{editor.icon}}" width="96" height="96" alt="" />
       <div>
         <h1>{{editors.for}}</h1>
-        <p class="tag">{{editors.soon}}</p>
+        <p class="tag">{{editor.version}}</p>
       </div>
     </div>
     <p class="extension-text">{{editor.text}}</p>
+    <p class="extension-downloads">{{editor.downloads}}</p>
+    <p>{{editor.needs}}</p>
     <img
       class="window"
       draggable="false"
@@ -22,10 +24,9 @@
   <section class="band columns">{{editor.points}}</section>
 
   <section class="band">
-    <p>{{editor.needs}} {{editors.noDate}}</p>
-    <p>
-      <a class="button open" href="{{ide}}"><span>{{bar.start}}</span></a>
-    </p>
+    <h2 class="extension-install">{{editors.install}}</h2>
+    <p>{{editor.install}}</p>
+    <p>{{editors.first}}</p>
     <h2 class="extension-others">{{editors.others}}</h2>
     <ul class="extensions">
       {{editor.others}}
