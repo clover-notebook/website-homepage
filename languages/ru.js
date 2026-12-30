@@ -90,7 +90,7 @@ export default {
       "Для Windows, macOS и Linux, написано на Rust. Компилятор, отладчик и блокноты готовы к работе сразу после установки.",
     stars: "Звёзды:",
     more: "Подробнее",
-    website: `Сайт <span class="tag now">Уже работает</span>`,
+    website: `Веб-IDE <span class="tag now">Уже работает</span>`,
     websiteText:
       "Полная среда разработки в современных версиях Chrome, Edge и Firefox. Всегда свежая версия, ничего не нужно устанавливать.",
     versions: "Версии и подробности",

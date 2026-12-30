@@ -89,7 +89,7 @@ export default {
       "Per Windows, macOS e Linux, scritta in Rust. Il compilatore, il debugger e i notebook sono pronti appena la installi.",
     stars: "Stelle:",
     more: "Scopri di più",
-    website: `Sito web <span class="tag now">Disponibile</span>`,
+    website: `IDE web <span class="tag now">Disponibile</span>`,
     websiteText:
       "L’IDE completo nelle versioni attuali di Chrome, Edge e Firefox. È sempre aggiornato, senza nulla da installare.",
     versions: "Versioni e dettagli",

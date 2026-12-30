@@ -89,7 +89,7 @@ export default {
       "Windows、macOS、Linux 用の、Rust で書かれたアプリです。コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。",
     stars: "スター：",
     more: "詳しく見る",
-    website: `Web サイト <span class="tag now">利用できます</span>`,
+    website: `Web 版 <span class="tag now">利用できます</span>`,
     websiteText:
       "Chrome、Edge、Firefox の現行バージョンで使える完全な IDE です。いつも最新で、インストールは不要です。",
     versions: "バージョンと詳細",

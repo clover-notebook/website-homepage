@@ -88,7 +88,7 @@ export default {
       "Rust로 만든 Windows, macOS, Linux용 앱입니다. 설치하면 컴파일러, 디버거, 노트북을 바로 쓸 수 있습니다.",
     stars: "스타:",
     more: "자세히 보기",
-    website: `웹사이트 <span class="tag now">사용 가능</span>`,
+    website: `웹 IDE <span class="tag now">사용 가능</span>`,
     websiteText:
       "Chrome, Edge, Firefox 최신 버전에서 쓰는 완전한 IDE입니다. 항상 최신 상태이며 설치할 것이 없습니다.",
     versions: "버전 및 자세한 정보",

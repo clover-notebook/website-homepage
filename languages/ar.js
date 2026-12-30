@@ -90,7 +90,7 @@ export default {
       "لأنظمة Windows وmacOS وLinux، مكتوب بلغة Rust. المصرّف والمنقّح والدفاتر جاهزة فور التثبيت.",
     stars: "النجوم:",
     more: "المزيد عنه",
-    website: `الموقع <span class="tag now">جاهز للاستخدام</span>`,
+    website: `بيئة الويب <span class="tag now">جاهز للاستخدام</span>`,
     websiteText:
       "بيئة التطوير الكاملة في الإصدارات الحالية من Chrome وEdge وFirefox. محدّثة دائمًا، ولا شيء لتثبيته.",
     versions: "الإصدارات والتفاصيل",

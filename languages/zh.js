@@ -87,7 +87,7 @@ export default {
       "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
     stars: "星标：",
     more: "了解更多",
-    website: `网站 <span class="tag now">现已可用</span>`,
+    website: `网页版 <span class="tag now">现已可用</span>`,
     websiteText:
       "完整的 IDE，支持当前版本的 Chrome、Edge 和 Firefox。始终保持最新，无需安装。",
     versions: "版本与详情",

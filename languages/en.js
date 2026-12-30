@@ -92,7 +92,7 @@ export default {
       "For Windows, macOS and Linux, written in Rust. The compiler, the debugger and notebooks are ready as soon as it’s installed.",
     stars: "Stars:",
     more: "More about it",
-    website: `Website <span class="tag now">Ready to use</span>`,
+    website: `Web IDE <span class="tag now">Ready to use</span>`,
     websiteText:
       "The complete IDE in current versions of Chrome, Edge and Firefox. It’s always up to date, with nothing to install.",
     versions: "Versions and details",
