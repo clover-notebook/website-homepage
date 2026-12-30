@@ -21,6 +21,27 @@ const sources = {
   desktop: async () => (await import("./desktopNews.js")).default,
 };
 
+const pages = { desktop: "desktop.html", website: "web-ide.html" };
+
+/**
+ * For the home page: the newest update of the desktop app and the two newest of
+ * the web IDE, which has far more of them. One still shows without the other.
+ */
+sources.all = async () => {
+  const newest = async (edition, count) =>
+    (await sources[edition]())
+      .slice(0, count)
+      .map((update) => ({ ...update, edition }));
+  const lists = await Promise.allSettled([
+    newest("desktop", 1),
+    newest("website", 2),
+  ]);
+  for (const { reason } of lists) if (reason) console.warn(reason);
+  return lists
+    .flatMap(({ value = [] }) => value)
+    .sort((a, b) => b.date.localeCompare(a.date));
+};
+
 const dates = new Intl.DateTimeFormat(document.documentElement.lang, {
   dateStyle: "long",
   timeZone: "UTC",
@@ -52,23 +73,29 @@ function details({ details, link, pictures = [] }, label) {
   return more;
 }
 
-/** `place` says what follows the text: a link to the news page, or the rest. */
-function article(update, place) {
-  const { page } = place.dataset;
+/** An update with an `edition` links to its page. Others hold all their details. */
+function article(update) {
+  const { edition } = update;
   const more = texts.seeMore;
+  const date = element(
+    "time",
+    { dateTime: update.date },
+    dates.format(new Date(update.date)),
+  );
+  if (edition) date.append(` · ${texts.editions[edition]}`);
   const text = element(
     "div",
     { className: "news-text" },
-    element(
-      "time",
-      { dateTime: update.date },
-      dates.format(new Date(update.date)),
-    ),
+    date,
     element("h3", { lang: "en", dir: "ltr" }, update.title),
     element("p", { lang: "en", dir: "ltr" }, update.text),
   );
-  if (page) {
-    const link = element("a", { href: `${page}#news-${update.id}` }, more);
+  if (edition) {
+    const link = element(
+      "a",
+      { href: `${pages[edition]}#news-${update.id}` },
+      more,
+    );
     link.ariaLabel = `${more}: ${update.title}`;
     text.append(element("p", {}, link));
   } else {
@@ -78,7 +105,7 @@ function article(update, place) {
     text.append(rest);
   }
   const made = element("article", { innerHTML: update.banner }, text);
-  if (!page) made.id = `news-${update.id}`;
+  if (!edition) made.id = `news-${update.id}`;
   return made;
 }
 
@@ -97,7 +124,7 @@ async function fill(place) {
   const show = (count) => {
     const from = list.childElementCount;
     list.append(
-      ...updates.slice(from, from + count).map((one) => article(one, place)),
+      ...updates.slice(from, from + count).map((one) => article(one)),
     );
     if (older) older.hidden = list.childElementCount >= updates.length;
     return list.children[from];
@@ -110,7 +137,7 @@ async function fill(place) {
     // The button may be gone now, and the keyboard goes on from the new ones.
     first.focus({ preventScroll: true });
   };
-  // A link such as get.html#news-tour leads to one update.
+  // A link such as web-ide.html#news-tour leads to one update.
   const follow = () => {
     const id = location.hash.replace(/^#news-/, "");
     const index = updates.findIndex((update) => update.id === id);
@@ -118,9 +145,6 @@ async function fill(place) {
     show(Math.max(0, index + 1 - list.childElementCount));
     const linked = document.getElementById(`news-${id}`);
     linked.querySelector("details").open = true;
-    const panel = linked.closest('[role="tabpanel"]');
-    if (panel.hidden)
-      document.getElementById(panel.getAttribute("aria-labelledby")).click();
     linked.scrollIntoView();
   };
   addEventListener("hashchange", follow);
@@ -140,5 +164,6 @@ const watcher = new IntersectionObserver(
 );
 for (const place of document.querySelectorAll("[data-news]"))
   // An update in the address has to be there before the page can go to it.
-  if (location.hash.startsWith("#news-") && !place.dataset.page) fill(place);
+  if (location.hash.startsWith("#news-") && place.dataset.news !== "all")
+    fill(place);
   else watcher.observe(place);

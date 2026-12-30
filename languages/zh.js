@@ -4,16 +4,22 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook · 免费在线 C/C++ IDE",
+    home: "Clover Notebook · 免费 C/C++ IDE，在线版与桌面版",
     homeDescription:
       "Clover Notebook 是一款免费、开源的 C 和 C++ IDE。可以在浏览器中直接使用，无需安装，也可以作为应用在 Windows、macOS 和 Linux 上使用。支持从 C90 到 C23、从 C++98 到 C++26 的所有版本。",
     homeShort: "一款免费开源的 C 和 C++ IDE，可在浏览器中使用，也有桌面应用。",
-    get: "获取 Clover Notebook",
-    getDescription:
-      "下载适用于 Windows、macOS 和 Linux 的 Clover Notebook 应用，或在线使用 Clover Notebook，无需安装。",
+    desktop: "适用于 Windows、macOS 和 Linux 的 Clover Notebook",
+    desktopDescription:
+      "下载 Clover Notebook 应用：适用于 Windows、macOS 和 Linux 的免费开源 C 和 C++ IDE，内含编译器、调试器和笔记本。",
+    web: "Clover Notebook 在线版 · 浏览器中的 C/C++ IDE",
+    webDescription:
+      "在浏览器中编写、编译和运行 C 和 C++，带有笔记本、调试器和 20 多个库。免费，无需安装，也无需账号。",
     story: "关于项目 · Clover Notebook",
     storyDescription:
-      "一位 C 语言教师为什么要做 Clover Notebook：所有工具集中在一处，还有适合做练习的笔记本。",
+      "为什么会有 Clover Notebook：C 和 C++ 所需的一切集中在一处，任何电脑都能用，还有适合做练习的笔记本。",
+    contact: "联系我们 · Clover Notebook",
+    contactDescription:
+      "如何联系 Clover Notebook 团队：提问、报告错误，或以学校或赞助者的身份写信给我们。",
     support: "支持 Clover Notebook",
     supportDescription:
       "制作 Clover Notebook 需要哪些花费，以及一笔捐款、一份赞助或一颗星如何帮助它保持免费。",
@@ -32,8 +38,8 @@ export default {
     pages: "页面",
     menu: "菜单",
     about: "关于",
-    features: "功能",
-    libraries: "库",
+    desktop: "桌面版",
+    web: "网页版",
     docs: "文档",
     project: "项目",
     support: "支持",
@@ -60,13 +66,15 @@ export default {
 
   how: {
     title: "一切准备就绪",
-    install: "无需安装",
-    installText: "完整的 C 编译器只有 29 MB，加上 20 多个库，全部已配置好。",
-    offline: "在线离线都能用",
-    offlineText: "首次构建后，即使没有网络，也可以重新构建并运行该项目。",
+    tools: "工具一应俱全",
+    toolsText:
+      "编译器、调试器、终端和笔记本从一开始就有，还有 20 多个库，点击一下即可添加。",
+    yours: "你的代码属于你",
+    yoursText:
+      "程序在你自己的电脑上编译和运行，离线也可以。只有当你选择同步或推送时，代码才会离开你的电脑。",
     where: "用浏览器，或用应用",
     whereText:
-      "打开网站，或下载适用于 Windows、macOS 和 Linux 的全新桌面应用。",
+      "两者都能打开相同的笔记本和项目。可以通过私有 GitHub 仓库让它们保持同步。",
     image: "代码旁边的程序结果：一片三叶草图案，其中有一株明亮的四叶草。",
   },
 
@@ -74,12 +82,12 @@ export default {
     title: "获取 Clover Notebook",
     frameDesktop: "桌面",
     frameWebsite: "网站",
-    desktop: `桌面应用 <span class="tag now">预览版</span>`,
+    desktop: '桌面应用 <span class="tag now">现已可用</span>',
     desktopText:
       "适用于 Windows、macOS 和 Linux，用 Rust 编写。安装后，编译器、调试器和笔记本即可使用。",
     stars: "星标：",
     more: "了解更多",
-    website: `网站 <span class="tag now">现已可用</span>`,
+    website: `网页版 <span class="tag now">现已可用</span>`,
     websiteText:
       "完整的 IDE，支持当前版本的 Chrome、Edge 和 Firefox。始终保持最新，无需安装。",
     versions: "版本与详情",
@@ -162,7 +170,7 @@ export default {
     filesName: "文件",
     themesName: "主题",
     githubText:
-      "打开仓库、编辑并提交，全程不用离开页面。你还可以获取更改并解决冲突。",
+      "打开仓库、编辑并提交，全程不用离开 Clover Notebook。你还可以获取更改并解决冲突。",
     githubImage:
       "打开一个 GitHub 仓库。编辑之后写下提交信息，文件被提交到 main。",
     history: "历史记录",
@@ -185,10 +193,10 @@ export default {
       "正在重命名一个函数。更改之前，一个窗口列出了它在三个文件中的六处使用。",
     terminal: "可移动的终端",
     terminalText:
-      "回答程序提出的问题，然后把终端停靠在一边、让它浮动，或者移到第二块屏幕上。",
+      "直接在终端中回答程序的问题。需要更多空间时，把终端移到第二块屏幕上。",
     terminalImage: "程序在终端中询问名字。随后终端移到右侧，并浮在代码上方。",
     libraries: "一键添加库",
-    librariesText: "搜索列表并添加 include。每个库都有示例和文档。",
+    librariesText: "找到一个库，点击一下即可添加。每个库都附有示例。",
     librariesImage:
       "在“库”面板中搜索 SQLite。点击一下，就把它的 include 加入文件。",
     markdown: "与 GitHub 一样的 Markdown",
@@ -199,7 +207,7 @@ export default {
     filesText:
       "CSV 以表格打开，JSON 以树形打开。PDF 和图片也能打开，其他任何文件都会显示其字节内容。",
     filesImage: "依次显示 CSV 表格、JSON 树、图片和二进制文件的字节。",
-    themes: "九种主题",
+    themes: "多种主题",
     themesText:
       "它们只是预设。每种颜色都可以更改，让 Clover Notebook 完全变成你想要的样子。",
     themesImage: "同一个项目依次以九种主题显示。",
@@ -260,6 +268,33 @@ export default {
     path: "<strong>自己的路线：</strong>各章会像电子游戏里的技能树一样相连。学完一章，就会解锁以它为基础的章节。",
     certification:
       "<strong>认证：</strong>你还可以获得多个级别的认证。每个级别都需付费解锁。",
+  },
+  tree: {
+    title: "我们计划中的技能树",
+    text: "这是主要章节的预览。学完一章，就会解锁以它为基础的章节。在学院开放之前，内容仍可能调整。",
+    notice: "即将推出：目前尚未开放",
+    beginner: "初级",
+    intermediate: "中级",
+    expert: "专家",
+    certificate: "认证：可选，需付费",
+    chapters: {
+      firstPrograms: "第一批程序",
+      decisions: "判断与循环",
+      functions: "函数",
+      arrays: "数组",
+      text: "文本",
+      pointers: "指针",
+      bits: "位与数字",
+      structures: "结构体",
+      options: "带选项的程序",
+      memory: "动态内存",
+      dataStructures: "数据结构",
+      files: "文件",
+      projects: "更大的项目",
+      modernC: "现代 C",
+      fastC: "高速 C",
+      finalProject: "最终项目",
+    },
   },
 
   // The contact form for schools, on the page of the academy.
@@ -390,11 +425,10 @@ export default {
     hello: "嘿，我是 Simon，教 C 语言编程。",
     reason:
       "每天教 C 语言，要找到一套适合所有人、在任何电脑上都能用的环境，不管电脑性能强不强，还真有点头疼。这就是我做 Clover Notebook 的原因。",
-    ai: "先说明一下：整个项目是我借助 AI 工具（也就是 Claude 和 ChatGPT）完成的。对一个独立开发者来说，这么大的项目真的很疯狂。不过希望这不会让你打消使用它的念头。",
-    use: "它很适合学习，也适合做你自己的项目、参加挑战，什么都行。它不只是用来学习的：你可以像使用任何 IDE 一样使用它。我自己的 C 项目也是这么做的。",
+    ai: "我借助 AI 工具 Claude 和 ChatGPT 来开发它。有了它们，一个人也能做出完整的 IDE。",
     free: "它完全免费、开源，采用 MIT 许可证，所以你想怎么用都可以。如果你想帮忙，非常欢迎！",
-    more: "更多关于我为什么做它",
     ide: "在线 IDE",
+    app: "桌面应用",
     libraries: "C 语言库及其文档",
     page: "本页面及其 ASCII 动画",
     issues: "Issues",
@@ -404,27 +438,36 @@ export default {
 
   editions: {
     list: "版本类型",
-    desktop: "<strong>桌面</strong> 预览版",
-    website: "<strong>网站</strong> 现已可用",
     version: "版本",
     app: "独立的应用",
     appText:
       "安装后，编译器、调试器和笔记本即可使用，添加库只需点一下按钮。程序直接在你的电脑上运行，可以使用处理器的所有核心。它免费、开源，用 Rust 编写。",
-    appVersion: "0.1.0 预览版，2026 年 12 月 29 日",
+    appVersion: "0.1.0，2026 年 12 月 29 日",
     appImage: "打开了一个 C++ 项目的桌面应用。程序已在代码下方的终端中运行。",
     windowsNeeds: "Windows 10 或 11，64 位",
     macNeeds: "macOS 12 或更高版本，Apple 芯片和 Intel",
     linuxNeeds:
       "64 位：.deb 用于 Ubuntu 和 Debian，.rpm 用于 Fedora 和 openSUSE，.tar.xz 用于其他系统",
     firstStart: "首次启动",
-    preview: `<strong>这是预览版。</strong>自动测试在三个系统上都已通过，但目前只在 Linux 上由人试用过。<a href="https://github.com/clover-notebook/desktop-ide/issues">如果遇到问题，请告诉我们</a>。`,
     startWindows:
       "<strong>Windows</strong> 会显示警告，因为应用尚未签名。请选择<b>更多信息</b>，再选择<b>仍要运行</b>。如果开启了智能应用控制（Smart App Control），它会阻止安装。",
     startMac:
       "<strong>macOS</strong> 也会显示警告。请选择<b>系统设置 &gt; 隐私与安全性 &gt; 仍要打开</b>。",
     startLinux:
       "<strong>Linux：</strong>.deb 和 .rpm 软件包还会安装系统的编译器和调试器。",
+    problem:
+      '<strong>遇到问题？</strong><a href="https://github.com/clover-notebook/desktop-ide/issues">在 GitHub 上告诉我们</a>。',
     inApp: "应用的内容",
+    memory: "指针，终于看得见",
+    memoryText:
+      "录制一次运行，一步一步地看程序的内存被画出来。错过了什么，就退回去再看。",
+    memoryImage:
+      "桌面应用中逐步播放一个 C 程序。代码旁边，内存中出现由箭头连接的小船链表，随后又被释放。",
+    cells: "项目中的笔记本",
+    cellsText:
+      "单元格可以使用项目中的代码和库。改一个值，重新运行单元格，看看会发生什么。",
+    cellsImage:
+      "桌面应用中的 C++ 笔记本画出一个分形。改动一个数字并重新运行单元格后，分形变成了另一种形状。",
     appCode:
       "<strong>支持 C 和 C++ 的所有版本</strong>，从 C90 到 C23，从 C++98 到 C++26。",
     appProjects:
@@ -466,33 +509,31 @@ export default {
 
   story: {
     page: "关于项目",
-    title: "我为什么做 Clover Notebook",
-    text: "我教 C 语言编程，每天都要为此使用很多软件。有一天我想：要是能把所有东西放在一处，在任何电脑上都能用，那该多好。",
+    title: "为什么会有 Clover Notebook",
+    text: "在任何电脑上，无论性能高低，开始用 C 和 C++ 编程都应该很简单。所以，需要的一切都集中在一处。",
     notebook: "为什么有笔记本",
     notebookText:
-      "一个笔记本可以把题目、待补全的代码和检查都放在同一个文件里。这就是我做它的原因：你可以为别人编写练习，也可以自学。",
+      "一个笔记本把题目、待补全的代码和测试放在同一个文件里。可以为别人编写练习，也可以自己练习。",
     exercise: `这一个可以直接试用：<a href="{{root}}exercise.ccnb" download>下载练习</a>，然后在 Clover Notebook 中打开。`,
     exerciseImage:
       "一个带练习的笔记本。补全一个函数，点击“全部运行”后，下面的三项检查都显示正确。",
-    learning: "学习仍然值得",
-    learningText:
-      "如今，我们其实不太需要手写大型项目了。但我仍然觉得学习编程非常有意思，而一个小小的笔记本就是很好的起点。",
-    developer: "一名开发者，加上 AI",
-    developerText:
-      "到目前为止只有我一个人。Claude 和 ChatGPT 是让一个人也能做出完整 IDE 的工具，而我用它来完成自己的 C 语言挑战。",
-    next: "接下来",
-    nextText:
-      "用 Rust 编写的桌面应用已有第一个预览版。后续版本会逐步增加更多功能。",
-    desktop: "关于桌面应用",
   },
 
   contact: {
     title: "打个招呼",
-    text: "想赞助 Clover Notebook，或者有问题？欢迎写信给我们。最好用英语，其他语言也可以。",
+    text: "有问题，或者有话想对我们说？欢迎写信给 Clover Notebook 团队。最好用英语，其他语言也可以。",
+    email: "通过电子邮件",
     program: "运行这段代码，即可获得我们的电子邮箱地址。",
-    issues: `如果发现错误或有想法，请<a href="https://github.com/clover-notebook/website-ide/issues">在 GitHub 上提交 issue</a>，这样其他人也能看到。`,
     run: "运行",
     copy: "复制",
+    bug: "错误或想法",
+    bugText: "请在 GitHub 上提交 issue，这样其他人也能看到。",
+    online: "在线 IDE",
+    desktop: "桌面应用",
+    schoolText:
+      "告诉我们你希望为学生准备什么。填写一份简短的表单，即可生成邮件。",
+    schoolForm: "打开表单",
+    sponsorText: "先看看你在网站上的位置会是什么样子，再给我们发邮件。",
   },
 
   script: {
@@ -506,6 +547,11 @@ export default {
     copied: "已复制",
     seeMore: "查看详情",
     selected: "已选中，请复制",
+    gift: {
+      ai: "你将支付 <b>{days}</b>的 <b>AI 费用</b>。",
+      cloudflare: "你将支付 <b>{days}</b>的 <b>Cloudflare 费用</b>。",
+      domain: "你将支付 <b>{days}</b>的<b>域名和邮箱费用</b>。",
+    },
     milk: {
       sip: "喝一口",
       pour: "开一瓶新的",

@@ -13,16 +13,20 @@ node --test
 
 | Path                                  | What it holds                                          |
 | ------------------------------------- | ------------------------------------------------------ |
-| `pages/index.html`, `site/main.js`    | The home page                                          |
-| `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                    | About the project: why it exists, and the contact      |
+| `pages/index.html`, `site/main.js`    | The home page, about Clover Notebook as a whole        |
+| `pages/desktop.html`                  | The desktop app: downloads, news and what is in it     |
+| `pages/web-ide.html`                  | The web IDE: versions, news, privacy and libraries     |
+| `pages/get.html`                      | Leads old links to one of these two pages              |
+| `pages/story.html`                    | About the project: why it exists, and the P.S.         |
+| `pages/contact.html`                  | The contact page: email, bugs, schools and sponsors    |
 | `pages/support.html`, `site/costs.js` | What the project costs, donations and sponsors         |
 | `site/prices.js`                      | Those costs, for the page, its picture and calculator  |
 | `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
 | `pages/extension.html`                | The page of each extension for another editor          |
 | `pages/github-button.html`            | The GitHub button of both editions, with its stars     |
-| `pages/moved.html`                    | Leads from `contact.html`, an old address, to there    |
 | `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
+| `skill-tree.js`                       | The planned chapters in the preview of its skill tree  |
+| `site/magicTree.js`                   | Draws that tree, and lights its chapters               |
 | `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |
 | `site/schoolList.js`                  | Finds a school, and says whose email address it is     |
 | `site/schools.txt`                    | Schools and their addresses, from `update-schools.js`  |
@@ -54,7 +58,7 @@ node --test
 | `site/news.js`, `site/news.css`       | The updates, on the home page and in both editions     |
 | `site/desktopNews.js`                 | The news about the desktop app                         |
 | `site/stars.js`                       | The stars of a repository, asked from GitHub           |
-| `site/tabs.js`                        | Tabs, for the editions and the library examples        |
+| `site/tabs.js`                        | Tabs, for the library examples                         |
 | `site/theme.js`                       | Light and dark: the system's, or the visitor's choice  |
 | `site/media/`                         | The clips as animated WebP, each with a still picture  |
 | `examples/clover-render/`             | The C project in the clips                             |
@@ -62,7 +66,7 @@ node --test
 
 ## Publish
 
-Every push to `main` runs the tests, builds the website and publishes `dist/` with GitHub Pages. This needs **Settings → Pages → Source → GitHub Actions** once. The custom domain is set on the same page.
+Every push to `main` runs the tests, builds the website and publishes `dist/` with GitHub Pages. Browsers keep files for ten minutes, so `versions.js` adds a version to the address of every script and style in `dist/`. Otherwise a new page could run with older scripts. This needs **Settings → Pages → Source → GitHub Actions** once. The custom domain is set on the same page.
 
 ---
 

@@ -15,7 +15,15 @@ import {
   summaryOf,
 } from "./docs/render.js";
 import { languages } from "./languages/index.js";
+import desktopNews from "./site/desktopNews.js";
 import { amountsFor, formatPrice, prices } from "./site/prices.js";
+import { treeMap } from "./skill-tree.js";
+import {
+  versionOf,
+  versionPage,
+  versionScript,
+  versionedFiles,
+} from "./versions.js";
 
 // Writes the website into dist/: the files of site/, and every page of pages/
 // in every language. English is at the root, and the others have a folder each,
@@ -51,12 +59,20 @@ const pages = {
     },
     script: "main.js",
   },
-  "get.html": {
-    texts: { title: "get", description: "getDescription" },
+  "desktop.html": {
+    texts: { title: "desktop", description: "desktopDescription" },
+    script: "news.js",
+  },
+  "web-ide.html": {
+    texts: { title: "web", description: "webDescription" },
     script: "news.js",
   },
   "story.html": {
     texts: { title: "story", description: "storyDescription" },
+    script: "page.js",
+  },
+  "contact.html": {
+    texts: { title: "contact", description: "contactDescription" },
     script: "contact.js",
   },
   "support.html": {
@@ -66,7 +82,7 @@ const pages = {
   "academy/index.html": {
     file: "academy.html",
     texts: { title: "academy", description: "academyDescription" },
-    script: "schools.js",
+    script: "academy.js",
   },
   "docs/index.html": {
     file: "docs.html",
@@ -243,21 +259,42 @@ function extensionTexts(id, base, root) {
   };
 }
 
-/** The page at the old address of the contact page. */
-function movedContact(language) {
-  const target = "story.html#contact";
-  return fill(read("moved.html"), {
-    ...languages[language],
-    target,
-    address: website + addressOf(language, "story.html"),
-    redirect: redirect(
-      language,
-      "contact.html",
-      "",
-      `location.replace("${target}");`,
-    ),
-  });
-}
+/** Parts that have a page of their own now. Old links still lead to them. */
+const movedParts = {
+  "index.html": {
+    "#sponsor": "support.html#sponsor",
+    "#about": "story.html#about",
+    "#private": "web-ide.html#private",
+    "#libraries": "web-ide.html#libraries",
+    "#custom": "web-ide.html#custom",
+  },
+  "story.html": {
+    "#sponsor": "support.html#sponsor",
+    "#contact": "contact.html",
+  },
+};
+const leadOn = (page) =>
+  Object.entries(movedParts[page] ?? {})
+    .map(
+      ([part, target]) =>
+        `if (location.hash === "${part}") location.replace("${target}");`,
+    )
+    .join("\n");
+
+/**
+ * get.html had both editions, and links from the apps, GitHub and elsewhere
+ * still name it. It leads to the page of the edition that a link was about.
+ */
+const leadToEdition = `{
+  const { hash } = location;
+  const news = hash.replace(/^#news-/, "");
+  const desktop = ${JSON.stringify(desktopNews.map(({ id }) => id))};
+  if (hash === "#desktop" || hash === "#desktop-news" || desktop.includes(news))
+    location.replace("desktop.html" + (hash === "#desktop" ? "" : hash));
+  else if (hash.startsWith("#website") || news !== hash)
+    location.replace("web-ide.html" + (hash === "#website" ? "" : hash));
+  else location.replace("./#get");
+}`;
 
 /** The button to a repository, with its stars. `site/stars.js` counts them. */
 const gitHubButton = (name) =>
@@ -298,18 +335,13 @@ function render(language, page) {
     extensionLinks: extensionLinks(base, root),
     iconCredits,
     main: read(file),
+    skillTree: treeMap(),
     scriptFile: script,
-    scriptTexts: JSON.stringify(texts.script),
-    // The sponsor area was on the home page first and then on the one about the
-    // project, and links still lead there.
-    redirect: redirect(
-      language,
-      page,
-      root,
-      home || page === "story.html"
-        ? 'if (location.hash === "#sponsor") location.replace("support.html#sponsor");'
-        : "",
-    ),
+    scriptTexts: JSON.stringify({
+      ...texts.script,
+      editions: { desktop: texts.bar.desktop, website: texts.bar.web },
+    }),
+    redirect: redirect(language, page, root, leadOn(page)),
     alternates: alternates(page),
     siteName: siteName(language, page),
     price: Object.fromEntries(
@@ -341,11 +373,16 @@ function render(language, page) {
     home: home ? "" : `${base}index.html`,
     brandLink: home ? "#top" : `${base}index.html`,
     brandLabel: home ? texts.bar.toTop : texts.bar.toHome,
+    desktopCurrent: page === "desktop.html" ? ' aria-current="page"' : "",
+    webCurrent: page === "web-ide.html" ? ' aria-current="page"' : "",
+    // On the page about the web IDE, the button opens the web IDE itself.
+    startLink: page === "web-ide.html" ? "{{ide}}" : `${base}web-ide.html`,
     docsCurrent: documentation ? ' aria-current="page"' : "",
     // The only place to change once the academy has an address of its own.
     academyLink: `${base}academy/`,
     academyCurrent: page === "academy/index.html" ? ' aria-current="page"' : "",
     supportCurrent: page === "support.html" ? ' aria-current="page"' : "",
+    contactCurrent: page === "contact.html" ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
   return keepTogether(filled);
@@ -365,13 +402,18 @@ export function renderPages() {
   return files;
 }
 
-/** Addresses that only lead to another page, so search engines skip them. */
-export function renderMoved() {
+/** Old addresses, which only lead on. No menu or search engine lists them. */
+export function renderOldPages() {
   return Object.fromEntries(
-    Object.keys(languages).map((language) => [
-      `${folderOf(language)}contact.html`,
-      movedContact(language),
-    ]),
+    Object.entries(languages).map(([language, texts]) => {
+      const root = language === "en" ? "" : "../";
+      const page = "get.html";
+      const lead = redirect(language, page, root, leadToEdition);
+      return [
+        folderOf(language) + page,
+        fill(read(page), { ...texts, redirect: lead }) + "\n",
+      ];
+    }),
   );
 }
 
@@ -395,7 +437,15 @@ export function searchFiles() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL("dist/", folder);
   rmSync(dist, { recursive: true, force: true });
-  cpSync(new URL("site/", folder), dist, { recursive: true });
+  const site = new URL("site/", folder);
+  cpSync(site, dist, { recursive: true });
+  const version = versionOf(site);
+  for (const path of versionedFiles(site))
+    if (path.endsWith(".js"))
+      writeFileSync(
+        new URL(path, dist),
+        versionScript(readFileSync(new URL(path, site), "utf8"), version),
+      );
   for (const [path, file] of Object.entries(documentationPictures))
     cpSync(file, new URL(path, dist));
   // The IDE reads it to recognize the programs of the documentation.
@@ -403,12 +453,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const files = renderPages();
   for (const [path, text] of Object.entries({
     ...files,
-    ...renderMoved(),
+    ...renderOldPages(),
     ...searchFiles(),
   })) {
     const file = fileURLToPath(new URL(path, dist));
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
+    writeFileSync(
+      file,
+      path.endsWith(".html") ? versionPage(text, version) : text,
+    );
   }
   console.log(`Wrote ${Object.keys(files).length} pages into dist/`);
 }

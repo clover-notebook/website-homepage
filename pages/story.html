@@ -28,50 +28,55 @@
     </div>
   </section>
 
-  <section class="band columns">
+  <section class="band split" id="about">
     <div>
-      <h2>{{story.learning}}</h2>
-      <p>{{story.learningText}}</p>
-    </div>
-    <div>
-      <h2>{{story.developer}}</h2>
-      <p>{{story.developerText}}</p>
-    </div>
-    <div>
-      <h2>{{story.next}}</h2>
-      <p>{{story.nextText}}</p>
-      <p><a href="get.html#desktop">{{story.desktop}}</a></p>
-    </div>
-  </section>
-
-  <section class="band split contact" id="contact">
-    <div>
-      <h2>{{contact.title}}</h2>
-      <p>{{contact.text}}</p>
-      <p>{{contact.program}}</p>
-      <p class="note">{{contact.issues}}</p>
-    </div>
-    <div data-frame="contact.c">
-      <pre
-        tabindex="0"
-      ><code id="contact-code"><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
-
-<i class="k">int</i> main(<i class="k">void</i>) {
-    <i class="k">const char</i> *who = <i class="s">"contact"</i>;
-    <i class="k">const char</i> *where = <i class="s">"clover-notebook.net"</i>;
-    printf(<i class="s">"%s%c%s\n"</i>, who, <i class="n">64</i>, where);
-}</code></pre>
-      <p class="actions">
-        <button type="button" class="button" id="contact-run">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-            <path d="M6 3.5v17L20 12z" fill="currentColor" /></svg
-          >{{contact.run}}
-        </button>
+      <h2 lang="la">Post scriptum</h2>
+      <p>{{about.hello}}</p>
+      <p>{{about.reason}}</p>
+      <p>{{about.ai}}</p>
+      <p>{{about.free}}</p>
+      <p class="signature">
+        <a href="https://github.com/S-L-A-K-E-R"
+          >Simon Céleste VANDAMME (S-L-A-K-E-R)</a
+        >
       </p>
-      <p class="contact-answer" id="contact-answer" hidden>
-        <a id="contact-address" dir="ltr"></a>
-        <button type="button" id="contact-copy">{{contact.copy}}</button>
-      </p>
+    </div>
+    <div>
+      <div class="code" data-frame="github.com/clover-notebook">
+        <ul class="repos">
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide"
+              >website-ide</a
+            >
+            {{about.ide}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/desktop-ide"
+              >desktop-ide</a
+            >
+            {{about.app}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/web-ide-libraries"
+              >web-ide-libraries</a
+            >
+            {{about.libraries}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-homepage"
+              >website-homepage</a
+            >
+            {{about.page}}
+          </li>
+          <li>
+            <a href="https://github.com/clover-notebook/website-ide/issues"
+              >{{about.issues}}</a
+            >
+            {{about.issuesText}}
+          </li>
+        </ul>
+      </div>
+      <p class="note">{{about.credits}}</p>
     </div>
   </section>
 </main>

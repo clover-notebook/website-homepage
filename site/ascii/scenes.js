@@ -93,8 +93,9 @@ export const scenes = {
   skillTree,
 };
 
-// The home page has two large animations, and none plays in both. These are for
-// the lower one. What the footer below it plays stays out of this list.
+// The home page and the page of the web IDE have a large animation each, and
+// none plays in both. These are for the web IDE. What the footer plays stays
+// out of this list.
 export const lowerScenes = [
   "night",
   "butterfly",

@@ -99,24 +99,7 @@
           <output for="gift" id="gift-amount"></output>
           <input id="gift" type="range" min="1" max="100" value="10" />
         </p>
-        <dl class="gift-list">
-          <div data-gift="ai">
-            <dt>{{support.ai}}</dt>
-            <dd></dd>
-          </div>
-          <div data-gift="cloudflare">
-            <dt>{{support.cloudflare}}</dt>
-            <dd></dd>
-          </div>
-          <div data-gift="domain">
-            <dt>{{support.domain}}</dt>
-            <dd></dd>
-          </div>
-          <div data-gift="milk">
-            <dt>{{support.milk}}</dt>
-            <dd></dd>
-          </div>
-        </dl>
+        <p class="gift-days" id="gift-days"></p>
       </article>
       <article data-frame="{{support.sponsorFrame}}">
         <h3>{{support.sponsor}}</h3>
@@ -157,9 +140,7 @@
           />
         </p>
         <p class="actions">
-          <a class="button quiet" href="story.html#contact"
-            >{{sponsor.button}}</a
-          >
+          <a class="button quiet" href="contact.html">{{sponsor.button}}</a>
         </p>
       </div>
     </div>

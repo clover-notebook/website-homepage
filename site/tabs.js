@@ -27,7 +27,7 @@ export function createTabs(list) {
       next.focus();
     };
   });
-  // A link such as get.html#desktop opens that tab. So does one to a part of it.
+  // A link to a panel, or to a part of one, opens its tab.
   const follow = () => {
     const target = document.getElementById(location.hash.slice(1));
     const linked = target && tabs.find((tab) => panel(tab).contains(target));

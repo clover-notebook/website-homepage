@@ -13,7 +13,7 @@ import {
 } from "../site/ascii/scenes.js";
 import {
   documentationPictures,
-  renderMoved,
+  renderOldPages,
   renderPages,
   searchFiles,
 } from "../build.js";
@@ -21,11 +21,20 @@ import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
 import { languages } from "../languages/index.js";
+import {
+  versionOf,
+  versionPage,
+  versionScript,
+  versionedFiles,
+  withoutVersion,
+} from "../versions.js";
 import { amountsFor, formatPrice } from "../site/prices.js";
+import { treeChapters } from "../skill-tree.js";
 
 const site = new URL("../site/", import.meta.url);
 const website = "https://clover-notebook.net/";
 const pages = renderPages();
+const oldPages = renderOldPages();
 const html = pages["index.html"];
 const css = readFileSync(new URL("style.css", site), "utf8");
 
@@ -116,10 +125,10 @@ test("search engines are told only about pages that changed", async () => {
   const live = { ...pages };
   assert.deepEqual(await findChanged(async (path) => live[path]), []);
   live["fr/index.html"] = "older";
-  delete live["get.html"];
+  delete live["desktop.html"];
   assert.deepEqual(
     (await findChanged(async (path) => live[path])).sort(),
-    [`${website}fr/`, `${website}get.html`].sort(),
+    [`${website}fr/`, `${website}desktop.html`].sort(),
   );
   const all = await findChanged();
   assert.equal(all.length, Object.keys(pages).length);
@@ -143,13 +152,38 @@ test("every page leads to the academy", () => {
   }
 });
 
+test("the skill tree shows every planned chapter below what it builds on", () => {
+  const ids = treeChapters.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+  treeChapters.forEach(({ id, row, needs }, index) => {
+    // The page lights them in this order.
+    for (const need of needs) {
+      const place = ids.indexOf(need);
+      assert.ok(place >= 0 && place < index, `${id} ${need}`);
+      assert.ok(treeChapters[place].row < row, `${id} ${need}`);
+    }
+  });
+  for (const [language, { tree }] of Object.entries(languages)) {
+    assert.deepEqual(Object.keys(tree.chapters), ids, language);
+    const folder = language === "en" ? "" : `${language}/`;
+    const page = pages[`${folder}academy/index.html`];
+    assert.equal(page.split('class="skill"').length - 1, ids.length);
+    assert.ok(page.includes(tree.notice), language);
+  }
+});
+
 test("small screens have a button that opens the links of the bar", () => {
   for (const [path, page] of Object.entries(pages)) {
     const [, button] = page.match(/<button[^>]*popovertarget="([^"]*)"/);
     const [, menu] = page.match(
       new RegExp(`<nav id="${button}"[^>]* popover>([^]*?)</nav>`),
     );
-    for (const link of ["#features", "docs/", "story.html#contact", "get.html"])
+    for (const link of [
+      "desktop.html",
+      "web-ide.html",
+      "docs/",
+      "contact.html",
+    ])
       assert.ok(menu.includes(link), `${path} ${link}`);
   }
 });
@@ -214,8 +248,10 @@ for (const [language, texts] of Object.entries(languages)) {
     const folder = language === "en" ? "" : `${language}/`;
     for (const page of [
       "index.html",
-      "get.html",
+      "desktop.html",
+      "web-ide.html",
       "story.html",
+      "contact.html",
       "support.html",
       "academy/index.html",
       "extensions/vscode.html",
@@ -243,7 +279,7 @@ for (const [language, texts] of Object.entries(languages)) {
 
 /** Where the script of an English page sends a visitor. */
 function openEnglish(page, visitor) {
-  const [, script] = pages[page].match(
+  const [, script] = (pages[page] ?? oldPages[page]).match(
     /<script>([^<]*navigator\.languages[^<]*)<\/script>/,
   );
   let target;
@@ -292,15 +328,15 @@ test("the footer of every page leads to the contact", () => {
   for (const [path, page] of Object.entries(pages)) {
     const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
     const footer = page.slice(page.indexOf("<footer>"));
-    const [, link] = footer.match(/<a href="([^"]*#contact)">/);
+    const [, link] = footer.match(/<a href="([^"]*contact\.html)">/);
     assert.equal(
       new URL(link, website + path).href,
-      `${website}${folder}story.html#contact`,
+      `${website}${folder}contact.html`,
     );
   }
 });
 
-test("old links to the sponsor area and the contact page still lead there", () => {
+test("old links to the sponsor area and the contact still lead there", () => {
   const visit = (page, path, hash, languages) => {
     const location = {
       origin: "https://clover-notebook.net",
@@ -319,20 +355,18 @@ test("old links to the sponsor area and the contact page still lead there", () =
       );
     return location.target && new URL(location.target, website + path).href;
   };
-  const moved = renderMoved();
   for (const language of Object.keys(languages)) {
     const folder = language === "en" ? "" : `${language}/`;
     const home = pages[`${folder}index.html`];
-    const story = `${website}${folder}story.html`;
+    const contact = `${website}${folder}contact.html`;
     const support = `${website}${folder}support.html#sponsor`;
     assert.equal(visit(home, folder, "#sponsor", ["en"]), support);
     const before = pages[`${folder}story.html`];
     assert.equal(visit(before, folder, "#sponsor", ["en"]), support);
-    assert.equal(visit(before, folder, "#contact", ["en"]), undefined);
+    assert.equal(visit(before, folder, "#contact", ["en"]), contact);
     assert.equal(visit(home, folder, "", ["en"]), undefined);
-    const contact = moved[`${folder}contact.html`];
-    assert.equal(visit(contact, folder, "", ["en"]), `${story}#contact`);
-    assert.ok(before.includes(' id="contact"'));
+    assert.equal(visit(before, folder, "", ["en"]), undefined);
+    assert.ok(!before.includes("contact-code"));
     assert.ok(pages[`${folder}support.html`].includes(' id="sponsor"'));
   }
   // The language comes first, and its own page leads on from there.
@@ -341,7 +375,57 @@ test("old links to the sponsor area and the contact page still lead there", () =
     french(pages["index.html"], "#sponsor"),
     `${website}fr/#sponsor`,
   );
-  assert.equal(french(moved["contact.html"], ""), `${website}fr/contact.html`);
+  assert.equal(
+    french(pages["story.html"], "#contact"),
+    `${website}fr/story.html#contact`,
+  );
+});
+
+test("old links to both editions and to parts of the home page still work", () => {
+  const visit = (page, path, hash) => {
+    const location = {
+      origin: "https://clover-notebook.net",
+      search: "",
+      hash,
+      replace: (address) => (location.target = address),
+    };
+    const [, script] = page.match(
+      /<script>([^<]*location\.replace[^<]*)<\/script>/,
+    );
+    new Function("document", "navigator", "localStorage", "location", script)(
+      { referrer: "" },
+      { languages: ["en"] },
+      { getItem: () => null },
+      location,
+    );
+    return new URL(location.target, website + path).href;
+  };
+  for (const language of Object.keys(languages)) {
+    const folder = language === "en" ? "" : `${language}/`;
+    for (const [hash, target] of [
+      ["", "#get"],
+      ["#desktop", "desktop.html"],
+      ["#desktop-news", "desktop.html#desktop-news"],
+      [`#news-${desktopNews[0].id}`, `desktop.html#news-${desktopNews[0].id}`],
+      ["#website", "web-ide.html"],
+      ["#website-news", "web-ide.html#website-news"],
+      ["#news-tour", "web-ide.html#news-tour"],
+    ])
+      assert.equal(
+        visit(oldPages[`${folder}get.html`], `${folder}get.html`, hash),
+        website + folder + target,
+      );
+    for (const [hash, page] of [
+      ["#about", "story.html"],
+      ["#libraries", "web-ide.html"],
+      ["#private", "web-ide.html"],
+      ["#custom", "web-ide.html"],
+    ]) {
+      const home = pages[`${folder}index.html`];
+      assert.equal(visit(home, folder, hash), website + folder + page + hash);
+      assert.ok(pages[folder + page].includes(` id="${hash.slice(1)}"`));
+    }
+  }
 });
 
 test("a chosen language wins over the one of the browser", () => {
@@ -355,14 +439,17 @@ test("a chosen language wins over the one of the browser", () => {
 });
 
 test("the home page shows the newest version", () => {
-  const get = pages["get.html"];
   const [desktop, online] = html
     .matchAll(/class="release"[^>]*>v([\d.]+)</g)
     .map(([, version]) => version);
-  assert.equal(online, get.match(/<option value="v[^>]*>([\d.]+)/)[1]);
-  assert.equal(desktop, get.match(/<option>([\d.]+)/)[1]);
+  assert.equal(
+    online,
+    pages["web-ide.html"].match(/<option value="v[^>]*>([\d.]+)/)[1],
+  );
+  const app = pages["desktop.html"];
+  assert.equal(desktop, app.match(/<option>([\d.]+)/)[1]);
   const installers = [
-    ...get.matchAll(
+    ...app.matchAll(
       /desktop-ide\/releases\/download\/v([\d.]+)\/[^"]*?-([\d.]+)-/g,
     ),
   ];
@@ -372,7 +459,9 @@ test("the home page shows the newest version", () => {
 });
 
 test("the examples on the page are the ones in the repository", () => {
-  const panels = html.matchAll(/id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g);
+  const panels = pages["web-ide.html"].matchAll(
+    /id="library-(\w+)"[^]*?<code>([^]*?)<\/code>/g,
+  );
   const shown = [...panels].map(([, name, code]) => [
     name,
     code
@@ -620,8 +709,12 @@ test("the pot is filled to scale, and stays valid while people play", async () =
 });
 
 test("the support page names the costs as they are", () => {
-  for (const [language, { locale }] of Object.entries(languages)) {
+  for (const [language, { locale, script }] of Object.entries(languages)) {
     const amounts = amountsFor(locale);
+    // What a gift would pay for is one of the costs, and never the milk.
+    assert.deepEqual(Object.keys(script.gift), ["ai", "cloudflare", "domain"]);
+    for (const text of Object.values(script.gift))
+      assert.match(text, /<b>\{days\}<\/b>/, language);
     const { ai, cloudflare, domain, total } = amounts;
     // The milk is an extra, so the total leaves it out.
     assert.equal(total, ai + cloudflare + domain);
@@ -638,8 +731,37 @@ test("the support page names the costs as they are", () => {
   }
 });
 
+test("a new page never runs with scripts or styles from before", () => {
+  const version = versionOf(site);
+  assert.match(version, /^[\da-f]{10}$/);
+  for (const [name, page] of Object.entries(pages)) {
+    const versioned = versionPage(page, version);
+    const loaded = [
+      ...versioned.matchAll(
+        /<(?:script[^>]* src|link rel="stylesheet" href)="([^"]+)"/g,
+      ),
+    ].map(([, address]) => address);
+    assert.ok(loaded.length >= 4, name);
+    for (const address of loaded)
+      assert.ok(address.endsWith(`?v=${version}`), `${name} ${address}`);
+    // Search engines are told about changed pages, not about new scripts.
+    assert.equal(withoutVersion(versioned), page, name);
+  }
+  // One without it would even run twice, as another script.
+  for (const path of versionedFiles(site).filter((path) => /js$/.test(path))) {
+    const code = readFileSync(new URL(path, site), "utf8");
+    const count = (text, what) => text.split(what).length - 1;
+    const imports = code.match(/["'`]\.\.?\/[^"'`]*\.js["'`]/g) ?? [];
+    assert.equal(
+      count(versionScript(code, version), `.js?v=${version}"`),
+      imports.length,
+      path,
+    );
+  }
+});
+
 test("the contact address is never written where spam bots can read it", () => {
-  const [, code] = pages["story.html"].match(
+  const [, code] = pages["contact.html"].match(
     /id="contact-code">([^]*?)<\/code>/,
   );
   const address = contactAddress(code.replace(/<[^>]+>/g, ""));

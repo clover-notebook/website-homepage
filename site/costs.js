@@ -49,10 +49,12 @@ function drink() {
 }
 sip.onclick = drink;
 
-// How many days of a year a gift would pay for.
+// How long a gift would pay for one of the costs. Every visit picks one at random.
 const gift = document.getElementById("gift");
 const { lang } = document.documentElement;
 const amounts = amountsFor(lang);
+const costsOfGift = Object.keys(texts.gift);
+const funded = costsOfGift[Math.floor(Math.random() * costsOfGift.length)];
 const days = new Intl.NumberFormat(lang, {
   style: "unit",
   unit: "day",
@@ -66,10 +68,12 @@ function showGift() {
     lang,
     amount,
   );
-  for (const row of document.querySelectorAll("[data-gift]"))
-    row.querySelector("dd").textContent = days.format(
-      Math.max(1, Math.round((amount / amounts[row.dataset.gift]) * 365)),
-    );
+  const count = Math.max(1, Math.round((amount / amounts[funded]) * 365));
+  // The texts are ours, and mark what stands out in them.
+  document.getElementById("gift-days").innerHTML = texts.gift[funded].replace(
+    "{days}",
+    days.format(count),
+  );
 }
 gift.oninput = showGift;
 showGift();
