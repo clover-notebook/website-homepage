@@ -401,7 +401,7 @@ export default {
     app: "独立的应用",
     appText:
       "安装后，编译器、调试器和笔记本即可使用，添加库只需点一下按钮。程序直接在你的电脑上运行，可以使用处理器的所有核心。它免费、开源，用 Rust 编写。",
-    appVersion: "0.1.0，2026 年 12 月 29 日",
+    appVersion: "0.2.0，2026 年 12 月 30 日",
     appImage: "打开了一个 C++ 项目的桌面版。程序已在代码下方的终端中运行。",
     windowsNeeds: "Windows 10 或 11，64 位",
     macNeeds: "macOS 12 或更高版本，Apple 芯片和 Intel",

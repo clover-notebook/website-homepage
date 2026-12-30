@@ -35,7 +35,7 @@ export const indexNowKey = "b8726edb29615621cbdfbe4f15d03c10";
 const releaseZip =
   "https://github.com/clover-notebook/website-ide/releases/download/v0.3.0/clover-0.3.0-website.zip";
 // The newest desktop app. Every installer starts with `desktopFile`.
-const desktopVersion = "0.1.0";
+const desktopVersion = "0.2.0";
 const desktopRepository = "https://github.com/clover-notebook/desktop-ide";
 const desktopRelease = `${desktopRepository}/releases/tag/v${desktopVersion}`;
 const desktopFile = `${desktopRepository}/releases/download/v${desktopVersion}/clover-notebook-${desktopVersion}`;
