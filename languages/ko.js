@@ -396,7 +396,7 @@ export default {
       "Mac에서 앱이 경고 없이 열리려면 Apple에 가입해야 합니다. 아직 가입하지 않았고, 여러분의 후원이 큰 힘이 됩니다.",
     ai: "AI (Claude, ChatGPT, Gemini)",
     aiText:
-      "저와 함께 코드를 쓰고 테스트해서, 한 사람이 IDE 전체를 만들 수 있게 해 줍니다. 구독료는 모두 합쳐 최대 {{price.ai}}까지 들 수 있습니다.",
+      "저와 함께 코드를 쓰고 테스트해서, 한 사람이 IDE 전체를 만들 수 있게 해 줍니다. 구독료는 모두 합쳐 약 {{price.ai}}입니다.",
     time: "시간",
     timePrice: "값을 매길 수 없음",
     timeText:

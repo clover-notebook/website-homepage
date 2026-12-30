@@ -406,7 +406,7 @@ export default {
       "Apple asks for it before an app can open on a Mac without a warning. We haven’t joined yet, and your support would help us get there.",
     ai: "AI (Claude, ChatGPT, Gemini)",
     aiText:
-      "They write and test the code with me, so that one person can make a whole IDE. The subscriptions can go up to {{price.ai}} together.",
+      "They write and test the code with me, so that one person can make a whole IDE. Together, the subscriptions cost about {{price.ai}}.",
     time: "Time",
     timePrice: "priceless",
     timeText:

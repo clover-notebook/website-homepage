@@ -381,7 +381,7 @@ export default {
       "应用要在 Mac 上打开而不出现警告，Apple 就要求加入这个计划。我们还没有加入，你的支持能帮我们实现。",
     ai: "AI（Claude、ChatGPT、Gemini）",
     aiText:
-      "它们和我一起编写并测试代码，让一个人也能做出完整的 IDE。订阅费用合计最高可达 {{price.ai}}。",
+      "它们和我一起编写并测试代码，让一个人也能做出完整的 IDE。订阅费用合计约 {{price.ai}}。",
     time: "时间",
     timePrice: "无价",
     timeText:

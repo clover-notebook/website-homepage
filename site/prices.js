@@ -2,7 +2,7 @@
 // page, its picture and its calculator all take their numbers from here.
 export const prices = {
   // Claude, ChatGPT and Gemini together.
-  ai: 400,
+  ai: 270,
   cloudflare: 180,
   domain: 50,
 };
