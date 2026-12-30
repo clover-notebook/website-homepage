@@ -405,7 +405,7 @@ export default {
       "Apple verlangt es, damit sich eine App auf dem Mac ohne Warnung öffnet. Wir sind noch nicht dabei, und deine Unterstützung würde uns dorthin bringen.",
     ai: "KI (Claude, ChatGPT, Gemini)",
     aiText:
-      "Sie schreiben und testen den Code mit mir, sodass eine einzelne Person eine ganze IDE machen kann. Die Abos können zusammen bis zu {{price.ai}} kosten.",
+      "Sie schreiben und testen den Code mit mir, sodass eine einzelne Person eine ganze IDE machen kann. Die Abos kosten zusammen etwa {{price.ai}}.",
     time: "Zeit",
     timePrice: "unbezahlbar",
     timeText:

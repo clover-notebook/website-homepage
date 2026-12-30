@@ -404,7 +404,7 @@ export default {
       "A Apple exige isso para que um app abra no Mac sem aviso. Ainda não participamos, e o seu apoio nos ajudaria a chegar lá.",
     ai: "IA (Claude, ChatGPT, Gemini)",
     aiText:
-      "Eles escrevem e testam o código comigo, para que uma só pessoa consiga fazer uma IDE inteira. Juntas, as assinaturas podem chegar a {{price.ai}}.",
+      "Eles escrevem e testam o código comigo, para que uma só pessoa consiga fazer uma IDE inteira. Juntas, as assinaturas custam cerca de {{price.ai}}.",
     time: "Tempo",
     timePrice: "não tem preço",
     timeText:
