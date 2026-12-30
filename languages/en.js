@@ -349,10 +349,10 @@ export default {
     costsText:
       "It takes about {{price.total}} a year to keep Clover Notebook growing. Tap a layer or the clover to see what it is.",
     total: "for one year",
-    extra: "plus {{price.milk}} for my milk addiction",
+    extra: "plus my milk addiction, my cat’s food, and so on",
     milk: "Milk",
     milkText:
-      "Some developers run on coffee. I’m addicted to milk, and it costs more than all the AI. It’s my own extra, so it isn’t in the total.",
+      "Some developers run on coffee. I’m addicted to milk, and my cat has to eat too. That’s my own extra, so it isn’t in the total.",
     scale:
       "Every layer is to scale. All amounts are for one year, and approximate. Apple’s fee is planned, so it isn’t in the total. The amounts are converted from euros.",
     domain: "Domain and email",

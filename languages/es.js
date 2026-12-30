@@ -350,10 +350,10 @@ export default {
     costsText:
       "Hacen falta unos {{price.total}} al año para que Clover Notebook siga creciendo. Toca una capa o el trébol para ver qué es.",
     total: "por un año",
-    extra: "más {{price.milk}} por mi adicción a la leche",
+    extra: "más mi adicción a la leche, la comida de mi gato, etc.",
     milk: "Leche",
     milkText:
-      "Algunos desarrolladores funcionan con café. Yo soy adicto a la leche, y cuesta más que toda la IA. Es un extra mío, así que no cuenta en el total.",
+      "Algunos desarrolladores funcionan con café. Yo tengo adicción a la leche, y mi gato también tiene que comer. Es un extra mío, así que no cuenta en el total.",
     scale:
       "Cada capa está a escala. Todos los importes son por un año y aproximados. La cuota de Apple está prevista, así que no cuenta en el total.",
     domain: "Dominio y correo",
