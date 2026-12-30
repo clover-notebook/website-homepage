@@ -9,7 +9,7 @@ export default [
   {
     id: "desktop-0-1",
     date: "2026-12-29",
-    title: "The desktop app is here",
+    title: "The desktop IDE is here",
     text: "Version 0.1 is ready to download for Windows, macOS and Linux. It’s free, open source and written in Rust.",
     details: [
       "The compiler, the debugger and notebooks are ready as soon as it’s installed. raylib, SQLite and other libraries are one button away.",
@@ -34,7 +34,7 @@ export default [
   {
     id: "desktop-plan",
     date: "2026-12-26",
-    title: "Work on the desktop app begins",
+    title: "Work on the desktop IDE begins",
     text: "It will be an app of its own for Windows, macOS and Linux, written in Rust.",
     details: [
       "The goal is everything that the online IDE does, notebooks and libraries included, and then what a browser can’t do.",
