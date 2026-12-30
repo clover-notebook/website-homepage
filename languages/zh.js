@@ -96,10 +96,10 @@ export default {
   editors: {
     title: "在你最喜欢的 IDE 中使用 C/C++ 笔记本！",
     text: "想继续使用自己的 IDE？安装我们的扩展，在那里也能运行你的笔记本。",
-    soon: "即将推出",
     for: "适用于 {{editor.name}} 的 Clover Notebook",
-    others: "同样即将推出",
-    noDate: "目前还没有发布日期。",
+    others: "用于其他编辑器",
+    release: `请查看<a href="{{extensionsRelease}}">测试过的内容</a>，<a href="https://github.com/clover-notebook/website-ide/issues">如果遇到问题，请告诉我们</a>。`,
+    install: "如何安装",
     vscode:
       "用起来和 VS Code 中的其他笔记本一样。可以使用你自己的 GCC 或 Clang，没有编译器时也可以使用内置的编译器。",
     vscodeImage: "VS Code 中的 C 笔记本，有两个代码单元格，下方是一条波形图。",
@@ -121,6 +121,9 @@ export default {
     vscodeNeeds: "适用于电脑上的 VS Code，不支持浏览器版本。",
     clionNeeds: "适用于 CLion 2026.3 及更高版本。",
     codeblocksNeeds: "适用于 Windows 和 Linux 上的 Code::Blocks 25.03。",
+    vscodeInstall: `在 VS Code 中打开<b lang="en" dir="ltr">Extensions</b>，点击<b lang="en" dir="ltr">…</b>，选择<b lang="en" dir="ltr">Install from VSIX…</b>，然后选择下载的文件。`,
+    clionInstall: `在 CLion 中依次打开<b lang="en" dir="ltr">Settings</b>和<b lang="en" dir="ltr">Plugins</b>，点击齿轮图标，选择<b lang="en" dir="ltr">Install Plugin from Disk…</b>，然后选择 ZIP 文件，无需解压。`,
+    codeblocksInstall: `在 Code::Blocks 中依次打开<b lang="en" dir="ltr">Plugins</b>和<b lang="en" dir="ltr">Manage plugins…</b>，选择<b lang="en" dir="ltr">Install new</b>，然后选择下载的文件。在 Linux 上或没有管理员权限时，请先取消勾选<b lang="en" dir="ltr">Install system-wide</b>。`,
   },
 
   news: {

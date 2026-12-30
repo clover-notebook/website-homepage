@@ -22,7 +22,7 @@ Run it in Clover Notebook first, then change both `examples/libraries/` and the 
 
 ## The extensions for other editors
 
-The home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. They are upcoming and have no links yet. Once people can install one, add its link there and change `soon`, `noDate` and `others` under `editors` in every language. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
+The home page shows an icon for each, which leads to its page, `pages/extension.html` filled with what `extensions` in `build.js` says. People download them from the releases of website-ide. For a new version, change `extensionsVersion` in `build.js`, from which every link comes, and the sizes beside the files there, but only once the release is online. The screenshots are 1200 × 750 and show the real extensions, which are in `editors/` of website-ide. Only VS Code has one for each theme.
 
 ## The icons of the extensions
 

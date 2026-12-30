@@ -98,10 +98,10 @@ export default {
   editors: {
     title: "¡Encuentra los notebooks de C/C++ en tu IDE favorito!",
     text: "¿Quieres quedarte en tu IDE? Instala nuestra extensión para ejecutar tus notebooks también allí.",
-    soon: "Próximamente",
     for: "Clover Notebook para {{editor.name}}",
-    others: "También próximamente",
-    noDate: "Todavía no hay fecha.",
+    others: "Para otros editores",
+    release: `Mira <a href="{{extensionsRelease}}">qué se ha probado</a> y <a href="https://github.com/clover-notebook/website-ide/issues">cuéntanos qué falla</a>.`,
+    install: "Cómo instalarla",
     vscode:
       "Funciona como cualquier otro notebook de VS Code. Usa tu propio GCC o Clang, o el compilador incluido si no tienes ninguno.",
     vscodeImage:
@@ -126,6 +126,9 @@ export default {
     vscodeNeeds: "Para VS Code en tu ordenador, no en el navegador.",
     clionNeeds: "Para CLion 2026.3 y posteriores.",
     codeblocksNeeds: "Para Code::Blocks 25.03 en Windows y Linux.",
+    vscodeInstall: `En VS Code, abre <b lang="en" dir="ltr">Extensions</b>, haz clic en <b lang="en" dir="ltr">…</b>, elige <b lang="en" dir="ltr">Install from VSIX…</b> y selecciona el archivo.`,
+    clionInstall: `En CLion, abre <b lang="en" dir="ltr">Settings</b> y luego <b lang="en" dir="ltr">Plugins</b>. Haz clic en el engranaje, elige <b lang="en" dir="ltr">Install Plugin from Disk…</b> y selecciona el archivo ZIP, sin descomprimirlo.`,
+    codeblocksInstall: `En Code::Blocks, abre <b lang="en" dir="ltr">Plugins</b> y luego <b lang="en" dir="ltr">Manage plugins…</b>. Elige <b lang="en" dir="ltr">Install new</b> y selecciona el archivo. En Linux, o sin permisos de administrador, desmarca antes <b lang="en" dir="ltr">Install system-wide</b>.`,
   },
 
   news: {
