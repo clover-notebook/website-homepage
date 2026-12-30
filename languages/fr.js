@@ -353,10 +353,10 @@ export default {
     costsText:
       "Il faut environ {{price.total}} par an pour que Clover Notebook continue de pousser. Touchez une couche ou le trèfle pour voir ce que c’est.",
     total: "pour un an",
-    extra: "plus {{price.milk}} pour mon addiction au lait",
+    extra: "plus mon addiction au lait, les croquettes de mon chat, etc.",
     milk: "Le lait",
     milkText:
-      "Certains développeurs carburent au café. Moi, je suis accro au lait, et il coûte plus que toute l’IA. C’est mon petit extra, donc il n’est pas dans le total.",
+      "Certains développeurs carburent au café. Moi, je suis accro au lait, et mon chat doit manger aussi. C’est mon petit extra, donc il n’est pas dans le total.",
     scale:
       "Chaque couche est à l’échelle. Tous les montants sont pour un an, et approximatifs. Les frais d’Apple sont prévus, donc pas dans le total.",
     domain: "Domaine et e-mail",

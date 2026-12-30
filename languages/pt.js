@@ -347,10 +347,10 @@ export default {
     costsText:
       "São necessários cerca de {{price.total}} por ano para o Clover Notebook continuar crescendo. Toque em uma camada ou no trevo para ver o que é.",
     total: "por um ano",
-    extra: "mais {{price.milk}} pelo meu vício em leite",
+    extra: "mais o meu vício em leite, a comida do meu gato e por aí vai",
     milk: "Leite",
     milkText:
-      "Alguns desenvolvedores são movidos a café. Eu sou viciado em leite, e ele custa mais do que toda a IA. É um extra meu, então não entra no total.",
+      "Alguns desenvolvedores são movidos a café. Eu tenho um vício em leite, e o meu gato também precisa comer. É um extra meu, então não entra no total.",
     scale:
       "Cada camada está em escala. Todos os valores são por ano e aproximados. A taxa da Apple está planejada, então não entra no total. Os valores foram convertidos de euros.",
     domain: "Domínio e e-mail",

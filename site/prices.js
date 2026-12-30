@@ -6,8 +6,6 @@ export const prices = {
   cloudflare: 180,
   domain: 50,
 };
-// An extra beside them, which is never part of the total.
-const milk = 528;
 // Only planned, and the one price that is in dollars.
 const apple = 99;
 
@@ -30,7 +28,6 @@ export function amountsFor(locale) {
   return {
     ...costs,
     total: Object.values(costs).reduce((a, b) => a + b),
-    milk: convert(milk),
     apple: euros ? Math.round(apple / rate) : apple,
   };
 }
