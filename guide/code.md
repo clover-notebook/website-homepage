@@ -15,13 +15,13 @@ node --test
 | ------------------------------------- | ------------------------------------------------------ |
 | `pages/index.html`, `site/main.js`    | The home page                                          |
 | `pages/get.html`                      | The Desktop and Website tabs, with their versions      |
-| `pages/story.html`                    | About the project: why it exists, and the contact      |
+| `pages/story.html`                    | About the project: why it exists                       |
+| `pages/contact.html`                  | The contact page: email, bugs, schools and sponsors    |
 | `pages/support.html`, `site/costs.js` | What the project costs, donations and sponsors         |
 | `site/prices.js`                      | Those costs, for the page, its picture and calculator  |
 | `site/contact.js`                     | Shows how to get in touch, but not to spam bots        |
 | `pages/extension.html`                | The page of each extension for another editor          |
 | `pages/github-button.html`            | The GitHub button of both editions, with its stars     |
-| `pages/moved.html`                    | Leads from `contact.html`, an old address, to there    |
 | `pages/academy.html`                  | The upcoming Clover Academy, at `/academy/`            |
 | `site/schools.js`, `site/schools.css` | The form for schools there, which writes an email      |
 | `site/schoolList.js`                  | Finds a school, and says whose email address it is     |

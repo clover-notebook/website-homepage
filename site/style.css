@@ -409,7 +409,7 @@ button:hover {
   color: var(--accent);
 }
 /* Only small screens have these. */
-.bar nav a:is(.contact-link, .start),
+.bar nav a.start,
 #menu,
 #menu .cross {
   display: none;
@@ -1826,12 +1826,24 @@ footer .stage {
   margin-inline-start: auto;
 }
 
-@media (max-width: 1430px) {
+/* The longest texts of the bar are the German ones. */
+@media (max-width: 1600px) {
   .languages summary .name {
     display: none;
   }
   .bar nav {
     gap: 15px;
+  }
+}
+@media (max-width: 1430px) {
+  .bar {
+    gap: 14px;
+  }
+  .bar nav {
+    gap: 11px;
+  }
+  .bar nav a:not(.button) {
+    font-size: 13px;
   }
 }
 @media (max-width: 1320px) {
@@ -1884,9 +1896,6 @@ footer .stage {
   }
   .bar nav a:not(.button):focus-visible {
     outline-offset: -2px;
-  }
-  .bar nav a.contact-link {
-    display: flex;
   }
 }
 @media (max-width: 899px) {

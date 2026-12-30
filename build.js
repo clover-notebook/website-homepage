@@ -58,6 +58,10 @@ const pages = {
   },
   "story.html": {
     texts: { title: "story", description: "storyDescription" },
+    script: "page.js",
+  },
+  "contact.html": {
+    texts: { title: "contact", description: "contactDescription" },
     script: "contact.js",
   },
   "support.html": {
@@ -227,21 +231,21 @@ function extensionTexts(id, base, root) {
   };
 }
 
-/** The page at the old address of the contact page. */
-function movedContact(language) {
-  const target = "story.html#contact";
-  return fill(read("moved.html"), {
-    ...languages[language],
-    target,
-    address: website + addressOf(language, "story.html"),
-    redirect: redirect(
-      language,
-      "contact.html",
-      "",
-      `location.replace("${target}");`,
-    ),
-  });
-}
+/** Parts that have a page of their own now. Old links still lead to them. */
+const movedParts = {
+  "index.html": { "#sponsor": "support.html#sponsor" },
+  "story.html": {
+    "#sponsor": "support.html#sponsor",
+    "#contact": "contact.html",
+  },
+};
+const leadOn = (page) =>
+  Object.entries(movedParts[page] ?? {})
+    .map(
+      ([part, target]) =>
+        `if (location.hash === "${part}") location.replace("${target}");`,
+    )
+    .join("\n");
 
 /** The button to a repository, with its stars. `site/stars.js` counts them. */
 const gitHubButton = (name) =>
@@ -284,16 +288,7 @@ function render(language, page) {
     main: read(file),
     scriptFile: script,
     scriptTexts: JSON.stringify(texts.script),
-    // The sponsor area was on the home page first and then on the one about the
-    // project, and links still lead there.
-    redirect: redirect(
-      language,
-      page,
-      root,
-      home || page === "story.html"
-        ? 'if (location.hash === "#sponsor") location.replace("support.html#sponsor");'
-        : "",
-    ),
+    redirect: redirect(language, page, root, leadOn(page)),
     alternates: alternates(page),
     siteName: siteName(language, page),
     price: Object.fromEntries(
@@ -329,6 +324,7 @@ function render(language, page) {
     academyLink: `${base}academy/`,
     academyCurrent: page === "academy/index.html" ? ' aria-current="page"' : "",
     supportCurrent: page === "support.html" ? ' aria-current="page"' : "",
+    contactCurrent: page === "contact.html" ? ' aria-current="page"' : "",
     storyCurrent: page === "story.html" ? ' aria-current="page"' : "",
   });
   return keepTogether(filled);
@@ -346,16 +342,6 @@ export function renderPages() {
     for (const page of Object.keys(pages))
       files[folderOf(language) + page] = render(language, page) + "\n";
   return files;
-}
-
-/** Addresses that only lead to another page, so search engines skip them. */
-export function renderMoved() {
-  return Object.fromEntries(
-    Object.keys(languages).map((language) => [
-      `${folderOf(language)}contact.html`,
-      movedContact(language),
-    ]),
-  );
 }
 
 /** What search engines read first: every page, and where that list is. */
@@ -394,7 +380,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const files = renderPages();
   for (const [path, text] of Object.entries({
     ...files,
-    ...renderMoved(),
     ...searchFiles(),
   })) {
     const file = fileURLToPath(new URL(path, dist));

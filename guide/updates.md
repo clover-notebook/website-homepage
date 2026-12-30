@@ -34,7 +34,7 @@ Each maker has its own rules, so read them before you change one.
 
 ## Set up sponsoring
 
-Donations and sponsors are on `pages/support.html`. There is no sponsor yet, so its section with the id `sponsor` invites the first one, and its button leads to the contact on `story.html`. Once GitHub Sponsors is ready, replace the "Soon" and the text of "Make a donation" with its button. `story.html#sponsor`, which the IDE links to, and `#sponsor` on the home page lead to this section, so keep its id.
+Donations and sponsors are on `pages/support.html`. There is no sponsor yet, so its section with the id `sponsor` invites the first one, and its button leads to `contact.html`. Once GitHub Sponsors is ready, replace the "Soon" and the text of "Make a donation" with its button. `story.html#sponsor`, which the IDE links to, and `#sponsor` on the home page lead to this section, so keep its id.
 
 ## Change what the project costs
 
