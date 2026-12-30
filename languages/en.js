@@ -367,9 +367,9 @@ export default {
     applePrice: "{{price.apple}}, planned",
     appleText:
       "Apple asks for it before an app can open on a Mac without a warning. We haven’t joined yet, and your support would help us get there.",
-    claude: "AI (Claude)",
-    claudeText:
-      "It writes and tests the code with me, so that one person can make a whole IDE. The subscriptions can go up to {{price.claude}}.",
+    ai: "AI (Claude, ChatGPT, Gemini)",
+    aiText:
+      "They write and test the code with me, so that one person can make a whole IDE. The subscriptions can go up to {{price.ai}} together.",
     time: "Time",
     timePrice: "priceless",
     timeText:

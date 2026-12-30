@@ -361,9 +361,9 @@ export default {
     applePrice: "{{price.apple}}、予定",
     appleText:
       "Mac でアプリを警告なしに開けるようにするには、Apple への登録が必要です。まだ登録していませんが、ご支援があれば実現に近づきます。",
-    claude: "AI（Claude）",
-    claudeText:
-      "私と一緒にコードを書き、テストしてくれるので、一人でも IDE をまるごと作れます。サブスクリプションは最大で {{price.claude}} になります。",
+    ai: "AI（Claude、ChatGPT、Gemini）",
+    aiText:
+      "私と一緒にコードを書き、テストしてくれるので、一人でも IDE をまるごと作れます。サブスクリプションは合わせて最大 {{price.ai}} になります。",
     time: "時間",
     timePrice: "プライスレス",
     timeText:

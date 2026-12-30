@@ -27,13 +27,13 @@
           <strong>≈ {{price.total}}</strong> {{support.total}}
           <span>{{support.extra}}</span>
         </p>
-        <details name="cost" data-cost="claude" open>
+        <details name="cost" data-cost="ai" open>
           <summary>
-            <strong>{{support.claude}}</strong>
-            <span>≈ {{price.claude}}</span>
-            <span class="cost-bar" style="--part: {{part.claude}}"></span>
+            <strong>{{support.ai}}</strong>
+            <span>≈ {{price.ai}}</span>
+            <span class="cost-bar" style="--part: {{part.ai}}"></span>
           </summary>
-          <p>{{support.claudeText}}</p>
+          <p>{{support.aiText}}</p>
         </details>
         <details name="cost" data-cost="cloudflare">
           <summary>
@@ -100,8 +100,8 @@
           <input id="gift" type="range" min="1" max="100" value="10" />
         </p>
         <dl class="gift-list">
-          <div data-gift="claude">
-            <dt>{{support.claude}}</dt>
+          <div data-gift="ai">
+            <dt>{{support.ai}}</dt>
             <dd></dd>
           </div>
           <div data-gift="cloudflare">

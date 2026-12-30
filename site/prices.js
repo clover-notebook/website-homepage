@@ -1,7 +1,8 @@
 // What Clover Notebook costs in a year, in euros and approximately. The support
 // page, its picture and its calculator all take their numbers from here.
 export const prices = {
-  claude: 350,
+  // Claude, ChatGPT and Gemini together.
+  ai: 400,
   cloudflare: 180,
   domain: 50,
 };
