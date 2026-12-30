@@ -10,7 +10,7 @@ Nothing is sent by the website. The form writes an email, and the visitor sends 
 
 ## The contact address
 
-**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/story.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program and `site/address.js`, from which the form for schools gets it in the same way.
+**Never write the contact address** in this repository, not in a comment or a commit message either: spam bots search all of it. `pages/contact.html` shows a C program that prints it, and `site/contact.js` reads the program once a visitor presses Run. To change the address, change the program and `site/address.js`, from which the form for schools gets it in the same way.
 
 ---
 

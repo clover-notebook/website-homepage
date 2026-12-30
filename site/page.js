@@ -44,6 +44,7 @@ const stages = {
     cell: large,
     fade: beside,
   },
+  contact: { order: ["bird"], cell: large, fade: beside },
   docs: {
     order: shuffle(["search", "notebook", "sorting"]),
     cell: large,

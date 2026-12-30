@@ -14,6 +14,9 @@ export default {
     story: "프로젝트 소개 · Clover Notebook",
     storyDescription:
       "C 언어를 가르치는 사람이 Clover Notebook을 만드는 이유: 모든 도구를 한곳에, 그리고 연습을 위한 노트북.",
+    contact: "문의 · Clover Notebook",
+    contactDescription:
+      "Clover Notebook 팀에 연락하는 방법: 질문하기, 버그 알리기, 학교나 후원자로서 문의하기.",
     support: "Clover Notebook 후원하기",
     supportDescription:
       "Clover Notebook을 만드는 데 드는 것, 그리고 기부나 후원, 별 하나가 무료로 유지하는 데 어떻게 도움이 되는지 소개합니다.",
@@ -505,11 +508,20 @@ export default {
 
   contact: {
     title: "인사를 건네세요",
-    text: "Clover Notebook을 후원하고 싶거나 질문이 있으신가요? 저희에게 메일을 보내 주세요. 가능하면 영어로 써 주세요. 다른 언어도 괜찮습니다.",
+    text: "질문이 있거나 하고 싶은 말이 있으신가요? Clover Notebook 팀에 메일을 보내 주세요. 가능하면 영어로 써 주세요. 다른 언어도 괜찮습니다.",
+    email: "이메일로",
     program: "이 코드를 실행하면 저희 이메일 주소가 나옵니다.",
-    issues: `버그나 아이디어는 다른 사람도 볼 수 있도록 <a href="https://github.com/clover-notebook/website-ide/issues">GitHub에 이슈</a>로 남겨 주세요.`,
     run: "실행",
     copy: "복사",
+    bug: "버그나 아이디어",
+    bugText: "다른 사람도 볼 수 있도록 GitHub에 이슈로 남겨 주세요.",
+    online: "온라인 IDE",
+    desktop: "데스크톱 앱",
+    schoolText:
+      "학생들을 위해 무엇이 필요한지 알려 주세요. 짧은 양식을 작성하면 이메일이 준비됩니다.",
+    schoolForm: "양식 열기",
+    sponsorText:
+      "웹사이트에서 내 자리가 어떻게 보일지 확인한 다음 이메일을 보내 주세요.",
   },
 
   script: {

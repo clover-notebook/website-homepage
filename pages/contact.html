@@ -1,0 +1,64 @@
+<main id="main">
+  <section class="hero story-hero" id="top">
+    <div class="stage" data-stage="contact"></div>
+    <div class="hero-text">
+      <h1>{{foot.contact}}</h1>
+      <h2>{{contact.title}}</h2>
+      <p>{{contact.text}}</p>
+    </div>
+  </section>
+
+  <section class="band split contact" id="email">
+    <div>
+      <h2>{{contact.email}}</h2>
+      <p>{{contact.program}}</p>
+    </div>
+    <div data-frame="contact.c">
+      <pre
+        tabindex="0"
+      ><code id="contact-code"><i class="p">#include</i> <i class="s">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">const char</i> *who = <i class="s">"contact"</i>;
+    <i class="k">const char</i> *where = <i class="s">"clover-notebook.net"</i>;
+    printf(<i class="s">"%s%c%s\n"</i>, who, <i class="n">64</i>, where);
+}</code></pre>
+      <p class="actions">
+        <button type="button" class="button" id="contact-run">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M6 3.5v17L20 12z" fill="currentColor" /></svg
+          >{{contact.run}}
+        </button>
+      </p>
+      <p class="contact-answer" id="contact-answer" hidden>
+        <a id="contact-address" dir="ltr"></a>
+        <button type="button" id="contact-copy">{{contact.copy}}</button>
+      </p>
+    </div>
+  </section>
+
+  <section class="band columns">
+    <div>
+      <h2>{{contact.bug}}</h2>
+      <p>{{contact.bugText}}</p>
+      <p>
+        <a href="https://github.com/clover-notebook/website-ide/issues"
+          >{{contact.online}}</a
+        ><br />
+        <a href="https://github.com/clover-notebook/desktop-ide/issues"
+          >{{contact.desktop}}</a
+        >
+      </p>
+    </div>
+    <div>
+      <h2>{{schools.title}}</h2>
+      <p>{{contact.schoolText}}</p>
+      <p><a href="{{academyLink}}#schools">{{contact.schoolForm}}</a></p>
+    </div>
+    <div>
+      <h2>{{support.sponsor}}</h2>
+      <p>{{contact.sponsorText}}</p>
+      <p><a href="support.html#sponsor">{{support.sponsorButton}}</a></p>
+    </div>
+  </section>
+</main>

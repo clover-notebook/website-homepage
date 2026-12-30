@@ -11,12 +11,7 @@ import {
   scenes,
   topScenes,
 } from "../site/ascii/scenes.js";
-import {
-  documentationPictures,
-  renderMoved,
-  renderPages,
-  searchFiles,
-} from "../build.js";
+import { documentationPictures, renderPages, searchFiles } from "../build.js";
 import { findChanged, messageFor } from "../announce.js";
 import { documents, hashOf, tryLink } from "../docs/render.js";
 import desktopNews from "../site/desktopNews.js";
@@ -149,7 +144,7 @@ test("small screens have a button that opens the links of the bar", () => {
     const [, menu] = page.match(
       new RegExp(`<nav id="${button}"[^>]* popover>([^]*?)</nav>`),
     );
-    for (const link of ["#features", "docs/", "story.html#contact", "get.html"])
+    for (const link of ["#features", "docs/", "contact.html", "get.html"])
       assert.ok(menu.includes(link), `${path} ${link}`);
   }
 });
@@ -216,6 +211,7 @@ for (const [language, texts] of Object.entries(languages)) {
       "index.html",
       "get.html",
       "story.html",
+      "contact.html",
       "support.html",
       "academy/index.html",
       "extensions/vscode.html",
@@ -292,15 +288,15 @@ test("the footer of every page leads to the contact", () => {
   for (const [path, page] of Object.entries(pages)) {
     const [folder] = path.match(/^[a-z]{2}\//) ?? [""];
     const footer = page.slice(page.indexOf("<footer>"));
-    const [, link] = footer.match(/<a href="([^"]*#contact)">/);
+    const [, link] = footer.match(/<a href="([^"]*contact\.html)">/);
     assert.equal(
       new URL(link, website + path).href,
-      `${website}${folder}story.html#contact`,
+      `${website}${folder}contact.html`,
     );
   }
 });
 
-test("old links to the sponsor area and the contact page still lead there", () => {
+test("old links to the sponsor area and the contact still lead there", () => {
   const visit = (page, path, hash, languages) => {
     const location = {
       origin: "https://clover-notebook.net",
@@ -319,20 +315,18 @@ test("old links to the sponsor area and the contact page still lead there", () =
       );
     return location.target && new URL(location.target, website + path).href;
   };
-  const moved = renderMoved();
   for (const language of Object.keys(languages)) {
     const folder = language === "en" ? "" : `${language}/`;
     const home = pages[`${folder}index.html`];
-    const story = `${website}${folder}story.html`;
+    const contact = `${website}${folder}contact.html`;
     const support = `${website}${folder}support.html#sponsor`;
     assert.equal(visit(home, folder, "#sponsor", ["en"]), support);
     const before = pages[`${folder}story.html`];
     assert.equal(visit(before, folder, "#sponsor", ["en"]), support);
-    assert.equal(visit(before, folder, "#contact", ["en"]), undefined);
+    assert.equal(visit(before, folder, "#contact", ["en"]), contact);
     assert.equal(visit(home, folder, "", ["en"]), undefined);
-    const contact = moved[`${folder}contact.html`];
-    assert.equal(visit(contact, folder, "", ["en"]), `${story}#contact`);
-    assert.ok(before.includes(' id="contact"'));
+    assert.equal(visit(before, folder, "", ["en"]), undefined);
+    assert.ok(!before.includes("contact-code"));
     assert.ok(pages[`${folder}support.html`].includes(' id="sponsor"'));
   }
   // The language comes first, and its own page leads on from there.
@@ -341,7 +335,10 @@ test("old links to the sponsor area and the contact page still lead there", () =
     french(pages["index.html"], "#sponsor"),
     `${website}fr/#sponsor`,
   );
-  assert.equal(french(moved["contact.html"], ""), `${website}fr/contact.html`);
+  assert.equal(
+    french(pages["story.html"], "#contact"),
+    `${website}fr/story.html#contact`,
+  );
 });
 
 test("a chosen language wins over the one of the browser", () => {
@@ -639,7 +636,7 @@ test("the support page names the costs as they are", () => {
 });
 
 test("the contact address is never written where spam bots can read it", () => {
-  const [, code] = pages["story.html"].match(
+  const [, code] = pages["contact.html"].match(
     /id="contact-code">([^]*?)<\/code>/,
   );
   const address = contactAddress(code.replace(/<[^>]+>/g, ""));

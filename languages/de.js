@@ -15,6 +15,9 @@ export default {
     story: "Über das Projekt · Clover Notebook",
     storyDescription:
       "Warum ein C-Lehrer Clover Notebook entwickelt: alle Werkzeuge an einem Ort, und Notebooks für Übungen.",
+    contact: "Kontakt · Clover Notebook",
+    contactDescription:
+      "So erreichst du das Team von Clover Notebook: Stell eine Frage, melde einen Fehler oder schreib uns als Schule oder Sponsor.",
     support: "Clover Notebook unterstützen",
     supportDescription:
       "Was Clover Notebook kostet, und wie eine Spende, ein Sponsoring oder ein Stern hilft, es kostenlos zu halten.",
@@ -515,11 +518,20 @@ export default {
 
   contact: {
     title: "Sag Hallo",
-    text: "Möchtest du Clover Notebook sponsern, oder hast du eine Frage? Schreib uns. Am liebsten auf Englisch, aber andere Sprachen gehen auch.",
+    text: "Hast du eine Frage, oder möchtest du uns etwas sagen? Schreib dem Team von Clover Notebook. Am liebsten auf Englisch, aber andere Sprachen gehen auch.",
+    email: "Per E-Mail",
     program: "Führe diesen Code aus, um unsere E-Mail-Adresse zu bekommen.",
-    issues: `Bei einem Fehler oder einer Idee <a href="https://github.com/clover-notebook/website-ide/issues">eröffne ein Issue auf GitHub</a>, wo auch andere es finden können.`,
     run: "Ausführen",
     copy: "Kopieren",
+    bug: "Ein Fehler oder eine Idee",
+    bugText: "Eröffne ein Issue auf GitHub, wo auch andere es finden können.",
+    online: "Für die Online-IDE",
+    desktop: "Für die Desktop-App",
+    schoolText:
+      "Sag uns, was du dir für deine Klasse wünschst. Ein kurzes Formular bereitet die E-Mail für dich vor.",
+    schoolForm: "Formular öffnen",
+    sponsorText:
+      "Sieh dir an, wie dein Platz auf der Website aussehen könnte, und schick uns dann eine E-Mail.",
   },
 
   script: {
