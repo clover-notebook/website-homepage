@@ -98,7 +98,7 @@ export default {
     text: "想继续使用自己的 IDE？安装我们的扩展，在那里也能运行你的笔记本。",
     for: "适用于 {{editor.name}} 的 Clover Notebook",
     others: "用于其他编辑器",
-    first: `这是第一个版本。请查看<a href="{{extensionsRelease}}">测试过的内容</a>，<a href="https://github.com/clover-notebook/website-ide/issues">如果遇到问题，请告诉我们</a>。`,
+    release: `请查看<a href="{{extensionsRelease}}">测试过的内容</a>，<a href="https://github.com/clover-notebook/website-ide/issues">如果遇到问题，请告诉我们</a>。`,
     install: "如何安装",
     vscode:
       "用起来和 VS Code 中的其他笔记本一样。可以使用你自己的 GCC 或 Clang，没有编译器时也可以使用内置的编译器。",

@@ -100,7 +100,7 @@ export default {
     text: "いつもの IDE を使い続けたいですか？拡張機能をインストールすれば、そこでもノートブックを実行できます。",
     for: "{{editor.name}} 用 Clover Notebook",
     others: "ほかのエディター用",
-    first: `これは最初のバージョンです。<a href="{{extensionsRelease}}">テストした内容</a>をご覧ください。<a href="https://github.com/clover-notebook/website-ide/issues">うまく動かないことがあれば教えてください</a>。`,
+    release: `<a href="{{extensionsRelease}}">テストした内容</a>をご覧ください。<a href="https://github.com/clover-notebook/website-ide/issues">うまく動かないことがあれば教えてください</a>。`,
     install: "インストール方法",
     vscode:
       "VS Code のほかのノートブックと同じように使えます。手持ちの GCC や Clang のほか、コンパイラーがなければ内蔵のものを使えます。",

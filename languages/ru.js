@@ -101,7 +101,7 @@ export default {
     text: "Хотите остаться в своей IDE? Установите наше расширение и запускайте блокноты и там.",
     for: "Clover Notebook для {{editor.name}}",
     others: "Для других редакторов",
-    first: `Это первая версия. Посмотрите, <a href="{{extensionsRelease}}">что было проверено</a>, и <a href="https://github.com/clover-notebook/website-ide/issues">сообщите нам, если что-то не работает</a>.`,
+    release: `Посмотрите, <a href="{{extensionsRelease}}">что было проверено</a>, и <a href="https://github.com/clover-notebook/website-ide/issues">сообщите нам, если что-то не работает</a>.`,
     install: "Как установить",
     vscode:
       "Работает как любой другой блокнот в VS Code. Используйте свой GCC или Clang, а если их нет, встроенный компилятор.",

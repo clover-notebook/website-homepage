@@ -99,7 +99,7 @@ export default {
     text: "쓰던 IDE를 계속 쓰고 싶으신가요? 확장 기능을 설치하면 그곳에서도 노트북을 실행할 수 있습니다.",
     for: "{{editor.name}}용 Clover Notebook",
     others: "다른 편집기용",
-    first: `첫 번째 버전입니다. <a href="{{extensionsRelease}}">무엇을 테스트했는지</a> 확인하고, <a href="https://github.com/clover-notebook/website-ide/issues">문제가 있으면 알려 주세요</a>.`,
+    release: `<a href="{{extensionsRelease}}">무엇을 테스트했는지</a> 확인하고, <a href="https://github.com/clover-notebook/website-ide/issues">문제가 있으면 알려 주세요</a>.`,
     install: "설치 방법",
     vscode:
       "VS Code의 다른 노트북과 똑같이 작동합니다. 가지고 있는 GCC나 Clang을 쓰거나, 없다면 내장 컴파일러를 쓰세요.",

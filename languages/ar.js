@@ -101,7 +101,7 @@ export default {
     text: "تريد البقاء في بيئة التطوير التي تستخدمها؟ ثبّت إضافتنا لتشغيل دفاترك هناك أيضًا.",
     for: "Clover Notebook لـ {{editor.name}}",
     others: "لمحررات أخرى",
-    first: `هذا هو الإصدار الأول. اطّلع على <a href="{{extensionsRelease}}">ما اختُبر</a>، و<a href="https://github.com/clover-notebook/website-ide/issues">أخبرنا بما لا يعمل</a>.`,
+    release: `اطّلع على <a href="{{extensionsRelease}}">ما اختُبر</a>، و<a href="https://github.com/clover-notebook/website-ide/issues">أخبرنا بما لا يعمل</a>.`,
     install: "طريقة التثبيت",
     vscode:
       "تعمل كأي دفتر آخر في VS Code. استخدم GCC أو Clang المثبّت لديك، أو المصرّف المدمج إن لم يكن لديك مصرّف.",

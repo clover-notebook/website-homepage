@@ -100,7 +100,7 @@ export default {
     text: "Vuoi restare nel tuo IDE? Installa la nostra estensione per eseguire i tuoi notebook anche lì.",
     for: "Clover Notebook per {{editor.name}}",
     others: "Per altri editor",
-    first: `È la prima versione. Guarda <a href="{{extensionsRelease}}">che cosa è stato provato</a> e <a href="https://github.com/clover-notebook/website-ide/issues">dicci che cosa non funziona</a>.`,
+    release: `Guarda <a href="{{extensionsRelease}}">che cosa è stato provato</a> e <a href="https://github.com/clover-notebook/website-ide/issues">dicci che cosa non funziona</a>.`,
     install: "Come installarla",
     vscode:
       "Funziona come qualsiasi altro notebook di VS Code. Usa il tuo GCC o Clang, oppure il compilatore integrato se non ne hai uno.",
