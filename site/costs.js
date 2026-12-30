@@ -11,7 +11,7 @@ const total = Object.values(prices).reduce((a, b) => a + b);
 const layers = [
   { id: "domain", tone: "gold", words: "clover-notebook.net * " },
   { id: "cloudflare", tone: "rose", words: "Cloudflare * sign in * " },
-  { id: "claude", tone: "violet", words: "Claude * AI * " },
+  { id: "ai", tone: "violet", words: "Claude * ChatGPT * Gemini * " },
 ].map((layer) => ({ ...layer, share: prices[layer.id] / total }));
 
 const costs = [...document.querySelectorAll("[data-cost]")];
