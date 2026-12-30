@@ -4,17 +4,20 @@ export default {
   direction: "ltr",
 
   meta: {
-    home: "Clover Notebook · 無料のオンライン C/C++ IDE",
+    home: "Clover Notebook · 無料の C/C++ IDE（オンラインとデスクトップ）",
     homeDescription:
       "Clover Notebook は、無料でオープンソースの C/C++ IDE です。インストールせずにブラウザーで使うことも、Windows、macOS、Linux 用のアプリとして使うこともできます。C90 から C23、C++98 から C++26 まで、すべてのバージョンに対応しています。",
     homeShort:
       "ブラウザーでもアプリでも使える、無料でオープンソースの C/C++ IDE。",
-    get: "Clover Notebook を入手",
-    getDescription:
-      "Windows、macOS、Linux 用の Clover Notebook アプリをダウンロードするか、インストールせずにオンラインで使えます。",
+    desktop: "Windows、macOS、Linux 用の Clover Notebook",
+    desktopDescription:
+      "Clover Notebook アプリをダウンロードできます。Windows、macOS、Linux で使える、無料でオープンソースの C/C++ IDE です。コンパイラー、デバッガー、ノートブックが含まれています。",
+    web: "Clover Notebook オンライン · ブラウザーで使う C/C++ IDE",
+    webDescription:
+      "ブラウザーで C と C++ を書いて、コンパイルして、実行できます。ノートブック、デバッガー、20 を超えるライブラリ付き。無料で、インストールもアカウントも不要です。",
     story: "プロジェクトについて · Clover Notebook",
     storyDescription:
-      "C 言語の教師が Clover Notebook を作る理由。すべての道具を一か所に、そして演習のためのノートブックを。",
+      "Clover Notebook が生まれた理由。C と C++ に必要なものをすべて一か所に、どのコンピューターでも。演習のためのノートブックもあります。",
     contact: "お問い合わせ · Clover Notebook",
     contactDescription:
       "Clover Notebook チームへの連絡方法。質問、不具合の報告、学校やスポンサーの方からのご連絡はこちらから。",
@@ -36,8 +39,8 @@ export default {
     pages: "ページ",
     menu: "メニュー",
     about: "概要",
-    features: "機能",
-    libraries: "ライブラリ",
+    desktop: "デスクトップ",
+    web: "Web 版",
     docs: "ドキュメント",
     project: "プロジェクト",
     support: "支援",
@@ -64,15 +67,15 @@ export default {
 
   how: {
     title: "準備はすべて整っています",
-    install: "インストール不要",
-    installText:
-      "29 MB の本格的な C コンパイラーと 20 以上のライブラリが、設定済みです。",
-    offline: "オンラインでもオフラインでも",
-    offlineText:
-      "一度ビルドしたプロジェクトは、オフラインでも再ビルドして実行できます。",
+    tools: "道具はそろっています",
+    toolsText:
+      "コンパイラー、デバッガー、ターミナル、ノートブックは最初から使えます。20 を超えるライブラリもクリック一つで追加できます。",
+    yours: "コードはあなたのもの",
+    yoursText:
+      "プログラムは自分のコンピューターでコンパイルして実行され、オフラインでも動きます。コードが外に出るのは、自分で同期やプッシュをしたときだけです。",
     where: "ブラウザーでも、アプリでも",
     whereText:
-      "Web サイトを開くか、Windows、macOS、Linux 用の新しいデスクトップアプリをダウンロードしてください。",
+      "どちらでも同じノートブックとプロジェクトを開けます。非公開の GitHub リポジトリで同期できます。",
     image:
       "コードの隣に表示されたプログラムの結果。三つ葉のクローバーの模様の中に、明るい四つ葉が一つあります。",
   },
@@ -81,7 +84,7 @@ export default {
     title: "Clover Notebook を入手",
     frameDesktop: "デスクトップ",
     frameWebsite: "Web サイト",
-    desktop: `デスクトップアプリ <span class="tag now">プレビュー版</span>`,
+    desktop: 'デスクトップアプリ <span class="tag now">利用できます</span>',
     desktopText:
       "Windows、macOS、Linux 用の、Rust で書かれたアプリです。コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。",
     stars: "スター：",
@@ -171,7 +174,7 @@ export default {
     filesName: "ファイル",
     themesName: "テーマ",
     githubText:
-      "ページを離れずにリポジトリを開き、編集してコミットできます。変更の取り込みや競合の解決もできます。",
+      "Clover Notebook を離れずにリポジトリを開き、編集してコミットできます。変更の取り込みや競合の解決もできます。",
     githubImage:
       "GitHub リポジトリを開きます。編集の後、コミットメッセージを書き、ファイルを main にコミットします。",
     history: "履歴",
@@ -196,12 +199,12 @@ export default {
       "関数の名前を変更します。変更の前に、三つのファイルにある六か所の使用箇所がウィンドウに並びます。",
     terminal: "動かせるターミナル",
     terminalText:
-      "プログラムの質問に答えたら、ターミナルを端に固定したり、浮かせたり、2 台目の画面に送ったりできます。",
+      "プログラムの質問にその場で答えられます。場所が必要なときは、ターミナルを 2 台目の画面に送れます。",
     terminalImage:
       "プログラムがターミナルで名前を尋ねます。その後、ターミナルが右へ移り、コードの上に浮かびます。",
     libraries: "クリック一つでライブラリ",
     librariesText:
-      "一覧を検索して include を追加します。どのライブラリにも例とドキュメントがあります。",
+      "ライブラリを探して、クリック一つで追加できます。どれにも例が付いています。",
     librariesImage:
       "ライブラリパネルで SQLite を検索しています。クリックすると、ファイルに include が追加されます。",
     markdown: "GitHub と同じ Markdown",
@@ -212,7 +215,7 @@ export default {
       "CSV は表として、JSON はツリーとして開きます。PDF や画像も開け、そのほかのファイルはバイト列で表示されます。",
     filesImage:
       "CSV の表、JSON のツリー、画像、バイナリファイルのバイト列が順に表示されます。",
-    themes: "九つのテーマ",
+    themes: "豊富なテーマ",
     themesText:
       "どれも出発点にすぎません。すべての色を変えられるので、Clover Notebook を思いどおりの見た目にできます。",
     themesImage: "同じプロジェクトを九つのテーマで順に表示しています。",
@@ -412,11 +415,10 @@ export default {
     hello: "こんにちは、Simon です。C 言語のプログラミングを教えています。",
     reason:
       "毎日 C を教えていると、性能の高いパソコンでもそうでなくても、全員がどのパソコンでも使える環境を見つけるのは、なかなか大変です。それが Clover Notebook を作ったきっかけです。",
-    ai: "先にお伝えしておくと、このプロジェクトはすべて AI ツール（Claude と ChatGPT）を使って作りました。この規模のプロジェクトは、個人開発者にとって本当に途方もないものです。それでも、気にせず使ってもらえたらうれしいです。",
-    use: "学習にも、自分のプロジェクトにも、チャレンジにも、何にでも役立つはずです。学習専用ではなく、ふつうの IDE と同じように使えます。私も自分の C プロジェクトで使っています。",
+    ai: "AI ツールの Claude と ChatGPT を使って開発しています。おかげで、一人でも IDE をまるごと作れます。",
     free: "完全に無料のオープンソースで、MIT ライセンスなので、自由に使ってください。手伝ってくれる方も大歓迎です！",
-    more: "作った理由をもっと詳しく",
     ide: "オンライン IDE",
+    app: "デスクトップアプリ",
     libraries: "C ライブラリとそのドキュメント",
     page: "このページと ASCII アニメーション",
     issues: "Issues",
@@ -426,13 +428,11 @@ export default {
 
   editions: {
     list: "エディション",
-    desktop: "<strong>デスクトップ</strong> プレビュー版",
-    website: "<strong>Web サイト</strong> 利用できます",
     version: "バージョン",
     app: "専用のアプリ",
     appText:
       "コンパイラー、デバッガー、ノートブックは、インストールしたらすぐに使えます。ライブラリはボタン一つで追加できます。プログラムはコンピューター上で直接、プロセッサの全コアを使って動きます。無料でオープンソース、Rust で書かれています。",
-    appVersion: "0.1.0 プレビュー版（2026年12月29日）",
+    appVersion: "0.1.0（2026年12月29日）",
     appImage:
       "C++ のプロジェクトを開いたデスクトップアプリ。コードの下のターミナルでプログラムが実行されています。",
     windowsNeeds: "Windows 10 または 11（64 ビット）",
@@ -440,14 +440,25 @@ export default {
     linuxNeeds:
       "64 ビット：Ubuntu と Debian は .deb、Fedora と openSUSE は .rpm、その他は .tar.xz",
     firstStart: "最初の起動",
-    preview: `<strong>これはプレビュー版です。</strong>自動テストは三つのシステムすべてで通っていますが、人の手で試したのはまだ Linux だけです。<a href="https://github.com/clover-notebook/desktop-ide/issues">うまく動かないことがあれば教えてください</a>。`,
     startWindows:
       "<strong>Windows</strong> では、アプリにまだ署名がないため警告が出ます。<b>詳細情報</b>、<b>実行</b>の順に選んでください。スマート アプリ コントロール（Smart App Control）が有効な場合は、インストールがブロックされます。",
     startMac:
       "<strong>macOS</strong> でも警告が出ます。<b>システム設定 &gt; プライバシーとセキュリティ &gt; このまま開く</b>を選んでください。",
     startLinux:
       "<strong>Linux：</strong>.deb と .rpm のパッケージは、システムのコンパイラーとデバッガーもインストールします。",
+    problem:
+      '<strong>うまく動かないときは、</strong><a href="https://github.com/clover-notebook/desktop-ide/issues">GitHub で教えてください</a>。',
     inApp: "アプリの内容",
+    memory: "ポインターが、ついに見える",
+    memoryText:
+      "実行を記録して、プログラムのメモリが描かれていく様子を一歩ずつ見られます。見逃したら、前に戻れます。",
+    memoryImage:
+      "デスクトップアプリで C のプログラムを一歩ずつ再生しています。コードの隣で、矢印でつながった船の連結リストがメモリに現れ、また解放されます。",
+    cells: "プロジェクトの中のノートブック",
+    cellsText:
+      "セルでは、プロジェクトのコードとライブラリを使えます。値を変えてセルをもう一度実行し、どうなるか見てみましょう。",
+    cellsImage:
+      "デスクトップアプリの C++ ノートブックがフラクタルを描きます。数字を一つ変えてセルをもう一度実行すると、フラクタルが別の形になります。",
     appCode:
       "<strong>C と C++ のすべてのバージョン</strong>。C90 から C23、C++98 から C++26 まで。",
     appProjects:
@@ -490,24 +501,14 @@ export default {
 
   story: {
     page: "プロジェクトについて",
-    title: "Clover Notebook を作った理由",
-    text: "私は C 言語のプログラミングを教えていて、そのために毎日たくさんのソフトを使います。ある日、こう思いました。どのコンピューターでも、すべてが一か所にそろっていたら最高だ、と。",
+    title: "Clover Notebook が生まれた理由",
+    text: "C と C++ は、性能を問わずどのコンピューターでも、簡単に始められるべきです。だから、必要なものをすべて一か所にまとめました。",
     notebook: "ノートブックがある理由",
     notebookText:
-      "ノートブックには、問題、完成させるコード、答え合わせを、一つのファイルにまとめられます。それが作った理由です。ほかの人のために演習を書くことも、自分で学ぶこともできます。",
+      "ノートブックには、問題、完成させるコード、テストを一つのファイルにまとめられます。ほかの人のために演習を書くことも、自分で練習することもできます。",
     exercise: `こちらはすぐに試せます。<a href="{{root}}exercise.ccnb" download>演習をダウンロード</a>して、Clover Notebook で開いてください。`,
     exerciseImage:
       "演習のあるノートブック。関数を完成させて「すべて実行」を押すと、下の三つの確認がすべて正解になります。",
-    learning: "学ぶ価値は今もある",
-    learningText:
-      "今では、大きなプロジェクトを手で書く必要はあまりありません。それでも、プログラミングを学ぶのは本当に面白いと思います。小さなノートブックは、始めるのにちょうどいい場所です。",
-    developer: "一人の開発者と AI",
-    developerText:
-      "今のところ、開発しているのは私だけです。Claude と ChatGPT は、一人で IDE をまるごと作ることを可能にしてくれる道具です。できたものは、自分の C のチャレンジに使っています。",
-    next: "これから",
-    nextText:
-      "Rust で書かれたデスクトップアプリの、最初のプレビュー版ができました。これからのバージョンで少しずつ機能が増えていきます。",
-    desktop: "デスクトップアプリについて",
   },
 
   contact: {

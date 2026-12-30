@@ -10,11 +10,11 @@ export default [
     id: "desktop-0-1",
     date: "2026-12-29",
     title: "The desktop app is here",
-    text: "Version 0.1, the first preview, is ready to download for Windows, macOS and Linux. It’s free, open source and written in Rust.",
+    text: "Version 0.1 is ready to download for Windows, macOS and Linux. It’s free, open source and written in Rust.",
     details: [
       "The compiler, the debugger and notebooks are ready as soon as it’s installed. raylib, SQLite and other libraries are one button away.",
       "It opens projects with CMake, Make or Meson, draws the memory of your program while you debug, and has tests, coverage and a profiler.",
-      "It isn’t signed yet, so Windows and macOS warn you at the first start. People have only tried it on Linux so far, so please tell us what goes wrong.",
+      "It isn’t signed yet, so Windows and macOS warn you at the first start. If something goes wrong, please tell us on GitHub.",
     ],
     link: {
       label: "Everything in version 0.1",

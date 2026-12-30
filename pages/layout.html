@@ -89,14 +89,14 @@
       >
       <nav id="pages" aria-label="{{bar.pages}}" popover>
         <a href="{{home}}#how">{{bar.about}}</a>
-        <a href="{{home}}#features">{{bar.features}}</a>
-        <a href="{{home}}#libraries">{{bar.libraries}}</a>
+        <a href="{{base}}desktop.html" {{desktopCurrent}}>{{bar.desktop}}</a>
+        <a href="{{base}}web-ide.html" {{webCurrent}}>{{bar.web}}</a>
         <a href="{{base}}docs/" {{docsCurrent}}>{{bar.docs}}</a>
         <a href="{{academyLink}}" {{academyCurrent}}>Academy</a>
         <a href="{{base}}story.html" {{storyCurrent}}>{{bar.project}}</a>
         <a href="{{base}}support.html" {{supportCurrent}}>{{bar.support}}</a>
         <a href="{{base}}contact.html" {{contactCurrent}}>{{foot.contact}}</a>
-        <a class="button start" href="{{base}}get.html#website"
+        <a class="button start" href="{{startLink}}"
           ><span>{{bar.start}}</span></a
         >
       </nav>
@@ -133,9 +133,7 @@
           <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
         </svg>
       </button>
-      <a class="button open" href="{{base}}get.html#website"
-        ><span>{{bar.start}}</span></a
-      >
+      <a class="button open" href="{{startLink}}"><span>{{bar.start}}</span></a>
       <button
         type="button"
         id="menu"
