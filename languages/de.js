@@ -69,7 +69,7 @@ export default {
       "Compiler, Debugger, Terminal und Notebooks sind von Anfang an da, und mehr als 20 Bibliotheken sind nur einen Klick entfernt.",
     yours: "Dein Code gehört dir",
     yoursText:
-      "Programme werden auf deinem eigenen Computer kompiliert und ausgeführt, auch offline. Dein Code verlässt ihn nur, wenn du ihn selbst synchronisierst oder hochlädst.",
+      "Programme werden auf deinem eigenen Computer kompiliert und ausgeführt, auch offline. Dein Code verlässt ihn nur, wenn du ihn selbst synchronisierst, hochlädst oder teilst.",
     where: "Im Browser oder als App",
     whereText:
       "Beide öffnen dieselben Notebooks und Projekte. Ein privates GitHub-Repository kann sie synchron halten.",
@@ -239,7 +239,7 @@ export default {
     title: "Dein Code bleibt bei dir",
     text: "Programme werden in deinem Browser kompiliert und ausgeführt, und deine Dateien werden beim Tippen dort gespeichert. Sobald Clover Notebook ein Programm kompiliert hat, funktioniert es auch offline.",
     github:
-      "Dein Code verlässt deinen Computer nur, wenn du dein eigenes GitHub-Konto verbindest, um Arbeitsbereiche über ein privates Repository zu synchronisieren oder in deine Projekte zu committen.",
+      "Dein Code verlässt deinen Computer nur, wenn du dein eigenes GitHub-Konto verbindest, um Arbeitsbereiche über ein privates Repository zu synchronisieren oder in deine Projekte zu committen, oder wenn du zusammen mit Leuten programmierst, die du hereinlässt. Dann können ihn nur deren Browser lesen.",
   },
 
   libraries: {

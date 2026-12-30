@@ -69,7 +69,7 @@ export default {
       "O compilador, um depurador, um terminal e os notebooks estão lá desde o início, e mais de 20 bibliotecas ficam a um clique.",
     yours: "Seu código é seu",
     yoursText:
-      "Os programas são compilados e executados no seu próprio computador, também off-line. Seu código só sai dele se você escolher sincronizá-lo ou enviá-lo.",
+      "Os programas são compilados e executados no seu próprio computador, também off-line. Seu código só sai dele se você escolher sincronizá-lo, enviá-lo ou compartilhá-lo.",
     where: "No navegador ou como aplicativo",
     whereText:
       "Os dois abrem os mesmos notebooks e projetos. Um repositório privado no GitHub pode mantê-los sincronizados.",
@@ -239,7 +239,7 @@ export default {
     title: "Seu código fica com você",
     text: "Os programas são compilados e executados no seu navegador, e seus arquivos são salvos ali enquanto você digita. Depois de compilar um programa, o Clover Notebook também funciona off-line.",
     github:
-      "Seu código só sai do seu computador se você conectar sua própria conta do GitHub, para sincronizar espaços de trabalho em um repositório privado ou fazer commits nos seus projetos.",
+      "Seu código só sai do seu computador se você conectar sua própria conta do GitHub, para sincronizar espaços de trabalho em um repositório privado ou fazer commits nos seus projetos, ou se você programar junto com pessoas que deixar entrar. Nesse caso, só os navegadores delas podem lê-lo.",
   },
 
   libraries: {

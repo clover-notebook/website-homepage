@@ -70,7 +70,7 @@ export default {
       "Le compilateur, un débogueur, un terminal et les notebooks sont là dès le départ, et plus de 20 bibliothèques sont à un clic.",
     yours: "Votre code reste à vous",
     yoursText:
-      "Les programmes sont compilés et exécutés sur votre propre ordinateur, même hors ligne. Votre code ne le quitte que si vous choisissez de le synchroniser ou de l’envoyer.",
+      "Les programmes sont compilés et exécutés sur votre propre ordinateur, même hors ligne. Votre code ne le quitte que si vous choisissez de le synchroniser, de l’envoyer ou de le partager.",
     where: "Dans le navigateur ou en application",
     whereText:
       "Les deux ouvrent les mêmes notebooks et les mêmes projets. Un dépôt GitHub privé peut les synchroniser.",
@@ -242,7 +242,7 @@ export default {
     title: "Votre code reste chez vous",
     text: "Vos programmes sont compilés et exécutés dans votre navigateur, et vos fichiers y sont enregistrés au fur et à mesure. Après une première compilation, Clover Notebook fonctionne aussi hors ligne.",
     github:
-      "Votre code ne quitte votre ordinateur que si vous connectez votre propre compte GitHub, pour synchroniser vos espaces de travail dans un dépôt privé ou pour faire des commits dans vos projets.",
+      "Votre code ne quitte votre ordinateur que si vous connectez votre propre compte GitHub, pour synchroniser vos espaces de travail dans un dépôt privé ou pour faire des commits dans vos projets, ou si vous codez ensemble avec des personnes que vous laissez entrer. Seuls leurs navigateurs peuvent alors le lire.",
   },
 
   libraries: {
