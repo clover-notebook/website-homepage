@@ -13,7 +13,7 @@ export function movement(path, length, speed) {
     // The picture grows from its upper left corner, and the middle of the view
     // comes to the middle of the frame.
     transform: `translate(${percent(0.5 - x * zoom)}, ${percent(0.5 - y * zoom)}) scale(${zoom})`,
-    easing: "cubic-bezier(0.6, 0, 0.3, 1)",
+    easing: "cubic-bezier(0.5, 0, 0.25, 1)",
   }));
   return [...views, { ...views.at(-1), offset: 1 }];
 }

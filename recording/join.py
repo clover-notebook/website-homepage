@@ -16,6 +16,9 @@ from PIL import Image, ImageChops, ImageDraw, _webp
 media = Path(__file__).parent.parent / "site" / "media"
 cameras = media.parent / "cameras.js"
 still_size = (1120, 700)
+# The jade of the brand, which shows on dark and on light.
+ring_color = (0, 178, 127)
+ring_time = 480
 
 
 def pointer(scale):
@@ -29,6 +32,24 @@ def pointer(scale):
     draw.polygon(shape, fill="white")
     size = (image.width // fine, image.height // fine)
     return image.resize(size, Image.Resampling.LANCZOS)
+
+
+def ring(image, click, passed, scale):
+    """A circle that spreads from a click and fades, so that nobody misses it."""
+    part = passed / ring_time
+    if not 0 <= part < 1:
+        return
+    fine = 4
+    radius = (5 + 13 * (1 - (1 - part) ** 2)) * scale
+    side = round(2 * radius + 4 * scale)
+    layer = Image.new("L", (side * fine, side * fine))
+    edge = 2 * scale * fine
+    strength = round(255 * (1 - part) * 0.9)
+    draw = ImageDraw.Draw(layer)
+    draw.ellipse((edge, edge, side * fine - edge, side * fine - edge), fill=strength // 4, outline=strength, width=round(edge))
+    mask = layer.resize((side, side), Image.Resampling.LANCZOS)
+    place = [round(click[axis] * scale - side / 2) for axis in "xy"]
+    image.paste(ring_color, (*place, place[0] + side, place[1] + side), mask)
 
 
 def view_at(camera, time):
@@ -103,9 +124,11 @@ def join(folder):
     clip = json.loads((folder / "clip.json").read_text())
     name = folder.name.removesuffix("-dark")
     frames, durations = [], []
-    for frame in clip["frames"]:
+    for index, frame in enumerate(clip["frames"]):
         image = Image.open(folder / frame["name"]).convert("RGB")
         scale = image.width / clip["size"]["width"]
+        for click in clip["clicks"]:
+            ring(image, click, index * clip["step"] - click["at"], scale)
         arrow = pointer(scale)
         place = [round((frame[side] - 2) * scale) for side in "xy"]
         image.paste(arrow, place, arrow)

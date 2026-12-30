@@ -12,7 +12,7 @@ export const usual = { width: 1008, height: 630 };
 /** Milliseconds from one picture to the next. */
 const step = 40;
 /** How wide a picture is, sharp enough for a view that comes closer. */
-const width = 1792;
+const width = 2016;
 
 const types = {
   ".html": "text/html",
@@ -72,6 +72,7 @@ export class Stage {
     // What the camera shows: the middle of the view, and how close it is.
     this.view = { zoom: 1, x: size.width / 2, y: size.height / 2 };
     this.camera = [{ at: 0, ...this.view }];
+    this.clicks = [];
     rmSync(folder, { recursive: true, force: true });
     mkdirSync(folder, { recursive: true });
   }
@@ -148,9 +149,31 @@ export class Stage {
       await this.#next();
     }
   }
+  /**
+   * Takes the mouse out of the way of `target`, one picture with each call, for
+   * something that goes on at the same time.
+   */
+  leave(target, time) {
+    const from = { ...this.mouse };
+    const count = Math.round(time / step);
+    let i = 0;
+    return async () => {
+      if (i < count) {
+        const { x, y, width } = (await target.boundingBox()) ?? from;
+        const t = smooth(++i / count);
+        this.mouse = {
+          x: from.x + (x + width + 60 - from.x) * t,
+          y: from.y + (y + 40 - from.y) * t,
+        };
+        await this.page.mouse.move(this.mouse.x, this.mouse.y);
+      }
+      await this.#next();
+    };
+  }
   async click(target, { time, count = 1 } = {}) {
     if (target) await this.move(target, time);
     await this.hold(120);
+    this.clicks.push({ at: this.time, ...this.mouse });
     for (let i = 1; i <= count; i++) {
       await this.page.mouse.down({ clickCount: i });
       await this.page.mouse.up({ clickCount: i });
@@ -181,9 +204,10 @@ export class Stage {
   /**
    * Lets the camera go to another view while the clip goes on. `x` and `y` are
    * the middle of what it shows, but the view never leaves the window. So
-   * `x: 0` is its left edge, and `x: Infinity` the right one.
+   * `x: 0` is its left edge, and `x: Infinity` the right one. Without a time,
+   * the way decides how long it takes.
    */
-  look({ zoom, x, y }, time = 1800) {
+  look({ zoom, x, y }, time) {
     const { size } = this;
     const inside = (middle, length) =>
       Math.min(length - length / zoom / 2, Math.max(length / zoom / 2, middle));
@@ -194,10 +218,57 @@ export class Stage {
       x: inside(x, size.width),
       y: inside(y, size.height),
     };
+    // A longer way takes longer, so that no movement feels quick.
+    const way =
+      Math.hypot(next.x - last.x, next.y - last.y) / size.width +
+      Math.abs(Math.log2(next.zoom / last.zoom)) / 2;
+    time ??= Math.round((1400 + 700 * Math.min(1, way)) / step) * step;
     if (this.time > last.at) this.camera.push({ at: this.time, ...this.view });
     if (this.time === 0) this.camera = [{ at: 0, ...next }];
     else this.camera.push({ at: this.time + time, ...next });
     this.view = next;
+  }
+  /**
+   * Brings the camera to what happens next: one or more parts of the window, or
+   * points in it. It shows all of them, as large as fits, but never closer than
+   * `zoom`. Start it just before the action, so that both arrive together.
+   */
+  async focus(targets, { zoom = 2.2, time, room = 24 } = {}) {
+    const boxes = [];
+    for (const target of [targets].flat()) {
+      const box = "width" in target || "x" in target ? target : undefined;
+      const found = box ?? (await target.boundingBox());
+      if (!found) throw new Error(`Not on screen: ${target}`);
+      boxes.push({ width: 0, height: 0, ...found });
+    }
+    const left = Math.min(...boxes.map(({ x }) => x)) - room;
+    const top = Math.min(...boxes.map(({ y }) => y)) - room;
+    const right = Math.max(...boxes.map(({ x, width }) => x + width)) + room;
+    const bottom = Math.max(...boxes.map(({ y, height }) => y + height)) + room;
+    const fits = Math.min(
+      this.size.width / (right - left),
+      this.size.height / (bottom - top),
+    );
+    const view = {
+      zoom: Math.max(1, Math.min(zoom, fits)),
+      x: (left + right) / 2,
+      y: (top + bottom) / 2,
+    };
+    this.look(view, time);
+  }
+  /**
+   * Comes closer to `target` and clicks it. The pointer and the camera travel
+   * together, and there is a moment to see where they are before the click.
+   */
+  async go(target, { around = [], ...how } = {}) {
+    await this.focus([target, ...[around].flat()], how);
+    await this.move(target, this.camera.at(-1).at - this.time - 80);
+    await this.arrive(160);
+    await this.click();
+  }
+  /** Films until the camera has arrived, and a moment longer. */
+  async arrive(rest = 0) {
+    await this.hold(Math.max(0, this.camera.at(-1).at - this.time) + rest);
   }
   finish(still) {
     writeFileSync(
@@ -208,6 +279,7 @@ export class Stage {
         still: Math.min(still ?? Infinity, this.time - step),
         length: this.time,
         camera: this.camera,
+        clicks: this.clicks,
         frames: this.frames,
       }),
     );
