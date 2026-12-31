@@ -44,6 +44,7 @@ node --test
 | `site/pictures.js`                    | The clips and pictures, in the theme that is shown     |
 | `site/ascii/scenes/`                  | The ASCII animations, one module each                  |
 | `site/ascii/forms.js`                 | Round shapes for scenes, lit and turned in space       |
+| `site/ascii/strokes.js`               | Lines, balls and ropes for scenes that draw flat       |
 | `site/ascii/stage.js`                 | Plays scenes in an element, only while it is on screen |
 | `site/ascii/later.js`                 | Calculates large shapes in small steps, ahead of time  |
 | `site/ascii/planter.js`               | The pot filled with the costs, and its clover          |

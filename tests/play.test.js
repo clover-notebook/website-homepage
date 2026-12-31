@@ -127,3 +127,24 @@ test("A carried lantern moves the others, and none can be thrown away", () => {
   const alone = playWith("lanterns", 90, 44, () => {});
   assert.ok(centers(wild) > centers(alone) * 0.4, "the sky is nearly empty");
 });
+
+test("the starlings find together again after a few taps", () => {
+  const [columns, rows, aspect] = [76, 52, 1.9];
+  const height = rows * aspect;
+  // Four taps, so that they draw the first figure again until the end.
+  const { light } = playWith("starlings", columns, rows, (pointer, time) => {
+    if ([1, 1.5, 2, 2.5].some((at) => Math.abs(at - time) < step / 2))
+      pointer.taps.push([columns / 2, height * 0.45]);
+  });
+  // Around the figure and above the sun, only birds are bright.
+  let lost = 0;
+  for (let row = 0; row < rows * 0.75; row++)
+    for (let column = 0; column < columns; column++) {
+      const far = Math.hypot(
+        column - columns / 2,
+        row * aspect - height * 0.43,
+      );
+      if (far > columns * 0.52 && light[row * columns + column] > 0.4) lost++;
+    }
+  assert.ok(lost < 5, `${lost} birds are far from the flock`);
+});
