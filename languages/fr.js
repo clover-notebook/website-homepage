@@ -431,7 +431,7 @@ export default {
     app: "Une vraie application",
     appText:
       "Le compilateur, le débogueur et les notebooks sont prêts dès l’installation, et les bibliothèques s’ajoutent d’un seul bouton. Vos programmes s’exécutent directement sur votre ordinateur, avec tous les cœurs du processeur. Elle est gratuite, open source et écrite en Rust.",
-    appVersion: "0.2.0, 30 décembre 2026",
+    appVersion: "0.3.0, 31 décembre 2026",
     appImage:
       "L’IDE de bureau avec un projet C++. Le programme s’est exécuté dans le terminal, sous le code.",
     windowsNeeds: "Windows 10 ou 11, 64 bits",

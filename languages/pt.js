@@ -424,7 +424,7 @@ export default {
     app: "Um aplicativo próprio",
     appText:
       "O compilador, o depurador e os notebooks ficam prontos assim que você o instala, e as bibliotecas são adicionadas com um só botão. Seus programas rodam diretamente no computador, em todos os núcleos do processador. É gratuito, de código aberto e escrito em Rust.",
-    appVersion: "0.2.0, 30 de dezembro de 2026",
+    appVersion: "0.3.0, 31 de dezembro de 2026",
     appImage:
       "A IDE para desktop com um projeto C++. O programa foi executado no terminal abaixo do código.",
     windowsNeeds: "Windows 10 ou 11, 64 bits",

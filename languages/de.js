@@ -426,7 +426,7 @@ export default {
     app: "Eine eigene App",
     appText:
       "Compiler, Debugger und Notebooks sind gleich nach der Installation bereit, und Bibliotheken kommen mit einem Klick dazu. Deine Programme laufen direkt auf deinem Computer, auf allen Prozessorkernen. Die App ist kostenlos, quelloffen und in Rust geschrieben.",
-    appVersion: "0.2.0, 30. Dezember 2026",
+    appVersion: "0.3.0, 31. Dezember 2026",
     appImage:
       "Die Desktop-IDE mit einem C++-Projekt. Das Programm lief im Terminal unter dem Code.",
     windowsNeeds: "Windows 10 oder 11, 64 Bit",
