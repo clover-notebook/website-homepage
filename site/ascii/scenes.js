@@ -10,7 +10,6 @@ import { chip } from "./scenes/chip.js";
 import { clover3d } from "./scenes/clover3d.js";
 import { cloverField } from "./scenes/cloverField.js";
 import { coffee } from "./scenes/coffee.js";
-import { cradle } from "./scenes/cradle.js";
 import { dandelion } from "./scenes/dandelion.js";
 import { donut } from "./scenes/donut.js";
 import { dragon } from "./scenes/dragon.js";
@@ -23,7 +22,6 @@ import { flower } from "./scenes/flower.js";
 import { gears } from "./scenes/gears.js";
 import { glassClover } from "./scenes/glassClover.js";
 import { globe } from "./scenes/globe.js";
-import { harp } from "./scenes/harp.js";
 import { koi } from "./scenes/koi.js";
 import { ladybug } from "./scenes/ladybug.js";
 import { lanterns } from "./scenes/lanterns.js";
@@ -110,7 +108,6 @@ export const scenes = {
   willow,
   owl,
   plasma,
-  cradle,
   sandGarden,
   magnets,
   banner,
@@ -118,7 +115,6 @@ export const scenes = {
   fireworks,
   starlings,
   puzzleCube,
-  harp,
   octopus,
   spiderWeb,
 };

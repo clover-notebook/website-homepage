@@ -1,15 +1,17 @@
-import { cream, gold, green, rose, violet } from "../grid.js";
+import { gold, green, rose, violet } from "../grid.js";
 import { leafLight } from "../leaf.js";
 import { band, clamp, noiseAt, smooth } from "../math.js";
 import { createHand, playable } from "../play.js";
 import { dab, eachIn, lay, steady } from "../strokes.js";
 
-// A flock at dusk that draws figures in the sky. It gives way to a hand.
+// A flock at dusk that draws figures in the sky. A hand makes a hole in it and
+// a tap sends a wave through it. Both only move the places that the birds fly
+// to, never the birds themselves, so the flock always stays together.
 export const starlings = {
   seconds: 17,
   still: 0.9,
   create(grid, random) {
-    const { columns, rows, height, aspect, pointer } = grid;
+    const { columns, rows, height, aspect } = grid;
     const size = Math.min(columns * 0.48, height * 0.4);
     const [cx, cy] = [columns / 2, height * 0.43];
     const count = Math.round(clamp(size * size * 0.95, 420, 1500));
@@ -61,12 +63,28 @@ export const starlings = {
     const hand = createHand(grid);
     let now = 0;
     let stays = 5.5;
-    let scare = 0;
-    let from = [0, 0];
+    let waves = [];
+    // How the birds in each part of the sky fly together.
+    const part = Math.max(3, size * 0.16);
+    const across = Math.ceil(columns / part) + 1;
+    const parts = across * (Math.ceil(height / part) + 1);
+    const flow = new Float32Array(parts * 3);
+    const partAt = (px, py) =>
+      Math.floor(clamp(py, 0, height) / part) * across +
+      Math.floor(clamp(px, 0, columns) / part);
     const fly = steady((seconds) => {
       now += seconds;
       stays -= seconds;
-      scare *= Math.exp(-seconds * 1.6);
+      for (const wave of waves) wave.age += seconds;
+      waves = waves.filter(({ age }) => age < 2);
+      flow.fill(0);
+      for (let i = 0; i < count; i++) {
+        const at = partAt(x[i], y[i]) * 3;
+        flow[at] += vx[i];
+        flow[at + 1] += vy[i];
+        flow[at + 2]++;
+      }
+      const together = 1 - Math.exp(-seconds * 3);
       if (stays < 0) {
         settle((figure + 1) % figures.length);
         stays = figures[figure] ? 6.5 : 4;
@@ -98,41 +116,39 @@ export const starlings = {
             goal[i * 2 + 1] * breath +
             Math.cos(now * 1.9 + n * 1.3) * size * 0.018;
         }
-        let ax = (gx - x[i]) * 7;
-        let ay = (gy - y[i]) * 7;
-        // They swirl on their way, so they come in as ribbons.
-        const far = Math.hypot(ax, ay);
-        const swirl = Math.min(0.9, far / (size * 5));
-        [ax, ay] = [ax - ay * swirl, ay + ax * swirl];
-        if (hand.on) {
-          const [dx, dy] = [x[i] - hand.x, y[i] - hand.y];
-          const near = band(Math.hypot(dx, dy), size * 0.34) * hand.on;
-          if (near > 0.01) {
-            const gone = Math.hypot(dx, dy) || 1;
-            ax +=
-              (dx / gone) * near * size * 26 +
-              pointer.vx * near * 1.2 -
-              dy * near * 6;
-            ay +=
-              (dy / gone) * near * size * 26 +
-              pointer.vy * near * 1.2 +
-              dx * near * 6;
-          }
-        }
-        if (scare > 0.02) {
-          const [dx, dy] = [x[i] - from[0], y[i] - from[1]];
+        for (const wave of waves) {
+          const [dx, dy] = [gx - wave.x, gy - wave.y];
           const gone = Math.hypot(dx, dy) || 1;
           const push =
-            scare *
+            band(gone - wave.age * size * 1.5, size * 0.3) *
+            (1 - wave.age / 2) *
             size *
-            20 *
-            Math.exp(-gone / size / 1.3) *
-            (0.5 + noiseAt(i));
-          ax += (dx / gone) * push;
-          ay += (dy / gone) * push;
+            0.4;
+          gx += (dx / gone) * push;
+          gy += (dy / gone) * push;
         }
-        vx[i] = clamp((vx[i] + ax * seconds) * slower, -size * 5, size * 5);
-        vy[i] = clamp((vy[i] + ay * seconds) * slower, -size * 5, size * 5);
+        if (hand.on) {
+          // Whoever is close goes around the hand, and those behind make room.
+          const [dx, dy] = [gx - hand.x, gy - hand.y];
+          const gone = Math.hypot(dx, dy) || 1;
+          const room = size * 0.5 * hand.on;
+          const wider = Math.hypot(gone, room) / gone;
+          gx = hand.x + dx * wider;
+          gy = hand.y + dy * wider;
+        }
+        let ax = (gx - x[i]) * 7;
+        let ay = (gy - y[i]) * 7;
+        // They swirl on their way, so they come in as ribbons. With more of it
+        // they would circle around their place and never arrive.
+        const far = Math.hypot(ax, ay);
+        const swirl = Math.min(0.4, far / (size * 9));
+        [ax, ay] = [ax - ay * swirl, ay + ax * swirl];
+        const at = partAt(x[i], y[i]) * 3;
+        const near = flow[at + 2];
+        vx[i] += (flow[at] / near - vx[i]) * together;
+        vy[i] += (flow[at + 1] / near - vy[i]) * together;
+        vx[i] = clamp((vx[i] + ax * seconds) * slower, -size * 2, size * 2);
+        vy[i] = clamp((vy[i] + ay * seconds) * slower, -size * 2, size * 2);
         x[i] += vx[i] * seconds;
         y[i] += vy[i] * seconds;
       }
@@ -233,24 +249,12 @@ export const starlings = {
           for (let k = 0; k < 3; k++)
             dab(grid, column + lean, height - tall + k * aspect, 0.6, gold, 35);
       }
-      if (scare > 0.3)
-        for (let a = 0; a < 6.28; a += 0.15) {
-          const far = (1 - scare) * size * 1.4;
-          lay(
-            grid,
-            from[0] + Math.cos(a) * far,
-            from[1] + Math.sin(a) * far,
-            scare * 0.9,
-            cream,
-            46,
-          );
-        }
     };
     return playable(grid, draw, (seconds, taps) => {
       hand.move(seconds);
       for (const tap of taps) {
-        scare = 1;
-        from = tap;
+        waves.push({ x: tap[0], y: tap[1], age: 0 });
+        if (waves.length > 4) waves.shift();
         // They come back as something else.
         settle((figure + 1) % figures.length);
         stays = 6.5;
