@@ -7,6 +7,33 @@ const banner = (tone, drawing) =>
 
 export default [
   {
+    id: "desktop-0-3",
+    date: "2026-12-31",
+    title: "Desktop IDE 0.3: hands on the keyboard",
+    text: "Everything works without the mouse, screen readers know the whole window, and Visual Studio and WSL join in.",
+    details: [
+      "Build with the libraries of Visual Studio, or with the compilers in the Linux on your Windows computer.",
+      "Measure whether a change really made your program faster, and bring back a file that you deleted by mistake.",
+      "The function you are in stays at the top while you scroll, and eight more libraries make 112 with one button.",
+    ],
+    link: {
+      label: "Everything in version 0.3",
+      url: "https://github.com/clover-notebook/desktop-ide/releases/tag/v0.3.0",
+    },
+    // A keyboard with one key lit, and the ring of Tab going from part to part.
+    banner: banner(
+      "number",
+      `<rect class="surface" x="86" y="14" width="148" height="54" rx="7" />
+      <path class="stroke soft" d="M98 26H106M116 26H124M134 26H142M152 26H160M170 26H178M188 26H196M206 26H222" />
+      <path class="stroke soft" d="M98 41H110M174 41H182M192 41H200M210 41H222" />
+      <path class="thin" d="M98 56H112M206 56H222" />
+      <path class="stroke" d="M128 56H192" />
+      <rect class="surface" x="122" y="34" width="40" height="14" rx="3" />
+      <path class="stroke" d="M130 41H152M147 37L152 41L147 45" />
+      <path class="stroke soft" d="M44 30H68M44 41H68M44 52H60M252 30H276M252 41H276M260 52H276" />`,
+    ),
+  },
+  {
     id: "desktop-0-2",
     date: "2026-12-30",
     title: "Desktop IDE 0.2: more libraries, calmer menus",

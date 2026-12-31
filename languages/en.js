@@ -427,7 +427,7 @@ export default {
     app: "An app of its own",
     appText:
       "The compiler, the debugger and notebooks are ready as soon as it’s installed, and libraries are one button away. Your programs run directly on your computer, on all its processor cores. It’s free, open source and written in Rust.",
-    appVersion: "0.2.0, December 30, 2026",
+    appVersion: "0.3.0, December 31, 2026",
     appImage:
       "The desktop IDE with a C++ project. The program has run in the terminal below the code.",
     windowsNeeds: "Windows 10 or 11, 64-bit",
